@@ -114,6 +114,10 @@ Set-Reg "$mm\Tasks\Games" 'GPU Priority' 8
 Set-Reg "$mm\Tasks\Games" 'Priority' 6
 Set-Reg "$mm\Tasks\Games" 'Scheduling Category' 'High' 'String'
 
+# Multiplane overlays stay on (no OverlayTestMode). With them off, any screen capture (Discord Clips
+# or a stream) makes Windows compose the game and VRR stops following the frame rate.
+Remove-RegValue 'HKLM:\SOFTWARE\Microsoft\Windows\Dwm' 'OverlayTestMode'
+
 # Fast startup leaves the NTFS volumes hibernated, and Linux mounts them on this dual boot.
 Set-Reg 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power' 'HiberbootEnabled' 0
 
