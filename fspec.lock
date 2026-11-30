@@ -172,15 +172,15 @@ hash = "sha256-plTfjD5EfGLEkMCoqtjEKp+vqwEMpNJbw1BO1Fs8j1E="
 [[pkg]]
 name = "canarycode"
 source = "github:CanaryCoders/CanaryCodeCli"
-version = "0.5.1"
+version = "0.5.2"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.5.1/canarycode-darwin-arm64.tar.gz"
-hash = "sha256-o1njrX81GkeptpdQzbR/utDDw/vkHvx1VIh4OiQreOc="
+url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.5.2/canarycode-darwin-arm64.tar.gz"
+hash = "sha256-BoqOYj2CRhqxNxDUUTMfbH/9uCa1LaXwBcZzCwDBXfI="
 
 [pkg.x86_64-linux]
-url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.5.1/canarycode-linux-x64.tar.gz"
-hash = "sha256-RhmFHMHpUO9iOmlRUpYunwLWUukIUfwam5JvGvgWYmQ="
+url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.5.2/canarycode-linux-x64.tar.gz"
+hash = "sha256-76PGG/zYBmIaOG/3vQ3qU8mZCxHL9yTMRGSYL67LKE4="
 
 [[pkg]]
 name = "chafa"
@@ -519,15 +519,7 @@ build = "e762ac72"
 [[pkg]]
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
-rev = "40fe69aec11cab1feffc032025df6a3932e8e8cf"
-
-[pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:0cb4586fee56ae2d67fc93115c73fb0ecbf7fee9788e7222af073c391c5d8843"
-build = "96966d1b"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:b2556e714dbed75c52c425047b08fece5b6b79959c0c4034b09bacd2413e299c"
-build = "96966d1b"
+rev = "3b88b09dde9eb8e16ba5f1998a3fb747bcf75f92"
 
 [[pkg]]
 name = "fut"
