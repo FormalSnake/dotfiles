@@ -529,7 +529,7 @@ build = "edb118a1"
 [[pkg]]
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
-rev = "3dc2ca10591da3f918f2560780207df18b174875"
+rev = "5dc9eee57295777fc728d6ba99e862cf1420e2c8"
 
 [pkg.aarch64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:dd64fa623fa8d1aeaf98cfa30dbfb5591246a835ef08e1db052b7c5794ac8eb5"
@@ -892,8 +892,8 @@ hash = "sha256-ouO1DkntZDmZm6PCUu0E+r2Y7k6dEuXl3/LmY3BWl1E="
 
 [[pkg]]
 name = "meshtop"
-source = "git:https://github.com/FormalSnake/meshtop@b2a6d876ec37696296d40cf4083aa875897c1fee"
-rev = "b2a6d876ec37696296d40cf4083aa875897c1fee"
+source = "git:https://github.com/FormalSnake/meshtop@0c176a4f42995b6fa03ee81266ffbcdf2f38ae94"
+rev = "0c176a4f42995b6fa03ee81266ffbcdf2f38ae94"
 
 [pkg.aarch64-darwin]
 oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:c7fa7843dceabb3414bb3ac96bc0156ad86004ebb33b946cff95242a78023537"
