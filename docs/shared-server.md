@@ -113,19 +113,35 @@ macbook = host(
   created both and put each one's files in its own home; Kyan's home was untouched.
 - With the shared dir in place: a lock held by one account blocked the other's job, each account
   listed the other's jobs, cancelling someone else's job was refused and worked as root.
-- `sudo meshtop reap --apply` stopped orphans and an expired lease in both accounts.
-- Tab and window leases, by hand and from the scheduled reaper: the tab was closed, the app quit.
+- `sudo meshtop reap --apply` stopped orphans and expired leases in other accounts, and quit a
+  leased app inside a second person's desktop session.
+- `brew_user`: with `/opt/homebrew` handed to the `brew` account, the 86 packages already
+  installed moved to it without a reinstall, and a package from a non-admin person's modules
+  installed once for the machine. Reverting moved them back the same way.
+- A second person logged in through Screen Sharing ("Log in as yourself") got their own desktop
+  beside Kyan's, and their `user = True` services ran in it.
+- Tab and window leases from the per-user reaper agent: the tab was closed, the app quit.
 
-## Not done
+## What the tests turned up, to do when the server is set up
 
-- Closing a tab asks for the Automation permission once per person and per program that asks:
-  the agent host (`t3`) and `meshtop` itself each got a prompt for Helium. Nobody sees a prompt
-  while the screen is locked, and the lease is kept until it is answered. Expect it again after
-  a meshtop update, since macOS ties the grant to the binary's path.
-  Tabs in T3 Code's own preview browser belong to T3 and are outside the reaper.
-- The test accounts had no desktop session, so their launchd services, windows and tabs were
-  not exercised: that needs each person logged in over Screen Sharing.
-- `brew_user` was not run on a real machine. It needs `/opt/homebrew` handed to the `brew`
-  account, which was not done on a Mac other agents were building on. Without it, a Homebrew
-  package in a second person's modules fails with a message saying to set `brew_user`.
+- Screen Sharing here is Remote Management, which lists who may connect. Each new person needs
+  `sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -configure -access -on -users <name> -privs -all`
+  once, or their password is refused.
+- A person's first login shows Apple's setup screens (Accessibility, Apple Account, Siri). launchd
+  holds their agents back until those are clicked through.
+- The reaper belongs in each person's modules (`modules/reaper` reads `host.user`), not only in a
+  root daemon: macOS refuses a root job's Apple events, so only a person's own agent can close
+  their tabs. The Automation prompt appears once per person and per program that asks (`t3`,
+  `meshtop`), nobody sees it while the screen is locked, and it comes back after a meshtop
+  update.
+- `lib/launchd.star` took Kyan's home for every log path and PATH. `agent()` and `poll()` now
+  take `home = home_of(host)`; the other modules that use them still pass nothing and need it
+  before they go into someone else's modules.
+- Homebrew insists on owning `/opt/homebrew/var/log`. A service that runs as a person and keeps
+  data under `/opt/homebrew/var` (CouchDB here) needs its own directory given back after the
+  `chown -R brew`. The `brew` account also has to `brew trust` the taps in use.
+- While a second person's session is open, `/dev/console` and the system's "console user" name
+  that person, not whoever is on the display. Killing such a session by force leaves that record
+  stale until the next reboot, so log people out normally.
+- Tabs in T3 Code's own preview browser belong to T3 and are outside the reaper.
 - Linux applies each user's modules only when that user runs fspec; root does not fan out there.
