@@ -5,6 +5,7 @@ load("//modules/fastfetch/fastfetch.star", "fastfetch")
 load("//modules/fspec.star", "fspec")
 load("//modules/home/home.star", "home")
 load("//modules/my_apps.star", "my_apps")
+load("//modules/storage-gc/storage-gc.star", "storage_gc")
 load("//modules/tools.star", "tools")
 
 # The laptop Kyan sits at: a client of the dev server, like the e1504g, that can build on the road.
@@ -38,5 +39,5 @@ mbp14 = host(
     platform = "aarch64-darwin",
     # The first account macOS setup creates.
     users = [user("kyandesutter", uid = 501, shell = "/opt/homebrew/bin/fish")],
-    modules = [fspec, tools, my_apps, apps, BREW, home(), fastfetch, darwin, SYSTEM],
+    modules = [fspec, tools, my_apps, apps, BREW, home(), fastfetch, darwin, SYSTEM, storage_gc()],
 )
