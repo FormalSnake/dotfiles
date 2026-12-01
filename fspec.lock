@@ -522,10 +522,22 @@ name = "formalwm"
 source = "git:https://github.com/FormalStudio/FormalShell@e234c07bcd0f717cc3612ccb00076861582d6a24"
 rev = "e234c07bcd0f717cc3612ccb00076861582d6a24"
 
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalwm@sha256:d5e2fdb7d26f3dc3d9eccbaa0cc4168678cf2e21d3c4010a17b5323aae9a1a78"
+build = "80d0cb2a"
+
 [[pkg]]
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
 rev = "1ee51c9ae3a5452ba8262194a65110bf1d792a89"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:717f46ab39b2803dc725855c8a2098b6c8483f1b64dabdc8ef8ec8652028a3df"
+build = "bef22f60"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:37deca0aae94f05750448a6b9088bbf4245475c5f3c22bd6f785aeede18f50f8"
+build = "bef22f60"
 
 [[pkg]]
 name = "fut"
