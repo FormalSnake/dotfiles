@@ -13,7 +13,7 @@ APPS = {
 }
 
 # The AppImage carries its own kopuzd.
-KOPUZ = "1.0.1"
+KOPUZ = "1.1.0"
 
 ND_DEPS = [
     "gcc", "gcc-c++", "make", "pkgconf", "git-core", "curl", "tar", "xz", "fontconfig-devel",
