@@ -29,4 +29,7 @@ def _source(a):
     fail("apps.star: no source " + s)
 
 def apps(host):
-    return [pkg(a["name"], source = _source(a)) for a in APPS.get(host.name, [])]
+    # In a user's modules the list is that user's own, under "<host>/<user>".
+    user = getattr(host, "user", None)
+    key = host.name if user == None else host.name + "/" + user.name
+    return [pkg(a["name"], source = _source(a)) for a in APPS.get(key, [])]

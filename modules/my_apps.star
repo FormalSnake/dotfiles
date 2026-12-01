@@ -132,7 +132,7 @@ def my_apps(host):
             share = {p: p for p in KOPUZ_SHARE},
         ),
     ] if linux else []) + [
-        pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "69f954dca8ac24b7e5b269f486f3dae3fc2ec7b5")),
+        pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "0a684392aa511df7a88f44642db47bb439b36118")),
     ] + ([
         # Runs Mac apps; mac(...) packages install through it.
         pkg("atoll", version = "0.1.10", source = github("FormalStudio/atoll")),

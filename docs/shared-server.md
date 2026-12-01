@@ -1,8 +1,8 @@
 # The macbook as a shared dev server
 
 Notes from 2026-12-01, before the macbook (M1 Pro, 10 cores, 32 GB) is reinstalled as a server
-several people use. Nothing here is built yet. It records what macOS allows, what fspec is
-missing, and the order to add it in.
+several people use: how macOS splits one machine between people, and what fspec and meshtop do
+about it since engine 19 and meshtop 0a68439.
 
 ## How to split the machine
 
@@ -41,52 +41,77 @@ What has to be handled per person:
 | Signing | Kyan's keychain | each account signs in to its own Apple ID and keychain; team API keys come through secrets |
 | Disk | the external SSD | per-account quota is not available on APFS; storage-gc runs per account and reports per home |
 
-## What fspec has to learn
+## What the spec says
 
-The engine assumes one person per host. `host(users = [...])` takes a list, but every `~` path,
-`user = True` service, brew package and user secret goes to whoever runs `fspec apply`, and on
-macOS an account that does not exist is an error.
+fspec's guide "Several people on one Mac" (`docs/content/guides/users-and-macos.md` in the engine)
+is the reference. The shape for this server:
 
-1. **Accounts on macOS.** `user()` creates the account (`sysadminctl -addUser`), with `admin`,
-   `keys` (written to `/etc/ssh/authorized_keys.d/<name>`) and `full_name`. Removal stays manual:
-   deleting a home is not something a plan should do.
-2. **A user has modules.** `user("ana", modules = [dev, ana])`. A module function gets `user`
-   beside `host`, and the resources it returns are scoped to that account: `~` is her home,
-   `user = True` is her launchd domain. Host modules keep meaning the system.
-3. **Root applies for others.** The system apply runs once as root, then once per user through
-   `launchctl asuser <uid> sudo -u <name> fspec apply --scope user`. That per-user apply already
-   exists and keeps its state in the user's home, so two people never prune each other.
-4. **One writer for the system.** System state is one file and prunes what the spec dropped. Only
-   the host spec's `main` may apply it, behind one lock in `/var/lib/fspec` instead of the
-   per-user queue.
-5. **Shared Homebrew.** A `brew_user` on the host. System applies run brew as that account, so a
-   person's cask request does not need them to own `/opt/homebrew`.
+```starlark
+macbook = host(
+    name = "macbook",
+    platform = "aarch64-darwin",
+    brew_user = "brew",
+    users = [
+        user("kyandesutter", uid = 501, admin = True, shell = "/opt/homebrew/bin/fish", modules = [dev, kyan]),
+        user("brew", admin = True, full_name = "Homebrew"),
+        user("ana", full_name = "Ana Ruiz", shell = "/opt/homebrew/bin/fish", modules = [dev]),
+    ],
+    modules = [fspec, darwin, SYSTEM, SERVICES],
+)
+```
+
+- A missing account is created on apply, with a password nobody knows. The person gets in by ssh
+  key (`/etc/ssh/authorized_keys.d/<name>`) and an admin sets a password with `sudo passwd <name>`.
+- A user's `modules` are applied as that user: `~` is their home, `user = True` services load in
+  their launchd domain, secrets decrypt with their own identity. Each account keeps its own state,
+  so nobody prunes anybody else.
+- Once any user has modules, what the host's own modules put under `~` goes to the first user only.
+  Today's `home()`, `tools` and the rest move into `kyan` and a shared `dev` module before a second
+  person is added.
+- `brew_user` installs every Homebrew package as the `brew` account in the system pass. It must be
+  an admin, because `/Applications` is writable by the admin group only. A cask whose installer
+  wants sudo fails with a message naming it. One-time setup: `sudo chown -R brew:admin /opt/homebrew`.
+- A person who is not `admin = True` can add Homebrew packages and nothing else that runs as root.
+  Whoever can push to this repo can change the host's own modules, so push access is admin access.
 
 ## For people who do not want a declarative system
 
-They should be able to use the Mac as a Mac and never open a `.star` file.
+- `fspec app install <name>` is the whole interface: it records the app under `<host>/<user>` in
+  `apps.star`, commits, pushes and installs. `modules/apps.star` reads that key from a user's
+  modules.
+- `fspec capture` reads the Homebrew formulae and casks someone installed by hand and writes them
+  into the same list (`--dry-run` to look first). Nothing on the machine changes.
+- Anything else they install or change by hand is left alone: fspec only removes what it installed.
 
-- **Unmanaged is allowed.** fspec only removes what it installed. An app dragged into
-  `~/Applications` or a setting changed by hand is left alone, and a plan lists it as untracked
-  instead of as drift.
-- **`fspec app install <name>` is the whole interface.** It exists today and writes `apps.star`
-  keyed by host. Key it by user too (`users/<name>/apps.star`), let a non-admin run it, and have
-  it queue the system part (a cask) for the root apply. To the person it is `brew install` that
-  also survives a reinstall.
-- **`fspec capture`.** New. Reads what the account has that the spec does not (brew leaves, casks,
-  login items, a short list of defaults) and writes it into the user's file. Run once after
-  someone has set their account up by hand, and their setup is reproducible without them
-  learning the language.
-- **A starting profile.** `user("ana", modules = [dev])` gives a new hire the shell, the tools,
-  the agents config and the T3 server on day one. Their own file starts empty.
-- **No git for them.** `fspec app` already commits and pushes. Per-user files in the same repo
-  keep one history, and a CODEOWNERS line per `users/<name>/` keeps people out of each other's.
+## meshtop
 
-## Order
+- `meshtop who`: per account, the desktop session, agents by kind, the T3 server and its port,
+  jobs, worktrees, memory and CPU. Also `/api/who` and a Who tab in the web UI.
+- Shared state: with `/Library/Application Support/meshtop` set up as the README says (root-owned,
+  sticky `locks/`, `jobs/`, `holds/`), locks, holds and the job index are machine-wide, so a
+  checkout lock taken by one account stops the other. Without it every account is on its own.
+- `meshtop reap`: what finished agent sessions left behind. Dry run unless `--apply`.
 
-1. Per-user modules and the root-applies-for-others path (2, 3). This is the engine change the
-   rest depends on, and it can be tested on the macbook with a second local account.
-2. Account creation and the single system writer (1, 4).
-3. The host spec: `modules/server/` with the per-account T3 server, ports, reaper share and
-   Screen Sharing, then `brew_user` (5).
-4. `fspec app` per user, then `fspec capture`.
+| Class | Acts when | Does |
+| --- | --- | --- |
+| Orphaned processes (dev servers, MCP servers, headless browsers) | their `CLAUDE_PID` or T3 thread is over, past the grace period | TERM, then KILL |
+| Worktrees | clean, integrated, idle, no live owner | `git worktree remove`; the branch stays |
+| Leases | the owner is gone or the ttl passed | quit the app, close the tab, shut the simulator down |
+| Apps and simulators nobody leased | never, unless `--include-unleased` | reports |
+
+  What it cannot read (another account's environment, an unreadable T3 database) it treats as
+  unknown, keeps and reports. `modules/reaper` runs it every 15 minutes for the account that
+  applies; on the shared server it becomes the root LaunchDaemon from meshtop's README, which
+  runs one pass per account.
+- Leases are how windows, tabs and simulators get an owner, since process ancestry is lost
+  through `open`. An agent wraps what it opens: `meshtop lease run --kind window -- open -a TextEdit`,
+  or `meshtop lease add --kind tab --ref <url>`.
+
+## Not done
+
+- Browser tab leases close tabs through Helium's AppleScript, which needs the Automation
+  permission granted once in each person's session. It was not exercised on the old macbook.
+  Tabs in T3 Code's own preview browser belong to T3 and are outside the reaper.
+- The root reaper and a full multi-account apply were tested with one throwaway account, not with
+  two people working at once.
+- Linux applies each user's modules only when that user runs fspec; root does not fan out there.
