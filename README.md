@@ -1,12 +1,13 @@
 # dotfiles
 
-The [FormalSpec](https://github.com/FormalStudio/formalspec) spec for my three machines:
+The [FormalSpec](https://github.com/FormalStudio/formalspec) spec for my machines:
 
 | Host | What it is | OS |
 | --- | --- | --- |
 | `macbook` | Always-on dev server, reached over ssh and mosh | macOS |
 | `g815` | Compiler, tester and GPU host | openSUSE Tumbleweed |
 | `e1504g` | Light client | openSUSE Tumbleweed |
+| `mbp14` | The laptop I sit at, a client of the dev server | macOS |
 
 ```sh
 fspec plan                    # what an apply would change on this machine
@@ -31,6 +32,9 @@ modules/
   linux/               what both Tumbleweed hosts share: packages, store, services
     home/              the Linux layer of the home: desktop, systemd units, scripts
     rootfs/            files both Linux hosts share, at their path under /
+  darwin/              what both Macs share: sshd, sudo, fonts, secrets, defaults
+    home/              the macOS layer of the home
+    rootfs/            files both Macs share, at their path under /
   t3code/              T3 Code servers and the desktop app, and t3-agents for every server
   boot/                the FormalOS boot theme and its assets
   fastfetch/           one config for every host and each host's logo
@@ -47,7 +51,7 @@ docs/                  what the nix config had that this one does not
 ```
 
 Everything is written once and gated (see CLAUDE.md). A home file lands on every host from
-`home/`, on the Linux hosts from `modules/linux/home/`, or on one host from `hosts/<host>/home/`;
+`home/`, on one platform from `modules/linux/home/` or `modules/darwin/home/`, or on one host from `hosts/<host>/home/`;
 a later layer wins. Where a tool's config differs per platform, the shared file includes a small
 `platform` file each layer provides (ghostty, git, tmux, fish's `conf.d/platform.fish`).
 
@@ -79,3 +83,18 @@ op read "op://Personal/cvynwukplablhw7oc3ouzcma3u/private key" </dev/null \
 
 To add one: list it in `secrets.star` (under `ENV` to export it), run `fspec secret edit <name>`,
 commit the `.age` file and apply.
+
+## A new Mac
+
+There are no fspec releases, so the binary comes from another arm64 Mac (`/usr/local/bin/fspec`)
+or `cargo install --git https://github.com/FormalStudio/formalspec --locked fspec`.
+
+1. In macOS setup, create the account `kyandesutter`. Install Homebrew, and sign in to 1Password
+   with its SSH agent on.
+2. Give the terminal Full Disk Access (`systemsetup` needs it to turn on Remote Login).
+3. Restore the age identity to `~/.config/age/keys.txt` (see Secrets).
+4. Clone this repo to `~/.config/formalspec`, put `fspec` in `/usr/local/bin`, and run
+   `fspec apply --host mbp14` there.
+
+After that the Mac takes applies over ssh: add it to `home/.ssh/config` under the host's name
+once Tailscale is signed in.

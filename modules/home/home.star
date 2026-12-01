@@ -14,13 +14,13 @@ DARWIN_PATHS = {
 }
 
 def home(linked = []):
-    """Every host's home: home/, the Linux layer on Linux, then hosts/<name>/home/.
+    """Every host's home: home/, the platform's layer, then hosts/<name>/home/.
 
     `linked` names repo paths that link into the checkout instead, so an edit lands in the repo.
     """
     def module(host):
         linux = host.platform.is_linux
-        roots = ["home/"] + (["modules/linux/home/"] if linux else []) + ["hosts/%s/home/" % host.name]
+        roots = ["home/", "modules/linux/home/" if linux else "modules/darwin/home/", "hosts/%s/home/" % host.name]
         dests = {src: _dest(roots, src) for src in linked}
         files = tree(roots, dest = "~/", skip = dests.values(), rename = {} if linux else DARWIN_PATHS)
         files += [file("~/" + d, src = src, mode = "link") for src, d in dests.items()]

@@ -125,6 +125,11 @@ version = "0.26.1"
 
 [[pkg]]
 name = "beeper"
+source = "brew:cask"
+version = "4.3.366"
+
+[[pkg]]
+name = "beeper"
 source = "url:https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.73-x86_64.AppImage"
 
 [pkg.any]
@@ -302,6 +307,11 @@ hash = "sha256-6rR9Sh7+9/Z5CNB11CnRM242WJbCKAj+aGhPqXrWfWo="
 name = "direnv"
 source = "brew"
 version = "2.38.2"
+
+[[pkg]]
+name = "discord"
+source = "brew:cask"
+version = "0.0.425"
 
 [[pkg]]
 name = "discord"
@@ -623,6 +633,11 @@ url = "https://github.com/imputnet/helium-linux/releases/download/0.19.4.1/heliu
 hash = "sha256-bKbkoA/vWRaCH7GvipYHzGs4b2eKfrQi5V8ZEWujBGk="
 
 [[pkg]]
+name = "helium-browser"
+source = "brew:cask"
+version = "0.22.5.1"
+
+[[pkg]]
 name = "herdr"
 source = "brew"
 version = "0.9.5"
@@ -900,6 +915,11 @@ hash = "sha256-jSaNdcui+T3hXcI3OaOg6FR0a8Of7nUZ8wxU+YB7OXY="
 
 [[pkg]]
 name = "moonlight"
+source = "brew:cask"
+version = "6.2.0"
+
+[[pkg]]
+name = "moonlight"
 source = "flatpak:com.moonlight_stream.Moonlight"
 version = "6.2.0"
 
@@ -988,6 +1008,11 @@ source = "zypper:"
 [[pkg]]
 name = "nvidia-video-G07"
 source = "zypper:"
+
+[[pkg]]
+name = "obsidian"
+source = "brew:cask"
+version = "1.15.1"
 
 [[pkg]]
 name = "obsidian"
@@ -1155,6 +1180,11 @@ hash = "sha512-Q2SC29YDY30+qrfNA7Auv4etGqe++FYT3bionmpnKi3kd1xgisI/ohSyrrLqD9N5U
 
 [[pkg]]
 name = "signal"
+source = "brew:cask"
+version = "8.36.0"
+
+[[pkg]]
+name = "signal"
 source = "flatpak:org.signal.Signal"
 version = "8.33.0"
 
@@ -1200,6 +1230,11 @@ url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.11/t3-0.1.11-l
 hash = "sha256-K2kcB/W8ta3qSoY9UySq59shvW2CKAzsd4eDbcqgE+E="
 
 [[pkg]]
+name = "t3-code"
+source = "brew:cask"
+version = "0.1.13"
+
+[[pkg]]
 name = "t3code-desktop"
 source = "github:pingdotgg/t3code"
 version = "0.1.11"
@@ -1207,6 +1242,11 @@ version = "0.1.11"
 [pkg.x86_64-linux]
 url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.11/T3-Code-x86_64.AppImage"
 hash = "sha256-i6oGp7uqP3KdaUZvshHtcAbWpuTYALns2s2DH9FoaxQ="
+
+[[pkg]]
+name = "tailscale-app"
+source = "brew:cask"
+version = "1.104.7"
 
 [[pkg]]
 name = "tailwindcss-language-server"

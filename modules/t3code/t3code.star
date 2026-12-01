@@ -44,12 +44,12 @@ def pick_claude():
     ]
 
 def t3code(host):
-    """The desktop app on Linux, and the server on each host in SERVERS."""
+    """The desktop app on every host someone sits at, and the server on each host in SERVERS."""
     mac = host.platform.is_darwin
     home = home_of(host)
     pulse = {"providerInstances.claude-pulse": pulse_provider(home)}
     out = []
-    if not mac:
+    if not mac or host.name not in SERVERS:
         out += [
             file("~/.t3-desktop/userdata/settings.json", mode = "patch", owns = pulse),
             file("~/.t3-desktop/userdata/saved-environments.json", mode = "seed", perms = "0600", content = {
