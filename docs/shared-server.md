@@ -107,11 +107,25 @@ macbook = host(
   through `open`. An agent wraps what it opens: `meshtop lease run --kind window -- open -a TextEdit`,
   or `meshtop lease add --kind tab --ref <url>`.
 
+## Tested on the old macbook, 2026-12-01
+
+- Two throwaway accounts declared on the `macbook` host with their own modules: one `fspec apply`
+  created both and put each one's files in its own home; Kyan's home was untouched.
+- With the shared dir in place: a lock held by one account blocked the other's job, each account
+  listed the other's jobs, cancelling someone else's job was refused and worked as root.
+- `sudo meshtop reap --apply` stopped orphans and an expired lease in both accounts.
+- Tab and window leases, by hand and from the scheduled reaper: the tab was closed, the app quit.
+
 ## Not done
 
-- Browser tab leases close tabs through Helium's AppleScript, which needs the Automation
-  permission granted once in each person's session. It was not exercised on the old macbook.
+- Closing a tab asks for the Automation permission once per person and per program that asks:
+  the agent host (`t3`) and `meshtop` itself each got a prompt for Helium. Nobody sees a prompt
+  while the screen is locked, and the lease is kept until it is answered. Expect it again after
+  a meshtop update, since macOS ties the grant to the binary's path.
   Tabs in T3 Code's own preview browser belong to T3 and are outside the reaper.
-- The root reaper and a full multi-account apply were tested with one throwaway account, not with
-  two people working at once.
+- The test accounts had no desktop session, so their launchd services, windows and tabs were
+  not exercised: that needs each person logged in over Screen Sharing.
+- `brew_user` was not run on a real machine. It needs `/opt/homebrew` handed to the `brew`
+  account, which was not done on a Mac other agents were building on. Without it, a Homebrew
+  package in a second person's modules fails with a message saying to set `brew_user`.
 - Linux applies each user's modules only when that user runs fspec; root does not fan out there.
