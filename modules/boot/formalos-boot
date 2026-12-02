@@ -2,10 +2,10 @@
 # Renders the boot theme in /usr/local/share/formalos-boot into the greeter's copy of the boot
 # screen's finished frame and Limine's wallpaper, rebuilds the initrds when the theme, formalboot
 # or dracut's config changed, and keeps Limine's EFI binary on the ESP current. With
-# secure_boot=yes it signs Limine with the machine's db key and keeps shim and openSUSE's signed
-# systemd-boot on the ESP with a firmware entry of their own.
-# Limine goes first in the firmware boot order only after a boot came through it; until then it
-# gets a single BootNext try, so a Limine that cannot boot leaves systemd-boot first.
+# secure_boot=yes the loader is shim with openSUSE's signed systemd-boot instead, and windows_esp
+# names Windows' ESP, whose Microsoft folder is mirrored here for systemd-boot's Windows entry.
+# The loader goes first in the firmware boot order only after a boot came through it; until then
+# it gets a single BootNext try, so one that cannot boot leaves the old order alone.
 set -eu
 src=/usr/local/share/formalos-boot
 esp=/boot/efi
@@ -21,10 +21,12 @@ for _ in $(seq 120); do
 	[ -x "$formalboot" ] && [ -f "$dracut/module-setup.sh" ] && break
 	sleep 1
 done
-mkdir -p "$state" "$limine"
+mkdir -p "$state"
+[ "${secure_boot:-}" = yes ] || mkdir -p "$limine"
 
 sum=$(cat "$src"/* "$formalboot" "$dracut"/* /etc/dracut.conf.d/* /etc/systemd/system/formalboot.service | sha256sum | cut -d ' ' -f 1)
-if [ "$sum" != "$(cat "$state/theme.sum" 2>/dev/null)" ] || [ ! -f "$limine/$name.png" ] || [ ! -f "$frames/greeter-1.png" ]; then
+if [ "$sum" != "$(cat "$state/theme.sum" 2>/dev/null)" ] || { [ -d "$limine" ] && [ ! -f "$limine/$name.png" ]; } ||
+	[ ! -f "$frames/greeter-1.png" ]; then
 	# The finished frame at each scale formalboot draws at, for the first greeter's sway and the
 	# session's lock to show centred over the frame formalboot leaves.
 	rm -rf "$frames.new"
@@ -35,11 +37,13 @@ if [ "$sum" != "$(cat "$state/theme.sum" 2>/dev/null)" ] || [ ! -f "$limine/$nam
 	rm -rf "$frames"
 	mv "$frames.new" "$frames"
 	rm -rf "/usr/share/plymouth/themes/$name"
-	# Limine centres the wallpaper and the menu on the same point, so the logo sits at the top of a
-	# tall canvas to land above the entries.
-	magick -size "$wallpaper_size" "xc:#$backdrop" \( "$src/logo.png" -filter point -resize "$wallpaper_scale"00% \) \
-		-gravity north -composite "png24:$limine/$name.png.new"
-	mv "$limine/$name.png.new" "$limine/$name.png"
+	if [ -d "$limine" ]; then
+		# Limine centres the wallpaper and the menu on the same point, so the logo sits at the top
+		# of a tall canvas to land above the entries.
+		magick -size "$wallpaper_size" "xc:#$backdrop" \( "$src/logo.png" -filter point -resize "$wallpaper_scale"00% \) \
+			-gravity north -composite "png24:$limine/$name.png.new"
+		mv "$limine/$name.png.new" "$limine/$name.png"
+	fi
 	dracut --force --regenerate-all
 	systemctl start fspec-esp-sync.service
 	echo "$sum" >"$state/theme.sum"
@@ -52,20 +56,6 @@ install_efi() {
 		mv "$2.new" "$2"
 	fi
 }
-
-# The signed copy never matches its source, so the source's sum says whether it is current.
-keys=/var/lib/sbctl/keys/db
-if [ "${secure_boot:-}" = yes ] && [ -f "$keys/db.key" ]; then
-	lsum=$(cat /usr/share/limine/BOOTX64.EFI "$keys/db.pem" | sha256sum | cut -d ' ' -f 1)
-	if [ "$lsum" != "$(cat "$state/limine.sum" 2>/dev/null)" ] || [ ! -f "$limine/BOOTX64.EFI" ]; then
-		sbsign --key "$keys/db.key" --cert "$keys/db.pem" --output "$limine/BOOTX64.EFI.new" /usr/share/limine/BOOTX64.EFI
-		mv "$limine/BOOTX64.EFI.new" "$limine/BOOTX64.EFI"
-		echo "$lsum" >"$state/limine.sum"
-	fi
-else
-	install_efi /usr/share/limine/BOOTX64.EFI "$limine/BOOTX64.EFI"
-	rm -f "$state/limine.sum"
-fi
 
 order() {
 	efibootmgr | sed -n 's/^BootOrder: //p'
@@ -90,21 +80,47 @@ if [ "${secure_boot:-}" = yes ]; then
 	install_efi /usr/share/efi/x86_64/shim.efi "$shim/shim.efi"
 	install_efi /usr/share/efi/x86_64/MokManager.efi "$shim/MokManager.efi"
 	install_efi /usr/lib/systemd/boot/efi/systemd-bootx64.efi "$shim/grub.efi"
-	entry "openSUSE Secure Boot" '\EFI\opensuse\shim.efi' >/dev/null
+	if [ -n "${windows_esp:-}" ] && part=$(readlink -f "/dev/disk/by-partuuid/$windows_esp") && [ -b "$part" ]; then
+		# bootmgfw reads the BCD beside it, and the BCD names Windows' partitions, so the copy boots
+		# the same Windows. Each run picks up what Windows updated on its own ESP.
+		mnt=/run/formalos-boot-windows
+		mkdir -p "$mnt"
+		mount -o ro "$part" "$mnt"
+		trap 'umount "$mnt"; rmdir "$mnt"' EXIT
+		if ! diff -rq "$mnt/EFI/Microsoft" "$esp/EFI/Microsoft" >/dev/null 2>&1; then
+			rm -rf "$esp/EFI/Microsoft.new"
+			cp -r "$mnt/EFI/Microsoft" "$esp/EFI/Microsoft.new"
+			rm -rf "$esp/EFI/Microsoft"
+			mv "$esp/EFI/Microsoft.new" "$esp/EFI/Microsoft"
+		fi
+	fi
+	label="openSUSE Secure Boot" loader='\EFI\opensuse\shim.efi'
+else
+	install_efi /usr/share/limine/BOOTX64.EFI "$limine/BOOTX64.EFI"
+	label=Limine loader='\EFI\limine\BOOTX64.EFI'
 fi
 
-num=$(entry Limine '\EFI\limine\BOOTX64.EFI')
+num=$(entry "$label" "$loader")
+tried=$state/$(printf '%s' "$label" | tr 'A-Z ' 'a-z-')-tried
 case $(order) in
 "$num" | "$num",*) ;;
 *)
 	if [ "$(efibootmgr | sed -n 's/^BootCurrent: //p')" = "$num" ]; then
 		rest=$(order | tr , '\n' | grep -vx "$num" | paste -sd , -)
 		efibootmgr -q -o "$num${rest:+,$rest}"
-	elif [ ! -e "$state/limine-tried" ]; then
+	elif [ ! -e "$tried" ]; then
 		efibootmgr -q -n "$num"
-		touch "$state/limine-tried"
+		touch "$tried"
 	else
-		echo "formalos-boot: Limine (Boot$num) has not booted this machine; systemd-boot stays first" >&2
+		echo "formalos-boot: $label (Boot$num) has not booted this machine; the boot order stays" >&2
 	fi
 	;;
 esac
+
+# Limine stays the fallback until shim has booted the machine, then goes: nothing rewrites its
+# menu once the spec stops writing its header.
+if [ "${secure_boot:-}" = yes ] && [ "$(efibootmgr | sed -n 's/^BootCurrent: //p')" = "$num" ]; then
+	old=$(efibootmgr | grep -i '\\efi\\limine\\bootx64\.efi' | sed -n 's/^Boot\([0-9A-F]\{4\}\).*/\1/p')
+	for n in $old; do efibootmgr -q -b "$n" -B; done
+	rm -rf "$limine"
+fi

@@ -90,11 +90,7 @@ def limine_entry(name, comment, path, protocol = "efi"):
         "",
     ]
 
-# Where shim and the openSUSE-signed systemd-boot go on the ESP, sdbootutil's layout: shim loads
-# grub.efi from its own directory.
-SHIM_DIR = "/EFI/opensuse"
-
-def _limine_conf(t, entries, secure):
+def _limine_conf(t, entries):
     c = t["colours"]
     return "\n".join([
         # A host with another OS to boot shows the menu, so picking it needs no key timed into
@@ -122,15 +118,14 @@ def _limine_conf(t, entries, secure):
         "/" + t["branding"],
         "    comment: The newest kernel that has not failed three boots, through systemd-boot",
         "    protocol: efi",
-        # Under Secure Boot the firmware verifies only what is in db, so the openSUSE-signed
-        # kernels need shim's verifier in the chain.
-        "    path: boot():" + (SHIM_DIR + "/shim.efi" if secure else "/EFI/systemd/systemd-bootx64.efi"),
+        "    path: boot():/EFI/systemd/systemd-bootx64.efi",
         "",
     ] + [line for e in entries for line in e])
 
-def _theme_env(t, secure):
+def _theme_env(t, secure, windows):
     c = t["colours"]
-    return "".join(["%s=%s\n" % kv for kv in ([("secure_boot", "yes")] if secure else []) + [
+    extra = ([("secure_boot", "yes")] if secure else []) + ([("windows_esp", windows)] if windows else [])
+    return "".join(["%s=%s\n" % kv for kv in extra + [
         ("name", t["name"]),
         ("branding", t["branding"]),
         ("fg", c["fg"]),
@@ -166,16 +161,29 @@ def _chime(c):
         ),
     ]
 
-def formalos_boot(t, entries = [], secure = False):
-    """`secure` boots through shim and openSUSE's signed systemd-boot, with Limine signed by the
-    machine's own db key (/var/lib/sbctl/keys, enrolled once with `sbctl enroll-keys -m -f`). The
-    firmware entry "openSUSE Secure Boot" boots that chain without Limine, for EAC Linux v2, which
-    accepts only well-known keys in the measured boot chain."""
-    return (_chime(t["chime"]) if t["chime"] else []) + ([
+def _limine(t, entries):
+    return [
+        # fspec-esp-sync writes this header to the ESP with a Kernels submenu under it.
+        pkg("limine", source = zypper(), files = [
+            file("/etc/fspec/limine.conf", content = _limine_conf(t, entries)),
+        ]),
+    ]
+
+def _secure():
+    # Limine carries no well-known signature, and EAC Linux v2 (Fortnite) rejects a boot chain
+    # with any other key in it. So the menu is openSUSE's signed systemd-boot under shim, which
+    # verifies the openSUSE-signed kernels. The firmware needs the Microsoft keys enrolled.
+    return [
         pkg("shim", source = zypper()),
         pkg("systemd-boot", source = zypper()),
-        pkg("sbsigntools", source = zypper()),
-    ] if secure else []) + [
+    ]
+
+def formalos_boot(t, entries = [], secure = False, windows = None):
+    """`secure` boots through shim and systemd-boot instead of Limine. systemd-boot only sees its own
+    ESP, so `windows`, the GPT partition GUID of Windows' ESP, has its Microsoft folder mirrored
+    there for the menu's Windows entry. Limine `entries` apply only without `secure`."""
+    menu = entries or windows
+    return (_chime(t["chime"]) if t["chime"] else []) + (_secure() if secure else _limine(t, entries)) + [
         pkg(
             "formalboot",
             source = git(
@@ -272,15 +280,14 @@ Type=exec
 ExecStart=%s quit --patience 30
 """ % FORMALBOOT),
         file("/etc/systemd/system/multi-user.target.wants/formalos-splash-end.service", mode = "link", target = "/etc/systemd/system/formalos-splash-end.service"),
-        # fspec-esp-sync writes this header to the ESP with a Kernels submenu under it.
-        pkg("limine", source = zypper(), files = [
-            file("/etc/fspec/limine.conf", content = _limine_conf(t, entries, secure)),
-        ]),
         pkg("efibootmgr", source = zypper()),
-        file(ESP + "/loader/loader.conf", content = "timeout 0\nconsole-mode keep\npreferred %s\n" % t["preferred"]),
+        file(ESP + "/loader/loader.conf", content = "timeout %d\nconsole-mode keep\npreferred %s\n" % (
+            t["menu_timeout"] if secure and menu else 0,
+            t["preferred"],
+        )),
         file(SRC + "/logo.png", src = t["logo"]),
         file(SRC + "/wordmark.png", src = t["wordmark"]),
-        file(SRC + "/theme.env", content = _theme_env(t, secure)),
+        file(SRC + "/theme.env", content = _theme_env(t, secure, windows)),
         # fspec switch builds the root in a container and writes hostonly="no" for that build. Kept
         # on the real machine, every initrd carries all firmware (~290 MB, NVIDIA's GSP alone is
         # 100 MB), and two kernels no longer fit the 1 GB ESP (e1504g, 2026-11-11).
@@ -313,5 +320,5 @@ WantedBy=paths.target
         service("formalos-boot.path"),
     ]
 
-def boot(entries = [], secure = False):
-    return formalos_boot(FORMALOS, entries, secure)
+def boot(entries = [], secure = False, windows = None):
+    return formalos_boot(FORMALOS, entries, secure, windows)

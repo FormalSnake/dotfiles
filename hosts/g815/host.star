@@ -19,7 +19,7 @@ load("//hosts/g815/hardware.star", "HARDWARE")
 load("//hosts/g815/mac_apps.star", "MAC_APPS")
 load("//hosts/g815/padbridge.star", "PADBRIDGE")
 load("//hosts/g815/rig.star", "RIG", "rig_users")
-load("//hosts/g815/windows.star", "VMS", "WINDOWS", "WINDOWS_BOOT")
+load("//hosts/g815/windows.star", "VMS", "WINDOWS", "WINDOWS_ESP")
 
 # The compiler, tester and GPU host: always on the charger, never asleep, dual-booting Windows.
 
@@ -109,6 +109,6 @@ g815 = host(
         apps,
         fspec,
         fastfetch,
-        boot(entries = [WINDOWS_BOOT], secure = True),
+        boot(secure = True, windows = WINDOWS_ESP),
     ],
 )
