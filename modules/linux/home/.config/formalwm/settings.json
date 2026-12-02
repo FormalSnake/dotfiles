@@ -73,6 +73,11 @@
     {"match": {"appId": "org.vinegarhq.Sober"}, "content": "game"},
     // Wine leaves the pointer on screen in a game played on a controller.
     {"match": {"appId": "steam_app_[0-9]+"}, "content": "game", "idlePointer": 3},
+    // Proton started outside Steam (Epic's launcher) names every game steam_proton. Fortnite recentres
+    // the pointer instead of locking it, so unconfined it slides onto the next output and clicks miss.
+    // On its own workspace a switch away hides it whole: a fullscreen column that loses the focus
+    // shrinks to its width, and Wine refits the game to whichever output that leaves it over.
+    {"match": {"appId": "steam_proton"}, "workspace": 9, "content": "game", "idlePointer": 3, "confinePointer": true},
     // YouTube Music, a Chromium app window named after its URL.
     {"match": {"appId": "chrome-music.youtube.com__-Default"}, "workspace": 8},
     // Minecraft locks the pointer with an X11 grab and a recentring warp.

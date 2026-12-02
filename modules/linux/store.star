@@ -82,7 +82,7 @@ SHOJI = [
         "formalwm",
         source = git(
             "https://github.com/FormalStudio/FormalShell",
-            rev = "bccc52931f7c538c1a4138f222a8a17a031d776e",
+            rev = "d07b3071c0dea76fcad0a4c6b4a94c521ff8cb61",
             image = TUMBLEWEED,
             deps = SHOJI_DEPS,
         ),
