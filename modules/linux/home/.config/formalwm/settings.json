@@ -78,6 +78,8 @@
     // On its own workspace a switch away hides it whole: a fullscreen column that loses the focus
     // shrinks to its width, and Wine refits the game to whichever output that leaves it over.
     {"match": {"appId": "steam_proton"}, "workspace": 9, "content": "game", "idlePointer": 3, "confinePointer": true},
+    // Steam's desktop toasts, X11 windows titled after their slot.
+    {"match": {"appId": "steam", "title": "notificationtoasts_\\d+_desktop"}, "float": true, "notification": true},
     // YouTube Music, a Chromium app window named after its URL.
     {"match": {"appId": "chrome-music.youtube.com__-Default"}, "workspace": 8},
     // Minecraft locks the pointer with an X11 grab and a recentring warp.
@@ -140,6 +142,9 @@
     // The laptop's Copilot key sends Meta+Shift+F23.
     {"chord": "SUPER+SHIFT+F23", "action": "spawn", "args": ["ghostty", "--working-directory=/home/kyandesutter/.config/formalspec", "-e", "claude"], "title": "Claude"},
     {"chord": "SUPER+Q", "action": "close", "title": "Close"},
+    // A window that asks for every key (keyboard-shortcuts-inhibit: a VM viewer, a remote desktop) gets
+    // every chord but the binds marked "locked" and this one, which turns that off for it and on again.
+    {"chord": "SUPER+Escape", "action": "toggle-shortcuts-inhibit", "title": "Shortcuts to the window"},
     {"chord": "SUPER+SHIFT+F", "action": "fullscreen", "title": "Fullscreen"},
     {"chord": "SUPER+V", "action": "float", "title": "Float"},
     {"chord": "SUPER+B", "action": "spawn", "args": ["/opt/fspec/current/bin/helium"], "title": "Browser"},

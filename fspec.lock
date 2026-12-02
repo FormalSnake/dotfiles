@@ -506,21 +506,13 @@ build = "67889dec"
 
 [[pkg]]
 name = "formalshell"
-source = "git:https://github.com/FormalStudio/FormalShell@c8008c9660a83630f028c832536acf7bc12b2aed"
-rev = "c8008c9660a83630f028c832536acf7bc12b2aed"
-
-[pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:2fce43087690f6121dafabc73d914d2bd3836ce12a0674ada671b0d88dd65689"
-build = "87f5285e"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:a165a88cf45cd08d52c08dea220bee39b210383c345efe7730c7c45bd1fa3ff9"
-build = "87f5285e"
+source = "git:https://github.com/FormalStudio/FormalShell@bba0bf37ec0cf27d64a17fa7f3dce4b3fdbdb0b9"
+rev = "bba0bf37ec0cf27d64a17fa7f3dce4b3fdbdb0b9"
 
 [[pkg]]
 name = "formalwm"
-source = "git:https://github.com/FormalStudio/FormalShell@c8008c9660a83630f028c832536acf7bc12b2aed"
-rev = "c8008c9660a83630f028c832536acf7bc12b2aed"
+source = "git:https://github.com/FormalStudio/FormalShell@bba0bf37ec0cf27d64a17fa7f3dce4b3fdbdb0b9"
+rev = "bba0bf37ec0cf27d64a17fa7f3dce4b3fdbdb0b9"
 
 [[pkg]]
 name = "fspec"
@@ -1471,8 +1463,8 @@ version = "2.46.0"
 
 [[pkg]]
 name = "xdg-desktop-portal-shojiwm"
-source = "git:https://github.com/FormalSnake/ShojiWM@47e7d0cd899976494c8c1904d8ef54b68006cafe"
-rev = "47e7d0cd899976494c8c1904d8ef54b68006cafe"
+source = "git:https://github.com/FormalSnake/ShojiWM@0e61f3a0bbd048a0910f825cfc558bffe33b816e"
+rev = "0e61f3a0bbd048a0910f825cfc558bffe33b816e"
 
 [[pkg]]
 name = "yaml-language-server"

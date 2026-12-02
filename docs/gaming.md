@@ -3,7 +3,7 @@
 The setup lives in `modules/gaming/`. g815 loads it with `gaming(fps = 138)` in
 `hosts/g815/host.star`. Change the cap there and `fspec apply --host g815`.
 
-The g815 login screen offers Hyprland and Steam Gaming Mode. Gaming Mode runs
+The g815 login screen offers FormalWM, Hyprland and Steam Gaming Mode. Gaming Mode runs
 `gamescope-session-plus steam`; the desktop launcher uses
 `session-switch gamescope-session-steam`. Plasma and the Waylandcraft session are removed.
 The greeter uses Sway with `--unsupported-gpu` so it can start on NVIDIA.
@@ -39,6 +39,11 @@ gamemoderun mangohud %command%
 
 Add these only when a game needs them:
 
+- `dlss-latest %command%`: swaps the game's DLSS for the driver's newest with the latest preset
+  (`/usr/local/bin/dlss-latest`). Not together with Smooth Motion.
+- `VKD3D_CONFIG=descriptor_heap`: try it on a DX12 game that runs far behind Windows, keep it only
+  where it helps.
+- `NVPRESENT_ENABLE_SMOOTH_MOTION=1`: the driver's frame generation for a Vulkan game without DLSS FG.
 - `gamescope -W 2560 -H 1600 -r 138 -f --force-grab-cursor -- %command%`: for a forced
   resolution, FSR (`-F fsr`), or a cursor that escapes to the other monitor.
 - `SDL_VIDEODRIVER=wayland`: for native SDL games that start in XWayland.
@@ -75,3 +80,25 @@ needs to use it.
 
 Proton prefixes for every library (including the Windows partition) share one directory,
 `~/.local/share/Steam/steamapps/compatdata`, through `hosts/g815/rootfs/etc/tmpfiles.d`.
+
+## What the session does for a game
+
+FormalWM and FormalShell (FormalShell `docs/superpowers/specs/2026-12-02-gaming.md`):
+
+- A fullscreen game is paced for latency, not throughput, and VRR follows it (`vrr` in `host.json`).
+- Notifications that are not critical go to the centre without a toast while a game has the
+  screen (`notifications.quietInGames`), and the screen stays awake, with a controller too.
+- Steam, Heroic and Epic games are rows in the launcher and a `Games` mode.
+- Steam's and Epic's toasts rest in the corner without the keyboard.
+- A game that sets a smaller display mode is scaled up to the output.
+- `Super+Escape` gives a window that asked for every key its chords back and forth.
+
+Direct scanout is off in `host.json` (`directScanout`). To try it in a game, flip it and reload,
+and flip it back before the next apply:
+
+```
+sed -i 's/"directScanout": false/"directScanout": true/' ~/.config/formalwm/host.json && printf 'reload\n' | socat - UNIX-CONNECT:"$SHOJIWM_SOCKET"
+```
+
+The compositor's own VRAM stays low through
+`/etc/nvidia/nvidia-application-profiles-rc.d/50-compositor-free-buffer-pool.json`.
