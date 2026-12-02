@@ -505,14 +505,9 @@ oci = "ghcr.io/formalsnake/fspec-cache/formalos-chime@sha256:cfa68c35f3169304a1d
 build = "67889dec"
 
 [[pkg]]
-name = "formalshell"
-source = "git:https://github.com/FormalStudio/FormalShell@d07b3071c0dea76fcad0a4c6b4a94c521ff8cb61"
-rev = "d07b3071c0dea76fcad0a4c6b4a94c521ff8cb61"
-
-[[pkg]]
 name = "formalwm"
-source = "git:https://github.com/FormalStudio/FormalShell@d07b3071c0dea76fcad0a4c6b4a94c521ff8cb61"
-rev = "d07b3071c0dea76fcad0a4c6b4a94c521ff8cb61"
+source = "git:https://github.com/FormalStudio/FormalShell@ebe4ba5c8871ec342c558c58444e449fd03b16a0"
+rev = "ebe4ba5c8871ec342c558c58444e449fd03b16a0"
 
 [[pkg]]
 name = "fspec"
