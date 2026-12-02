@@ -506,13 +506,13 @@ build = "67889dec"
 
 [[pkg]]
 name = "formalshell"
-source = "git:https://github.com/FormalStudio/FormalShell@0e706f803fdc1357cb04cb903cf7847c1e08d53c"
-rev = "0e706f803fdc1357cb04cb903cf7847c1e08d53c"
+source = "git:https://github.com/FormalStudio/FormalShell@ee83327e88225238663bcbc033133c03d00f7fe0"
+rev = "ee83327e88225238663bcbc033133c03d00f7fe0"
 
 [[pkg]]
 name = "formalwm"
-source = "git:https://github.com/FormalStudio/FormalShell@0e706f803fdc1357cb04cb903cf7847c1e08d53c"
-rev = "0e706f803fdc1357cb04cb903cf7847c1e08d53c"
+source = "git:https://github.com/FormalStudio/FormalShell@ee83327e88225238663bcbc033133c03d00f7fe0"
+rev = "ee83327e88225238663bcbc033133c03d00f7fe0"
 
 [[pkg]]
 name = "fspec"
