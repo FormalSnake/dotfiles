@@ -11,4 +11,8 @@ if [ ! -e "$img" ] || [ "$(cat "$dir/seeded-from" 2>/dev/null)" != "$src" ]; the
 	echo "$src" >"$dir/seeded-from"
 fi
 export WEBKIT_DISABLE_DMABUF_RENDERER=1
+# The AppImage's bundled OpenSSL fails on Tumbleweed's openssl.cnf (its crypto-policies include),
+# so every HTTP client it builds after the first errors out. One of them fetches the feature
+# flags, and without them the launcher fails closed: Fortnite reads "not available on Linux".
+export OPENSSL_CONF=/dev/null
 exec "$img" "$@"
