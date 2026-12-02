@@ -121,8 +121,9 @@
     {"chord": "SUPER+SHIFT+E", "action": "spawn", "args": ["/opt/fspec/current/bin/formalshell", "ipc", "--any-display", "call", "power", "logout"], "title": "Log out"},
     // Lock, then suspend, so resume lands on the lock screen.
     {"chord": "SUPER+SHIFT+Escape", "action": "sh", "args": ["/opt/fspec/current/bin/formalshell ipc --any-display call lock lock && systemctl suspend"], "title": "Sleep"},
-    {"chord": "Print", "action": "spawn", "args": ["/opt/fspec/current/bin/formalshell", "ipc", "--any-display", "call", "screenshot", "full", "default"], "title": "Screenshot"},
-    {"chord": "SUPER+SHIFT+S", "action": "spawn", "args": ["/opt/fspec/current/bin/formalshell", "ipc", "--any-display", "call", "screenshot", "pick", "smart", "default"], "title": "Capture picker"},
+    {"chord": "Print", "action": "spawn", "args": ["/opt/fspec/current/bin/formalshell", "ipc", "--any-display", "call", "screenshot", "open", ""], "title": "Screenshot"},
+    {"chord": "SHIFT+Print", "action": "spawn", "args": ["/opt/fspec/current/bin/formalshell", "ipc", "--any-display", "call", "screenshot", "full"], "title": "Screenshot of the screen"},
+    {"chord": "SUPER+SHIFT+S", "action": "spawn", "args": ["/opt/fspec/current/bin/formalshell", "ipc", "--any-display", "call", "screenshot", "annotate", ""], "title": "Screenshot to annotate"},
     // Volume straight to PipeWire, brightness and media through the shell.
     {"chord": "XF86AudioRaiseVolume", "action": "spawn", "args": ["/usr/bin/wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "3%+"], "locked": true, "repeat": true},
     {"chord": "XF86AudioLowerVolume", "action": "spawn", "args": ["/usr/bin/wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "3%-"], "locked": true, "repeat": true},

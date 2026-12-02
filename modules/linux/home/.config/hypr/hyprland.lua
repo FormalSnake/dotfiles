@@ -615,18 +615,12 @@ hl.bind(mod .. " + SHIFT + T", hl.dsp.exec_cmd("/opt/fspec/current/bin/formalshe
 hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd("/opt/fspec/current/bin/formalshell ipc --any-display call power logout"))
 hl.bind(mod .. " + SHIFT + Escape", hl.dsp.exec_cmd("/opt/fspec/current/bin/formalshell ipc --any-display call lock lock && systemctl suspend"))
 
--- Screenshots via the shell (M12 screenshot IPC target: grim/slurp on the
--- wrapper PATH, saves to screenshot.directory and wl-copy's the image,
--- success lands as a shell notification). Owner rule: when the shell has
--- the feature, prefer it over the compositor's built-in: it's WM-agnostic,
--- so the binds survive compositor changes. Print = whole screen,
--- Mod+Shift+S = the capture picker (macOS Cmd+Shift+5): a toolbar of
--- three shot and three record modes, digits 1-6 to switch between them,
--- Tab and the arrows to cycle windows, Return to commit. `screenshot
--- region` is the older bare-slurp route with no toolbar and no
--- recording at all, so it is deliberately not bound here.
-hl.bind("Print", hl.dsp.exec_cmd("/opt/fspec/current/bin/formalshell ipc --any-display call screenshot full default"))
-hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd("/opt/fspec/current/bin/formalshell ipc --any-display call screenshot pick smart default"))
+-- Screenshots via the shell: Print opens the capture overlay, Shift+Print
+-- takes the focused output at once, Mod+Shift+S opens the overlay with the
+-- editor on. The same binds live in formalshell.lua.
+hl.bind("Print", hl.dsp.exec_cmd("/opt/fspec/current/bin/formalshell ipc --any-display call screenshot open ''"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("/opt/fspec/current/bin/formalshell ipc --any-display call screenshot full"))
+hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd("/opt/fspec/current/bin/formalshell ipc --any-display call screenshot annotate ''"))
 
 -- Volume via wpctl: FormalShell's AudioService tracks PipeWire directly
 -- and auto-shows the volume OSD on any external change, so the keys don't

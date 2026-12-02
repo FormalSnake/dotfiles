@@ -506,8 +506,8 @@ build = "67889dec"
 
 [[pkg]]
 name = "formalshell"
-source = "git:https://github.com/FormalStudio/FormalShell@dd4abf263cb8fc0402f716a9261d127c89637563"
-rev = "dd4abf263cb8fc0402f716a9261d127c89637563"
+source = "git:https://github.com/FormalStudio/FormalShell@d07b3071c0dea76fcad0a4c6b4a94c521ff8cb61"
+rev = "d07b3071c0dea76fcad0a4c6b4a94c521ff8cb61"
 
 [[pkg]]
 name = "formalwm"
