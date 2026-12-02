@@ -63,7 +63,7 @@ def gaming(fps):
         ),
         # It replaces its own AppImage to update, so /usr/local/bin/epic-games-launcher seeds a
         # writable copy in the home.
-        pkg("epic-games-launcher-appimage", source = url("https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.95.2%2Bgfa9ad49/Linux/EpicGamesLauncher-x86_64.AppImage")),
+        pkg("epic-games-launcher-appimage", source = url("https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.126.0%2Bgcd2ec5e/Linux/EpicGamesLauncher-x86_64.AppImage")),
         pkg("modrinth-app", version = "0.21.6", source = github("modrinth/code", asset = "Modrinth.App_*_amd64.AppImage")),
         # A Rust reimplementation of the Java Edition client; it reads the game files the official
         # launcher downloaded, so Minecraft has to have been launched once there first.

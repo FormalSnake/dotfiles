@@ -2,9 +2,13 @@
 set -e
 dir="${XDG_DATA_HOME:-$HOME/.local/share}/epic-games-launcher"
 img="$dir/EpicGamesLauncher-x86_64.AppImage"
-if [ ! -e "$img" ]; then
+src=$(readlink -f /opt/fspec/current/bin/epic-games-launcher-appimage)
+# Reseeded when the spec bumps the AppImage: its self-update has 403'd on older builds, which left
+# the copy stuck on its first version.
+if [ ! -e "$img" ] || [ "$(cat "$dir/seeded-from" 2>/dev/null)" != "$src" ]; then
 	mkdir -p "$dir"
-	install -m 755 /opt/fspec/current/bin/epic-games-launcher-appimage "$img"
+	install -m 755 "$src" "$img"
+	echo "$src" >"$dir/seeded-from"
 fi
 export WEBKIT_DISABLE_DMABUF_RENDERER=1
 exec "$img" "$@"

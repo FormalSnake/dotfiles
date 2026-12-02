@@ -90,7 +90,11 @@ def limine_entry(name, comment, path, protocol = "efi"):
         "",
     ]
 
-def _limine_conf(t, entries):
+# Where shim and the openSUSE-signed systemd-boot go on the ESP, sdbootutil's layout: shim loads
+# grub.efi from its own directory.
+SHIM_DIR = "/EFI/opensuse"
+
+def _limine_conf(t, entries, secure):
     c = t["colours"]
     return "\n".join([
         # A host with another OS to boot shows the menu, so picking it needs no key timed into
@@ -118,13 +122,15 @@ def _limine_conf(t, entries):
         "/" + t["branding"],
         "    comment: The newest kernel that has not failed three boots, through systemd-boot",
         "    protocol: efi",
-        "    path: boot():/EFI/systemd/systemd-bootx64.efi",
+        # Under Secure Boot the firmware verifies only what is in db, so the openSUSE-signed
+        # kernels need shim's verifier in the chain.
+        "    path: boot():" + (SHIM_DIR + "/shim.efi" if secure else "/EFI/systemd/systemd-bootx64.efi"),
         "",
     ] + [line for e in entries for line in e])
 
-def _theme_env(t):
+def _theme_env(t, secure):
     c = t["colours"]
-    return "".join(["%s=%s\n" % kv for kv in [
+    return "".join(["%s=%s\n" % kv for kv in ([("secure_boot", "yes")] if secure else []) + [
         ("name", t["name"]),
         ("branding", t["branding"]),
         ("fg", c["fg"]),
@@ -160,8 +166,16 @@ def _chime(c):
         ),
     ]
 
-def formalos_boot(t, entries = []):
-    return (_chime(t["chime"]) if t["chime"] else []) + [
+def formalos_boot(t, entries = [], secure = False):
+    """`secure` boots through shim and openSUSE's signed systemd-boot, with Limine signed by the
+    machine's own db key (/var/lib/sbctl/keys, enrolled once with `sbctl enroll-keys -m -f`). The
+    firmware entry "openSUSE Secure Boot" boots that chain without Limine, for EAC Linux v2, which
+    accepts only well-known keys in the measured boot chain."""
+    return (_chime(t["chime"]) if t["chime"] else []) + ([
+        pkg("shim", source = zypper()),
+        pkg("systemd-boot", source = zypper()),
+        pkg("sbsigntools", source = zypper()),
+    ] if secure else []) + [
         pkg(
             "formalboot",
             source = git(
@@ -260,13 +274,13 @@ ExecStart=%s quit --patience 30
         file("/etc/systemd/system/multi-user.target.wants/formalos-splash-end.service", mode = "link", target = "/etc/systemd/system/formalos-splash-end.service"),
         # fspec-esp-sync writes this header to the ESP with a Kernels submenu under it.
         pkg("limine", source = zypper(), files = [
-            file("/etc/fspec/limine.conf", content = _limine_conf(t, entries)),
+            file("/etc/fspec/limine.conf", content = _limine_conf(t, entries, secure)),
         ]),
         pkg("efibootmgr", source = zypper()),
         file(ESP + "/loader/loader.conf", content = "timeout 0\nconsole-mode keep\npreferred %s\n" % t["preferred"]),
         file(SRC + "/logo.png", src = t["logo"]),
         file(SRC + "/wordmark.png", src = t["wordmark"]),
-        file(SRC + "/theme.env", content = _theme_env(t)),
+        file(SRC + "/theme.env", content = _theme_env(t, secure)),
         # fspec switch builds the root in a container and writes hostonly="no" for that build. Kept
         # on the real machine, every initrd carries all firmware (~290 MB, NVIDIA's GSP alone is
         # 100 MB), and two kernels no longer fit the 1 GB ESP (e1504g, 2026-11-11).
@@ -281,7 +295,7 @@ ExecStart=%s quit --patience 30
         # /opt/fspec, not the `current` link in it: a path unit watches what a link points at, and
         # a new generation is a rename over the link.
         file("/etc/systemd/system/formalos-boot.path", content = """[Unit]
-Description=Re-render the boot theme when its sources, dracut's config or Limine change
+Description=Re-render the boot theme when its sources, dracut's config or the boot loaders change
 
 [Path]
 PathChanged=%s
@@ -289,6 +303,8 @@ PathChanged=%s
 PathChanged=/etc/dracut.conf.d
 PathChanged=/opt/fspec
 PathChanged=/usr/share/limine/BOOTX64.EFI
+PathChanged=/usr/share/efi/x86_64/shim.efi
+PathChanged=/usr/lib/systemd/boot/efi/systemd-bootx64.efi
 Unit=fspec-formalos-boot.service
 
 [Install]
@@ -297,5 +313,5 @@ WantedBy=paths.target
         service("formalos-boot.path"),
     ]
 
-def boot(entries = []):
-    return formalos_boot(FORMALOS, entries)
+def boot(entries = [], secure = False):
+    return formalos_boot(FORMALOS, entries, secure)

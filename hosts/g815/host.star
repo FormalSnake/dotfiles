@@ -69,6 +69,9 @@ g815 = host(
             "!konsole", "!kscreen6", "!libplasma6-components", "!libplasma6-desktoptheme", "!plasma6-activities",
             "!breeze6", "!breeze6-cursors", "!breeze6-decoration", "!breeze6-style", "!breeze6-style-qt5",
             "!breeze6-wallpapers", "!kdialog", "!drkonqi6",
+            # systemd-boot recommends these, and sdbootutil installs its own systemd-boot ahead of
+            # Limine in the firmware's boot order. boot(secure = True) only needs the signed binary.
+            "!sdbootutil", "!sdbootutil-snapper", "!sdbootutil-dracut-measure-pcr", "!sdbootutil-bash-completion",
         ],
         kernel_args = [
             "nvidia-drm.modeset=1", "acpi_backlight=native", "cfg80211.ieee80211_regdom=ES",
@@ -78,6 +81,9 @@ g815 = host(
             # The SanDisk Portable SSD stalls I/O under uas (30 s aborts and a host reset), which
             # holds lvm2-monitor and so graphical.target for a minute, and uwsm waits on that.
             "usb-storage.quirks=0781:55bb:u",
+            # EAC Linux v2 (Fortnite): https://www.easy.ac/support/articles#linux-setup. The BPF LSM
+            # is already in Tumbleweed's default lsm= list.
+            "lockdown=integrity", "intel_iommu=on", "iommu.passthrough=0", "sysctl.kernel.kexec_load_disabled=1",
         ] + QUIET_ARGS,
     ),
     users = [user(USER, uid = 1000, shell = "fish", groups = GROUPS + ["gamemode", "libvirt"])] + rig_users(),
@@ -103,6 +109,6 @@ g815 = host(
         apps,
         fspec,
         fastfetch,
-        boot(entries = [WINDOWS_BOOT]),
+        boot(entries = [WINDOWS_BOOT], secure = True),
     ],
 )

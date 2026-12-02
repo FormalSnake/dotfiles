@@ -1,7 +1,9 @@
 #!/bin/sh
 # Renders the boot theme in /usr/local/share/formalos-boot into the greeter's copy of the boot
 # screen's finished frame and Limine's wallpaper, rebuilds the initrds when the theme, formalboot
-# or dracut's config changed, and keeps Limine's EFI binary on the ESP current.
+# or dracut's config changed, and keeps Limine's EFI binary on the ESP current. With
+# secure_boot=yes it signs Limine with the machine's db key and keeps shim and openSUSE's signed
+# systemd-boot on the ESP with a firmware entry of their own.
 # Limine goes first in the firmware boot order only after a boot came through it; until then it
 # gets a single BootNext try, so a Limine that cannot boot leaves systemd-boot first.
 set -eu
@@ -43,26 +45,55 @@ if [ "$sum" != "$(cat "$state/theme.sum" 2>/dev/null)" ] || [ ! -f "$limine/$nam
 	echo "$sum" >"$state/theme.sum"
 fi
 
-if ! cmp -s /usr/share/limine/BOOTX64.EFI "$limine/BOOTX64.EFI"; then
-	cp /usr/share/limine/BOOTX64.EFI "$limine/BOOTX64.EFI.new"
-	mv "$limine/BOOTX64.EFI.new" "$limine/BOOTX64.EFI"
+install_efi() {
+	if ! cmp -s "$1" "$2"; then
+		mkdir -p "${2%/*}"
+		cp "$1" "$2.new"
+		mv "$2.new" "$2"
+	fi
+}
+
+# The signed copy never matches its source, so the source's sum says whether it is current.
+keys=/var/lib/sbctl/keys/db
+if [ "${secure_boot:-}" = yes ] && [ -f "$keys/db.key" ]; then
+	lsum=$(cat /usr/share/limine/BOOTX64.EFI "$keys/db.pem" | sha256sum | cut -d ' ' -f 1)
+	if [ "$lsum" != "$(cat "$state/limine.sum" 2>/dev/null)" ] || [ ! -f "$limine/BOOTX64.EFI" ]; then
+		sbsign --key "$keys/db.key" --cert "$keys/db.pem" --output "$limine/BOOTX64.EFI.new" /usr/share/limine/BOOTX64.EFI
+		mv "$limine/BOOTX64.EFI.new" "$limine/BOOTX64.EFI"
+		echo "$lsum" >"$state/limine.sum"
+	fi
+else
+	install_efi /usr/share/limine/BOOTX64.EFI "$limine/BOOTX64.EFI"
+	rm -f "$state/limine.sum"
 fi
 
-entry() {
-	efibootmgr | grep -i '\\efi\\limine\\bootx64\.efi' | sed -n 's/^Boot\([0-9A-F]\{4\}\).*/\1/p' | head -n 1
-}
 order() {
 	efibootmgr | sed -n 's/^BootOrder: //p'
 }
-num=$(entry)
-if [ -z "$num" ]; then
-	was=$(order)
-	part=$(findmnt -no SOURCE "$esp")
-	efibootmgr -q -c -d "/dev/$(lsblk -no PKNAME "$part")" -p "$(cat "/sys/class/block/${part##*/}/partition")" \
-		-L Limine -l '\EFI\limine\BOOTX64.EFI'
-	num=$(entry)
-	efibootmgr -q -o "${was:+$was,}$num"
+# entry <label> <loader>: the firmware entry for loader, created last in the boot order.
+entry() {
+	pattern=$(printf '%s' "$2" | sed 's/[\\.]/\\&/g')
+	n=$(efibootmgr | grep -i "$pattern" | sed -n 's/^Boot\([0-9A-F]\{4\}\).*/\1/p' | head -n 1)
+	if [ -z "$n" ]; then
+		was=$(order)
+		part=$(findmnt -no SOURCE "$esp")
+		efibootmgr -q -c -d "/dev/$(lsblk -no PKNAME "$part")" -p "$(cat "/sys/class/block/${part##*/}/partition")" \
+			-L "$1" -l "$2"
+		n=$(efibootmgr | grep -i "$pattern" | sed -n 's/^Boot\([0-9A-F]\{4\}\).*/\1/p' | head -n 1)
+		efibootmgr -q -o "${was:+$was,}$n"
+	fi
+	echo "$n"
+}
+
+if [ "${secure_boot:-}" = yes ]; then
+	shim=$esp/EFI/opensuse
+	install_efi /usr/share/efi/x86_64/shim.efi "$shim/shim.efi"
+	install_efi /usr/share/efi/x86_64/MokManager.efi "$shim/MokManager.efi"
+	install_efi /usr/lib/systemd/boot/efi/systemd-bootx64.efi "$shim/grub.efi"
+	entry "openSUSE Secure Boot" '\EFI\opensuse\shim.efi' >/dev/null
 fi
+
+num=$(entry Limine '\EFI\limine\BOOTX64.EFI')
 case $(order) in
 "$num" | "$num",*) ;;
 *)

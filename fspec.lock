@@ -407,11 +407,11 @@ source = "zypper:"
 
 [[pkg]]
 name = "epic-games-launcher-appimage"
-source = "url:https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.95.2%2Bgfa9ad49/Linux/EpicGamesLauncher-x86_64.AppImage"
+source = "url:https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.126.0%2Bgcd2ec5e/Linux/EpicGamesLauncher-x86_64.AppImage"
 
 [pkg.any]
-url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.95.2%2Bgfa9ad49/Linux/EpicGamesLauncher-x86_64.AppImage"
-hash = "sha256-cGYVnsmHr83CcGnwcLRWvbmoBb1fAhFKp62G5VWcv9U="
+url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.126.0%2Bgcd2ec5e/Linux/EpicGamesLauncher-x86_64.AppImage"
+hash = "sha256-ttsuZSn6iutQbRs+Ft7i7ieyjxl4edQMJc7bl06XSnk="
 
 [[pkg]]
 name = "fast"

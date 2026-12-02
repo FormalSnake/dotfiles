@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Reboot for Fortnite
+Comment=Reboot once through the Secure Boot chain Easy Anti-Cheat accepts
+Exec=systemctl start reboot-for-anticheat.service
+Icon=system-reboot
+Categories=System;
