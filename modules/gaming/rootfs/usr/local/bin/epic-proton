@@ -1,0 +1,20 @@
+#!/bin/sh
+# binfmt_misc handler for Windows executables (etc/binfmt.d/epic-proton.conf). Epic's Linux
+# launcher wraps only Fortnite in Proton and execs any other game's .exe as it is, which fails with
+# 126. This runs a game from an Epic install (a folder holding .egstore) through the Proton the
+# launcher keeps for Fortnite, in a prefix of its own beside Fortnite's.
+exe=$1
+shift
+root=$(dirname "$exe")
+while [ ! -d "$root/.egstore" ]; do
+	[ "$root" = / ] && { echo "epic-proton: $exe is not in an Epic install" >&2; exit 126; }
+	root=$(dirname "$root")
+done
+compat="${XDG_DATA_HOME:-$HOME/.local/share}/com.epicgames.eglv2/compat"
+proton=$(ls -d "$compat"/runtime/*/proton | sort -V | tail -n 1)
+[ -n "$proton" ] || { echo "epic-proton: no Proton in $compat/runtime; launch Fortnite once" >&2; exit 126; }
+export STEAM_COMPAT_DATA_PATH="$compat/compatdata/$(basename "$root")"
+export STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.local/share/Steam"
+export STEAM_COMPAT_INSTALL_PATH="$root"
+mkdir -p "$STEAM_COMPAT_DATA_PATH"
+exec "$proton" waitforexitandrun "$exe" "$@"
