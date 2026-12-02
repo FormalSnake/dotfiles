@@ -26,6 +26,28 @@ SERVICES = [
         unit = {"After": "network-online.target"},
     ),
 
+    # formalwm reads its settings at start and on `reload`, so an apply that rewrites settings.json
+    # changes nothing in the running session (the screenshot binds stayed the old verbs after one).
+    # Not RemainAfterExit: a path unit cannot start a unit that still counts as active.
+    oneshot(
+        "formalwm-reload",
+        "/usr/bin/sh -c 'for s in \"$XDG_RUNTIME_DIR\"/shojiwm.wayland-*.sock; do [ -S \"$s\" ] && printf \"reload\\n\" | socat - UNIX-CONNECT:\"$s\"; done; true'",
+        "Tell the running formalwm to read settings.json again",
+        user = True,
+        remain = False,
+    ),
+    file("~/.config/systemd/user/formalwm-reload.path", content = """[Unit]
+Description=Reload formalwm when settings.json changes
+
+[Path]
+PathChanged=%h/.config/formalwm/settings.json
+Unit=fspec-formalwm-reload.service
+
+[Install]
+WantedBy=paths.target
+"""),
+    service("formalwm-reload.path", user = True),
+
     autostart("discord", BIN + "/discord --start-minimized", "Discord (minimized to tray)", formalshell = True),
     autostart("beeper", STORE + "/beeper", "Beeper", needs = STORE + "/beeper"),
     autostart("signal", "/usr/bin/flatpak run org.signal.Signal --start-in-tray", "Signal (tray)"),
