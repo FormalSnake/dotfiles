@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=KangaSuite
+Exec=/home/kyandesutter/Applications/KangaSuite.AppImage %U
+Icon=kangasuite
+StartupWMClass=KangaSuite
+Terminal=false
+Categories=Office;
+MimeType=x-scheme-handler/kangasuite;

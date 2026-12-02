@@ -60,6 +60,8 @@ SYSTEM = [
     "intel-media-driver", "libva-utils", "irqbalance", "avahi", "nss-mdns", "cups-filters-cups-browsed",
     "traceroute", "mtr", "usbutils", "alsa-utils", "i2c-tools", "gnome-control-center", "earlyoom",
     "scx", "firewalld", "python313",
+    # AppImages mount through the FUSE 2 fusermount; fuse3 ships only fusermount3.
+    "fuse",
 ]
 
 # binutils: gcc and clang link through its ld; without it zypper removes both.
