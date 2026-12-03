@@ -27,8 +27,9 @@ def cli(platform):
 
 NORDVPN = "/opt/fspec/current/pkgs/nordvpn"
 
-# The .deb's units as written, not links into the store: the first apply enables them before
-# current/ points at the generation that holds the package.
+# The .deb's units, not links into the store: the first apply enables them before current/ points
+# at the generation that holds the package. The daemon needs its libraries in /usr/lib/nordvpn
+# and carries no rpath to them.
 NORDVPN_UNITS = {
     "nordvpnd-killswitch.service": """[Unit]
 Description=Nordvpn Daemon launched in killswitch mode
@@ -37,6 +38,7 @@ Before=network-pre.target nordvpnd.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes
+Environment=LD_LIBRARY_PATH=/usr/lib/nordvpn
 ExecStart=/usr/sbin/nordvpnd --killswitch-mode
 """,
     "nordvpnd.service": """[Unit]
@@ -46,6 +48,7 @@ Wants=nordvpnd-killswitch.service network-online.target
 After=nordvpnd-killswitch.service network-online.target
 
 [Service]
+Environment=LD_LIBRARY_PATH=/usr/lib/nordvpn
 ExecStart=/usr/sbin/nordvpnd
 NonBlocking=true
 KillMode=process

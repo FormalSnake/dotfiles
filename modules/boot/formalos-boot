@@ -45,7 +45,12 @@ if [ "$sum" != "$(cat "$state/theme.sum" 2>/dev/null)" ] || { [ -d "$limine" ] &
 			-gravity north -composite "png24:$limine/$name.png.new"
 		mv "$limine/$name.png.new" "$limine/$name.png"
 	fi
-	dracut --force --regenerate-all
+	# CachyOS's initrds are /boot/initrd-<kernel>, which dracut's own default path is not.
+	if [ -f /etc/fspec/initrd-sync.sh ]; then
+		/bin/sh /etc/fspec/initrd-sync.sh
+	else
+		dracut --force --regenerate-all
+	fi
 	systemctl start fspec-esp-sync.service
 	echo "$sum" >"$state/theme.sum"
 fi
