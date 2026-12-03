@@ -107,6 +107,15 @@ url = "https://registry.npmjs.org/@astrojs/language-server/-/language-server-2.1
 hash = "sha512-87VQ/5GSdHlRnUA+hGuerYyIGAj+9RbZmATyuKLEUePinUXhQ5YkRnRrHhOD9sSi5JOErLjrLkHnfZFEvGrV8w=="
 
 [[pkg]]
+name = "asusctl"
+source = "pacman:"
+version = "6.5.0-1"
+
+[pkg.x86_64-linux]
+url = "https://geo.mirror.pkgbuild.com/extra/os/x86_64/asusctl-6.5.0-1-x86_64.pkg.tar.zst"
+hash = "sha256-GdS9hO9cQDO8fw70Pw+h3tfCkvkQOCAx/c/NM1becZw="
+
+[[pkg]]
 name = "atoll"
 source = "github:FormalStudio/atoll"
 version = "0.1.10"
@@ -427,6 +436,15 @@ hash = "sha256-b4tk75ZEsRvKtnSOv+wIjSrkho3yYgS7I1TDraDwnL4="
 name = "dualsensectl"
 source = "git:https://github.com/nowrep/dualsensectl@v0.7"
 rev = "ca4b302584c12c5bf995fa5cbce2bcacef763991"
+
+[[pkg]]
+name = "efibootmgr"
+source = "pacman:"
+version = "18-4.1"
+
+[pkg.x86_64-linux]
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-core-v3/efibootmgr-18-4.1-x86_64_v3.pkg.tar.zst"
+hash = "sha256-UTmx9gTMaVaxJIMtUz8o12KM/0x3vDdvL24dxnPpnDI="
 
 [[pkg]]
 name = "efibootmgr"
@@ -1061,6 +1079,15 @@ url = "https://desktop-release.notion-static.com/Notion-7.43.0-universal.dmg"
 hash = "sha256-789pUEFi8zSaw3ktEAmxkGyYOBZnRj/UJkf4iG/UOM4="
 
 [[pkg]]
+name = "nvidia-settings"
+source = "pacman:"
+version = "620.85.02-1"
+
+[pkg.x86_64-linux]
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-v3/nvidia-settings-620.85.02-1-x86_64_v3.pkg.tar.zst"
+hash = "sha256-Eb3zRrjmQPOdk5QbYqJ57lYaf45mRUBlzxtWZ5VMXZA="
+
+[[pkg]]
 name = "nvidia-utils"
 source = "pacman:"
 version = "620.85.02-1"
@@ -1095,6 +1122,15 @@ version = "1.0.7"
 [pkg.x86_64-linux]
 url = "https://github.com/acidanthera/OpenCorePkg/releases/download/1.0.7/OpenCore-1.0.7-RELEASE.zip"
 hash = "sha256-L/q26/WMeu+wvLOho4XSB3RoI9bdh9RL1mbhKGk5lD4="
+
+[[pkg]]
+name = "openscad"
+source = "pacman:openscad"
+version = "2021.01-23.1"
+
+[pkg.x86_64-linux]
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/openscad-2021.01-23.1-x86_64_v3.pkg.tar.zst"
+hash = "sha256-KU/wsBH5rVa1JSG6T9knE3MCxWhIiYi+DHpe813IUEg="
 
 [[pkg]]
 name = "openssl@3"
