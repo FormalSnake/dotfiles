@@ -47,8 +47,9 @@ VM_PACKAGES = [
     "libvirt-daemon-qemu", "virt-manager",
     # libvirt's default NAT network and lynk-win's TPM; Tumbleweed pulled them in as recommends.
     "dnsmasq", "swtpm",
-    # fspec try's virtio-gpu with GL.
-    "qemu-ui-opengl", "qemu-hw-display-virtio-vga", "qemu-hw-display-virtio-gpu-pci",
+    # fspec try's virtio-gpu with GL. Arch's -pci and -vga modules build on the base module without
+    # depending on it, and QEMU crashes when libvirt probes them without it.
+    "qemu-ui-opengl", "qemu-hw-display-virtio-gpu", "qemu-hw-display-virtio-vga", "qemu-hw-display-virtio-gpu-pci",
 ]
 
 # What FormalShell's smoke rig and its dev.star ask the system for.
