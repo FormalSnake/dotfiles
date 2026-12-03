@@ -11,8 +11,9 @@ the KDE Frameworks libraries it requires.
 
 ## Frame pacing
 
-- FormalPacer (`~/.local/bin/formalpacer`) caps every game. Nothing else caps: a DXVK, VKD3D or
-  MangoHud cap under it fights its plan.
+- FormalPacer (`/opt/fspec/current/bin/formalpacer`, the `formalpacer` package in
+  `modules/gaming/gaming.star`) caps every game. Nothing else caps: a DXVK, VKD3D or MangoHud cap
+  under it fights its plan.
 - `/etc/dxvk.conf` queues one frame instead of three, which cuts input latency.
 - `VKD3D_CONFIG=descriptor_heap` puts DX12 games on VKD3D-Proton's descriptor heap path, which
   cuts the GPU-bound loss against Windows on NVIDIA. A game that crashes or goes black with it

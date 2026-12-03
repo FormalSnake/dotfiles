@@ -505,6 +505,11 @@ oci = "ghcr.io/formalsnake/fspec-cache/formalos-chime@sha256:cfa68c35f3169304a1d
 build = "67889dec"
 
 [[pkg]]
+name = "formalpacer"
+source = "git:https://github.com/FormalStudio/FormalPacer@979ac96ec35c34c6f4140ddcaaeac5e882c4823e"
+rev = "979ac96ec35c34c6f4140ddcaaeac5e882c4823e"
+
+[[pkg]]
 name = "formalshell"
 source = "git:https://github.com/FormalStudio/FormalShell@181a4fe9c264d85dc40891b0fd3c97c79bb38e5b"
 rev = "181a4fe9c264d85dc40891b0fd3c97c79bb38e5b"

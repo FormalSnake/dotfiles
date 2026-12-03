@@ -1,5 +1,7 @@
+load("//lib/paths.star", "STORE", "TUMBLEWEED")
 load("//lib/tree.star", "tree")
 load("//lib/units.star", "oneshot")
+load("//modules/my_apps.star", "ND_DEPS", "ZIG")
 
 # Steam, launchers and frame pacing for a Linux gaming host. docs/gaming.md has the commands.
 
@@ -44,11 +46,72 @@ _MANGOHUD = "\n".join([
     "",
 ])
 
+FORMALPACER_REV = "979ac96ec35c34c6f4140ddcaaeac5e882c4823e"
+
+# The layer manifests name the libraries through current/pkgs, which survives a rev bump, so a
+# game started after an update loads the new layer. A source build never updates itself, unlike
+# the release AppImage.
+FORMALPACER_LIB = "/opt/fspec/current/pkgs/formalpacer/lib/formalpacer"
+
+def _formalpacer_manifest(name, library, bits):
+    return "sed 's|@LAYER_NAME@|%s|; s|@LIBRARY_PATH@|%s/%s|; s|@LIBRARY_ARCH@|%s|' packaging/linux/formalpacer-layer.json.in" % (name, FORMALPACER_LIB, library, bits)
+
+FORMALPACER_BUILD = """set -e
+cd "$FSPEC_SRC"
+mkdir -p "$FSPEC_SRC.zig"
+curl -fsSL %s | tar -xJ -C "$FSPEC_SRC.zig" --strip-components 1
+export PATH="$FSPEC_SRC.zig:$PATH"
+rustup -q target add i686-unknown-linux-gnu
+cargo build --release --locked -p formalpacer -p formalpacer-layer -p formalpacer-gl
+cargo build --release --locked -p formalpacer-layer -p formalpacer-gl --target i686-unknown-linux-gnu
+install -Dm755 target/release/formalpacer "$FSPEC_OUT/bin/formalpacer"
+install -Dm755 -t "$FSPEC_OUT/lib/formalpacer" target/release/libformalpacer_layer.so target/release/libformalpacer_gl.so
+install -Dm755 -t "$FSPEC_OUT/lib/formalpacer/i686" target/i686-unknown-linux-gnu/release/libformalpacer_layer.so target/i686-unknown-linux-gnu/release/libformalpacer_gl.so
+mkdir -p "$FSPEC_OUT/vulkan/implicit_layer.d"
+%s > "$FSPEC_OUT/vulkan/implicit_layer.d/formalpacer.json"
+%s > "$FSPEC_OUT/vulkan/implicit_layer.d/formalpacer-32.json"
+install -Dm644 packaging/linux/dev.formalsnake.formalpacer.desktop "$FSPEC_OUT/applications/dev.formalsnake.formalpacer.desktop"
+install -Dm644 packaging/linux/dev.formalsnake.formalpacer.png "$FSPEC_OUT/icons/hicolor/512x512/apps/dev.formalsnake.formalpacer.png"
+""" % (
+    ZIG,
+    _formalpacer_manifest("VK_LAYER_FORMALSTUDIO_formalpacer", "libformalpacer_layer.so", 64),
+    _formalpacer_manifest("VK_LAYER_FORMALSTUDIO_formalpacer_32", "i686/libformalpacer_layer.so", 32),
+)
+
+FORMALPACER_SHARE = [
+    "vulkan/implicit_layer.d/formalpacer.json",
+    "vulkan/implicit_layer.d/formalpacer-32.json",
+    "applications/dev.formalsnake.formalpacer.desktop",
+    "icons/hicolor/512x512/apps/dev.formalsnake.formalpacer.png",
+]
+
 def gaming():
     return tree(["modules/gaming/rootfs/"]) + [
         file("/etc/environment.d/80-gaming.conf", content = _ENV),
         # Games run in Steam's runtime container, which has its own /etc but sees the home.
         file("~/.config/MangoHud/MangoHud.conf", content = _MANGOHUD),
+        pkg(
+            "formalpacer",
+            source = git(
+                "https://github.com/FormalStudio/FormalPacer",
+                rev = FORMALPACER_REV,
+                image = TUMBLEWEED,
+                deps = ["rustup", "glibc-devel-32bit", "gcc-32bit"] + ND_DEPS,
+            ),
+            build = ["sh", "-c", FORMALPACER_BUILD],
+            share = {p: p for p in FORMALPACER_SHARE},
+        ),
+        file("~/.config/autostart/dev.formalsnake.formalpacer.desktop", content = "\n".join([
+            "[Desktop Entry]",
+            "Type=Application",
+            "Name=FormalPacer",
+            "Comment=Frame pacing for games, in the tray",
+            "Exec=%s/formalpacer --background" % STORE,
+            "Icon=dev.formalsnake.formalpacer",
+            "Terminal=false",
+            "X-GNOME-Autostart-enabled=true",
+            "",
+        ])),
         pkg(
             "proton-ge",
             version = PROTON_GE,
