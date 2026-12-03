@@ -579,7 +579,7 @@ build = "b045255e"
 [[pkg]]
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
-rev = "246d640903a9c6e97717f90af6cfd1b780e9ede5"
+rev = "57ef2041fb7f74bf5acaa24ca06c9897ba075971"
 
 [pkg.aarch64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:55d07e49281df1909e10f34d1126ca4aa64746aac8135be41e935cd1246396e6"
