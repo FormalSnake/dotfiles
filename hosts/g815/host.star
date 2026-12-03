@@ -45,6 +45,8 @@ VM_PACKAGES = [
     "qemu-x86", "qemu-ovmf-x86_64", "mtools", "socat", "ntfs-3g", "hivex", "xxd", "efibootmgr",
     "qemu-tools", "qemu-block-dmg", "qemu-ui-gtk", "qemu-audio-pipewire", "dosfstools", "gptfdisk",
     "libvirt-daemon-qemu", "virt-manager",
+    # libvirt's default NAT network and lynk-win's TPM; Tumbleweed pulled them in as recommends.
+    "dnsmasq", "swtpm",
     # fspec try's virtio-gpu with GL.
     "qemu-ui-opengl", "qemu-hw-display-virtio-vga", "qemu-hw-display-virtio-gpu-pci",
 ]
