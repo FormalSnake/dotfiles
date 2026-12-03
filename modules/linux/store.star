@@ -182,7 +182,7 @@ def _dynamic_cursors(host):
         "hypr-dynamic-cursors",
         source = git(
             "https://github.com/VirtCode/hypr-dynamic-cursors",
-            rev = "5a224284872208b5324759d535d65061043725de",
+            rev = "2749c9d2c4377a3bb8d37bb3358c7f11fb77f2d2",
             image = IMAGES[host.distro],
             **({"deps": ["hyprland", "glslang", "lua", "mesa", "gcc", "make", "pkgconf"]} if cachyos else {})
         ),

@@ -765,12 +765,8 @@ hash = "sha256-DUBAsIt3JAz9ypUQeLkpUNAHqRNUxau1tvHpk5qjoBE="
 
 [[pkg]]
 name = "hypr-dynamic-cursors"
-source = "git:https://github.com/VirtCode/hypr-dynamic-cursors@5a224284872208b5324759d535d65061043725de"
-rev = "5a224284872208b5324759d535d65061043725de"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/hypr-dynamic-cursors@sha256:babb466d2b722810ac0eb006a0b10bd9e87b8d409cfcb74f8611857d513fd7ae"
-build = "7d822249"
+source = "git:https://github.com/VirtCode/hypr-dynamic-cursors@2749c9d2c4377a3bb8d37bb3358c7f11fb77f2d2"
+rev = "2749c9d2c4377a3bb8d37bb3358c7f11fb77f2d2"
 
 [[pkg]]
 name = "ideviceinstaller"
