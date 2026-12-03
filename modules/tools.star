@@ -27,6 +27,55 @@ def cli(platform):
 
 NORDVPN = "/opt/fspec/current/pkgs/nordvpn"
 
+# The .deb's units as written, not links into the store: the first apply enables them before
+# current/ points at the generation that holds the package.
+NORDVPN_UNITS = {
+    "nordvpnd-killswitch.service": """[Unit]
+Description=Nordvpn Daemon launched in killswitch mode
+Before=network-pre.target nordvpnd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nordvpnd --killswitch-mode
+""",
+    "nordvpnd.service": """[Unit]
+Description=NordVPN Daemon
+Requires=nordvpnd.socket
+Wants=nordvpnd-killswitch.service network-online.target
+After=nordvpnd-killswitch.service network-online.target
+
+[Service]
+ExecStart=/usr/sbin/nordvpnd
+NonBlocking=true
+KillMode=process
+Restart=always
+RestartSec=5
+RestartKillSignal=SIGUSR1
+RuntimeDirectory=nordvpn
+RuntimeDirectoryMode=0750
+Group=nordvpn
+RuntimeDirectoryPreserve=yes
+
+[Install]
+WantedBy=default.target
+""",
+    "nordvpnd.socket": """[Unit]
+Description=NordVPN Daemon Socket
+BindsTo=nordvpnd.service
+
+[Socket]
+ListenStream=/run/nordvpn/nordvpnd.sock
+SocketGroup=nordvpn
+SocketMode=0660
+DirectoryMode=0750
+RemoveOnStop=true
+
+[Install]
+WantedBy=sockets.target
+""",
+}
+
 # What Tumbleweed installs from the vendors' repos. On CachyOS only the AUR packages them, so they
 # come from the vendors' own builds, linked where the units and the callers look for them.
 CACHYOS_VENDOR = {
@@ -61,8 +110,8 @@ CACHYOS_VENDOR = {
             "",
         ])),
     ] + [
-        file("/etc/systemd/system/" + u, mode = "link", target = NORDVPN + "/usr/lib/systemd/system/" + u)
-        for u in ["nordvpnd.service", "nordvpnd.socket", "nordvpnd-killswitch.service"]
+        file("/etc/systemd/system/" + u, content = text)
+        for u, text in NORDVPN_UNITS.items()
     ],
     "oras": [pkg("oras", version = "1.4.0", source = github("oras-project/oras", asset = "oras_*_linux_amd64.tar.gz"))],
 }
