@@ -13,48 +13,42 @@ GAMING_PACKAGES = [
 
 PROTON_GE = "GE-Proton11-7"
 
-def _env(fps):
-    return "\n".join([
-        "__GL_SHADER_DISK_CACHE_SIZE=10737418240",
-        "__GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1",
-        # Always on for D3D games, under the VRR ceiling so the panel never falls back to vsync.
-        "DXVK_FRAME_RATE=%d" % fps,
-        "VKD3D_FRAME_RATE=%d" % fps,
-        "DXVK_CONFIG_FILE=/etc/dxvk.conf",
-        # DLSS and Reflex on NVIDIA.
-        "PROTON_ENABLE_NVAPI=1",
-        "STEAM_EXTRA_COMPAT_TOOLS_PATHS=/usr/local/share/steam/compatibilitytools.d",
-        # SDL2 drops fullscreen when a fullscreen window loses focus, so it can minimize. Hyprland
-        # never minimizes, so SDL never sees a restore: the game (GMod) stays tiled at the wrong size.
-        "SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS=0",
-        "",
-    ])
+# No frame cap here: FormalPacer caps every game, and a second cap under it fights its plan.
+_ENV = "\n".join([
+    "__GL_SHADER_DISK_CACHE_SIZE=10737418240",
+    "__GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1",
+    "DXVK_CONFIG_FILE=/etc/dxvk.conf",
+    # VKD3D-Proton's VK_EXT_descriptor_heap path, opt-in in GE-Proton11-7: it cuts the
+    # GPU-bound DX12 loss on NVIDIA (driver 595.84 or later). A game that crashes with it
+    # takes `VKD3D_CONFIG= %command%`.
+    "VKD3D_CONFIG=descriptor_heap",
+    # DLSS and Reflex on NVIDIA.
+    "PROTON_ENABLE_NVAPI=1",
+    "STEAM_EXTRA_COMPAT_TOOLS_PATHS=/usr/local/share/steam/compatibilitytools.d",
+    # SDL2 drops fullscreen when a fullscreen window loses focus, so it can minimize. Hyprland
+    # never minimizes, so SDL never sees a restore: the game (GMod) stays tiled at the wrong size.
+    "SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS=0",
+    "",
+])
 
-def _mangohud(fps):
-    return "\n".join([
-        # A compact strip with the active cap; Shift_R+F12 hides it.
-        "horizontal",
-        "hud_compact",
-        "show_fps_limit",
-        "toggle_hud=Shift_R+F12",
-        # early holds the frametime flat at the cost of a frame of latency.
-        "fps_limit=%d,120,90,72,60,0" % fps,
-        "fps_limit_method=early",
-        "toggle_fps_limit=Shift_L+F1",
-        "gpu_temp",
-        "cpu_temp",
-        "frametime",
-        "frame_timing",
-        "position=top-left",
-        "",
-    ])
+_MANGOHUD = "\n".join([
+    # A compact strip; Shift_R+F12 hides it.
+    "horizontal",
+    "hud_compact",
+    "toggle_hud=Shift_R+F12",
+    "gpu_temp",
+    "cpu_temp",
+    "frametime",
+    "frame_timing",
+    "position=top-left",
+    "",
+])
 
-def gaming(fps):
-    """`fps` is the cap, a few frames under the display's VRR ceiling."""
+def gaming():
     return tree(["modules/gaming/rootfs/"]) + [
-        file("/etc/environment.d/80-gaming.conf", content = _env(fps)),
+        file("/etc/environment.d/80-gaming.conf", content = _ENV),
         # Games run in Steam's runtime container, which has its own /etc but sees the home.
-        file("~/.config/MangoHud/MangoHud.conf", content = _mangohud(fps)),
+        file("~/.config/MangoHud/MangoHud.conf", content = _MANGOHUD),
         pkg(
             "proton-ge",
             version = PROTON_GE,

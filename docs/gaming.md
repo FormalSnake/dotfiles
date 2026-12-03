@@ -1,7 +1,6 @@
 # Gaming on g815
 
-The setup lives in `modules/gaming/`. g815 loads it with `gaming(fps = 138)` in
-`hosts/g815/host.star`. Change the cap there and `fspec apply --host g815`.
+The setup lives in `modules/gaming/`. g815 loads it with `gaming()` in `hosts/g815/host.star`.
 
 The g815 login screen offers FormalWM, Hyprland and Steam Gaming Mode. Gaming Mode runs
 `gamescope-session-plus steam`; the desktop launcher uses
@@ -12,12 +11,12 @@ the KDE Frameworks libraries it requires.
 
 ## Frame pacing
 
-- DXVK and VKD3D cap every D3D game at 138 fps (`/etc/environment.d/80-gaming.conf`), under the
-  VRR ceiling, so the panel stays in its VRR range instead of falling back to vsync.
+- FormalPacer (`~/.local/bin/formalpacer`) caps every game. Nothing else caps: a DXVK, VKD3D or
+  MangoHud cap under it fights its plan.
 - `/etc/dxvk.conf` queues one frame instead of three, which cuts input latency.
-- MangoHud (`~/.config/MangoHud/MangoHud.conf`, since games run in Steam's runtime container
-  and never see the host's `/etc`) uses the early limiter, which holds frametime flat. It also
-  covers native Vulkan and OpenGL games, which the DXVK cap misses.
+- `VKD3D_CONFIG=descriptor_heap` puts DX12 games on VKD3D-Proton's descriptor heap path, which
+  cuts the GPU-bound loss against Windows on NVIDIA. A game that crashes or goes black with it
+  takes `VKD3D_CONFIG= %command%` as its launch option.
 - `SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS=0` keeps native SDL games (GMod) fullscreen when another
   window takes focus; without it SDL drops fullscreen and the game stays tiled at the wrong size.
 - `PROTON_ENABLE_NVAPI=1` turns on DLSS and Reflex. If a game offers Reflex, use it and turn
@@ -25,8 +24,7 @@ the KDE Frameworks libraries it requires.
 
 | Key | What it does |
 | --- | --- |
-| `Shift_R+F12` | Hide or show the MangoHud strip (on by default, it shows the active cap) |
-| `Shift_L+F1` | Cycle the cap: 138, 120, 90, 72 (half of 144 Hz), 60, unlimited (the DXVK cap still holds 138) |
+| `Shift_R+F12` | Hide or show the MangoHud strip (on by default) |
 | `Alt+Z` | GPU Screen Recorder overlay, replay buffer and clips |
 
 ## Steam launch options
@@ -41,8 +39,6 @@ Add these only when a game needs them:
 
 - `dlss-latest %command%`: swaps the game's DLSS for the driver's newest with the latest preset
   (`/usr/local/bin/dlss-latest`). Not together with Smooth Motion.
-- `VKD3D_CONFIG=descriptor_heap`: try it on a DX12 game that runs far behind Windows, keep it only
-  where it helps.
 - `NVPRESENT_ENABLE_SMOOTH_MOTION=1`: the driver's frame generation for a Vulkan game without DLSS FG.
 - `gamescope -W 2560 -H 1600 -r 138 -f --force-grab-cursor -- %command%`: for a forced
   resolution, FSR (`-F fsr`), or a cursor that escapes to the other monitor.

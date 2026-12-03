@@ -91,7 +91,7 @@ g815 = host(
         # The 256 GB root counts as low under 45 GB.
         linux("g815", gaming = True, ports = PORTS, low_free_gb = 45, session = "formalwm-uwsm"),
         HARDWARE,
-        gaming(fps = 138),
+        gaming(),
         AIRPLAY,
         PADBRIDGE,
         WINDOWS,
