@@ -9,7 +9,7 @@ APPS = {
         },
         {
             "name": "openscad",
-            "source": "zypper",
+            "source": "pacman",
             "ref": "openscad",
             "added": "2026-11-17"
         }

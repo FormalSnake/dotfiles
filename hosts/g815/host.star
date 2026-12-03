@@ -1,4 +1,4 @@
-load("//lib/paths.star", "USER")
+load("//lib/paths.star", "CACHYOS", "USER")
 load("//modules/boot/boot.star", "QUIET_ARGS", "boot")
 load("//modules/fastfetch/fastfetch.star", "fastfetch")
 load("//modules/fspec.star", "fspec")
@@ -8,11 +8,12 @@ load("//modules/my_apps.star", "my_apps")
 load("//modules/home/home.star", "home")
 load("//modules/linux/base.star", "GROUPS", "firewall", "swapfile")
 load("//modules/linux/linux.star", "linux")
-load("//modules/linux/packages.star", "PACKAGES")
+load("//modules/linux/packages.star", "CACHYOS_PACKAGES", "PACKAGES", "for_distro")
 load("//modules/linux/secrets.star", "linux_secrets")
+load("//modules/linux/store.star", "sh", "usr_bin")
 load("//modules/sync.star", "sync_items")
 load("//modules/tools.star", "tools")
-load("//modules/gaming/gaming.star", "GAMING_PACKAGES", "gaming")
+load("//modules/gaming/gaming.star", "GAMING_CACHYOS", "GAMING_PACKAGES", "gaming")
 load("//modules/gamedev/gamedev.star", "gamedev")
 load("//modules/nfs_projects.star", "nfs_projects")
 load("//hosts/g815/airplay.star", "AIRPLAY")
@@ -24,6 +25,8 @@ load("//hosts/g815/rig.star", "RIG", "rig_users")
 load("//hosts/g815/windows.star", "VMS", "WINDOWS", "WINDOWS_ESP")
 
 # The compiler, tester and GPU host: always on the charger, never asleep, dual-booting Windows.
+# CachyOS with its v3 repos (Core Ultra 9 275HX: x86-64-v3, no AVX-512). The package lists are in
+# Tumbleweed's names, which for_distro() maps.
 
 HOST_PACKAGES = [
     "xwayland-satellite", "cage",
@@ -35,10 +38,13 @@ HOST_PACKAGES = [
     "ntfsprogs",
 ]
 
+# Every boot is an EAC boot: the CachyOS-signed EAC kernel, the only one installed.
+KERNEL = ["linux-cachyos-eac"]
+
 VM_PACKAGES = [
     "qemu-x86", "qemu-ovmf-x86_64", "mtools", "socat", "ntfs-3g", "hivex", "xxd", "efibootmgr",
     "qemu-tools", "qemu-block-dmg", "qemu-ui-gtk", "qemu-audio-pipewire", "dosfstools", "gptfdisk",
-    "libvirt-daemon-qemu", "virt-manager", "system-group-libvirt",
+    "libvirt-daemon-qemu", "virt-manager",
     # fspec try's virtio-gpu with GL.
     "qemu-ui-opengl", "qemu-hw-display-virtio-vga", "qemu-hw-display-virtio-gpu-pci",
 ]
@@ -55,6 +61,21 @@ DEV_PACKAGES = [
     "pkgconfig(alsa)", "pkgconfig(libnotify)",
 ]
 
+# DEV_PACKAGES' wlrctl, which only the AUR packages for Arch.
+WLRCTL = [
+    pkg(
+        "wlrctl",
+        source = git(
+            "https://git.sr.ht/~brocellous/wlrctl",
+            rev = "v0.2.2",
+            image = CACHYOS,
+            deps = ["meson", "ninja", "gcc", "pkgconf", "wayland", "wayland-protocols", "libxkbcommon", "scdoc"],
+        ),
+        build = sh('meson setup "$FSPEC_SRC/build" "$FSPEC_SRC" -Dwerror=false && ninja -C "$FSPEC_SRC/build" && install -Dm755 "$FSPEC_SRC/build/wlrctl" "$FSPEC_OUT/bin/wlrctl"'),
+    ),
+    usr_bin("wlrctl"),
+]
+
 # Steam Remote Play and transfers, NordVPN's OpenVPN and meshnet.
 PORTS = firewall(
     tcp = [443, 27036, 27037, 27040],
@@ -65,16 +86,10 @@ PORTS = firewall(
 g815 = host(
     name = "g815",
     platform = "x86_64-linux",
-    system = tumbleweed(
-        packages = PACKAGES + GAMING_PACKAGES + HOST_PACKAGES + VM_PACKAGES + DEV_PACKAGES + [
-            "systemd-resolved", "!patterns-kde-kde_plasma", "!plasma6-session", "!plasma6-desktop", "!plasma6-workspace", "!kwin6",
-            "!konsole", "!kscreen6", "!libplasma6-components", "!libplasma6-desktoptheme", "!plasma6-activities",
-            "!breeze6", "!breeze6-cursors", "!breeze6-decoration", "!breeze6-style", "!breeze6-style-qt5",
-            "!breeze6-wallpapers", "!kdialog", "!drkonqi6",
-            # systemd-boot recommends these, and sdbootutil installs its own systemd-boot ahead of
-            # Limine in the firmware's boot order. boot(secure = True) only needs the signed binary.
-            "!sdbootutil", "!sdbootutil-snapper", "!sdbootutil-dracut-measure-pcr", "!sdbootutil-bash-completion",
-        ],
+    system = cachyos(
+        march = "v3",
+        packages = KERNEL + for_distro("cachyos", PACKAGES + GAMING_PACKAGES + HOST_PACKAGES + VM_PACKAGES + DEV_PACKAGES) +
+                   GAMING_CACHYOS + CACHYOS_PACKAGES,
         kernel_args = [
             "nvidia-drm.modeset=1", "acpi_backlight=native", "cfg80211.ieee80211_regdom=ES",
             "mitigations=off",
@@ -83,9 +98,9 @@ g815 = host(
             # The SanDisk Portable SSD stalls I/O under uas (30 s aborts and a host reset), which
             # holds lvm2-monitor and so graphical.target for a minute, and uwsm waits on that.
             "usb-storage.quirks=0781:55bb:u",
-            # EAC Linux v2 (Fortnite): https://www.easy.ac/support/articles#linux-setup. The BPF LSM
-            # is already in Tumbleweed's default lsm= list.
-            "lockdown=integrity", "intel_iommu=on", "iommu.passthrough=0", "sysctl.kernel.kexec_load_disabled=1",
+            # EAC Linux v2 (Fortnite), eac-setup's EAC_REQ: https://www.easy.ac/support/articles#linux-setup.
+            "lockdown=integrity", "lsm=landlock,lockdown,yama,integrity,bpf", "intel_iommu=on",
+            "iommu.passthrough=0", "module.sig_enforce=1", "sysctl.kernel.kexec_load_disabled=1",
         ] + QUIET_ARGS,
     ),
     users = [user(USER, uid = 1000, shell = "fish", groups = GROUPS + ["gamemode", "libvirt"])] + rig_users(),
@@ -101,6 +116,7 @@ g815 = host(
         RIG,
         DRIVE,
         swapfile(),
+        WLRCTL,
         linux_secrets("g815"),
         sync_items(),
         home(),

@@ -2,8 +2,11 @@
 
 The setup lives in `modules/gaming/`. g815 loads it with `gaming()` in `hosts/g815/host.star`.
 
+g815 runs CachyOS from its x86-64-v3 repos, and every boot is an Easy Anti-Cheat boot (see
+[CachyOS and EAC](#cachyos-and-eac)).
+
 The g815 login screen offers FormalWM, Hyprland and Steam Gaming Mode. Gaming Mode runs
-`gamescope-session-plus steam`; the desktop launcher uses
+`start-gamescope-session` from `gamescope-session-cachyos`; the desktop launcher uses
 `session-switch gamescope-session-steam`. Plasma and the Waylandcraft session are removed.
 The greeter uses Sway with `--unsupported-gpu` so it can start on NVIDIA.
 KDE desktop apps and the Steamed theme are excluded on g815. EasyEffects keeps
@@ -49,7 +52,9 @@ Add these only when a game needs them:
 - `SDL_VIDEODRIVER=wayland`: for native SDL games that start in XWayland.
 - `PROTON_LOG=1`: writes `~/steam-<appid>.log` when a game will not start.
 
-Force a Proton version: Properties, Compatibility, then pick `GE-Proton11-7` or Valve's Proton.
+Force a Proton version: Properties, Compatibility, then pick `GE-Proton11-7`, `proton-cachyos-slr`
+(CachyOS's build, which uses NTSYNC) or Valve's Proton. Outside Steam, `umu-run` starts a game in
+the same runtime.
 Before buying, check the game's report and anti-cheat status on https://www.protondb.com.
 
 ## Commands
@@ -75,8 +80,10 @@ These are set in `modules/linux/rootfs/etc/sysctl.d/90-kyan.conf`:
 `vm.swappiness = 100` is deliberate: swap is zram first, and zram wants a high value. The usual
 advice to lower swappiness assumes swap on disk.
 
-The ntsync module is loaded and the logged-in user can open `/dev/ntsync`, which is what Proton
-needs to use it.
+The ntsync module is loaded (`modules/linux/rootfs-cachyos/etc/modules-load.d/ntsync.conf`) and
+the logged-in user can open `/dev/ntsync`, which is what Proton needs to use it.
+`kernel.split_lock_mitigate = 0` (in `91-g815.conf`) and `split_lock_detect=off` keep split locks
+from stalling a game.
 
 Proton prefixes for every library (including the Windows partition) share one directory,
 `~/.local/share/Steam/steamapps/compatdata`, through `hosts/g815/rootfs/etc/tmpfiles.d`.
@@ -103,3 +110,35 @@ sed -i 's/"directScanout": true/"directScanout": false/' ~/.config/formalwm/host
 
 The compositor's own VRAM stays low through
 `/etc/nvidia/nvidia-application-profiles-rc.d/50-compositor-free-buffer-pool.json`.
+
+## CachyOS and EAC
+
+The boot chain has no shim. The firmware's db holds sbctl's own key, Microsoft's (for Windows)
+and the CachyOS EAC CA. The CA signs `systemd-boot-cachyos-signed`, which `formalos-boot` copies
+to `/boot/efi/EFI/cachyos-eac/` unchanged, and `linux-cachyos-eac`, the only kernel installed.
+That kernel forces lockdown and signed modules, so NVIDIA comes from
+`linux-cachyos-eac-nvidia-open` with the `nvidia-utils` it was built against; DKMS modules do
+not load. The kernel arguments are `eac-setup`'s EAC set plus the g815's own.
+
+Enrolling the keys is a one-time step at the machine:
+
+1. In the firmware, put Secure Boot into Setup Mode (clear the keys, leave Secure Boot off).
+2. Boot CachyOS and run `formalos-enroll-keys`.
+3. Turn Secure Boot back on. Windows asks for its BitLocker recovery key once.
+
+`eac-status`, which is not installed, is the check CachyOS ships for this chain.
+
+The spec keeps its own settings over CachyOS's defaults:
+
+- `cachyos-settings` is not installed. Its watchdog blacklist would stop the g815's
+  `RuntimeWatchdogSec`, its writeback caps would slow the USB SSD the builds overflow to, its
+  NVIDIA runtime PM rule fights the MUX, and its sysctls differ from `90-kyan.conf`. The pieces
+  worth having are in the spec: ntsync, `split_lock_mitigate`, and the I/O scheduler and THP
+  rules the spec already had.
+- `ufw`, `snap-pac`, `chwd`, `cachyos-rate-mirrors`, `cachy-update`, `cachyos-hello`,
+  `nvidia-open-dkms` and the unsigned kernels are removed if an install brought them.
+  `systemd-oomd`, `cachyos-rate-mirrors.timer` and `cachyos-iw-set-regdomain.path` are masked.
+- sched_ext runs through `scx_loader` with `scx_bpfland` (`/etc/scx_loader/config.toml`);
+  `scxctl get` shows it.
+- ananicy-cpp and its rules come from CachyOS's packages. The Steam client keeps its default
+  priority through `/etc/ananicy.d/zz-kyan/steam.rules`.

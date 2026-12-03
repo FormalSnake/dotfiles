@@ -7,8 +7,8 @@ PODMAN_PRUNE = "/bin/sh -c 'command -v podman >/dev/null || exit 0; exec podman 
 
 GROUPS = ["wheel", "video", "audio", "input", "docker", "uinput", "i2c", "nordvpn", "ancs4linux"]
 
-# Both vendors document these baseurls for openSUSE. fspec imports a key only when its
-# fingerprint matches.
+# Tumbleweed's vendor repos and codecs. Both vendors document these baseurls for openSUSE. fspec
+# imports a key only when its fingerprint matches.
 REPOS = [
     repo(
         "1password",
@@ -62,10 +62,17 @@ def firewall(tcp = [], udp = [], udp_ranges = []):
         "  <short>Public</short>",
     ] + ports + ["</zone>", ""]))
 
-def rootfs(host):
-    """modules/linux/rootfs/ and hosts/<host>/rootfs/, each a mirror of /."""
+def rootfs(host, distro):
+    """modules/linux/rootfs/, then on CachyOS modules/linux/rootfs-cachyos/ over it, then
+    hosts/<host>/rootfs/, each a mirror of /."""
     skip = ["etc/NetworkManager/conf.d/90-kyan-dns.conf", "etc/formalshell-greeter/wayland-sessions/plasma.desktop"] if host == "g815" else []
-    return tree(["modules/linux/rootfs/", "hosts/%s/rootfs/" % host], skip = skip, perms = {"/etc/sudoers.d/10-fspec": "0440", "/usr/libexec/fspec/fspec": "0755"}) + [
+    roots, rename = ["modules/linux/rootfs/"], {}
+    if distro == "cachyos":
+        # scx_loader reads its own config, and Arch's earlyoom unit reads /etc/default.
+        skip = skip + ["etc/default/scx"]
+        rename = {"etc/sysconfig/earlyoom": "etc/default/earlyoom"}
+        roots.append("modules/linux/rootfs-cachyos/")
+    return tree(roots + ["hosts/%s/rootfs/" % host], skip = skip, rename = rename, perms = {"/etc/sudoers.d/10-fspec": "0440", "/usr/libexec/fspec/fspec": "0755"}) + [
         file("/etc/ssh/authorized_keys.d/" + USER, content = AUTHORIZED_KEYS),
     ]
 
@@ -76,82 +83,95 @@ FILES = [
     # fspec-switch copies NixOS's `%wheel ... SETENV: ALL` here; it sorts after 10-fspec, and
     # sudo's last match wins, so it took NOPASSWD away once pam_ssh_agent_auth was gone.
     file("/etc/sudoers.d/50-fspec-inherit", mode = "absent"),
-    # ananicy-cpp reads only /etc/ananicy.d. The target arrives with ananicy-rules, later in the apply.
-    file("/etc/ananicy.d", mode = "link", target = "/usr/local/share/ananicy-rules/cachyos"),
 ]
 
-SERVICES = [service(s) for s in [
-    "sshd", "bluetooth", "chronyd", "irqbalance", "avahi-daemon", "cups-browsed",
-    "earlyoom", "firewalld", "scx", "usbflux-export.socket", "formalshell-greeter-mirror.path",
-    "tuned", "tuned-ppd", "docker.socket", "syncthing@kyandesutter",
-]] + [
-    oneshot("hwdb", "/usr/bin/systemd-hwdb update", "Compile /etc/udev/hwdb.d"),
-    # Tumbleweed boots to multi-user.target, under which greetd never starts.
-    service("greetd", display_manager = True),
-    service(
-        "formalshell-power-poll",
-        exec = LIBEXEC + "/formalshell-power-poll",
-        restart = "on_failure",
-        description = "FormalShell USB-C and CPU power readings for the Power panel",
-        systemd = {"RuntimeDirectory": "formalshell", "RuntimeDirectoryMode": "0755"},
-    ),
-    service(
-        "ancs4linux-observer",
-        exec = STORE + "/ancs4linux-observer",
-        description = "ancs4linux Observer daemon (ANCS notifications over BLE)",
-        systemd = {"Type": "dbus", "BusName": "ancs4linux.Observer", "unit": {"Requires": "bluetooth.service", "After": "bluetooth.service", "ConditionPathExists": STORE + "/ancs4linux-observer"}},
-    ),
-    service(
-        "ancs4linux-advertising",
-        exec = STORE + "/ancs4linux-advertising",
-        description = "ancs4linux Advertising daemon (BLE pairing)",
-        systemd = {"Type": "dbus", "BusName": "ancs4linux.Advertising", "unit": {"Requires": "bluetooth.service", "After": "bluetooth.service", "ConditionPathExists": STORE + "/ancs4linux-advertising"}},
-    ),
-    service(
-        "ananicy-cpp",
-        exec = STORE + "/ananicy-cpp start",
-        restart = "always",
-        description = "Ananicy-Cpp - ANother Auto NICe daemon in C++",
-        systemd = {
-            "ExecReload": STORE + "/ananicy-cpp --reload",
-            "Nice": -5,
-            "SuccessExitStatus": 143,
-            "OOMScoreAdjust": -999,
-            "RestartSec": 10,
-            "MemoryHigh": "16M",
-            "MemoryMax": "64M",
-            "unit": {"After": "local-fs.target", "ConditionPathExists": STORE + "/ananicy-cpp"},
-        },
-    ),
-    oneshot(
-        "nordvpn-settings",
-        LIBEXEC + "/nordvpn-settings",
-        "Enforce declarative NordVPN settings (allowlist, LAN discovery)",
-        Group = "nordvpn",
-        Environment = "HOME=/root",
-        unit = {"After": "nordvpnd.service", "Requires": "nordvpnd.service"},
-    ),
-    oneshot(
-        "tailscale-nordvpn-routing",
-        LIBEXEC + "/tailscale-nordvpn-routing",
-        "Route Tailscale's marked underlay through the NordVPN tunnel",
-        unit = {"After": ["nordvpnd.service", "tailscaled.service"], "Wants": "tailscaled.service"},
-    ),
-    timer("docker-prune", exec = "/usr/bin/docker system prune -f --all --filter until=72h", schedule = "0 0 * * *"),
-    timer("fspec-gc", exec = "/usr/local/bin/fspec gc --older-than 14d", schedule = "30 0 * * *"),
-    # fspec builds in root's and the user's rootless podman, each its own image store; every base
-    # image a build pulled stays there after its tag moves on. A timer's name is its key across
-    # both scopes, so the user one needs its own.
-    timer("podman-prune", exec = PODMAN_PRUNE, schedule = "15 0 * * *"),
-    timer("podman-prune-user", exec = PODMAN_PRUNE, schedule = "15 0 * * *", user = True),
-    # Full debuginfo is most of a dev target/ (kopuz: 20 of 30 GB in deps). Cargo reads the
-    # .cargo/config.toml of every parent directory, so this one covers each user's checkouts,
-    # the rig slots' included. Line tables keep backtraces readable; a debugger session needs
-    # `debug = true` back for that run.
-    file("/home/.cargo/config.toml", content = '[profile.dev]\ndebug = "line-tables-only"\n'),
-    # An app update leaves its old runtime installed; on the g815 that was 3 runtimes nobody used.
-    timer("flatpak-prune", exec = "/usr/bin/flatpak uninstall --unused -y --noninteractive", schedule = "45 0 * * *"),
-]
+# ananicy-cpp reads only /etc/ananicy.d. The target arrives with ananicy-rules, later in the apply.
+# CachyOS's cachyos-ananicy-rules installs the directory itself.
+ANANICY_RULES = file("/etc/ananicy.d", mode = "link", target = "/usr/local/share/ananicy-rules/cachyos")
+
+def mask(unit):
+    return file("/etc/systemd/system/" + unit, mode = "link", target = "/dev/null")
+
+# What a CachyOS install enables that the spec does otherwise: earlyoom over systemd-oomd, the
+# spec's mirrorlist, and the regulatory domain from the cfg80211 kernel argument.
+CACHYOS_MASKS = [mask(u) for u in ["systemd-oomd.service", "systemd-oomd.socket", "cachyos-rate-mirrors.timer", "cachyos-iw-set-regdomain.path"]]
+
+def services(distro):
+    """The system units every Linux host runs, the scheduler and ananicy-cpp as `distro` has them."""
+    cachyos = distro == "cachyos"
+    return [service(s) for s in [
+        "sshd", "bluetooth", "chronyd", "irqbalance", "avahi-daemon", "cups-browsed",
+        "earlyoom", "firewalld", "scx_loader" if cachyos else "scx", "usbflux-export.socket", "formalshell-greeter-mirror.path",
+        "tuned", "tuned-ppd", "docker.socket", "syncthing@kyandesutter",
+    ]] + [
+        oneshot("hwdb", "/usr/bin/systemd-hwdb update", "Compile /etc/udev/hwdb.d"),
+        # Tumbleweed boots to multi-user.target, under which greetd never starts.
+        service("greetd", display_manager = True),
+        service(
+            "formalshell-power-poll",
+            exec = LIBEXEC + "/formalshell-power-poll",
+            restart = "on_failure",
+            description = "FormalShell USB-C and CPU power readings for the Power panel",
+            systemd = {"RuntimeDirectory": "formalshell", "RuntimeDirectoryMode": "0755"},
+        ),
+        service(
+            "ancs4linux-observer",
+            exec = STORE + "/ancs4linux-observer",
+            description = "ancs4linux Observer daemon (ANCS notifications over BLE)",
+            systemd = {"Type": "dbus", "BusName": "ancs4linux.Observer", "unit": {"Requires": "bluetooth.service", "After": "bluetooth.service", "ConditionPathExists": STORE + "/ancs4linux-observer"}},
+        ),
+        service(
+            "ancs4linux-advertising",
+            exec = STORE + "/ancs4linux-advertising",
+            description = "ancs4linux Advertising daemon (BLE pairing)",
+            systemd = {"Type": "dbus", "BusName": "ancs4linux.Advertising", "unit": {"Requires": "bluetooth.service", "After": "bluetooth.service", "ConditionPathExists": STORE + "/ancs4linux-advertising"}},
+        ),
+        # CachyOS ships the daemon and its unit.
+        service("ananicy-cpp") if cachyos else service(
+            "ananicy-cpp",
+            exec = STORE + "/ananicy-cpp start",
+            restart = "always",
+            description = "Ananicy-Cpp - ANother Auto NICe daemon in C++",
+            systemd = {
+                "ExecReload": STORE + "/ananicy-cpp --reload",
+                "Nice": -5,
+                "SuccessExitStatus": 143,
+                "OOMScoreAdjust": -999,
+                "RestartSec": 10,
+                "MemoryHigh": "16M",
+                "MemoryMax": "64M",
+                "unit": {"After": "local-fs.target", "ConditionPathExists": STORE + "/ananicy-cpp"},
+            },
+        ),
+        oneshot(
+            "nordvpn-settings",
+            LIBEXEC + "/nordvpn-settings",
+            "Enforce declarative NordVPN settings (allowlist, LAN discovery)",
+            Group = "nordvpn",
+            Environment = "HOME=/root",
+            unit = {"After": "nordvpnd.service", "Requires": "nordvpnd.service"},
+        ),
+        oneshot(
+            "tailscale-nordvpn-routing",
+            LIBEXEC + "/tailscale-nordvpn-routing",
+            "Route Tailscale's marked underlay through the NordVPN tunnel",
+            unit = {"After": ["nordvpnd.service", "tailscaled.service"], "Wants": "tailscaled.service"},
+        ),
+        timer("docker-prune", exec = "/usr/bin/docker system prune -f --all --filter until=72h", schedule = "0 0 * * *"),
+        timer("fspec-gc", exec = "/usr/local/bin/fspec gc --older-than 14d", schedule = "30 0 * * *"),
+        # fspec builds in root's and the user's rootless podman, each its own image store; every base
+        # image a build pulled stays there after its tag moves on. A timer's name is its key across
+        # both scopes, so the user one needs its own.
+        timer("podman-prune", exec = PODMAN_PRUNE, schedule = "15 0 * * *"),
+        timer("podman-prune-user", exec = PODMAN_PRUNE, schedule = "15 0 * * *", user = True),
+        # Full debuginfo is most of a dev target/ (kopuz: 20 of 30 GB in deps). Cargo reads the
+        # .cargo/config.toml of every parent directory, so this one covers each user's checkouts,
+        # the rig slots' included. Line tables keep backtraces readable; a debugger session needs
+        # `debug = true` back for that run.
+        file("/home/.cargo/config.toml", content = '[profile.dev]\ndebug = "line-tables-only"\n'),
+        # An app update leaves its old runtime installed; on the g815 that was 3 runtimes nobody used.
+        timer("flatpak-prune", exec = "/usr/bin/flatpak uninstall --unused -y --noninteractive", schedule = "45 0 * * *"),
+    ]
 
 def swapfile():
     """The 16 GB swapfile in @swap behind zram; swap.mount is per host."""

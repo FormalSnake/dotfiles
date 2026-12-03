@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=Steam Gaming Mode
 Comment=Steam Big Picture session
-Exec=/usr/bin/gamescope-session-plus steam
+Exec=/usr/bin/start-gamescope-session
 Type=Application
 DesktopNames=gamescope

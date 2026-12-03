@@ -1,6 +1,6 @@
-load("//lib/paths.star", "LIBEXEC", "TUMBLEWEED")
+load("//lib/paths.star", "CACHYOS", "IMAGES", "LIBEXEC", "TUMBLEWEED", "built_in", STORE_BIN = "STORE")
 
-# What no Tumbleweed repo carries: vendor repos, upstream releases and source builds.
+# What the distro repos do not carry: vendor repos, upstream releases and source builds.
 
 NIL_BUILD = """set -e
 rustup -q default stable
@@ -20,6 +20,9 @@ EOF
   chmod 755 "$c"
 done
 """
+
+# The interpreter the ancs4linux wrappers run, the one the distro's python-gobject and dasbus are for.
+PYTHON = {"opensuse-tumbleweed": "python3.13", "cachyos": "python3"}
 
 STEAMED = "Steamed-14e8a1c0db188870ab3ac2059dbf941fad9c3065"
 
@@ -54,12 +57,19 @@ FORMALSHELL = pkg(
 # bump builds incrementally.
 SHOJI_REV = "0e61f3a0bbd048a0910f825cfc558bffe33b816e"
 
-SHOJI_DEPS = [
-    "rustup", "clang", "gcc", "gcc-c++", "make", "cmake", "pkgconf", "git-core", "wayland-devel",
-    "wayland-protocols-devel", "libxkbcommon-devel", "systemd-devel", "libinput-devel", "libgbm-devel",
-    "Mesa-libEGL-devel", "libglvnd-devel", "libpixman-1-0-devel", "seatd-devel", "libdrm-devel",
-    "liblcms2-devel", "libxcb-devel", "xcb-util-cursor-devel", "dbus-1-devel", "pipewire-devel",
-]
+SHOJI_DEPS = {
+    "opensuse-tumbleweed": [
+        "rustup", "clang", "gcc", "gcc-c++", "make", "cmake", "pkgconf", "git-core", "wayland-devel",
+        "wayland-protocols-devel", "libxkbcommon-devel", "systemd-devel", "libinput-devel", "libgbm-devel",
+        "Mesa-libEGL-devel", "libglvnd-devel", "libpixman-1-0-devel", "seatd-devel", "libdrm-devel",
+        "liblcms2-devel", "libxcb-devel", "xcb-util-cursor-devel", "dbus-1-devel", "pipewire-devel",
+    ],
+    "cachyos": [
+        "rustup", "clang", "gcc", "make", "cmake", "pkgconf", "git", "wayland", "wayland-protocols",
+        "libxkbcommon", "systemd", "libinput", "mesa", "libglvnd", "pixman", "seatd", "libdrm", "lcms2",
+        "libxcb", "xcb-util-cursor", "dbus", "libpipewire",
+    ],
+}
 
 def _cargo(manifest, package):
     return """set -e
@@ -77,26 +87,30 @@ sed 's|/usr/bin/|%s/|' org.freedesktop.impl.portal.desktop.shojiwm.service > "$F
 sed 's|/usr/bin/|%s/|' xdg-desktop-portal-shojiwm.service > "$FSPEC_OUT/systemd/user/xdg-desktop-portal-shojiwm.service"
 """ % ("/opt/fspec/current/bin", "/opt/fspec/current/bin")
 
-SHOJI = [
-    pkg(
-        "formalwm",
-        source = git(
-            "https://github.com/FormalStudio/FormalShell",
-            rev = "81e5aaeba8e10c78603dde6965f46620e076cabe",
-            image = TUMBLEWEED,
-            deps = SHOJI_DEPS,
+def _shoji(host):
+    return [
+        pkg(
+            "formalwm",
+            source = git(
+                "https://github.com/FormalStudio/FormalShell",
+                rev = "81e5aaeba8e10c78603dde6965f46620e076cabe",
+                **built_in(host, SHOJI_DEPS)
+            ),
+            build = sh(_cargo("wm/Cargo.toml", "formalwm")),
         ),
-        build = sh(_cargo("wm/Cargo.toml", "formalwm")),
-    ),
-    pkg(
-        "xdg-desktop-portal-shojiwm",
-        source = git("https://github.com/FormalSnake/ShojiWM", rev = SHOJI_REV, image = TUMBLEWEED, deps = SHOJI_DEPS),
-        build = sh(SHOJI_PORTAL_BUILD),
-        share = {
-            "xdg-desktop-portal/portals/shojiwm.portal": "xdg-desktop-portal/portals/shojiwm.portal",
-            "dbus-1/services/org.freedesktop.impl.portal.desktop.shojiwm.service": "dbus-1/services/org.freedesktop.impl.portal.desktop.shojiwm.service",
-        },
-    ),
+        pkg(
+            "xdg-desktop-portal-shojiwm",
+            source = git("https://github.com/FormalSnake/ShojiWM", rev = SHOJI_REV, **built_in(host, SHOJI_DEPS)),
+            build = sh(SHOJI_PORTAL_BUILD),
+            share = {
+                "xdg-desktop-portal/portals/shojiwm.portal": "xdg-desktop-portal/portals/shojiwm.portal",
+                "dbus-1/services/org.freedesktop.impl.portal.desktop.shojiwm.service": "dbus-1/services/org.freedesktop.impl.portal.desktop.shojiwm.service",
+            },
+        ),
+    ]
+
+SHOJI = [
+    _shoji,
     # The user manager reads /etc/systemd/user, not /usr/local/share.
     file(
         "/etc/systemd/user/xdg-desktop-portal-shojiwm.service",
@@ -147,12 +161,69 @@ mkdir -p "$FSPEC_OUT/lib"
 cp "$FSPEC_SRC/out/dynamic-cursors.so" "$FSPEC_OUT/lib/"
 """ % DYNAMIC_CURSORS_SNAPSHOT
 
+# CachyOS keeps no snapshots, so this builds against the image's hyprland, which has to be the
+# version fspec.lock gave the host.
+DYNAMIC_CURSORS_BUILD_CACHYOS = """set -e
+make -C "$FSPEC_SRC" -j"$(nproc)" all CXX=g++ EXTRA_CXXFLAGS="$(pkg-config --cflags lua)"
+mkdir -p "$FSPEC_OUT/lib"
+cp "$FSPEC_SRC/out/dynamic-cursors.so" "$FSPEC_OUT/lib/"
+"""
+
 BIBATA = pkg(
     "bibata",
     version = "2.0.7",
     source = github("ful1e5/Bibata_Cursor", asset = "Bibata-Modern-Classic.tar.xz"),
     share = {"icons/Bibata-Modern-Classic": "Bibata-Modern-Classic"},
 )
+
+def _dynamic_cursors(host):
+    cachyos = host.distro == "cachyos"
+    return pkg(
+        "hypr-dynamic-cursors",
+        source = git(
+            "https://github.com/VirtCode/hypr-dynamic-cursors",
+            rev = "5a224284872208b5324759d535d65061043725de",
+            image = IMAGES[host.distro],
+            **({"deps": ["hyprland", "glslang", "lua", "mesa", "gcc", "make", "pkgconf"]} if cachyos else {})
+        ),
+        build = sh(DYNAMIC_CURSORS_BUILD_CACHYOS if cachyos else DYNAMIC_CURSORS_BUILD),
+    )
+
+# CachyOS packages both, with the same rules.
+def _ananicy(host):
+    if host.distro == "cachyos":
+        return []
+    return [
+        # Past v1.2.0, whose tag misses headers glibc 2.42 no longer pulls in.
+        pkg(
+            "ananicy-cpp",
+            source = git(
+                "https://gitlab.com/ananicy-cpp/ananicy-cpp",
+                rev = "3554447c1ca495478bd00e002078847dfd2205d6",
+                image = TUMBLEWEED,
+                deps = [
+                    "cmake", "make", "gcc-c++", "pkgconf", "fmt-devel", "spdlog-devel", "nlohmann_json-devel",
+                    "systemd-devel", "pcre2-devel", "clang", "bpftool", "libbpf-devel", "libelf-devel", "zlib-devel",
+                ],
+            ),
+            build_flags = [
+                "-DUSE_BPF_PROC_IMPL=ON", "-DBPF_BUILD_LIBBPF=OFF", "-DENABLE_SYSTEMD=ON", "-DENABLE_REGEX_SUPPORT=ON",
+                "-DUSE_EXTERNAL_FMTLIB=ON", "-DUSE_EXTERNAL_JSON=ON", "-DUSE_EXTERNAL_SPDLOG=ON", "-DVERSION=1.2.0",
+            ],
+            bins = ["ananicy-cpp"],
+        ),
+        pkg(
+            "ananicy-rules",
+            source = git(
+                "https://github.com/CachyOS/ananicy-rules",
+                rev = "03ef03fbf7e834385377432ccecaedd32e3414bb",
+                image = TUMBLEWEED,
+            ),
+            patches = ["patches/ananicy-rules-steam.patch"],
+            build = sh('mkdir -p "$FSPEC_OUT/rules" && cp -a "$FSPEC_SRC"/. "$FSPEC_OUT/rules/" && rm -rf "$FSPEC_OUT/rules/.git"'),
+            share = {"ananicy-rules/cachyos": "rules"},
+        ),
+    ]
 
 STORE = [
     # Pinned rather than left to its updater, which writes under ~/.local/share.
@@ -173,13 +244,15 @@ STORE = [
         share = {"python/streamdeck": "streamdeck-0.10.0/src"},
     ),
     BIBATA,
-    pkg(
+    lambda host: pkg(
         "colloid-icon-theme",
         source = git(
             "https://github.com/vinceliuice/Colloid-icon-theme",
             rev = "e3a8f89fac888af715233f8f8ef0a5b1e350f0dd",
-            image = TUMBLEWEED,
-            deps = ["bash", "sed", "findutils", "gtk3-tools"],
+            **built_in(host, {
+                "opensuse-tumbleweed": ["bash", "sed", "findutils", "gtk3-tools"],
+                "cachyos": ["bash", "sed", "findutils", "gtk-update-icon-cache"],
+            })
         ),
         build = sh('cd "$FSPEC_SRC" && mkdir -p "$FSPEC_OUT/icons" && bash ./install.sh -d "$FSPEC_OUT/icons" -s default -t default'),
         share = {"icons/" + t: "icons/" + t for t in ["Colloid", "Colloid-Light", "Colloid-Dark"]},
@@ -215,17 +288,22 @@ STORE = [
     pkg("matugen", version = "4.2.0", source = github("InioX/matugen", asset = "matugen-*-x86_64.tar.gz")),
     pkg("wl-clip-persist", source = git("https://github.com/Linus789/wl-clip-persist", rev = "v0.5.0")),
     pkg("wl-gammarelay-rs", source = git("https://github.com/MaxVerevkin/wl-gammarelay-rs", rev = "v1.0.1")),
-    pkg(
+    lambda host: pkg(
         "librepods",
         source = git(
             "https://github.com/FormalSnake/omarchy-pods",
             rev = "bed4b892f6af2d7d9a206eec14351dad81671f45",
-            image = TUMBLEWEED,
-            deps = [
-                "cmake", "make", "gcc-c++", "pkgconf", "qt6-base-devel", "qt6-declarative-devel",
-                "qt6-quickcontrols2-devel", "qt6-connectivity-devel", "qt6-tools-devel",
-                "qt6-linguist-devel", "libopenssl-devel", "libpulse-devel",
-            ],
+            **built_in(host, {
+                "opensuse-tumbleweed": [
+                    "cmake", "make", "gcc-c++", "pkgconf", "qt6-base-devel", "qt6-declarative-devel",
+                    "qt6-quickcontrols2-devel", "qt6-connectivity-devel", "qt6-tools-devel",
+                    "qt6-linguist-devel", "libopenssl-devel", "libpulse-devel",
+                ],
+                "cachyos": [
+                    "cmake", "make", "gcc", "pkgconf", "qt6-base", "qt6-declarative", "qt6-connectivity",
+                    "qt6-tools", "openssl", "libpulse",
+                ],
+            })
         ),
         build = sh('cmake -S "$FSPEC_SRC/daemon" -B "$FSPEC_CACHE/build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$FSPEC_OUT" && cmake --build "$FSPEC_CACHE/build" -j && cmake --install "$FSPEC_CACHE/build"'),
     ),
@@ -242,56 +320,22 @@ STORE = [
         build = sh(NIL_BUILD),
         bins = ["nil"],
     ),
-    pkg(
+    lambda host: pkg(
         "ancs4linux",
         source = git(
             "https://github.com/pzmarzly/ancs4linux",
             rev = "138451721ff10d3c8634b32656ae3d38a99b9163",
-            image = TUMBLEWEED,
-            deps = ["python313-pip", "python313-hatchling"],
+            **built_in(host, {
+                "opensuse-tumbleweed": ["python313-pip", "python313-hatchling"],
+                "cachyos": ["python-pip", "python-hatchling"],
+            })
         ),
         patches = ["patches/ancs4linux-0-metadata.patch", "patches/ancs4linux-authorize.patch"],
-        build = sh(ANCS4LINUX_BUILD),
+        build = sh(ANCS4LINUX_BUILD.replace("python3.13", PYTHON[host.distro])),
     ),
-    # Past v1.2.0, whose tag misses headers glibc 2.42 no longer pulls in.
-    pkg(
-        "ananicy-cpp",
-        source = git(
-            "https://gitlab.com/ananicy-cpp/ananicy-cpp",
-            rev = "3554447c1ca495478bd00e002078847dfd2205d6",
-            image = TUMBLEWEED,
-            deps = [
-                "cmake", "make", "gcc-c++", "pkgconf", "fmt-devel", "spdlog-devel", "nlohmann_json-devel",
-                "systemd-devel", "pcre2-devel", "clang", "bpftool", "libbpf-devel", "libelf-devel", "zlib-devel",
-            ],
-        ),
-        build_flags = [
-            "-DUSE_BPF_PROC_IMPL=ON", "-DBPF_BUILD_LIBBPF=OFF", "-DENABLE_SYSTEMD=ON", "-DENABLE_REGEX_SUPPORT=ON",
-            "-DUSE_EXTERNAL_FMTLIB=ON", "-DUSE_EXTERNAL_JSON=ON", "-DUSE_EXTERNAL_SPDLOG=ON", "-DVERSION=1.2.0",
-        ],
-        bins = ["ananicy-cpp"],
-    ),
-    pkg(
-        "ananicy-rules",
-        source = git(
-            "https://github.com/CachyOS/ananicy-rules",
-            rev = "03ef03fbf7e834385377432ccecaedd32e3414bb",
-            image = TUMBLEWEED,
-        ),
-        patches = ["patches/ananicy-rules-steam.patch"],
-        build = sh('mkdir -p "$FSPEC_OUT/rules" && cp -a "$FSPEC_SRC"/. "$FSPEC_OUT/rules/" && rm -rf "$FSPEC_OUT/rules/.git"'),
-        share = {"ananicy-rules/cachyos": "rules"},
-    ),
+    _ananicy,
     # Loaded by hyprland.lua from /opt/fspec/current/pkgs/hypr-dynamic-cursors/lib.
-    pkg(
-        "hypr-dynamic-cursors",
-        source = git(
-            "https://github.com/VirtCode/hypr-dynamic-cursors",
-            rev = "5a224284872208b5324759d535d65061043725de",
-            image = TUMBLEWEED,
-        ),
-        build = sh(DYNAMIC_CURSORS_BUILD),
-    ),
+    _dynamic_cursors,
 ]
 
 KDE_STORE = [
@@ -306,4 +350,34 @@ KDE_STORE = [
             "fonts/Steamed": STEAMED + "/fonts",
         },
     ),
+]
+
+def usr_bin(command):
+    """A store command at /usr/bin, where units and scripts written for the distro package call it."""
+    return file("/usr/bin/" + command, mode = "link", target = STORE_BIN + "/" + command)
+
+# On CachyOS, what only the AUR packages for Arch.
+AUR = [
+    pkg(
+        "dualsensectl",
+        source = git(
+            "https://github.com/nowrep/dualsensectl",
+            rev = "v0.7",
+            image = CACHYOS,
+            deps = ["meson", "ninja", "gcc", "pkgconf", "dbus", "hidapi", "systemd-libs"],
+        ),
+        build = sh('meson setup "$FSPEC_SRC/build" "$FSPEC_SRC" && ninja -C "$FSPEC_SRC/build" && install -Dm755 "$FSPEC_SRC/build/dualsensectl" "$FSPEC_OUT/bin/dualsensectl"'),
+    ),
+    usr_bin("dualsensectl"),
+    pkg(
+        "wvkbd",
+        source = git(
+            "https://github.com/jjsullivan5196/wvkbd",
+            rev = "v0.21",
+            image = CACHYOS,
+            deps = ["make", "gcc", "pkgconf", "wayland", "libxkbcommon", "pango", "cairo"],
+        ),
+        build = sh('make -C "$FSPEC_SRC" wvkbd-mobintl && install -Dm755 "$FSPEC_SRC/wvkbd-mobintl" "$FSPEC_OUT/bin/wvkbd-mobintl"'),
+    ),
+    usr_bin("wvkbd-mobintl"),
 ]

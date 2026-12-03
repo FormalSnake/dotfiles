@@ -8,6 +8,7 @@ load("//lib/paths.star", "USER")
 # instead of hanging.
 
 PROJECTS = ["no-claims"]
+NFS_SERVER = {"opensuse-tumbleweed": ("nfs-kernel-server", zypper()), "cachyos": ("nfs-utils", pacman())}
 G815 = "100.114.32.78"
 MACBOOK = "100.75.60.102"
 
@@ -27,8 +28,9 @@ def nfs_projects(host):
     if host.name == "g815":
         # All writes land as the user, whatever uid the macbook sends.
         opts = "rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=100"
+        server, source = NFS_SERVER[host.distro]
         return [
-            pkg("nfs-kernel-server", source = zypper(), services = [service("nfs-server")]),
+            pkg(server, source = source, services = [service("nfs-server")]),
             file("/etc/exports.d/projects.exports", content = "".join([
                 "/home/%s/Developer/%s %s(%s)\n" % (USER, p, MACBOOK, opts)
                 for p in PROJECTS

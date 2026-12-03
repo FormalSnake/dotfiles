@@ -1,4 +1,4 @@
-load("//lib/paths.star", "STORE", "TUMBLEWEED")
+load("//lib/paths.star", "CACHYOS", "STORE")
 load("//lib/units.star", "gui", "oneshot")
 load("//modules/linux/store.star", "sh")
 
@@ -11,8 +11,8 @@ PADBRIDGE = [
         source = git(
             "https://github.com/FormalStudio/padbridge",
             rev = "a03d36b3f308777730d7513bf41501432002d475",
-            image = TUMBLEWEED,
-            deps = ["cargo", "gcc"],
+            image = CACHYOS,
+            deps = ["rust", "gcc"],
         ),
         build = sh('cargo build --release --locked && install -Dm755 target/release/padbridge "$FSPEC_OUT/bin/padbridge"'),
     ),

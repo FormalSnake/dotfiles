@@ -1,8 +1,8 @@
-load("//lib/paths.star", "TUMBLEWEED")
 load("//modules/herdr_view/herdr_view.star", "herdr_view")
+load("//modules/linux/store.star", "sh", "usr_bin")
 
 # The tools every host has, each declared once. Where the platforms get one differently, on(linux,
-# darwin) picks: Homebrew on the macbook, zypper, flatpak and pinned releases on Linux.
+# darwin) picks: Homebrew on the macbook, the distro, flatpak and pinned releases on Linux.
 
 # From the system package manager. A dict names a package that differs.
 CLI = [
@@ -25,8 +25,51 @@ def cli(platform):
         out += n if type(n) == "list" else [n]
     return out
 
+NORDVPN = "/opt/fspec/current/pkgs/nordvpn"
+
+# What Tumbleweed installs from the vendors' repos. On CachyOS only the AUR packages them, so they
+# come from the vendors' own builds, linked where the units and the callers look for them.
+CACHYOS_VENDOR = {
+    "1password": [
+        pkg(
+            "1password",
+            source = url("https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.12.48.x64.tar.gz"),
+            build = sh('cp -a "$FSPEC_SRC"/*/. "$FSPEC_OUT/"'),
+            bins = ["1password"],
+        ),
+        usr_bin("1password"),
+    ],
+    "1password-cli": [
+        pkg("1password-cli", source = url("https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_linux_amd64_v2.42.0.zip"), bins = ["op"]),
+    ],
+    # The .deb's daemon, units and data name /usr/sbin, /usr/lib/nordvpn and /var/lib/nordvpn.
+    "nordvpn": [
+        pkg(
+            "nordvpn",
+            source = url("https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_6.1.1_amd64.deb"),
+            build = sh('bsdtar -xOf "$FSPEC_SRC/nordvpn" "data.tar.*" | bsdtar -xf - -C "$FSPEC_OUT"'),
+            services = [service("nordvpnd.socket"), service("nordvpnd"), service("nordvpnd-killswitch")],
+        ),
+        usr_bin("nordvpn"),
+        file("/usr/bin/nordvpnd", mode = "link", target = NORDVPN + "/usr/sbin/nordvpnd"),
+        file("/usr/lib/nordvpn", mode = "link", target = NORDVPN + "/usr/lib/nordvpn"),
+        file("/etc/sysusers.d/nordvpn.conf", content = "g nordvpn -\n"),
+        file("/etc/tmpfiles.d/nordvpn.conf", content = "\n".join([
+            "d /run/nordvpn 0770 root nordvpn",
+            "d /var/lib/nordvpn 0750 root nordvpn",
+            "C /var/lib/nordvpn/data - - - - " + NORDVPN + "/var/lib/nordvpn/data",
+            "",
+        ])),
+    ] + [
+        file("/etc/systemd/system/" + u, mode = "link", target = NORDVPN + "/usr/lib/systemd/system/" + u)
+        for u in ["nordvpnd.service", "nordvpnd.socket", "nordvpnd-killswitch.service"]
+    ],
+    "oras": [pkg("oras", version = "1.4.0", source = github("oras-project/oras", asset = "oras_*_linux_amd64.tar.gz"))],
+}
+
 def tools(host):
     mac = host.platform.is_darwin
+    cachyos = host.distro == "cachyos"
 
     def on(linux, darwin):
         return darwin if mac else linux
@@ -36,8 +79,8 @@ def tools(host):
 
     apps = [
         # The CLI's %post runs groupadd, so it installs after shadow.
-        brew_or("1password", pkg("1password", source = zypper(repo = "1password")), cask = True),
-        brew_or("1password-cli", pkg("1password-cli", source = zypper(repo = "1password")), cask = True),
+        brew_or("1password", CACHYOS_VENDOR["1password"] if cachyos else pkg("1password", source = zypper(repo = "1password")), cask = True),
+        brew_or("1password-cli", CACHYOS_VENDOR["1password-cli"] if cachyos else pkg("1password-cli", source = zypper(repo = "1password")), cask = True),
         # Computer use for agents, through each OS's accessibility tree.
         pkg("agent-desktop", version = "1.1.0", source = npm("agent-desktop")),
         brew_or("uv", pkg("uv", version = "0.13.6", source = aqua("astral-sh/uv"))),
@@ -105,13 +148,13 @@ def tools(host):
     # The headless macbook gets in through the Tailscale app and Sunshine instead.
     linux_only = [] if mac else [
         service("tailscaled"),
-        pkg(
+        CACHYOS_VENDOR["nordvpn"] if cachyos else pkg(
             "nordvpn",
             source = zypper(repo = "nordvpn"),
             services = [service("nordvpnd.socket"), service("nordvpnd"), service("nordvpnd-killswitch")],
         ),
         pkg("parsec", source = flatpak("com.parsecgaming.parsec")),
-    ]
+    ] + (CACHYOS_VENDOR["oras"] if cachyos else [])
 
     system = [pkg(n, source = brew()) for n in cli("darwin")] if mac else []
     return system + apps + linux_only + nvim + store + herdr_view(host)

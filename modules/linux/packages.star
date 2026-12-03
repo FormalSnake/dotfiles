@@ -1,6 +1,7 @@
 load("//modules/tools.star", "cli")
 
-# Tumbleweed packages both Linux hosts install, beside modules/tools.star's. A `!name` removes one.
+# The packages every Linux host installs, beside modules/tools.star's, by their Tumbleweed names.
+# for_distro() turns a list into another distro's names. A `!name` removes one.
 
 DESKTOP = [
     "hyprland", "uwsm", "xdg-desktop-portal-hyprland", "xdg-desktop-portal-gtk", "greetd", "sway", "swaybg",
@@ -72,3 +73,160 @@ CLI = [
 ]
 
 PACKAGES = DESKTOP + RUNTIME + SHOJI_RUNTIME + SYSTEM + CLI + cli("linux")
+
+# CachyOS's name for each Tumbleweed one that differs; None has no package there (the AUR-only
+# ones come from modules/linux/store.star's AUR). A name missing here is the same on both.
+CACHYOS_NAMES = {
+    "ImageMagick": "imagemagick",
+    "SwayNotificationCenter": "swaync",
+    "SwayNotificationCenter-bash-completion": None,
+    "SwayNotificationCenter-fish-completion": None,
+    "apparmor-abstractions": "apparmor",
+    "busybox-bzip2": None,
+    "busybox-gzip": None,
+    "cnf": None,
+    "cups-filters-cups-browsed": "cups-browsed",
+    "dbus-1-daemon": "dbus",
+    "dualsensectl": None,
+    "ffmpeg-8": "ffmpeg",
+    "fuse": "fuse2",
+    "gamescope-session-steam": "gamescope-session-cachyos",
+    "geoclue2": "geoclue",
+    "gh": "github-cli",
+    "glib2-tools": "glib2",
+    "glibc-locale": "glibc",
+    "gnome-keyring-pam": "gnome-keyring",
+    "google-noto-coloremoji-fonts": "noto-fonts-emoji",
+    "google-noto-sans-cjk-fonts": "noto-fonts-cjk",
+    "google-noto-sans-symbols2-fonts": "noto-fonts",
+    "gsettings-backend-dconf": "dconf",
+    "gstreamer-plugins-bad": "gst-plugins-bad",
+    "gstreamer-plugins-good": "gst-plugins-good",
+    "gstreamer-plugins-libav": "gst-libav",
+    "gstreamer-plugins-ugly": "gst-plugins-ugly",
+    "imobiledevice-tools": "libimobiledevice",
+    "iperf": "iperf3",
+    "java-21-openjdk": "jre21-openjdk",
+    "kf6-kconfig": "kconfig",
+    "libQt6Bluetooth6": "qt6-connectivity",
+    "libQt6Core6": "qt6-base",
+    "libQt6DBus6": "qt6-base",
+    "libWPEWebKit-2_0-1": "wpewebkit",
+    "libXcomposite1": "libxcomposite",
+    "libXdamage1": "libxdamage",
+    "libXrandr2": "libxrandr",
+    "libadwaita-1-0": "libadwaita",
+    "libasound2": "alsa-lib",
+    "libatk-bridge-2_0-0": "at-spi2-core",
+    "libayatana-appindicator3-1": "libayatana-appindicator",
+    "libbpf1": "libbpf",
+    "libcups2": "libcups",
+    "libdns_sd": "avahi",
+    "libelf1": "libelf",
+    "liberation-fonts": "ttf-liberation",
+    "libfmt12": "fmt",
+    "libgamemodeauto0-32bit": "lib32-gamemode",
+    "libgbm1": "mesa",
+    "libgtk-3-0": "gtk3",
+    "libgtk-4-1": "gtk4",
+    "libgtksourceview-5-0": "gtksourceview5",
+    "libhidapi-hidraw0": "hidapi",
+    "libinput10": "libinput",
+    "liblcms2-2": "lcms2",
+    "libnotify-tools": "libnotify",
+    "libnotify4": "libnotify",
+    "libopus0": "opus",
+    "libpcre2-8-0": "pcre2",
+    "libpipewire-0_3-0": "libpipewire",
+    "libpixman-1-0": "pixman",
+    "libpulse0": "libpulse",
+    "libseat1": "seatd",
+    "libsecret-1-0": "libsecret",
+    "libsoup-3_0-0": "libsoup3",
+    "libspdlog1_17": "spdlog",
+    "libvirt-daemon-qemu": "libvirt",
+    "libvulkan1": "vulkan-icd-loader",
+    "libwebkit2gtk-4_1-0": "webkit2gtk-4.1",
+    "libxcb-cursor0": "xcb-util-cursor",
+    "libxkbcommon0": "libxkbcommon",
+    "libxkbfile1": "libxkbfile",
+    "libxshmfence1": "libxshmfence",
+    "mangohud-32bit": "lib32-mangohud",
+    "mozilla-nss": "nss",
+    "nodejs24": "nodejs-lts-krypton",
+    "npm24": "npm",
+    "ntfsprogs": "ntfs-3g",
+    "oras": None,
+    "pipewire-tools": "pipewire",
+    "pkgconfig(alsa)": "alsa-lib",
+    "pkgconfig(egl)": "libglvnd",
+    "pkgconfig(fontconfig)": "fontconfig",
+    "pkgconfig(libnotify)": "libnotify",
+    "pkgconfig(libpipewire-0.3)": "libpipewire",
+    "pkgconfig(libspa-0.2)": "libpipewire",
+    "pkgconfig(pam)": "pam",
+    "pkgconfig(pam_misc)": "pam",
+    "pkgconfig(vulkan)": "vulkan-icd-loader",
+    "pkgconfig(wayland-client)": "wayland",
+    "pkgconfig(wayland-protocols)": "wayland-protocols",
+    "pkgconfig(x11)": "libx11",
+    "pkgconfig(xcb)": "libxcb",
+    "pkgconfig(xcursor)": "libxcursor",
+    "pkgconfig(xi)": "libxi",
+    "pkgconfig(xkbcommon)": "libxkbcommon",
+    "pkgconfig(xkbcommon-x11)": "libxkbcommon-x11",
+    "pkgconfig(xrandr)": "libxrandr",
+    "pulseaudio-utils": "libpulse",
+    "python313": "python",
+    "python313-FontTools": "python-fonttools",
+    "python313-Pillow": "python-pillow",
+    "python313-dasbus": "python-dasbus",
+    "python313-dbus-python": "python-dbus",
+    "python313-evdev": "python-evdev",
+    "python313-gobject": "python-gobject",
+    "python313-typer": "python-typer",
+    "qemu-ovmf-x86_64": "edk2-ovmf",
+    "qemu-tools": "qemu-img",
+    "qemu-x86": "qemu-system-x86",
+    "scx": "scx-scheds",
+    "secret-tool": "libsecret",
+    "sway-branding-openSUSE": None,
+    "sway-branding-upstream": None,
+    "system-group-hardware": None,
+    "system-group-libvirt": None,
+    "system-group-wheel": None,
+    "systemd-resolved": "systemd",
+    "tesseract-ocr": "tesseract",
+    "tesseract-ocr-traineddata-eng": "tesseract-data-eng",
+    "wlrctl": None,
+    "wvkbd": None,
+    "xrandr": "xorg-xrandr",
+    "xrdb": "xorg-xrdb",
+    "xwayland": "xorg-xwayland",
+    "xxd": "tinyxxd",
+}
+
+# What a CachyOS root needs that Tumbleweed's base brings or the spec got another way.
+# cachyos-settings stays out: its watchdog blacklist, writeback caps, NVIDIA runtime PM and
+# sysctls fight the spec's own (docs/gaming.md).
+CACHYOS_PACKAGES = [
+    "sudo", "openssh", "networkmanager", "btrfs-progs", "snapper", "zram-generator", "dracut",
+    "linux-firmware", "intel-ucode", "podman",
+    "scx-tools", "ananicy-cpp", "cachyos-ananicy-rules",
+    # Defaults of a CachyOS install the spec does otherwise: firewalld, its own mirrorlist,
+    # fspec generations, explicit NVIDIA packages and only CachyOS-signed kernels.
+    "!cachyos-settings", "!ufw", "!cachyos-rate-mirrors", "!cachy-update", "!cachyos-hello",
+    "!snap-pac", "!chwd", "!nvidia-open-dkms", "!linux-cachyos", "!linux-cachyos-lts",
+]
+
+def for_distro(distro, names):
+    """`names` as `distro` calls them, each once."""
+    if distro != "cachyos":
+        return names
+    out = []
+    for n in names:
+        bang = "!" if n.startswith("!") else ""
+        m = CACHYOS_NAMES.get(n.removeprefix("!"), n.removeprefix("!"))
+        if m != None and bang + m not in out:
+            out.append(bang + m)
+    return out

@@ -55,7 +55,7 @@ if [ ! -f "$state/esp.img" ] || [ "$(cat "$state/esp.stamp" 2>/dev/null || true)
   mkdir -p "$work/esp/EFI"
   cp -r "$opencore/X64/EFI/BOOT" "$opencore/X64/EFI/OC" "$work/esp/EFI/"
   chmod -R u+w "$work/esp"
-  python3.13 -I "$libexec/macos-vm-oc-config" "$opencore/Docs/Sample.plist" \
+  python3 -I "$libexec/macos-vm-oc-config" "$opencore/Docs/Sample.plist" \
     "$work/esp/EFI/OC/config.plist" "$product" "$resolution" "$boot_args"
   for driver in OpenRuntime.efi OpenHfsPlus.efi OpenPartitionDxe.efi; do
     test -f "$work/esp/EFI/OC/Drivers/$driver"

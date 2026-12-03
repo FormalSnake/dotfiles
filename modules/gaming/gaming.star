@@ -1,17 +1,26 @@
-load("//lib/paths.star", "STORE", "TUMBLEWEED")
+load("//lib/paths.star", "IMAGES", "STORE")
 load("//lib/tree.star", "tree")
 load("//lib/units.star", "oneshot")
 load("//modules/my_apps.star", "ND_DEPS", "ZIG")
 
 # Steam, launchers and frame pacing for a Linux gaming host. docs/gaming.md has the commands.
 
-# Distro packages, for the host's system list. The -32bit libraries are what 32-bit games load
-# through gamemoderun and mangohud.
+# Distro packages, for the host's system list, by their Tumbleweed names. The -32bit libraries
+# are what 32-bit games load through gamemoderun and mangohud.
 GAMING_PACKAGES = [
     "steam", "steam-devices", "gamescope", "gamescope-session-steam", "gamemode",
     "libgamemodeauto0-32bit", "mangohud", "mangohud-32bit", "heroic-games-launcher",
     "protontricks", "prismlauncher", "java-21-openjdk",
 ]
+
+# CachyOS's Proton (with NTSYNC) beside GE-Proton, and umu for launchers outside Steam.
+GAMING_CACHYOS = ["proton-cachyos-slr", "umu-launcher"]
+
+# FormalPacer's i686 layer links against the 32-bit libc and libgcc.
+FORMALPACER_DEPS = {
+    "opensuse-tumbleweed": ["rustup", "glibc-devel-32bit", "gcc-32bit"],
+    "cachyos": ["rustup", "lib32-glibc", "lib32-gcc-libs"],
+}
 
 PROTON_GE = "GE-Proton11-7"
 
@@ -86,17 +95,18 @@ FORMALPACER_SHARE = [
 ]
 
 def gaming():
-    return tree(["modules/gaming/rootfs/"]) + [
+    # CachyOS's kernel already has the multi-gen LRU on.
+    return [lambda host: tree(["modules/gaming/rootfs/"], skip = ["etc/tmpfiles.d/90-mglru.conf"] if host.distro == "cachyos" else [])] + [
         file("/etc/environment.d/80-gaming.conf", content = _ENV),
         # Games run in Steam's runtime container, which has its own /etc but sees the home.
         file("~/.config/MangoHud/MangoHud.conf", content = _MANGOHUD),
-        pkg(
+        lambda host: pkg(
             "formalpacer",
             source = git(
                 "https://github.com/FormalStudio/FormalPacer",
                 rev = FORMALPACER_REV,
-                image = TUMBLEWEED,
-                deps = ["rustup", "glibc-devel-32bit", "gcc-32bit"] + ND_DEPS,
+                image = IMAGES[host.distro],
+                deps = FORMALPACER_DEPS[host.distro] + ND_DEPS[host.distro],
             ),
             build = ["sh", "-c", FORMALPACER_BUILD],
             share = {p: p for p in FORMALPACER_SHARE},

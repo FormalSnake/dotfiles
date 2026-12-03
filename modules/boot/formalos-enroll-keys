@@ -1,0 +1,28 @@
+#!/bin/sh
+# Enrolls sbctl's own keys, Microsoft's and the CachyOS EAC CA (cachyos-eac-signing-key's custom
+# db entry) into the firmware, once, with Secure Boot in Setup Mode. CachyOS's eac-setup does the
+# same, and on ASUS boards it leaves out --firmware-builtin: enrolling the firmware's own keys
+# beside them duplicates keys and ends in a Secure Boot Violation. Windows' BitLocker asks for its
+# recovery key on the first boot after, since the db changes the TPM's measurements.
+set -eu
+
+[ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
+
+efi_global=8be4df61-93ca-11d2-aa0d-00e098032b8c
+ca=/var/lib/sbctl/keys/custom/db/cachyos-eac-ca.der
+
+# The variable's first four bytes are its attributes.
+setup_mode=$(tail -c +5 "/sys/firmware/efi/efivars/SetupMode-$efi_global" 2>/dev/null | od -An -tu1 | tr -d ' ')
+if [ "$setup_mode" != 1 ]; then
+	echo "formalos-enroll-keys: the firmware is not in Setup Mode. Reboot into it (systemctl reboot --firmware-setup)," >&2
+	echo "clear the Secure Boot keys with Secure Boot left off, boot here and run this again." >&2
+	exit 1
+fi
+[ -f "$ca" ] || {
+	echo "formalos-enroll-keys: $ca is missing; cachyos-eac-signing-key installs it." >&2
+	exit 1
+}
+
+[ -f /var/lib/sbctl/keys/db/db.key ] || sbctl create-keys
+sbctl enroll-keys --microsoft --custom
+echo "Enrolled. Turn Secure Boot back on in the firmware and boot the CachyOS EAC entry."

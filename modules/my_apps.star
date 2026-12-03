@@ -1,4 +1,4 @@
-load("//lib/paths.star", "STORE", "TUMBLEWEED")
+load("//lib/paths.star", "IMAGES", "STORE")
 
 # The apps I make, one version for every host. NativeDesktop comes in through each app's Cargo.lock.
 
@@ -15,11 +15,18 @@ APPS = {
 # The AppImage carries its own kopuzd.
 KOPUZ = "1.1.0"
 
-ND_DEPS = [
-    "gcc", "gcc-c++", "make", "pkgconf", "git-core", "curl", "tar", "xz", "fontconfig-devel",
-    "freetype2-devel", "libxkbcommon-devel", "libxkbcommon-x11-devel", "wayland-devel", "vulkan-devel",
-    "libX11-devel", "alsa-devel", "dbus-1-devel", "libopenssl-devel",
-]
+ND_DEPS = {
+    "opensuse-tumbleweed": [
+        "gcc", "gcc-c++", "make", "pkgconf", "git-core", "curl", "tar", "xz", "fontconfig-devel",
+        "freetype2-devel", "libxkbcommon-devel", "libxkbcommon-x11-devel", "wayland-devel", "vulkan-devel",
+        "libX11-devel", "alsa-devel", "dbus-1-devel", "libopenssl-devel",
+    ],
+    "cachyos": [
+        "gcc", "make", "pkgconf", "git", "curl", "tar", "xz", "fontconfig", "freetype2", "libxkbcommon",
+        "libxkbcommon-x11", "wayland", "vulkan-icd-loader", "vulkan-headers", "libx11", "alsa-lib", "dbus",
+        "openssl",
+    ],
+}
 
 # libghostty-vt builds with zig 0.16.0.
 ZIG = "https://ziglang.org/download/0.16.0/zig-x86_64-linux-0.16.0.tar.xz"
@@ -96,7 +103,7 @@ def _nd_app(host, name, app):
             share[dest] = dest
         return pkg(
             name,
-            source = git(url, rev = app["rev"], image = TUMBLEWEED, deps = [app["rust"]] + ND_DEPS),
+            source = git(url, rev = app["rev"], image = IMAGES[host.distro], deps = [app["rust"]] + ND_DEPS[host.distro]),
             build = _sh(*steps),
             share = share,
         )

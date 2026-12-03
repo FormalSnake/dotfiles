@@ -1,7 +1,7 @@
 # Not ported from NixOS
 
 Source: the NixOS and Home Manager generations on the e1504g and the g815. README.md maps where
-each part of the Tumbleweed hosts now lives.
+each part of the Linux hosts now lives.
 
 ## Both Linux hosts
 
@@ -117,8 +117,8 @@ the FAT inside p1 grows. Every step keeps the g815 on Wi-Fi, ssh and tailscale.
   but never run on the g815.
 - libvirt (virtqemud and the network and storage sockets), Steam's gamescope session in the greeter
   and the FormalShell smoke rig users: not applied yet.
-- The rig nests Tumbleweed's Hyprland, whose aquamarine 0.15.1 lacks hyprwm/aquamarine#415 that
-  NixOS patches in, so the nested session gets no monitor until Tumbleweed ships a newer one.
+- The rig nests CachyOS's Hyprland. Its aquamarine 0.16.0 has hyprwm/aquamarine#415, so the rig
+  no longer builds a patched one; the nested session's monitor is not checked yet.
 
 ### Version differences from NixOS
 

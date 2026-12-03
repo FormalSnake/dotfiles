@@ -5,7 +5,7 @@ The [FormalSpec](https://github.com/FormalStudio/formalspec) spec for my machine
 | Host | What it is | OS |
 | --- | --- | --- |
 | `macbook` | Always-on dev server, reached over ssh and mosh | macOS |
-| `g815` | Compiler, tester and GPU host | openSUSE Tumbleweed |
+| `g815` | Compiler, tester and GPU host | CachyOS |
 | `e1504g` | Light client | openSUSE Tumbleweed |
 | `mbp14` | The laptop I sit at, a client of the dev server | macOS |
 
@@ -29,7 +29,7 @@ hosts/<host>/
   home/                files for this host only, at their path under ~
 modules/
   home/                home(): home/, the platform layer and the host's own; Claude, apps, KDE
-  linux/               what both Tumbleweed hosts share: packages, store, services
+  linux/               what every Linux host shares: packages, store, services
     home/              the Linux layer of the home: desktop, systemd units, scripts
     rootfs/            files both Linux hosts share, at their path under /
   darwin/              what both Macs share: sshd, sudo, fonts, secrets, defaults

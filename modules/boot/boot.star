@@ -5,7 +5,7 @@
 # counts tries for fspec-boot-guard behind a zero timeout. FormalShell's
 # docs/superpowers/specs/2026-10-30-seams.md is the whole chain.
 
-load("//lib/paths.star", "STORE", "TUMBLEWEED")
+load("//lib/paths.star", "IMAGES", "STORE")
 
 ASSETS = "modules/boot/"
 FORMALBOOT = STORE + "/formalboot"
@@ -18,6 +18,14 @@ QUIET_ARGS = [
     "vt.global_cursor_default=0", "fbcon=vc:2-6",
 ]
 ESP = "/boot/efi"
+
+# The boot loader binaries formalos-boot copies to the ESP.
+LOADERS = {
+    "opensuse-tumbleweed": ["/usr/share/limine/BOOTX64.EFI", "/usr/share/efi/x86_64/shim.efi", "/usr/lib/systemd/boot/efi/systemd-bootx64.efi"],
+    "cachyos": ["/usr/lib/systemd/boot/efi/systemd-bootx64.efi.signed"],
+}
+
+FORMALBOOT_DEPS = {"opensuse-tumbleweed": ["cargo", "gcc"], "cachyos": ["rust", "gcc"]}
 # Outside /etc, which SUSE's ImageMagick policy refuses to read.
 SRC = "/usr/local/share/formalos-boot"
 DRACUT = "/usr/lib/dracut/modules.d/90formalboot"
@@ -34,7 +42,7 @@ def boot_theme(
         menu_timeout = 4,
         wallpaper_size = "400x560",
         wallpaper_scale = 4,
-        preferred = "tumbleweed-*",
+        preferred = None,
         chime = None):
     return {
         "name": name,
@@ -51,6 +59,9 @@ def boot_theme(
         "preferred": preferred,
         "chime": chime,
     }
+
+# The boot entries fspec writes for each distro's kernels; a theme's `preferred` overrides it.
+PREFERRED = {"opensuse-tumbleweed": "tumbleweed-*", "cachyos": "cachyos-*"}
 
 def boot_chime(pkg, share, wav):
     """A store package that ships `wav` under /usr/local/share/<share>."""
@@ -122,9 +133,9 @@ def _limine_conf(t, entries):
         "",
     ] + [line for e in entries for line in e])
 
-def _theme_env(t, secure, windows):
+def _theme_env(t, secure, windows, distro):
     c = t["colours"]
-    extra = ([("secure_boot", "yes")] if secure else []) + ([("windows_esp", windows)] if windows else [])
+    extra = ([("secure_boot", "yes")] if secure else []) + ([("distro", "cachyos")] if distro == "cachyos" else []) + ([("windows_esp", windows)] if windows else [])
     return "".join(["%s=%s\n" % kv for kv in extra + [
         ("name", t["name"]),
         ("branding", t["branding"]),
@@ -169,13 +180,21 @@ def _limine(t, entries):
         ]),
     ]
 
-def _secure():
+def _secure(host):
     # Limine carries no well-known signature, and EAC Linux v2 (Fortnite) rejects a boot chain
-    # with any other key in it. So the menu is openSUSE's signed systemd-boot under shim, which
-    # verifies the openSUSE-signed kernels. The firmware needs the Microsoft keys enrolled.
-    return [
-        pkg("shim", source = zypper()),
-        pkg("systemd-boot", source = zypper()),
+    # with any other key in it. On Tumbleweed the menu is openSUSE's signed systemd-boot under
+    # shim, which verifies the openSUSE-signed kernels; the firmware needs the Microsoft keys.
+    if host.distro != "cachyos":
+        return [
+            pkg("shim", source = zypper()),
+            pkg("systemd-boot", source = zypper()),
+        ]
+
+    # On CachyOS there is no shim: the firmware's db holds sbctl's own key, Microsoft's (Windows)
+    # and the CachyOS EAC CA, which signs this systemd-boot and the EAC kernels. formalos-enroll-keys
+    # puts them there once, with the firmware in Setup Mode.
+    return [pkg(n, source = pacman()) for n in ["systemd-boot-cachyos-signed", "cachyos-eac-signing-key", "sbctl"]] + [
+        file("/usr/local/bin/formalos-enroll-keys", src = ASSETS + "formalos-enroll-keys", perms = "0755"),
     ]
 
 def formalos_boot(t, entries = [], secure = False, windows = None):
@@ -183,14 +202,14 @@ def formalos_boot(t, entries = [], secure = False, windows = None):
     ESP, so `windows`, the GPT partition GUID of Windows' ESP, has its Microsoft folder mirrored
     there for the menu's Windows entry. Limine `entries` apply only without `secure`."""
     menu = entries or windows
-    return (_chime(t["chime"]) if t["chime"] else []) + (_secure() if secure else _limine(t, entries)) + [
-        pkg(
+    return (_chime(t["chime"]) if t["chime"] else []) + ([_secure] if secure else _limine(t, entries)) + [
+        lambda host: pkg(
             "formalboot",
             source = git(
                 "https://github.com/FormalStudio/formalboot",
                 rev = "e8b4b1a349e5993adac7a64a2d4fea00ebd44287",
-                image = TUMBLEWEED,
-                deps = ["cargo", "gcc"],
+                image = IMAGES[host.distro],
+                deps = FORMALBOOT_DEPS[host.distro],
             ),
             build = ["sh", "-c", 'cargo build --release --locked && install -Dm755 target/release/formalboot "$FSPEC_OUT/bin/formalboot"'],
         ),
@@ -280,14 +299,14 @@ Type=exec
 ExecStart=%s quit --patience 30
 """ % FORMALBOOT),
         file("/etc/systemd/system/multi-user.target.wants/formalos-splash-end.service", mode = "link", target = "/etc/systemd/system/formalos-splash-end.service"),
-        pkg("efibootmgr", source = zypper()),
-        file(ESP + "/loader/loader.conf", content = "timeout %d\nconsole-mode keep\npreferred %s\n" % (
+        lambda host: pkg("efibootmgr", source = pacman() if host.distro == "cachyos" else zypper()),
+        lambda host: file(ESP + "/loader/loader.conf", content = "timeout %d\nconsole-mode keep\npreferred %s\n" % (
             t["menu_timeout"] if secure and menu else 0,
-            t["preferred"],
+            t["preferred"] or PREFERRED[host.distro],
         )),
         file(SRC + "/logo.png", src = t["logo"]),
         file(SRC + "/wordmark.png", src = t["wordmark"]),
-        file(SRC + "/theme.env", content = _theme_env(t, secure, windows)),
+        lambda host: file(SRC + "/theme.env", content = _theme_env(t, secure, windows, host.distro)),
         # fspec switch builds the root in a container and writes hostonly="no" for that build. Kept
         # on the real machine, every initrd carries all firmware (~290 MB, NVIDIA's GSP alone is
         # 100 MB), and two kernels no longer fit the 1 GB ESP (e1504g, 2026-11-11).
@@ -301,7 +320,7 @@ ExecStart=%s quit --patience 30
         ),
         # /opt/fspec, not the `current` link in it: a path unit watches what a link points at, and
         # a new generation is a rename over the link.
-        file("/etc/systemd/system/formalos-boot.path", content = """[Unit]
+        lambda host: file("/etc/systemd/system/formalos-boot.path", content = """[Unit]
 Description=Re-render the boot theme when its sources, dracut's config or the boot loaders change
 
 [Path]
@@ -309,14 +328,12 @@ PathChanged=%s
 PathChanged=%s
 PathChanged=/etc/dracut.conf.d
 PathChanged=/opt/fspec
-PathChanged=/usr/share/limine/BOOTX64.EFI
-PathChanged=/usr/share/efi/x86_64/shim.efi
-PathChanged=/usr/lib/systemd/boot/efi/systemd-bootx64.efi
+%s
 Unit=fspec-formalos-boot.service
 
 [Install]
 WantedBy=paths.target
-""" % (SRC, DRACUT)),
+""" % (SRC, DRACUT, "\n".join(["PathChanged=" + p for p in LOADERS[host.distro]]))),
         service("formalos-boot.path"),
     ]
 

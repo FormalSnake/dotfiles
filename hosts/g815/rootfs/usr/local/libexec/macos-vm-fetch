@@ -15,7 +15,7 @@ cd "$state"
 esd_sha256=c861fd59e82bf777496809a0d2a9b58f66691ee56738031f55874a3fe1d7c3ff
 
 if [ ! -f InstallESD.dmg ]; then
-  mapfile -t asset < <(python3.13 -I "$libexec/macos-vm-osrecovery")
+  mapfile -t asset < <(python3 -I "$libexec/macos-vm-osrecovery")
   echo "Downloading ${asset[0]}"
   curl -f --progress-bar "${asset[0]}" -H "Cookie: AssetToken=${asset[1]}" \
     -o InstallESD.dmg.part
@@ -41,7 +41,7 @@ if [ ! -f esd.img ]; then
   mv esd.img.part esd.img
 fi
 if [ ! -f esd.geometry ]; then
-  python3.13 -I "$libexec/macos-vm-apm-geometry" esd.img > esd.geometry
+  python3 -I "$libexec/macos-vm-apm-geometry" esd.img > esd.geometry
 fi
 
 if [ ! -f basesystem.img ]; then
@@ -59,7 +59,7 @@ if [ ! -f basesystem.img ]; then
   qemu-img convert -p -f dmg -O raw BaseSystem.dmg basesystem.img.part
   mv basesystem.img.part basesystem.img
   rm -f BaseSystem.dmg
-  python3.13 -I "$libexec/macos-vm-apm-geometry" basesystem.img > basesystem.geometry
+  python3 -I "$libexec/macos-vm-apm-geometry" basesystem.img > basesystem.geometry
 
   # BaseSystem ships /System/Installation/Packages as a symlink to
   # PackagesLink, which only exists on Apple's own install media. Pointing

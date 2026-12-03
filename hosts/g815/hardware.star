@@ -4,9 +4,11 @@ load("//lib/units.star", "oneshot")
 def nvidia(name, **kw):
     return pkg(name, source = zypper(repo = "nvidia"), **kw)
 
-# NVIDIA's own repo; G07 is the newest series it carries. The meta package pulls the signed open
-# kernel module.
-NVIDIA = [
+POWERD = [service("nvidia-powerd")]
+
+# Tumbleweed: NVIDIA's own repo; G07 is the newest series it carries. The meta package pulls the
+# signed open kernel module.
+NVIDIA_TUMBLEWEED = [
     repo(
         "nvidia",
         url = "https://download.nvidia.com/opensuse/tumbleweed",
@@ -17,7 +19,21 @@ NVIDIA = [
     nvidia("nvidia-video-G07"),
     nvidia("nvidia-gl-G07"),
     nvidia("nvidia-gl-G07-32bit"),
-    nvidia("nvidia-compute-utils-G07", services = [service("nvidia-powerd")]),
+    nvidia("nvidia-compute-utils-G07", services = POWERD),
+    nvidia("nvidia-settings"),
+]
+
+# CachyOS: the open modules prebuilt for the EAC kernel and signed with its key, the only ones it
+# loads. nvidia-utils has to be the version they were built against, which pacman holds them to.
+NVIDIA_CACHYOS = [
+    pkg("linux-cachyos-eac-nvidia-open", source = pacman()),
+    pkg("nvidia-utils", source = pacman(), services = POWERD),
+    pkg("lib32-nvidia-utils", source = pacman()),
+    pkg("nvidia-settings", source = pacman()),
+]
+
+NVIDIA = [
+    lambda host: NVIDIA_CACHYOS if host.distro == "cachyos" else NVIDIA_TUMBLEWEED,
     # nvidia-powerd is what lifts the GPU from its 50 W base to 115 W (Dynamic Boost). After a
     # burst of driver errors it exits 0, and the vendor unit then hit its start limit and stayed
     # down, leaving games at half power until the next boot.
@@ -28,7 +44,6 @@ StartLimitIntervalSec=0
 Restart=always
 RestartSec=5
 """),
-    nvidia("nvidia-settings"),
     # Flip stamps and events come from this kernel thread; see the script. Not left active, so
     # the udev rule (rootfs) can run it again when nvidia_modeset is reloaded.
     oneshot(
@@ -39,18 +54,25 @@ RestartSec=5
         unit = {"After": "systemd-modules-load.service", "Before": "greetd.service"},
     ),
     # The ASUS MUX routes the internal panel through the dGPU; the firmware applies it next boot.
-    oneshot(
+    lambda host: oneshot(
         "gpu-mux-dgpu",
         LIBEXEC + "/gpu-mux-dgpu",
         "Route the internal panel through the dGPU (ASUS MUX)",
         remain = False,
-        unit = {"After": "fspec-asusd.service", "ConditionPathExists": "/sys/devices/platform/asus-nb-wmi/gpu_mux_mode"},
+        unit = {"After": _asusd(host), "ConditionPathExists": "/sys/devices/platform/asus-nb-wmi/gpu_mux_mode"},
     ),
 ]
 
-ASUS = [
-    # No Tumbleweed package; the release's Arch build needs only glibc and libudev. Its udev rule
-    # wants asusd.service by that name, so the unit below carries the store path instead.
+# The unit asusd runs as: Arch's own on CachyOS, the spec's for the store copy elsewhere.
+ASUSD = {"cachyos": "asusd.service"}
+
+def _asusd(host):
+    return ASUSD.get(host.distro, "fspec-asusd.service")
+
+# CachyOS has asusctl in Arch's extra. Tumbleweed has no package; the release's Arch build needs
+# only glibc and libudev. Its udev rule wants asusd.service by that name, so the unit below
+# carries the store path instead.
+ASUSCTL_STORE = [
     pkg(
         "asusctl",
         version = "6.5.0",
@@ -74,11 +96,15 @@ ASUS = [
             "unit": {"After": ["nvidia-powerd.service", "systemd-udevd.service"], "StartLimitIntervalSec": 500, "StartLimitBurst": 5, "ConditionPathExists": STORE + "/asusd"},
         },
     ),
-    oneshot(
+]
+
+ASUS = [
+    lambda host: [pkg("asusctl", source = pacman(), services = [service("asusd")])] if host.distro == "cachyos" else ASUSCTL_STORE,
+    lambda host: oneshot(
         "asus-aura",
         LIBEXEC + "/asus-aura",
         "80% charge limit",
-        unit = {"After": "fspec-asusd.service", "Requires": "fspec-asusd.service"},
+        unit = {"After": _asusd(host), "Requires": _asusd(host)},
     ),
 ]
 

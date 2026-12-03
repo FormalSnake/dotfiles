@@ -2,8 +2,9 @@
 # Renders the boot theme in /usr/local/share/formalos-boot into the greeter's copy of the boot
 # screen's finished frame and Limine's wallpaper, rebuilds the initrds when the theme, formalboot
 # or dracut's config changed, and keeps Limine's EFI binary on the ESP current. With
-# secure_boot=yes the loader is shim with openSUSE's signed systemd-boot instead, and windows_esp
-# names Windows' ESP, whose Microsoft folder is mirrored here for systemd-boot's Windows entry.
+# secure_boot=yes the loader is shim with openSUSE's signed systemd-boot instead, or with
+# distro=cachyos the CachyOS-signed systemd-boot, and windows_esp names Windows' ESP, whose
+# Microsoft folder is mirrored here for systemd-boot's Windows entry.
 # The loader goes first in the firmware boot order only after a boot came through it; until then
 # it gets a single BootNext try, so one that cannot boot leaves the old order alone.
 set -eu
@@ -76,10 +77,18 @@ entry() {
 }
 
 if [ "${secure_boot:-}" = yes ]; then
-	shim=$esp/EFI/opensuse
-	install_efi /usr/share/efi/x86_64/shim.efi "$shim/shim.efi"
-	install_efi /usr/share/efi/x86_64/MokManager.efi "$shim/MokManager.efi"
-	install_efi /usr/lib/systemd/boot/efi/systemd-bootx64.efi "$shim/grub.efi"
+	if [ "${distro:-}" = cachyos ]; then
+		# Copied as CachyOS signed it: EAC fails a loader with a second signature. The path is the
+		# one systemd-boot-cachyos-signed's own pacman hook updates.
+		install_efi /usr/lib/systemd/boot/efi/systemd-bootx64.efi.signed "$esp/EFI/cachyos-eac/systemd-bootx64.efi"
+		label="CachyOS EAC" loader='\EFI\cachyos-eac\systemd-bootx64.efi'
+	else
+		shim=$esp/EFI/opensuse
+		install_efi /usr/share/efi/x86_64/shim.efi "$shim/shim.efi"
+		install_efi /usr/share/efi/x86_64/MokManager.efi "$shim/MokManager.efi"
+		install_efi /usr/lib/systemd/boot/efi/systemd-bootx64.efi "$shim/grub.efi"
+		label="openSUSE Secure Boot" loader='\EFI\opensuse\shim.efi'
+	fi
 	if [ -n "${windows_esp:-}" ] && part=$(readlink -f "/dev/disk/by-partuuid/$windows_esp") && [ -b "$part" ]; then
 		# bootmgfw reads the BCD beside it, and the BCD names Windows' partitions, so the copy boots
 		# the same Windows. Each run picks up what Windows updated on its own ESP.
@@ -94,7 +103,6 @@ if [ "${secure_boot:-}" = yes ]; then
 			mv "$esp/EFI/Microsoft.new" "$esp/EFI/Microsoft"
 		fi
 	fi
-	label="openSUSE Secure Boot" loader='\EFI\opensuse\shim.efi'
 else
 	install_efi /usr/share/limine/BOOTX64.EFI "$limine/BOOTX64.EFI"
 	label=Limine loader='\EFI\limine\BOOTX64.EFI'
@@ -117,8 +125,8 @@ case $(order) in
 	;;
 esac
 
-# Limine stays the fallback until shim has booted the machine, then goes: nothing rewrites its
-# menu once the spec stops writing its header.
+# Limine stays the fallback until the secure loader has booted the machine, then goes: nothing
+# rewrites its menu once the spec stops writing its header.
 if [ "${secure_boot:-}" = yes ] && [ "$(efibootmgr | sed -n 's/^BootCurrent: //p')" = "$num" ]; then
 	old=$(efibootmgr | grep -i '\\efi\\limine\\bootx64\.efi' | sed -n 's/^Boot\([0-9A-F]\{4\}\).*/\1/p')
 	for n in $old; do efibootmgr -q -b "$n" -B; done

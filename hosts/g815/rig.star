@@ -1,4 +1,4 @@
-load("//lib/paths.star", "LIBEXEC", "TUMBLEWEED")
+load("//lib/paths.star", "LIBEXEC")
 load("//lib/units.star", "oneshot")
 load("//modules/home/kde.star", "hide_app")
 
@@ -16,28 +16,6 @@ RIG_KEYS = [
 
 # The rig's legs drive foot windows; the desktop terminal is Ghostty, so foot stays out of the launcher.
 RIG = [
-    # aquamarine 0.15.1 never flushes its first xdg_toplevel commit, so under labwc the nested
-    # Hyprland gets no monitor (hyprwm/aquamarine#415). Drop once Tumbleweed ships a release with
-    # the fix. Only the rig's Hyprland loads it, through libexec/formalshell-rig/Hyprland, which
-    # dev/remote.sh puts first on a slot user's PATH.
-    pkg(
-        "aquamarine-rig",
-        source = git(
-            "https://github.com/hyprwm/aquamarine",
-            rev = "f31c47a1b9d300847d8fc3108ad959448103dfc1",
-            image = TUMBLEWEED,
-            deps = [
-                "cmake", "make", "gcc-c++", "pkgconf", "hyprwayland-scanner", "pkgconfig(libseat)",
-                "pkgconfig(libinput)", "pkgconfig(wayland-client)", "pkgconfig(wayland-protocols)",
-                "pkgconfig(hyprutils)", "pkgconfig(pixman-1)", "pkgconfig(libdrm)", "pkgconfig(gbm)",
-                "pkgconfig(libudev)", "pkgconfig(libdisplay-info)", "pkgconfig(hwdata)", "pkgconfig(egl)",
-                "pkgconfig(glesv2)", "Mesa-libGLESv3-devel", "pkgconfig(gl)",
-            ],
-        ),
-        patches = ["patches/aquamarine-wayland-configure.patch"],
-        build_flags = ["-DCMAKE_INSTALL_LIBDIR=lib"],
-        share = {"formalshell-rig/aquamarine": "lib"},
-    ),
     # Each slot user installs its own rustup toolchain and cargo registry, the same 1.8G eight
     # times over, beside the desktop user's own. duperemove (DEV_PACKAGES) shares their identical extents on btrfs and leaves
     # every file where and whose it is, so a slot's toolchain bump or registry fetch works as before.

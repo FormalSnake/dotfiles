@@ -1,0 +1,6 @@
+# The Steam client stays at default priority: at nice 16 and idle I/O its UI stutters under any
+# load, and games it spawns inherit the nice value. The last rule for a name wins, and
+# ananicy-cpp walks this directory in readdir order, which on btrfs is creation order, so this
+# directory, made after cachyos-ananicy-rules', loads last.
+{ "name": "steam" }
+{ "name": "steam.sh" }
