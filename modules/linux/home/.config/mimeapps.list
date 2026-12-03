@@ -1,6 +1,5 @@
 [Added Associations]
 x-scheme-handler/beeper=Beeper.desktop
-x-scheme-handler/t3code=com.t3tools.T3Code.desktop;
 x-scheme-handler/kangasuite=kangasuite.desktop;
 
 [Default Applications]
