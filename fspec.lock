@@ -564,7 +564,7 @@ oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:c329fd80a77c3243ef10fc
 build = "a0b9fb1d"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:7e5d423d8f1c4c91fd9e51f3e85d9cac79ac3edc3a81b17cca2e3ed31264cb29"
+oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:b5e8aa9edc9fad0e232062f6470b2321c182bfec01b024424e61ad5a5f904ff1"
 build = "a0b9fb1d"
 
 [[pkg]]
@@ -580,6 +580,14 @@ build = "b045255e"
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
 rev = "d1b36dead071ab60abe65f49f4baabde55c9a5d4"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:b297e3663ac4057c4f833cb26ec31c37c0edc1286fb489a4c26941b6e63d0843"
+build = "7f722085"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:63da0263b51974cd1019a640ddab8f6e6da9427ba77c346da8c1f6ae400dfe62"
+build = "7f722085"
 
 [[pkg]]
 name = "fut"
@@ -1162,8 +1170,8 @@ source = "git:https://github.com/FormalStudio/padbridge@a03d36b3f308777730d7513b
 rev = "a03d36b3f308777730d7513bf41501432002d475"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/padbridge@sha256:defb26c7553f3f89d1248af7a64bc9efae8e1e5b9537e138a5b29a064c22c44e"
-build = "4da205d4"
+oci = "ghcr.io/formalsnake/fspec-cache/padbridge@sha256:2b9f85e214cdb29eee8db84ea78480306c50d25df64fc658ac97e1c6f7543cc2"
+build = "00f40f6a"
 
 [[pkg]]
 name = "parsec"
@@ -1492,8 +1500,8 @@ source = "git:https://github.com/FDH2/UxPlay@fbd040e70e754e01fa7e6df810fecd08b64
 rev = "fbd040e70e754e01fa7e6df810fecd08b6484ada"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/uxplay@sha256:ba2bb1de24501b851edb0b54db2e853fdd196ea322f8d18e6e612f1ed3a9f544"
-build = "58123d9c"
+oci = "ghcr.io/formalsnake/fspec-cache/uxplay@sha256:f7c669eaf95a4dd2435783e45687e488ef1a0f2790606980d05837d389e6247e"
+build = "247d1e4e"
 
 [[pkg]]
 name = "vscode-langservers-extracted"
