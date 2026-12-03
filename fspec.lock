@@ -533,8 +533,8 @@ build = "67889dec"
 
 [[pkg]]
 name = "formalpacer"
-source = "git:https://github.com/FormalStudio/FormalPacer@51470c41ed6ae77a24391891777f1ea0587f4e22"
-rev = "51470c41ed6ae77a24391891777f1ea0587f4e22"
+source = "git:https://github.com/FormalStudio/FormalPacer@2ffc081dd9d275f03d734a39c5ea8915542c4273"
+rev = "2ffc081dd9d275f03d734a39c5ea8915542c4273"
 
 [[pkg]]
 name = "formalshell"
