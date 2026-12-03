@@ -14,6 +14,7 @@ load("//modules/sync.star", "sync_items")
 load("//modules/tools.star", "tools")
 load("//modules/gaming/gaming.star", "GAMING_PACKAGES", "gaming")
 load("//modules/gamedev/gamedev.star", "gamedev")
+load("//modules/nfs_projects.star", "nfs_projects")
 load("//hosts/g815/airplay.star", "AIRPLAY")
 load("//hosts/g815/drive.star", "DRIVE")
 load("//hosts/g815/hardware.star", "HARDWARE")
@@ -54,9 +55,9 @@ DEV_PACKAGES = [
     "pkgconfig(alsa)", "pkgconfig(libnotify)",
 ]
 
-# Steam Remote Play and transfers, NordVPN's OpenVPN and meshnet.
+# Steam Remote Play and transfers, NordVPN's OpenVPN and meshnet, NFS for modules/nfs_projects.star.
 PORTS = firewall(
-    tcp = [443, 27036, 27037, 27040],
+    tcp = [443, 2049, 27036, 27037, 27040],
     udp = [1194, 10400, 10401, 27036],
     udp_ranges = ["27031-27035"],
 )
@@ -108,6 +109,7 @@ g815 = host(
         MAC_APPS,
         artcraft,
         gamedev,
+        nfs_projects,
         apps,
         fspec,
         fastfetch,
