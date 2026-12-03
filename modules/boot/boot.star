@@ -204,6 +204,8 @@ def _secure(host):
             source = git("https://github.com/CachyOS/CachyOS-Settings", rev = "eeaa3d95710c52d86b5a99707de808f02bde44d9"),
             build = ["sh", "-c", 'install -Dm755 "$FSPEC_SRC/usr/bin/eac-status" "$FSPEC_OUT/bin/eac-status"'],
         ),
+        # Where sudo's secure_path finds it.
+        file("/usr/local/bin/eac-status", mode = "link", target = STORE + "/eac-status"),
         file("/usr/local/bin/formalos-enroll-keys", src = ASSETS + "formalos-enroll-keys", perms = "0755"),
     ]
 
