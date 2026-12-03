@@ -55,9 +55,9 @@ DEV_PACKAGES = [
     "pkgconfig(alsa)", "pkgconfig(libnotify)",
 ]
 
-# Steam Remote Play and transfers, NordVPN's OpenVPN and meshnet, NFS for modules/nfs_projects.star.
+# Steam Remote Play and transfers, NordVPN's OpenVPN and meshnet.
 PORTS = firewall(
-    tcp = [443, 2049, 27036, 27037, 27040],
+    tcp = [443, 27036, 27037, 27040],
     udp = [1194, 10400, 10401, 27036],
     udp_ranges = ["27031-27035"],
 )
