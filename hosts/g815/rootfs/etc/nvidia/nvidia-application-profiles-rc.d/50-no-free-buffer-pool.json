@@ -1,0 +1,15 @@
+{
+    "rules": [
+        { "pattern": { "feature": "procname", "matches": "formalwm" }, "profile": "No free buffer pool" },
+        { "pattern": { "feature": "procname", "matches": "Hyprland" }, "profile": "No free buffer pool" },
+        { "pattern": { "feature": "procname", "matches": "helium" }, "profile": "No free buffer pool" },
+        { "pattern": { "feature": "procname", "matches": "t3code" }, "profile": "No free buffer pool" },
+        { "pattern": { "feature": "procname", "matches": "Discord" }, "profile": "No free buffer pool" },
+        { "pattern": { "feature": "procname", "matches": "1password" }, "profile": "No free buffer pool" },
+        { "pattern": { "feature": "procname", "matches": "signal-desktop" }, "profile": "No free buffer pool" },
+        { "pattern": { "feature": "procname", "matches": "steamwebhelper" }, "profile": "No free buffer pool" }
+    ],
+    "profiles": [
+        { "name": "No free buffer pool", "settings": [ { "key": "GLVidHeapReuseRatio", "value": 0 } ] }
+    ]
+}

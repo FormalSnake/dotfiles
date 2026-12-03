@@ -109,8 +109,12 @@ off for the session (the next apply turns it back on) and say which game:
 sed -i 's/"directScanout": true/"directScanout": false/' ~/.config/formalwm/host.json && printf 'reload\n' | socat - UNIX-CONNECT:"$SHOJIWM_SOCKET"
 ```
 
-The compositor's own VRAM stays low through
-`/etc/nvidia/nvidia-application-profiles-rc.d/50-compositor-free-buffer-pool.json`.
+The GPU's 8 GB is shared by the game, the compositor, the browsers and Electron apps and any
+editor. When it runs out, Chromium surfaces go black and flicker. Two things keep room free:
+`/etc/nvidia/nvidia-application-profiles-rc.d/50-no-free-buffer-pool.json` stops the compositor
+and Chromium GPU processes keeping freed video memory pooled (a new Chromium app goes in its
+rules by process name), and `dxgi.maxDeviceMemory = 6144` in `/etc/dxvk.conf` tells DX9 to DX11
+games they have 6 GB. DX12 games under VKD3D are not capped.
 
 ## CachyOS and EAC
 

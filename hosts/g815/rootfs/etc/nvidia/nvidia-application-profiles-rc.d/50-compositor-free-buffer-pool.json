@@ -1,9 +1,0 @@
-{
-    "rules": [
-        { "pattern": { "feature": "procname", "matches": "formalwm" }, "profile": "No free buffer pool in a Wayland compositor" },
-        { "pattern": { "feature": "procname", "matches": "Hyprland" }, "profile": "No free buffer pool in a Wayland compositor" }
-    ],
-    "profiles": [
-        { "name": "No free buffer pool in a Wayland compositor", "settings": [ { "key": "GLVidHeapReuseRatio", "value": 0 } ] }
-    ]
-}
