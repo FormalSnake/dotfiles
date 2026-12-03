@@ -213,6 +213,9 @@ CACHYOS_PACKAGES = [
     "sudo", "openssh", "networkmanager", "btrfs-progs", "snapper", "zram-generator", "dracut",
     "linux-firmware", "intel-ucode", "podman",
     "scx-tools", "ananicy-cpp", "cachyos-ananicy-rules",
+    # Steam's vulkan-driver and lib32-vulkan-driver; without a provider in the same transaction
+    # pacman takes the first one in repo order, CachyOS's mesa-git.
+    "vulkan-intel", "lib32-vulkan-intel",
     # Defaults of a CachyOS install the spec does otherwise: firewalld, its own mirrorlist,
     # fspec generations, explicit NVIDIA packages and only CachyOS-signed kernels.
     "!cachyos-settings", "!ufw", "!cachyos-rate-mirrors", "!cachy-update", "!cachyos-hello",
