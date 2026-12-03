@@ -13,6 +13,7 @@ load("//modules/linux/secrets.star", "linux_secrets")
 load("//modules/sync.star", "sync_items")
 load("//modules/tools.star", "tools")
 load("//modules/gaming/gaming.star", "GAMING_PACKAGES", "gaming")
+load("//modules/gamedev/gamedev.star", "gamedev")
 load("//hosts/g815/airplay.star", "AIRPLAY")
 load("//hosts/g815/drive.star", "DRIVE")
 load("//hosts/g815/hardware.star", "HARDWARE")
@@ -106,6 +107,7 @@ g815 = host(
         my_apps,
         MAC_APPS,
         artcraft,
+        gamedev,
         apps,
         fspec,
         fastfetch,
