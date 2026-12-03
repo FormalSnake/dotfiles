@@ -438,11 +438,6 @@ source = "git:https://github.com/nowrep/dualsensectl@v0.7"
 rev = "ca4b302584c12c5bf995fa5cbce2bcacef763991"
 
 [[pkg]]
-name = "eac-status"
-source = "git:https://github.com/CachyOS/CachyOS-Settings@eeaa3d95710c52d86b5a99707de808f02bde44d9"
-rev = "eeaa3d95710c52d86b5a99707de808f02bde44d9"
-
-[[pkg]]
 name = "efibootmgr"
 source = "pacman:"
 version = "18-4.1"
