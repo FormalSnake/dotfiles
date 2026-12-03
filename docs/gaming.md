@@ -93,11 +93,12 @@ FormalWM and FormalShell (FormalShell `docs/superpowers/specs/2026-12-02-gaming.
 - A game that sets a smaller display mode is scaled up to the output.
 - `Super+Escape` gives a window that asked for every key its chords back and forth.
 
-Direct scanout is off in `host.json` (`directScanout`). To try it in a game, flip it and reload,
-and flip it back before the next apply:
+Direct scanout is on in `host.json` (`directScanout`): a fullscreen game's frames go to the
+screen without the compositor copying them, and it can tear. If a game flashes black, turn it
+off for the session (the next apply turns it back on) and say which game:
 
 ```
-sed -i 's/"directScanout": false/"directScanout": true/' ~/.config/formalwm/host.json && printf 'reload\n' | socat - UNIX-CONNECT:"$SHOJIWM_SOCKET"
+sed -i 's/"directScanout": true/"directScanout": false/' ~/.config/formalwm/host.json && printf 'reload\n' | socat - UNIX-CONNECT:"$SHOJIWM_SOCKET"
 ```
 
 The compositor's own VRAM stays low through
