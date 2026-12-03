@@ -137,3 +137,12 @@ if [ "${secure_boot:-}" = yes ] && [ "$(efibootmgr | sed -n 's/^BootCurrent: //p
 	for n in $old; do efibootmgr -q -b "$n" -B; done
 	rm -rf "$limine"
 fi
+
+# openSUSE's shim goes once the CachyOS EAC loader has booted and no Tumbleweed root keeps entries
+# here; `fspec forget tumbleweed` leaves it, since this script installed it.
+if [ "${distro:-}" = cachyos ] && [ "$(efibootmgr | sed -n 's/^BootCurrent: //p')" = "$num" ] &&
+	! ls "$esp"/loader/entries/tumbleweed-*.conf >/dev/null 2>&1; then
+	old=$(efibootmgr | grep -i '\\efi\\opensuse\\shim\.efi' | sed -n 's/^Boot\([0-9A-F]\{4\}\).*/\1/p')
+	for n in $old; do efibootmgr -q -b "$n" -B; done
+	rm -rf "$esp/EFI/opensuse"
+fi
