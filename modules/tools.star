@@ -47,7 +47,7 @@ CACHYOS_VENDOR = {
         pkg(
             "nordvpn",
             source = url("https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_6.1.1_amd64.deb"),
-            build = sh('bsdtar -xOf "$FSPEC_SRC/nordvpn" "data.tar.*" | bsdtar -xf - -C "$FSPEC_OUT"'),
+            build = sh('bsdtar -xOf "$FSPEC_SRC/nordvpn" "data.tar.*" | bsdtar -xf - -C "$FSPEC_OUT" && mkdir -p "$FSPEC_OUT/bin" && ln -s ../usr/bin/nordvpn "$FSPEC_OUT/bin/nordvpn"'),
             services = [service("nordvpnd.socket"), service("nordvpnd"), service("nordvpnd-killswitch")],
         ),
         usr_bin("nordvpn"),
