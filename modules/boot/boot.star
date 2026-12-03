@@ -63,6 +63,22 @@ def boot_theme(
 # The boot entries fspec writes for each distro's kernels; a theme's `preferred` overrides it.
 PREFERRED = {"opensuse-tumbleweed": "tumbleweed-*", "cachyos": "cachyos-*"}
 
+# The EAC kernel boots by default; the others stay in the menu as a fallback.
+EAC_PREFERRED = "cachyos-*-eac*"
+
+# Before 95-fspec-esp-sync.hook, which copies the kernels to the ESP.
+SIGN_HOOK = """[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Target = usr/lib/modules/*/vmlinuz
+
+[Action]
+Description = Signing the non-EAC kernels for Secure Boot (fspec)
+When = PostTransaction
+Exec = /usr/local/libexec/fspec-sign-kernels
+"""
+
 def boot_chime(pkg, share, wav):
     """A store package that ships `wav` under /usr/local/share/<share>."""
     return {"pkg": pkg, "path": "/usr/local/share/%s/%s" % (share, wav)}
@@ -193,20 +209,16 @@ def _secure(host):
     # On CachyOS there is no shim: the firmware's db holds sbctl's own key, Microsoft's (Windows)
     # and the CachyOS EAC CA, which signs this systemd-boot and the EAC kernels. formalos-enroll-keys
     # puts them there once, with the firmware in Setup Mode.
-    # eac-status checks the chain from inside the EAC boot. It ships in cachyos-settings, which the
-    # spec keeps out, so it comes alone with the tools it calls.
+    # cachyos-settings' eac-status checks the chain from inside the EAC boot, with these tools.
+    # The other kernels boot through the same systemd-boot, so they carry sbctl's signature, which
+    # the pacman hook adds before the ESP sync copies them. The EAC kernel keeps CachyOS's alone.
     return [
         pkg(n, source = pacman())
         for n in ["systemd-boot-cachyos-signed", "cachyos-eac-signing-key", "sbctl", "sbsigntools", "tpm2-tools"]
     ] + [
-        pkg(
-            "eac-status",
-            source = git("https://github.com/CachyOS/CachyOS-Settings", rev = "eeaa3d95710c52d86b5a99707de808f02bde44d9"),
-            build = ["sh", "-c", 'install -Dm755 "$FSPEC_SRC/usr/bin/eac-status" "$FSPEC_OUT/bin/eac-status"'],
-        ),
-        # Where sudo's secure_path finds it.
-        file("/usr/local/bin/eac-status", mode = "link", target = STORE + "/eac-status"),
         file("/usr/local/bin/formalos-enroll-keys", src = ASSETS + "formalos-enroll-keys", perms = "0755"),
+        file("/usr/local/libexec/fspec-sign-kernels", src = ASSETS + "fspec-sign-kernels", perms = "0755"),
+        file("/etc/pacman.d/hooks/90-fspec-sign-kernels.hook", content = SIGN_HOOK),
     ]
 
 def formalos_boot(t, entries = [], secure = False, windows = None):
@@ -314,7 +326,7 @@ ExecStart=%s quit --patience 30
         lambda host: pkg("efibootmgr", source = pacman() if host.distro == "cachyos" else zypper()),
         lambda host: file(ESP + "/loader/loader.conf", content = "timeout %d\nconsole-mode keep\npreferred %s\n" % (
             t["menu_timeout"] if secure and menu else 0,
-            t["preferred"] or PREFERRED[host.distro],
+            t["preferred"] or (EAC_PREFERRED if secure and host.distro == "cachyos" else PREFERRED[host.distro]),
         )),
         file(SRC + "/logo.png", src = t["logo"]),
         file(SRC + "/wordmark.png", src = t["wordmark"]),

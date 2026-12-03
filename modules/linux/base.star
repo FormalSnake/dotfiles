@@ -92,9 +92,22 @@ ANANICY_RULES = file("/etc/ananicy.d", mode = "link", target = "/usr/local/share
 def mask(unit):
     return file("/etc/systemd/system/" + unit, mode = "link", target = "/dev/null")
 
-# What a CachyOS install enables that the spec does otherwise: earlyoom over systemd-oomd, the
-# spec's mirrorlist, and the regulatory domain from the cfg80211 kernel argument.
-CACHYOS_MASKS = [mask(u) for u in ["systemd-oomd.service", "systemd-oomd.socket", "cachyos-rate-mirrors.timer", "cachyos-iw-set-regdomain.path"]]
+# What a CachyOS install enables that the spec does otherwise: earlyoom over systemd-oomd and the
+# regulatory domain from the cfg80211 kernel argument. Then the parts of cachyos-settings that
+# would break a host: the watchdog blacklist takes the driver RuntimeWatchdogSec reboots a hung
+# resume through, the writeback caps hold a USB disk to 16 MB of dirty pages (the g815's build
+# overflow), and NVIDIA runtime power management sleeps the GPU the MUX wires the panel to.
+CACHYOS_MASKS = [mask(u) for u in ["systemd-oomd.service", "systemd-oomd.socket", "cachyos-iw-set-regdomain.path"]] + [
+    file(path, mode = "link", target = "/dev/null")
+    for path in [
+        "/etc/modprobe.d/blacklist.conf",
+        "/etc/udev/rules.d/61-writeback-limits.rules",
+        "/etc/udev/rules.d/71-nvidia.rules",
+    ]
+] + [
+    # fspec switch writes a capped one; cachyos-settings' zram covers all of RAM.
+    file("/etc/systemd/zram-generator.conf", mode = "absent"),
+]
 
 def services(distro):
     """The system units every Linux host runs, the scheduler and ananicy-cpp as `distro` has them."""
@@ -103,7 +116,7 @@ def services(distro):
         "sshd", "bluetooth", "chronyd", "irqbalance", "avahi-daemon", "cups-browsed",
         "earlyoom", "firewalld", "scx_loader" if cachyos else "scx", "usbflux-export.socket", "formalshell-greeter-mirror.path",
         "tuned", "tuned-ppd", "docker.socket", "syncthing@kyandesutter",
-    ]] + [
+    ] + (["pci-latency", "cachyos-rate-mirrors.timer"] if cachyos else [])] + [
         oneshot("hwdb", "/usr/bin/systemd-hwdb update", "Compile /etc/udev/hwdb.d"),
         # Tumbleweed boots to multi-user.target, under which greetd never starts.
         service("greetd", display_manager = True),

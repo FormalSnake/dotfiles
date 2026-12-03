@@ -23,10 +23,11 @@ NVIDIA_TUMBLEWEED = [
     nvidia("nvidia-settings"),
 ]
 
-# CachyOS: the open modules prebuilt for the EAC kernel and signed with its key, the only ones it
-# loads. nvidia-utils has to be the version they were built against, which pacman holds them to.
+# CachyOS: the open modules prebuilt for each kernel and signed with its key, the only ones they
+# load. nvidia-utils has to be the version they were built against, which pacman holds them to.
 NVIDIA_CACHYOS = [
     pkg("linux-cachyos-eac-nvidia-open", source = pacman()),
+    pkg("linux-cachyos-nvidia-open", source = pacman()),
     pkg("nvidia-utils", source = pacman(), services = POWERD),
     pkg("lib32-nvidia-utils", source = pacman()),
     pkg("nvidia-settings", source = pacman()),

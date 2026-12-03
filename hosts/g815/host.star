@@ -38,8 +38,9 @@ HOST_PACKAGES = [
     "ntfsprogs",
 ]
 
-# Every boot is an EAC boot: the CachyOS-signed EAC kernel, the only one installed.
-KERNEL = ["linux-cachyos-eac"]
+# The CachyOS-signed EAC kernel boots by default. linux-cachyos, signed with sbctl's key, is the
+# fallback in the menu should an EAC kernel update not boot.
+KERNEL = ["linux-cachyos-eac", "linux-cachyos"]
 
 VM_PACKAGES = [
     "qemu-x86", "qemu-ovmf-x86_64", "mtools", "socat", "ntfs-3g", "hivex", "xxd", "efibootmgr",

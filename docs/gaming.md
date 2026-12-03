@@ -116,10 +116,16 @@ The compositor's own VRAM stays low through
 
 The boot chain has no shim. The firmware's db holds sbctl's own key, Microsoft's (for Windows)
 and the CachyOS EAC CA. The CA signs `systemd-boot-cachyos-signed`, which `formalos-boot` copies
-to `/boot/efi/EFI/cachyos-eac/` unchanged, and `linux-cachyos-eac`, the only kernel installed.
-That kernel forces lockdown and signed modules, so NVIDIA comes from
-`linux-cachyos-eac-nvidia-open` with the `nvidia-utils` it was built against; DKMS modules do
-not load. The kernel arguments are `eac-setup`'s EAC set plus the g815's own.
+to `/boot/efi/EFI/cachyos-eac/` unchanged, and `linux-cachyos-eac`, the default entry
+(`preferred cachyos-*-eac*`). That kernel forces lockdown and signed modules, so NVIDIA comes
+from `linux-cachyos-eac-nvidia-open` with the `nvidia-utils` it was built against; DKMS modules
+do not load. The kernel arguments are `eac-setup`'s EAC set plus the g815's own.
+
+`linux-cachyos` with `linux-cachyos-nvidia-open` is the fallback in the boot menu should an EAC
+kernel update not boot. `90-fspec-sign-kernels.hook` signs it with sbctl's db key in
+`/usr/lib/modules` before the ESP sync copies it; it never touches an `-eac` kernel, which EAC
+refuses with a second signature. Windows stays bootable from the menu and the firmware's boot
+list, since the db keeps Microsoft's keys.
 
 Enrolling the keys is a one-time step at the machine:
 
@@ -127,18 +133,18 @@ Enrolling the keys is a one-time step at the machine:
 2. Boot CachyOS and run `formalos-enroll-keys`.
 3. Turn Secure Boot back on. Windows asks for its BitLocker recovery key once.
 
-`eac-status`, which is not installed, is the check CachyOS ships for this chain.
+`sudo eac-status`, from `cachyos-settings`, checks the chain from inside the EAC boot.
 
-The spec keeps its own settings over CachyOS's defaults:
+CachyOS's defaults apply, with these exceptions:
 
-- `cachyos-settings` is not installed. Its watchdog blacklist would stop the g815's
-  `RuntimeWatchdogSec`, its writeback caps would slow the USB SSD the builds overflow to, its
-  NVIDIA runtime PM rule fights the MUX, and its sysctls differ from `90-kyan.conf`. The pieces
-  worth having are in the spec: ntsync, `split_lock_mitigate`, and the I/O scheduler and THP
-  rules the spec already had.
-- `ufw`, `snap-pac`, `chwd`, `cachyos-rate-mirrors`, `cachy-update`, `cachyos-hello`,
-  `nvidia-open-dkms` and the unsigned kernels are removed if an install brought them.
-  `systemd-oomd`, `cachyos-rate-mirrors.timer` and `cachyos-iw-set-regdomain.path` are masked.
+- `cachyos-settings` is installed (sysctls, zram over all of RAM, THP, audio and PCI latency
+  rules, ntsync, NVIDIA options) with three of its files masked in `/etc`: the watchdog
+  blacklist would stop the g815's `RuntimeWatchdogSec`, the writeback caps would slow the USB
+  SSD the builds overflow to, and the NVIDIA runtime PM rule fights the MUX.
+- `ufw`, `snap-pac`, `chwd`, `cachy-update`, `cachyos-hello`, `nvidia-open-dkms` and
+  `linux-cachyos-lts` are removed if an install brought them. `systemd-oomd` and
+  `cachyos-iw-set-regdomain.path` are masked: earlyoom and the `cfg80211` kernel argument do
+  their jobs.
 - sched_ext runs through `scx_loader` with `scx_bpfland` (`/etc/scx_loader/config.toml`);
   `scxctl get` shows it.
 - ananicy-cpp and its rules come from CachyOS's packages. The Steam client keeps its default

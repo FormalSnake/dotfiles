@@ -207,19 +207,17 @@ CACHYOS_NAMES = {
 }
 
 # What a CachyOS root needs that Tumbleweed's base brings or the spec got another way.
-# cachyos-settings stays out: its watchdog blacklist, writeback caps, NVIDIA runtime PM and
-# sysctls fight the spec's own (docs/gaming.md).
+# cachyos-settings is CachyOS's own tuning; the parts the spec overrides are in base.star.
 CACHYOS_PACKAGES = [
     "sudo", "openssh", "networkmanager", "btrfs-progs", "snapper", "zram-generator", "dracut",
-    "linux-firmware", "intel-ucode", "podman",
+    "linux-firmware", "intel-ucode", "podman", "cachyos-settings", "cachyos-rate-mirrors",
     "scx-tools", "ananicy-cpp", "cachyos-ananicy-rules",
     # Steam's vulkan-driver and lib32-vulkan-driver; without a provider in the same transaction
     # pacman takes the first one in repo order, CachyOS's mesa-git.
     "vulkan-intel", "lib32-vulkan-intel",
-    # Defaults of a CachyOS install the spec does otherwise: firewalld, its own mirrorlist,
-    # fspec generations, explicit NVIDIA packages and only CachyOS-signed kernels.
-    "!cachyos-settings", "!ufw", "!cachyos-rate-mirrors", "!cachy-update", "!cachyos-hello",
-    "!snap-pac", "!chwd", "!nvidia-open-dkms", "!linux-cachyos", "!linux-cachyos-lts",
+    # Defaults of a CachyOS install the spec does otherwise: firewalld, fspec generations and
+    # explicit NVIDIA packages with prebuilt signed modules.
+    "!ufw", "!cachy-update", "!cachyos-hello", "!snap-pac", "!chwd", "!nvidia-open-dkms", "!linux-cachyos-lts",
 ]
 
 def for_distro(distro, names):

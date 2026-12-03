@@ -1,0 +1,18 @@
+#!/bin/sh
+# Signs every installed kernel but the EAC ones with sbctl's db key, in place, so systemd-boot
+# boots it with Secure Boot on. EAC refuses a kernel with a second signature, so those keep
+# CachyOS's alone. Runs before the ESP sync copies the kernels.
+set -eu
+db=/var/lib/sbctl/keys/db
+if [ ! -f "$db/db.key" ]; then
+	echo "fspec-sign-kernels: no sbctl keys yet; formalos-enroll-keys creates them" >&2
+	exit 0
+fi
+for m in /usr/lib/modules/*/; do
+	k=$m/vmlinuz
+	[ -f "$k" ] || continue
+	case $(cat "$m/pkgbase" 2>/dev/null) in *-eac*) continue ;; esac
+	sbverify --cert "$db/db.pem" "$k" >/dev/null 2>&1 && continue
+	sbsign --key "$db/db.key" --cert "$db/db.pem" --output "$k.signed" "$k"
+	mv "$k.signed" "$k"
+done
