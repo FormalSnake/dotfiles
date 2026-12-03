@@ -193,7 +193,17 @@ def _secure(host):
     # On CachyOS there is no shim: the firmware's db holds sbctl's own key, Microsoft's (Windows)
     # and the CachyOS EAC CA, which signs this systemd-boot and the EAC kernels. formalos-enroll-keys
     # puts them there once, with the firmware in Setup Mode.
-    return [pkg(n, source = pacman()) for n in ["systemd-boot-cachyos-signed", "cachyos-eac-signing-key", "sbctl"]] + [
+    # eac-status checks the chain from inside the EAC boot. It ships in cachyos-settings, which the
+    # spec keeps out, so it comes alone with the tools it calls.
+    return [
+        pkg(n, source = pacman())
+        for n in ["systemd-boot-cachyos-signed", "cachyos-eac-signing-key", "sbctl", "sbsigntools", "tpm2-tools"]
+    ] + [
+        pkg(
+            "eac-status",
+            source = git("https://github.com/CachyOS/CachyOS-Settings", rev = "eeaa3d95710c52d86b5a99707de808f02bde44d9"),
+            build = ["sh", "-c", 'install -Dm755 "$FSPEC_SRC/usr/bin/eac-status" "$FSPEC_OUT/bin/eac-status"'],
+        ),
         file("/usr/local/bin/formalos-enroll-keys", src = ASSETS + "formalos-enroll-keys", perms = "0755"),
     ]
 
