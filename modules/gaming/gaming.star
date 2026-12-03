@@ -94,9 +94,20 @@ FORMALPACER_SHARE = [
     "icons/hicolor/512x512/apps/dev.formalsnake.formalpacer.png",
 ]
 
+# gamescope-session-cachyos pulls in the Steam Deck's jupiter-hw-support, whose udev rule mounts
+# every unclaimed partition at boot (the Steam library before its own automount) and whose units
+# flash a Deck's BIOS and controller.
+JUPITER_OFF = [
+    file("/etc/udev/rules.d/99-holo-automount.rules", mode = "link", target = "/dev/null"),
+] + [
+    file("/etc/systemd/system/" + u, mode = "link", target = "/dev/null")
+    for u in ["jupiter-biosupdate.service", "jupiter-controller-update.service"]
+]
+
 def gaming():
     # CachyOS's kernel already has the multi-gen LRU on.
     return [lambda host: tree(["modules/gaming/rootfs/"], skip = ["etc/tmpfiles.d/90-mglru.conf"] if host.distro == "cachyos" else [])] + [
+        lambda host: JUPITER_OFF if host.distro == "cachyos" else [],
         file("/etc/environment.d/80-gaming.conf", content = _ENV),
         # Games run in Steam's runtime container, which has its own /etc but sees the home.
         file("~/.config/MangoHud/MangoHud.conf", content = _MANGOHUD),
