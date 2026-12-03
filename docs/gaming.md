@@ -110,11 +110,10 @@ sed -i 's/"directScanout": true/"directScanout": false/' ~/.config/formalwm/host
 ```
 
 The GPU's 8 GB is shared by the game, the compositor, the browsers and Electron apps and any
-editor. When it runs out, Chromium surfaces go black and flicker. Two things keep room free:
+editor. When it runs out, Chromium surfaces go black and flicker.
 `/etc/nvidia/nvidia-application-profiles-rc.d/50-no-free-buffer-pool.json` stops the compositor
 and Chromium GPU processes keeping freed video memory pooled (a new Chromium app goes in its
-rules by process name), and `dxgi.maxDeviceMemory = 6144` in `/etc/dxvk.conf` tells DX9 to DX11
-games they have 6 GB. DX12 games under VKD3D are not capped.
+rules by process name). Games are not capped: they get the whole GPU.
 
 ## CachyOS and EAC
 
