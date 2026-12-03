@@ -68,9 +68,8 @@ def rootfs(host, distro):
     skip = ["etc/NetworkManager/conf.d/90-kyan-dns.conf", "etc/formalshell-greeter/wayland-sessions/plasma.desktop"] if host == "g815" else []
     roots, rename = ["modules/linux/rootfs/"], {}
     if distro == "cachyos":
-        # scx_loader reads its own config, and Arch's earlyoom unit reads /etc/default.
-        skip = skip + ["etc/default/scx"]
-        rename = {"etc/sysconfig/earlyoom": "etc/default/earlyoom"}
+        # scx_loader reads its own config, and systemd-oomd stands in for earlyoom.
+        skip = skip + ["etc/default/scx", "etc/sysconfig/earlyoom"]
         roots.append("modules/linux/rootfs-cachyos/")
     return tree(roots + ["hosts/%s/rootfs/" % host], skip = skip, rename = rename, perms = {"/etc/sudoers.d/10-fspec": "0440", "/usr/libexec/fspec/fspec": "0755"}) + [
         file("/etc/ssh/authorized_keys.d/" + USER, content = AUTHORIZED_KEYS),
@@ -92,12 +91,12 @@ ANANICY_RULES = file("/etc/ananicy.d", mode = "link", target = "/usr/local/share
 def mask(unit):
     return file("/etc/systemd/system/" + unit, mode = "link", target = "/dev/null")
 
-# What a CachyOS install enables that the spec does otherwise: earlyoom over systemd-oomd and the
-# regulatory domain from the cfg80211 kernel argument. Then the parts of cachyos-settings that
+# What a CachyOS install enables that the spec does otherwise: the regulatory domain from the
+# cfg80211 kernel argument. Then the parts of cachyos-settings that
 # would break a host: the watchdog blacklist takes the driver RuntimeWatchdogSec reboots a hung
 # resume through, the writeback caps hold a USB disk to 16 MB of dirty pages (the g815's build
 # overflow), and NVIDIA runtime power management sleeps the GPU the MUX wires the panel to.
-CACHYOS_MASKS = [mask(u) for u in ["systemd-oomd.service", "systemd-oomd.socket", "cachyos-iw-set-regdomain.path"]] + [
+CACHYOS_MASKS = [mask("cachyos-iw-set-regdomain.path")] + [
     file(path, mode = "link", target = "/dev/null")
     for path in [
         "/etc/modprobe.d/blacklist.conf",
@@ -114,7 +113,8 @@ def services(distro):
     cachyos = distro == "cachyos"
     return [service(s) for s in [
         "sshd", "bluetooth", "chronyd", "irqbalance", "avahi-daemon", "cups-browsed",
-        "earlyoom", "firewalld", "scx_loader" if cachyos else "scx", "usbflux-export.socket", "formalshell-greeter-mirror.path",
+        # CachyOS kills by memory pressure per app, with cachyos-settings' per-slice limits.
+        "systemd-oomd" if cachyos else "earlyoom", "firewalld", "scx_loader" if cachyos else "scx", "usbflux-export.socket", "formalshell-greeter-mirror.path",
         "tuned", "tuned-ppd", "docker.socket", "syncthing@kyandesutter",
     ] + (["pci-latency", "cachyos-rate-mirrors.timer"] if cachyos else [])] + [
         oneshot("hwdb", "/usr/bin/systemd-hwdb update", "Compile /etc/udev/hwdb.d"),

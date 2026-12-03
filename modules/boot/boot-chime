@@ -1,0 +1,22 @@
+#!/bin/sh
+# boot-chime on|off|toggle|status, and reboot-quietly (this same script under that name), which
+# skips the chime for the next boot only.
+set -eu
+state=/var/lib/boot-chime
+notify() {
+	command -v notify-send >/dev/null && notify-send -a "Boot chime" "$1" || true
+	echo "$1"
+}
+case ${0##*/} in
+reboot-quietly)
+	touch "$state/skip-once"
+	exec systemctl reboot
+	;;
+esac
+case ${1:-status} in
+on) rm -f "$state/off"; notify "The boot chime plays" ;;
+off) touch "$state/off"; notify "The boot chime is off" ;;
+toggle) if [ -e "$state/off" ]; then exec "$0" on; else exec "$0" off; fi ;;
+status) if [ -e "$state/off" ]; then echo off; else echo on; fi ;;
+*) echo "usage: boot-chime on|off|toggle|status" >&2; exit 2 ;;
+esac

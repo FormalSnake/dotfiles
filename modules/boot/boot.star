@@ -165,11 +165,20 @@ def _theme_env(t, secure, windows, distro):
         ("wallpaper_scale", t["wallpaper_scale"]),
     ]])
 
+def _desktop(name, cmd, icon):
+    return "[Desktop Entry]\nType=Application\nName=%s\nExec=/usr/local/bin/%s\nIcon=%s\nTerminal=false\nCategories=System;\n" % (name, cmd, icon)
+
 # Plays under the boot screen, ahead of the greeter without holding it back.
 def _chime(c):
     return [
         c["pkg"],
         file("/usr/local/libexec/formalos-boot-chime", src = ASSETS + "formalos-boot-chime", perms = "0755"),
+        # The switches the chime reads, writable by wheel so the commands need no sudo.
+        file("/etc/tmpfiles.d/boot-chime.conf", content = "d /var/lib/boot-chime 0775 root wheel -\n"),
+        file("/usr/local/bin/boot-chime", src = ASSETS + "boot-chime", perms = "0755"),
+        file("/usr/local/bin/reboot-quietly", mode = "link", target = "/usr/local/bin/boot-chime"),
+        file("/usr/local/share/applications/boot-chime-toggle.desktop", content = _desktop("Toggle boot chime", "boot-chime toggle", "audio-volume-muted")),
+        file("/usr/local/share/applications/reboot-quietly.desktop", content = _desktop("Reboot quietly", "reboot-quietly", "system-reboot")),
         service(
             "boot-chime",
             exec = "/usr/local/libexec/formalos-boot-chime " + c["path"],
@@ -181,7 +190,8 @@ def _chime(c):
                 "unit": {
                     "DefaultDependencies": False,
                     "Wants": "sound.target",
-                    "After": "sound.target",
+                    # The switches in /var/lib/boot-chime need the root read-write.
+                    "After": "sound.target local-fs.target systemd-tmpfiles-setup.service",
                     "Before": "display-manager.service",
                 },
             },

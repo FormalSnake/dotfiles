@@ -142,9 +142,10 @@ CachyOS's defaults apply, with these exceptions:
   blacklist would stop the g815's `RuntimeWatchdogSec`, the writeback caps would slow the USB
   SSD the builds overflow to, and the NVIDIA runtime PM rule fights the MUX.
 - `ufw`, `snap-pac`, `chwd`, `cachy-update`, `cachyos-hello`, `nvidia-open-dkms` and
-  `linux-cachyos-lts` are removed if an install brought them. `systemd-oomd` and
-  `cachyos-iw-set-regdomain.path` are masked: earlyoom and the `cfg80211` kernel argument do
-  their jobs.
+  `linux-cachyos-lts` are removed if an install brought them. `cachyos-iw-set-regdomain.path`
+  is masked: the `cfg80211` kernel argument does its job.
+- Out of memory, `systemd-oomd` (with `cachyos-settings`' per-slice limits) kills the app whose
+  memory pressure stays high, not earlyoom's single largest process.
 - sched_ext runs through `scx_loader` with `scx_bpfland` (`/etc/scx_loader/config.toml`);
   `scxctl get` shows it.
 - ananicy-cpp and its rules come from CachyOS's packages. The Steam client keeps its default

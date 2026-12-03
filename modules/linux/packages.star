@@ -77,6 +77,7 @@ PACKAGES = DESKTOP + RUNTIME + SHOJI_RUNTIME + SYSTEM + CLI + cli("linux")
 # CachyOS's name for each Tumbleweed one that differs; None has no package there (the AUR-only
 # ones come from modules/linux/store.star's AUR). A name missing here is the same on both.
 CACHYOS_NAMES = {
+    "earlyoom": None,
     "ImageMagick": "imagemagick",
     "SwayNotificationCenter": "swaync",
     "SwayNotificationCenter-bash-completion": None,
@@ -217,7 +218,7 @@ CACHYOS_PACKAGES = [
     "vulkan-intel", "lib32-vulkan-intel",
     # Defaults of a CachyOS install the spec does otherwise: firewalld, fspec generations and
     # explicit NVIDIA packages with prebuilt signed modules.
-    "!ufw", "!cachy-update", "!cachyos-hello", "!snap-pac", "!chwd", "!nvidia-open-dkms", "!linux-cachyos-lts",
+    "!ufw", "!earlyoom", "!cachy-update", "!cachyos-hello", "!snap-pac", "!chwd", "!nvidia-open-dkms", "!linux-cachyos-lts",
 ]
 
 def for_distro(distro, names):
