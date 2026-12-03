@@ -18,8 +18,9 @@ the KDE Frameworks libraries it requires.
   `modules/gaming/gaming.star`) caps every game. Nothing else caps: a DXVK, VKD3D or MangoHud cap
   under it fights its plan.
 - Anti-cheat games (Fortnite) keep FormalPacer's layer out, so FormalPacer caps them through
-  MangoHud's limiter, in `~/.config/MangoHud/wine-<exe>.conf`, from the display alone. The Epic
-  launcher starts its games with `MANGOHUD=1`; a Steam one needs `mangohud %command%`.
+  MangoHud's limiter in `~/.config/MangoHud/wine-<exe>.conf`, measuring them from MangoHud's
+  frame log. The Epic launcher starts its games with `MANGOHUD=1`; a Steam one needs
+  `mangohud %command%`.
 - `/etc/dxvk.conf` queues one frame instead of three, which cuts input latency.
 - `VKD3D_CONFIG=descriptor_heap` puts DX12 games on VKD3D-Proton's descriptor heap path, which
   cuts the GPU-bound loss against Windows on NVIDIA. A game that crashes or goes black with it
