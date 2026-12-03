@@ -80,6 +80,8 @@ ASUSCTL_STORE = [
         bins = ["asusd", "asusctl"],
         etc = {"dbus-1/system.d/asusd.conf": "usr/share/dbus-1/system.d/asusd.conf"},
     ),
+    # asusd reads its keyboard table only from here; the pacman package installs it there itself.
+    file("/usr/share/asusd/aura_support.ron", mode = "link", target = "/opt/fspec/current/pkgs/asusctl/usr/share/asusd/aura_support.ron"),
     service(
         "asusd",
         exec = STORE + "/asusd",
