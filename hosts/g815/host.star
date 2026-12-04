@@ -21,6 +21,7 @@ load("//hosts/g815/airplay.star", "AIRPLAY")
 load("//hosts/g815/drive.star", "DRIVE")
 load("//hosts/g815/hardware.star", "HARDWARE")
 load("//hosts/g815/mac_apps.star", "MAC_APPS")
+load("//hosts/g815/oled.star", "OLED")
 load("//hosts/g815/padbridge.star", "PADBRIDGE")
 load("//hosts/g815/rig.star", "RIG", "rig_users")
 load("//hosts/g815/windows.star", "VMS", "WINDOWS", "WINDOWS_ESP")
@@ -37,6 +38,8 @@ HOST_PACKAGES = [
     "python313-dbus-python",
     # ntfsinfo and ntfsfix, for clear-ntfs-dirty.
     "ntfsprogs",
+    # oled.star's screen-off.
+    "wlopm",
 ]
 
 # The CachyOS-signed EAC kernel boots by default. linux-cachyos, signed with sbctl's key, is the
@@ -120,6 +123,7 @@ g815 = host(
         VMS,
         RIG,
         DRIVE,
+        OLED,
         swapfile(),
         WLRCTL,
         linux_secrets("g815"),
