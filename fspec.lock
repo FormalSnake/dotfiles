@@ -587,10 +587,18 @@ rev = "1f39304d5f5a5bf4df472cd2a2891f323edebfa7"
 oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:4ba3dbe8d5530a58944bb93aa9ec8ce759141909b4b20c3b20c2753ef0136889"
 build = "6cab1b2a"
 
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:e00cc9b613cee15ea2edd285418a2da0e0aea4e6af26696744a86773e450bea9"
+build = "6cab1b2a"
+
 [[pkg]]
 name = "formalwm"
 source = "git:https://github.com/FormalStudio/FormalShell@62d4bda2797aeec0f409372ee17797e0a78ec619"
 rev = "62d4bda2797aeec0f409372ee17797e0a78ec619"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalwm@sha256:1356ee118907f444b2cb04ac22358740aea52ac564a97a1e55fb0a96a10af9e1"
+build = "075a5c9f"
 
 [[pkg]]
 name = "fspec"
@@ -986,6 +994,10 @@ hash = "sha256-ouO1DkntZDmZm6PCUu0E+r2Y7k6dEuXl3/LmY3BWl1E="
 name = "meshtop"
 source = "git:https://github.com/FormalSnake/meshtop@3761c931c7256e79ca5b2bc6c2d512255427dcd1"
 rev = "3761c931c7256e79ca5b2bc6c2d512255427dcd1"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:3833c2a77dc44c62c73a9e481d6c2b4c334be021492bddd9ac9e6cb590c792e7"
+build = "43501ad1"
 
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:465b982e2818ddfa0c91e0c3386ea2e53778a9e91080576ad5a681636e728f2f"
