@@ -3,6 +3,8 @@ load("//modules/tools.star", "cli")
 # The packages every Linux host installs, beside modules/tools.star's, by their Tumbleweed names.
 # for_distro() turns a list into another distro's names. A `!name` removes one.
 
+# lsp-plugins carries the LV2 filter and equalizer every EasyEffects preset here loads; without it
+# EasyEffects runs with those plugins as passthrough.
 DESKTOP = [
     "hyprland", "uwsm", "xdg-desktop-portal-hyprland", "xdg-desktop-portal-gtk", "greetd", "sway", "swaybg",
     "swayidle", "wl-clipboard", "grim", "slurp", "wf-recorder", "brightnessctl", "ddcutil", "wlsunset",
@@ -13,7 +15,7 @@ DESKTOP = [
     "gnome-keyring-pam", "hyprland-guiutils", "apparmor-abstractions", "gvfs", "tumbler", "nautilus",
     "qt6ct", "qt5ct", "dconf", "gsettings-backend-dconf", "glib2-tools", "adwaita-fonts",
     "google-noto-sans-symbols2-fonts", "google-noto-coloremoji-fonts", "google-noto-sans-cjk-fonts",
-    "liberation-fonts", "easyeffects", "pipewire-tools", "wvkbd", "dualsensectl", "flatpak", "xrandr",
+    "liberation-fonts", "easyeffects", "lsp-plugins", "pipewire-tools", "wvkbd", "dualsensectl", "flatpak", "xrandr",
     "at-spi2-core", "papers", "loupe", "gnome-text-editor", "celluloid", "udiskie",
     "kf6-kconfig", "qbittorrent", "socat",
 ]
@@ -109,6 +111,7 @@ CACHYOS_NAMES = {
     "iperf": "iperf3",
     "java-21-openjdk": "jre21-openjdk",
     "kf6-kconfig": "kconfig",
+    "lsp-plugins": "lsp-plugins-lv2",
     "libQt6Bluetooth6": "qt6-connectivity",
     "libQt6Core6": "qt6-base",
     "libQt6DBus6": "qt6-base",
