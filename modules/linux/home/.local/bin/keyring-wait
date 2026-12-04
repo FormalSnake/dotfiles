@@ -1,0 +1,8 @@
+#!/bin/sh
+# The boot autologin opens the session with the login keyring locked, and the boot lock unlocks it
+# once the password is typed. Discord Phoenix gives up on the keychain after 15s and then keeps the
+# login for that run only, so its autostart waits here for the unlock first.
+until [ "$(busctl --user get-property org.freedesktop.secrets /org/freedesktop/secrets/aliases/default \
+	org.freedesktop.Secret.Collection Locked 2>/dev/null)" = "b false" ]; do
+	sleep 1
+done
