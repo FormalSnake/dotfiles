@@ -48,7 +48,6 @@ WantedBy=paths.target
 """),
     service("formalwm-reload.path", user = True),
 
-    autostart("discord", BIN + "/discord --start-minimized", "Discord (minimized to tray)", formalshell = True),
     autostart("beeper", STORE + "/beeper", "Beeper", needs = STORE + "/beeper"),
     autostart("signal", "/usr/bin/flatpak run org.signal.Signal --start-in-tray", "Signal (tray)"),
     autostart("messages", STORE + "/messages", "Messages", needs = STORE + "/messages"),
