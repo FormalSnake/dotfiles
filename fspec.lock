@@ -53,7 +53,7 @@ hash = "sha512-4aITRplPcbV6xBFNKeehMbxSN0/L+IOhnn6LBuPXezoyr08Xl73Y6rwZiR4sM4rM/
 [[pkg]]
 name = "aldente"
 source = "brew:cask"
-version = "1.40"
+version = "1.40.3"
 
 [[pkg]]
 name = "ananicy-cpp"
@@ -87,7 +87,7 @@ build = "4ef3a078"
 [[pkg]]
 name = "android-studio"
 source = "brew:cask"
-version = "2026.2.2.8,rabbit2"
+version = "2026.2.2.11,rabbit2-patch3"
 
 [[pkg]]
 name = "apostrophe"
@@ -127,12 +127,12 @@ hash = "sha256-+SIas/IyVLpZmwvSCxBIsmvjFiPrNrumr+uEV3d07vc="
 [[pkg]]
 name = "bat"
 source = "brew"
-version = "0.26.1"
+version = "0.27.0"
 
 [[pkg]]
 name = "beeper"
 source = "brew:cask"
-version = "4.3.366"
+version = "4.3.386"
 
 [[pkg]]
 name = "beeper"
@@ -145,7 +145,7 @@ hash = "sha256-j6HTTqU7+z8AJ20hYgia6wOH0/n3gxrUocCpMPmgQvQ="
 [[pkg]]
 name = "betterdisplay"
 source = "brew:cask"
-version = "5.1.1"
+version = "5.3.3"
 
 [[pkg]]
 name = "bibata"
@@ -167,7 +167,7 @@ hash = "sha256-2suCZBl6P3/aYAEoWlpQb8l+6UOIEmHCw71jyILyLgU="
 [[pkg]]
 name = "bluebubbles"
 source = "brew:cask"
-version = "1.9.9"
+version = "1.9.12"
 
 [[pkg]]
 name = "btop"
@@ -177,7 +177,7 @@ version = "1.4.8"
 [[pkg]]
 name = "bun"
 source = "brew"
-version = "1.4.4"
+version = "1.4.5"
 
 [[pkg]]
 name = "cachyos-eac-signing-key"
@@ -191,11 +191,11 @@ hash = "sha256-qnr47+0KwggYoPxCMiFQckI3arqzJJusQVJN3ztLxI0="
 [[pkg]]
 name = "cadcraft"
 source = "github:storytold/cadcraft"
-version = "0.19.0"
+version = "0.21.0"
 
 [pkg.x86_64-linux]
-url = "https://github.com/storytold/cadcraft/releases/download/v0.19.0/cadcraft-0.19.0-linux-x86_64.tar.gz"
-hash = "sha256-plTfjD5EfGLEkMCoqtjEKp+vqwEMpNJbw1BO1Fs8j1E="
+url = "https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-linux-x86_64.tar.gz"
+hash = "sha256-tjan5+WkF/PzQlFnATuEipgpuWHyE3JgNlSlUjUk3/Q="
 
 [[pkg]]
 name = "canarycode"
@@ -244,9 +244,14 @@ oci = "ghcr.io/formalsnake/fspec-cache/clipssh@sha256:1c6abc7c9b383e8fae2466c842
 build = "ffe3f20b"
 
 [[pkg]]
+name = "cloudflared"
+source = "brew"
+version = "2026.12.0"
+
+[[pkg]]
 name = "cmake"
 source = "brew"
-version = "4.4.5"
+version = "4.5.1"
 
 [[pkg]]
 name = "cocoapods"
@@ -256,7 +261,7 @@ version = "1.17.0"
 [[pkg]]
 name = "codex"
 source = "brew:cask"
-version = "0.172.0"
+version = "0.174.0"
 
 [[pkg]]
 name = "colloid-icon-theme"
@@ -270,10 +275,10 @@ build = "4c44efd0"
 [[pkg]]
 name = "com.bambulab.BambuStudio"
 source = "flatpak:com.bambulab.BambuStudio"
-version = "2.9.1 Public Release"
+version = "2.9.2 Public Release"
 
 [pkg.any]
-commit = "2ad55e9c1c3bdf86df0eebc73952e41c83c4a5c9e76cfc1f4f0ed01d85814b09"
+commit = "c19a56c28ddd2bc74dbe8f6af317df407079e8ff840aa2e2f63a9476484d49c9"
 
 [[pkg]]
 name = "coreutils"
@@ -283,11 +288,11 @@ version = "9.12"
 [[pkg]]
 name = "coteditor"
 source = "mac:github:coteditor/CotEditor"
-version = "7.1.3"
+version = "7.2.0"
 
 [pkg.x86_64-linux]
-url = "https://github.com/coteditor/CotEditor/releases/download/7.1.3/CotEditor_7.1.3.dmg"
-hash = "sha256-yMvmQ3Q0UWuyP5Pv4Ff9BYrVbe1VI6wRMIGormjasYQ="
+url = "https://github.com/coteditor/CotEditor/releases/download/7.2.0/CotEditor_7.2.0.dmg"
+hash = "sha256-ffaXwhCOVcFDG29FYxKOH8tDbuVqcVbfnChGpXPUKic="
 
 [[pkg]]
 name = "couchdb"
@@ -297,20 +302,20 @@ version = "3.5.3"
 [[pkg]]
 name = "craft-anything"
 source = "github:storytold/craft-anything"
-version = "0.2.0"
+version = "0.6.1"
 
 [pkg.x86_64-linux]
-url = "https://github.com/storytold/craft-anything/releases/download/v0.2.0/craft-anything-0.2.0-linux-x86_64.tar.gz"
-hash = "sha256-qmcMFmtTJl03pk7FRM98q+z5k4AsJ8RzN0b3sWwSyyE="
+url = "https://github.com/storytold/craft-anything/releases/download/v0.6.1/craft-anything-0.6.1-linux-x86_64.tar.gz"
+hash = "sha256-g+wHMMkRfzmRIrMVxj7Uw6jTGsVb3ddMuLM80vdu9wQ="
 
 [[pkg]]
 name = "deckcraft"
 source = "github:storytold/deckcraft"
-version = "0.14.1"
+version = "0.20.0"
 
 [pkg.x86_64-linux]
-url = "https://github.com/storytold/deckcraft/releases/download/v0.14.1/deckcraft-0.14.1-linux-x86_64.tar.gz"
-hash = "sha256-6Gx/oOy1XxpVPuQluT3P3IBrezeY8nK0Hx0f90rFwSo="
+url = "https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-linux-x86_64.tar.gz"
+hash = "sha256-O6J2y5lLWYqiDfw9MqqjmgJd7qxZrquixVwSCwfZIMg="
 
 [[pkg]]
 name = "deno"
@@ -320,11 +325,11 @@ version = "2.9.8"
 [[pkg]]
 name = "dia"
 source = "mac:appcast:https://releases.diabrowser.com/BoostBrowser-updates.xml"
-version = "1.56.2 (90792)+90792"
+version = "1.60.1 (92169)+92169"
 
 [pkg.any]
-url = "https://releases.diabrowser.com/release/Dia-1.56.2-90792.zip"
-hash = "sha256-6rR9Sh7+9/Z5CNB11CnRM242WJbCKAj+aGhPqXrWfWo="
+url = "https://releases.diabrowser.com/release/Dia-1.60.1-92169.zip"
+hash = "sha256-fBhUGfDX4V0JmGMq5IK0onq9ohNQ2QHoZ+GXGwhegAw="
 
 [[pkg]]
 name = "direnv"
@@ -473,17 +478,17 @@ build = "6f8d953f"
 [[pkg]]
 name = "fastfetch"
 source = "brew"
-version = "2.70.0"
+version = "2.72.0"
 
 [[pkg]]
 name = "fastlane"
 source = "brew"
-version = "2.241.2"
+version = "2.242.0"
 
 [[pkg]]
 name = "fd"
 source = "brew"
-version = "10.5.0"
+version = "10.5.2"
 
 [[pkg]]
 name = "fetch"
@@ -501,12 +506,31 @@ build = "b3e44545"
 [[pkg]]
 name = "ffmpeg"
 source = "brew"
-version = "9.0.2"
+version = "9.1"
+
+[[pkg]]
+name = "ffmpeg-packman"
+source = "zypper:ffmpeg-8,libavcodec62,libavdevice62,libavfilter11,libavformat62,libavutil60,libswresample6,libswscale9"
 
 [[pkg]]
 name = "fish"
 source = "brew"
 version = "4.9.3"
+
+[[pkg]]
+name = "font-geist"
+source = "brew:cask"
+version = "1.9.2"
+
+[[pkg]]
+name = "font-geist-mono"
+source = "brew:cask"
+version = "1.9.2"
+
+[[pkg]]
+name = "font-geist-serif"
+source = "brew:cask"
+version = "1.9.2"
 
 [[pkg]]
 name = "font-sf-pro"
@@ -579,15 +603,7 @@ build = "b045255e"
 [[pkg]]
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
-rev = "06deed41025059fd1bab4a33ef3b6624c23e7715"
-
-[pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:c1c7ea8d7adc90037641282fc071ee33feae0679149141c19a11a32740da2f8b"
-build = "9fe9f42a"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:d8772aed4dca9fbf83f009bb9cdbc9a7f8a483d725253c4b1d0f71d04c42633e"
-build = "9fe9f42a"
+rev = "85e9428214bb8037b1804c4a2a5b1f03ff656606"
 
 [[pkg]]
 name = "fut"
@@ -605,7 +621,7 @@ hash = "sha256-WyEDdm9BVzEvyTF0IDLAEPckTzWxdealmpxPvUzbWy4="
 [[pkg]]
 name = "fzf"
 source = "brew"
-version = "0.74.5"
+version = "0.75.0"
 
 [[pkg]]
 name = "geist-font"
@@ -628,7 +644,7 @@ hash = "sha256-Q+89c8rd3qW+dG4gyfJ/uqWc6xBriyb3JFui3i5GsfY="
 [[pkg]]
 name = "gh"
 source = "brew"
-version = "2.103.3"
+version = "2.106.1"
 
 [[pkg]]
 name = "ghostscript"
@@ -651,7 +667,7 @@ hash = "sha256-OgIHXb0kMY13hCavQd7lUH1T7MRXjt6WkS7Jzm0Y0+g="
 [[pkg]]
 name = "git"
 source = "brew"
-version = "2.56.0"
+version = "2.56.1"
 
 [[pkg]]
 name = "git-lfs"
@@ -661,7 +677,7 @@ version = "3.8.1"
 [[pkg]]
 name = "go"
 source = "brew"
-version = "1.27.3"
+version = "1.27.4"
 
 [[pkg]]
 name = "godot-mono"
@@ -679,19 +695,19 @@ version = "0.24.0"
 [[pkg]]
 name = "gpu-screen-recorder"
 source = "flatpak:com.dec05eba.gpu_screen_recorder"
-version = "6.1.6"
+version = "7.0.0"
 
 [pkg.any]
-commit = "ee2c756eb0536e5c1cd844720986c530be2139f16a64dfdb9760a85d110db389"
+commit = "ebcaa34d21dfbe0c983e891c659d3fbef77b7e692044eeec47e8bc6673af8640"
 
 [[pkg]]
 name = "gridcraft"
 source = "github:storytold/gridcraft"
-version = "0.15.0"
+version = "0.20.0"
 
 [pkg.x86_64-linux]
-url = "https://github.com/storytold/gridcraft/releases/download/v0.15.0/gridcraft-0.15.0-linux-x86_64.tar.gz"
-hash = "sha256-aBD4znOUtafN+vOYOCV7Y4Tc65+DJQJNR124le5Z2qo="
+url = "https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-linux-x86_64.tar.gz"
+hash = "sha256-yZC7gRaNUDgqxRlLCcuT20zTeiHM1RfBkPVVf1cjMWU="
 
 [[pkg]]
 name = "helium"
@@ -705,7 +721,7 @@ hash = "sha256-bKbkoA/vWRaCH7GvipYHzGs4b2eKfrQi5V8ZEWujBGk="
 [[pkg]]
 name = "helium-browser"
 source = "brew:cask"
-version = "0.22.5.1"
+version = "0.22.6.1"
 
 [[pkg]]
 name = "herdr"
@@ -776,25 +792,25 @@ version = "1.2.0"
 [[pkg]]
 name = "iina"
 source = "mac:github:iina/iina"
-version = "1.5.1"
+version = "1.5.2"
 
 [pkg.x86_64-linux]
-url = "https://github.com/iina/iina/releases/download/v1.5.1/IINA.v1.5.1.dmg"
-hash = "sha256-9BRQfsYLz+2jqfU590RwJT4xthnQMeep6acVGdoVmM0="
+url = "https://github.com/iina/iina/releases/download/v1.5.2/IINA.v1.5.2.dmg"
+hash = "sha256-WfcsDOPXD5Kc7U5DQxJHBdtV+yqhrPRtfI3R5bcTSxc="
 
 [[pkg]]
 name = "imagemagick"
 source = "brew"
-version = "7.1.2-34"
+version = "7.1.2-36"
 
 [[pkg]]
 name = "itsycal"
 source = "mac:appcast:https://s3.amazonaws.com/itsycal/itsycal.xml"
-version = "0.28.0+7006"
+version = "0.29.0+7008"
 
 [pkg.any]
-url = "https://s3.amazonaws.com/itsycal/Itsycal-0.28.0.zip"
-hash = "sha256-KraOCiDFQeqzH9iZgL2r/vYjtzsru+pchixz147lL6s="
+url = "https://d1w6hgnrqxn8i.cloudfront.net/Itsycal-0.29.0.zip"
+hash = "sha256-YS8jADQKSLbqlZmCp1S1WWqngThIVxexqUvsbfe52LA="
 
 [[pkg]]
 name = "jq"
@@ -829,7 +845,7 @@ name = "ladybird"
 source = "flatpak:org.ladybird.Ladybird"
 
 [pkg.any]
-commit = "c41bc2d88174fc30c83001c6e8cd9fc53aafc3c0365983cb55d7dcd37343bf99"
+commit = "7a4e7a0abfa0d4427e100e96b1bba86e338e7338e47c41dda21a8a6884b40897"
 
 [[pkg]]
 name = "lazydocker"
@@ -848,7 +864,7 @@ version = "0.25.2"
 [[pkg]]
 name = "lazygit"
 source = "brew"
-version = "0.66.2"
+version = "0.67.0"
 
 [[pkg]]
 name = "lib32-nvidia-utils"
@@ -865,6 +881,10 @@ source = "brew"
 version = "1.4.0"
 
 [[pkg]]
+name = "libopenh264-8"
+source = "zypper:"
+
+[[pkg]]
 name = "librepods"
 source = "git:https://github.com/FormalSnake/omarchy-pods@bed4b892f6af2d7d9a206eec14351dad81671f45"
 rev = "bed4b892f6af2d7d9a206eec14351dad81671f45"
@@ -876,7 +896,7 @@ build = "9c844520"
 [[pkg]]
 name = "lima"
 source = "brew"
-version = "2.2.1"
+version = "2.3.0"
 
 [[pkg]]
 name = "limine"
@@ -890,6 +910,15 @@ version = "7.3.7-2"
 [pkg.x86_64-linux]
 url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-v3/linux-cachyos-eac-nvidia-open-7.3.7-2-x86_64.pkg.tar.zst"
 hash = "sha256-jt+479MXgIsnZfzR2VqTEHO5OUK9zJqGYNSAkGupzgQ="
+
+[[pkg]]
+name = "linux-cachyos-nvidia-open"
+source = "pacman:"
+version = "7.3.7-2"
+
+[pkg.x86_64-linux]
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-v3/linux-cachyos-nvidia-open-7.3.7-2-x86_64_v3.pkg.tar.zst"
+hash = "sha256-IOJfVOTTZIfACkTInCMdUBxmW7yk7ivczFFtPJOo7KY="
 
 [[pkg]]
 name = "lsd"
@@ -1004,7 +1033,7 @@ source = "flatpak:com.moonlight_stream.Moonlight"
 version = "6.2.0"
 
 [pkg.any]
-commit = "d46a012e142b9b5eaad94e5549c042964f3029b03d555d3d5088057cd1ba6b9f"
+commit = "3cb5303c4fd94ca0df3678c032dbc2c0d52f3a29970213ff6c52798d4456f402"
 
 [[pkg]]
 name = "mosh"
@@ -1014,16 +1043,16 @@ version = "1.4.0"
 [[pkg]]
 name = "neovim"
 source = "brew"
-version = "0.12.6"
+version = "0.12.7"
 
 [[pkg]]
 name = "netnewswire"
 source = "mac:github:Ranchero-Software/NetNewsWire"
-version = "mac-7.2.1"
+version = "mac-7.3.1"
 
 [pkg.x86_64-linux]
-url = "https://github.com/Ranchero-Software/NetNewsWire/releases/download/mac-7.2.1/NetNewsWire7.2.1.zip"
-hash = "sha256-lFmJblFqxsNGhbOBEdxFaj0aTknJZOQLyPivj9w7F9s="
+url = "https://github.com/Ranchero-Software/NetNewsWire/releases/download/mac-7.3.1/NetNewsWire7.3.1.zip"
+hash = "sha256-KA/9FeLfhqORRkENNi8rr8osVZ8zyreM1ThmnpYkWrk="
 
 [[pkg]]
 name = "nfs-utils"
@@ -1060,7 +1089,7 @@ hash = "sha256-qgKSR6uJyJfi85SEY5Z1U/kC+G6G40AvooyynEpE90U="
 [[pkg]]
 name = "node@24"
 source = "brew"
-version = "24.22.1"
+version = "24.23.0"
 
 [[pkg]]
 name = "nordvpn"
@@ -1108,15 +1137,24 @@ version = "1.15.1"
 [[pkg]]
 name = "obsidian"
 source = "flatpak:md.obsidian.Obsidian"
-version = "1.14.5"
+version = "1.15.1"
 
 [pkg.any]
-commit = "f9ddd9841b28bbee08595acc220b813b38f6af2dc7512409880bb157aa8cc228"
+commit = "90a423fc974ebdf0476eef58abfd6e580802c93db5383e301162ecff9dec2bea"
+
+[[pkg]]
+name = "ollama-cuda"
+source = "pacman:"
+version = "0.40.19-1.1"
+
+[pkg.x86_64-linux]
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/ollama-cuda-0.40.19-1.1-x86_64_v3.pkg.tar.zst"
+hash = "sha256-NCTDipCgxDGhHHUojXARXNS/YJcVfA8me9++kIL72aE="
 
 [[pkg]]
 name = "opencode"
 source = "brew"
-version = "2.4.3"
+version = "2.4.4"
 
 [[pkg]]
 name = "opencore"
@@ -1139,7 +1177,7 @@ hash = "sha256-KU/wsBH5rVa1JSG6T9knE3MCxWhIiYi+DHpe813IUEg="
 [[pkg]]
 name = "openssl@3"
 source = "brew"
-version = "3.5.9"
+version = "3.5.10"
 
 [[pkg]]
 name = "oras"
@@ -1180,11 +1218,11 @@ commit = "1f79530a7f2531821e21a2b271b6b4215daeea54e3f4b9e4c65c6e71bb890e3a"
 [[pkg]]
 name = "pdfcraft"
 source = "github:storytold/pdfcraft"
-version = "0.17.0"
+version = "0.23.2"
 
 [pkg.x86_64-linux]
-url = "https://github.com/storytold/pdfcraft/releases/download/v0.17.0/pdfcraft-0.17.0-linux-x86_64.tar.gz"
-hash = "sha256-+YFKegr3e5Ba26HDB5yu3uU3WGeXBDz1r5UDkU9qvsU="
+url = "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-linux-x86_64.tar.gz"
+hash = "sha256-gihdRb2cpFCsRTEyjUW7JfGmBjzpqO8+gMp2V46khX4="
 
 [[pkg]]
 name = "pi"
@@ -1239,25 +1277,25 @@ version = "3.14.10"
 [[pkg]]
 name = "rectangle"
 source = "mac:github:rxhanson/Rectangle"
-version = "2.0.4"
+version = "2.0.5"
 
 [pkg.x86_64-linux]
-url = "https://github.com/rxhanson/Rectangle/releases/download/v2.0.4/Rectangle2.0.4.dmg"
-hash = "sha256-n4IKLla9LCfN2k+0VW3jy8/LrAUtnushedSeLa4nerw="
+url = "https://github.com/rxhanson/Rectangle/releases/download/v2.0.5/Rectangle2.0.5.dmg"
+hash = "sha256-Tex3Oi9VDWQUfYjgfZh86BGb3/BF8caZOppe659oSWw="
 
 [[pkg]]
 name = "rex"
 source = "mac:appcast:https://blob.superlogical.com/public/rex-app/preview/appcast.xml"
-version = "0.1.0+1925"
+version = "1.0.0+2275"
 
 [pkg.any]
-url = "https://blob.superlogical.com/public/rex-app/preview/Rex-0.1.0-1925.dmg"
-hash = "sha256-8ubEtR9X+mvEEjuU753QX4+pd+U4OTcXjKp0ZBVaQnk="
+url = "https://blob.superlogical.com/public/rex-app/preview/Rex-1.0.0-2275.dmg"
+hash = "sha256-bDkZ7sG1zKglqY/LvMSTadlmOuCRzz7IHbShTUCkbb0="
 
 [[pkg]]
 name = "ripgrep"
 source = "brew"
-version = "15.2.0"
+version = "16.0.0"
 
 [[pkg]]
 name = "rust-analyzer"
@@ -1272,7 +1310,7 @@ bins = ["rust-analyzer"]
 [[pkg]]
 name = "rust-analyzer"
 source = "brew"
-version = "2026-10-26"
+version = "2026-11-30"
 
 [[pkg]]
 name = "sbctl"
@@ -1282,6 +1320,15 @@ version = "0.18-2.1"
 [pkg.x86_64-linux]
 url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/sbctl-0.18-2.1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-p2g7eahYDb+ePAOiTLYbxcsL6GIkdQyKGPgu+VOrNHE="
+
+[[pkg]]
+name = "sbsigntools"
+source = "pacman:"
+version = "0.9.5-5.1"
+
+[pkg.x86_64-linux]
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/sbsigntools-0.9.5-5.1-x86_64_v3.pkg.tar.zst"
+hash = "sha256-+OFs4upsmXgAqR6LKZEf0i+bPBzq2RvQD+ZPZtIEVe8="
 
 [[pkg]]
 name = "serve-sim"
@@ -1295,15 +1342,15 @@ hash = "sha512-Q2SC29YDY30+qrfNA7Auv4etGqe++FYT3bionmpnKi3kd1xgisI/ohSyrrLqD9N5U
 [[pkg]]
 name = "signal"
 source = "brew:cask"
-version = "8.36.0"
+version = "8.37.0"
 
 [[pkg]]
 name = "signal"
 source = "flatpak:org.signal.Signal"
-version = "8.33.0"
+version = "8.37.0"
 
 [pkg.any]
-commit = "a97de2f8a57c2dc2129b5af451b9eb9a693df17ee2a4455f534f18541929de4c"
+commit = "d469e1ccbfbb932bd86557de80273d08fb9ff1211ba164d2f1564779bfddaec9"
 
 [[pkg]]
 name = "sober"
@@ -1311,7 +1358,12 @@ source = "flatpak:org.vinegarhq.Sober"
 version = "1.8.0"
 
 [pkg.any]
-commit = "7b6430c703e8178baa536062099fc5a1e0c7cf213c0789695fa7660b62cb9d26"
+commit = "1a6c532f7b03b14e15e97fae97d728fd4fc6f2e307860c671f6390d724696b52"
+
+[[pkg]]
+name = "squashfs"
+source = "brew"
+version = "4.7.5"
 
 [[pkg]]
 name = "steamed"
@@ -1329,6 +1381,10 @@ version = "1.43.2"
 [pkg.aarch64-darwin]
 url = "https://github.com/stripe/stripe-cli/releases/download/v1.43.2/stripe_1.43.2_mac-os_arm64.tar.gz"
 hash = "sha256-9E5eUGukhGi8iJ2L+KYhEdLJaegQgVvbzfjZQ9UGtDA="
+
+[[pkg]]
+name = "sunshine"
+source = "brew:lizardbyte/homebrew"
 
 [[pkg]]
 name = "systemd-boot-cachyos-signed"
@@ -1369,7 +1425,7 @@ hash = "sha256-i6oGp7uqP3KdaUZvshHtcAbWpuTYALns2s2DH9FoaxQ="
 [[pkg]]
 name = "tailscale-app"
 source = "brew:cask"
-version = "1.104.7"
+version = "1.106.4"
 
 [[pkg]]
 name = "tailwindcss-language-server"
@@ -1403,7 +1459,7 @@ version = "0.10.0"
 [[pkg]]
 name = "terminal-browser"
 source = "brew:cask"
-version = "0.15.1"
+version = "0.16.7"
 
 [[pkg]]
 name = "terminal-notifier"
@@ -1434,6 +1490,15 @@ url = "https://github.com/hiroppy/tmux-agent-sidebar/releases/download/v0.13.0/t
 hash = "sha256-4GSVoyegdMbjjD12l/BhvbbRnwS2fZ/DATfTTZMY40Q="
 
 [[pkg]]
+name = "tpm2-tools"
+source = "pacman:"
+version = "5.8-2.1"
+
+[pkg.x86_64-linux]
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/tpm2-tools-5.8-2.1-x86_64_v3.pkg.tar.zst"
+hash = "sha256-YRmEwaOH0u4U7pzymGcr2wu4fPoMIiCfNbnd4Z5ImJM="
+
+[[pkg]]
 name = "tree-sitter"
 source = "aqua:tree-sitter/tree-sitter"
 version = "0.27.1"
@@ -1446,7 +1511,7 @@ bins = ["tree-sitter"]
 [[pkg]]
 name = "tree-sitter-cli"
 source = "brew"
-version = "0.27.1"
+version = "0.27.2"
 
 [[pkg]]
 name = "trove"
@@ -1488,7 +1553,7 @@ bins = ["uv-x86_64-unknown-linux-musl/uv", "uv-x86_64-unknown-linux-musl/uvx"]
 [[pkg]]
 name = "uv"
 source = "brew"
-version = "0.13.6"
+version = "0.13.12"
 
 [[pkg]]
 name = "uxplay"
@@ -1530,7 +1595,7 @@ hash = "sha512-EYTkCHNGz3MFSP7z0DZ5+WBQY5CWEH7bCUu53EaDloBTjghoi2vfZqSrS0+7WsRG0
 [[pkg]]
 name = "watchman"
 source = "brew"
-version = "2026.10.26.00"
+version = "2026.11.30.00"
 
 [[pkg]]
 name = "wget"
@@ -1577,11 +1642,11 @@ rev = "afe60da062ea315b92f2a9857e50b77e0b3a4b7e"
 [[pkg]]
 name = "wordcraft"
 source = "github:storytold/wordcraft"
-version = "0.14.0"
+version = "0.20.0"
 
 [pkg.x86_64-linux]
-url = "https://github.com/storytold/wordcraft/releases/download/v0.14.0/wordcraft-0.14.0-linux-x86_64.tar.gz"
-hash = "sha256-MBDaPTUtlSVuyaF6A5ZigKHUG6CdDr5WmvIwkti2SYc="
+url = "https://github.com/storytold/wordcraft/releases/download/v0.20.0/wordcraft-0.20.0-linux-x86_64.tar.gz"
+hash = "sha256-9gh+e0rjsezU75/p4y2xB8ojcXzs4aEbe2FA1B6nFq8="
 
 [[pkg]]
 name = "wvkbd"
@@ -1596,7 +1661,7 @@ version = "3.2.1"
 [[pkg]]
 name = "xcodegen"
 source = "brew"
-version = "2.46.0"
+version = "2.49.0"
 
 [[pkg]]
 name = "xdg-desktop-portal-shojiwm"
@@ -1629,12 +1694,12 @@ version = "26.9.1"
 [[pkg]]
 name = "yt-dlp"
 source = "brew"
-version = "2026.10.26"
+version = "2026.11.23"
 
 [[pkg]]
 name = "zig"
 source = "brew"
-version = "0.17.0"
+version = "0.17.1"
 
 [[pkg]]
 name = "zig@0.16"
@@ -1644,27 +1709,24 @@ version = "0.16.0"
 [[pkg]]
 name = "zoxide"
 source = "brew"
-version = "0.10.0"
+version = "0.11.0"
 
 [[pkg]]
 name = "zulu@21"
 source = "brew:cask"
-version = "21.0.13,21.54.107"
+version = "21.0.13.1,21.54.201"
 
 [zypper.e1504g]
-snapshot = "20261127"
+snapshot = "20261202"
 
 [zypper.fstestvm0]
-snapshot = "20261127"
+snapshot = "20261202"
 
 [zypper.fstestvm1]
-snapshot = "20261127"
+snapshot = "20261202"
 
 [zypper.fstestvm2]
-snapshot = "20261127"
+snapshot = "20261202"
 
 [zypper.fstestvm3]
-snapshot = "20261127"
-
-[zypper.g815]
-snapshot = "20261127"
+snapshot = "20261202"
