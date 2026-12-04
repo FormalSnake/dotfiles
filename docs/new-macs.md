@@ -1,0 +1,89 @@
+# Setting up the Mac Studio and the mbp14
+
+Written 2026-12-04, the day the old macbook (M1 Pro, the dev server until now) is wiped. Its
+server role moves to a Mac Studio that several people share. Kyan's own machine becomes `mbp14`,
+a base M4 MacBook Pro that is a client of that server, like the e1504g.
+
+Read this first, then the three documents it points to:
+
+| Document | Covers |
+| --- | --- |
+| `README.md`, "A new Mac" and "Secrets" | First apply on a fresh Mac, restoring the age identity |
+| `docs/shared-server.md` | How one Mac is split between people, what fspec and meshtop do, what the tests found |
+| `RESTORE.md` in the backup | What the backup holds and what it leaves out |
+
+## The backup
+
+`/Volumes/Kyan Drive/macbook-backup-2026-12-01/` on the external SSD. The folder is named for the
+day it was first taken; `backup.log` has the date of the last run. `backup.sh` is incremental and
+ends with `BACKUP OK`.
+
+- `home/` mirrors `~` of the old macbook: every checkout and worktree with its `.git`, config,
+  keys, agent sessions and memory (`.claude`, `.claude-pulse`, `.codex`), T3 Code threads.
+- `services/` holds the CouchDB data directory and one `.tgz` per named Postgres volume.
+- `inventory/` lists what was installed (Brewfile, apps, launchd jobs, `git-state.tsv`).
+- `bootstrap/fspec` is the arm64 engine binary for the first apply.
+
+The lima guests, Messages, simulators and build output are not in it.
+
+## State of the spec
+
+- `mbp14` is declared (`hosts/mbp14/host.star`) and has never been applied to real hardware.
+- The Mac Studio has no host yet. `macbook` (`hosts/macbook/`) is the old server and is the
+  starting point for it. Ask Kyan for the host name and who gets an account before writing it.
+- The multi-user engine features (`users`, per-user `modules`, `brew_user`) were tested on the
+  old macbook with throwaway accounts on 2026-12-01. No real second person has used them.
+
+## mbp14, the client
+
+1. Follow "A new Mac" in the README with `bootstrap/fspec` and `home/.config/age/keys.txt` from
+   the backup. The account is `kyandesutter`, uid 501.
+2. `fspec apply --host mbp14`, then sign in to Tailscale, 1Password, Xcode and Helium by hand.
+   Keychains do not restore by copying.
+3. Copy back only what a client needs: `home/.ssh`, `home/.config/gh`, `home/.claude.json`,
+   `home/.claude/secrets`, and the checkouts Kyan works in on the road. The rest of
+   `home/Developer` belongs on the server.
+4. Add the host to `home/.ssh/config` and to meshtop's host list so applies and status work over
+   ssh.
+
+## The Mac Studio, the shared server
+
+Order matters: the host in the spec first, then accounts, then data, then services.
+
+1. Write the host from `hosts/macbook/`, in the shape `docs/shared-server.md` gives under "What
+   the spec says": `brew_user = "brew"`, one `user()` per person, Kyan `admin = True`. Move what
+   the host's own modules put under `~` (`home()`, `tools`, the linked files) into a `kyan` module
+   and a shared `dev` module before adding a second person.
+2. Drop what was specific to the old hardware: the `DRIVE` links to the external SSD and the
+   cargo `build-dir` on it, `lid-awake`, and the uid (the old macbook had 502). Check `DNS`
+   against the network the Studio sits on.
+3. Bootstrap as in "A new Mac", apply, then work through "What the tests turned up" in
+   `docs/shared-server.md`. Every item there is a step that is still manual.
+4. Restore Kyan's home from the backup: `home/Developer`, `home/.t3`, `home/.claude`,
+   `home/.claude-pulse`, `home/.codex`, `home/.config`, `home/.cloudflared`, `home/Notes`,
+   `home/Obsidian`. Reinstall dependencies per repo; `inventory/git-state.tsv` says which repos
+   had dirty or unpushed work at backup time.
+5. Services, from `hosts/macbook/services.star`:
+   - CouchDB (Obsidian LiveSync): stop it, copy `services/couchdb` to `/opt/homebrew/var/couchdb`,
+     give the directory back to the account that runs it after the `chown -R brew`.
+   - Postgres volumes: start OrbStack, then for each archive
+     `docker run --rm -v <volume>:/v -v <backup>/services:/in alpine tar xzf /in/docker-volume-<volume>.tgz -C /v`
+     before the first `docker compose up` of that project.
+   - `cloudflared-t3` reads `~/.cloudflared/t3.yml` and its credentials file, both in the backup.
+   - `meshtop-web` and the tailscale serve ports carry the old machine's tailnet name
+     (`macbook-pro-2`). Change them to the Studio's.
+   - T3 Code: one server per account, each on its own port and tailscale serve port.
+6. The hostname `macbook` is in the agents' instructions (`home/.claude/rules/host.md` through
+   `modules/home/claude.star`), in meshtop, in the `host-ops` skill and in shared memory entries
+   scoped `host:macbook`. Rename or re-scope them once the Studio has its name.
+7. Rebuild what the backup left out: Xcode and simulator runtimes, the Android SDK, the
+   `fstestmac` lima guest (declared in `hosts/fstestmac`). `atoll-arm64` was not declared and is
+   gone.
+
+## Done when
+
+- `fspec plan` is empty on both Macs.
+- `meshtop hosts status` shows both, and `meshtop who` on the Studio lists every account.
+- A T3 Code thread started from the mbp14 runs on the Studio, and an old thread from the backup
+  opens there.
+- Obsidian LiveSync syncs a note, and KangaPlanner's database has its rows.
