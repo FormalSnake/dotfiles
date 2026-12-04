@@ -1,9 +1,9 @@
-// g815: the desk monitor, the portable one beside it, the laptop's own panel.
+// g815: the desk monitor (240 Hz on DisplayPort, 144 on HDMI, so highrr), the portable one beside it, the laptop's own panel.
 {
   "outputs": [
     {
-      "description": "ASUSTek COMPUTER INC PA278CGV T1LMQS063802",
-      "mode": "2560x1440@144",
+      "description": "PNP(AOC) Q27G4ZDR",
+      "mode": "highrr",
       "position": [2560, 0],
       "scale": 1.0,
       "vrr": 2,

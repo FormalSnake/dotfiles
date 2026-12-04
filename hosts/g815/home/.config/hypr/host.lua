@@ -1,9 +1,9 @@
--- The g815: the ASUS PA278CGV as the main display, the ASUS MB16QHG portable below its right edge,
+-- The g815: the AOC Q27G4ZDR as the main display, the ASUS MB16QHG portable below its right edge,
 -- the internal 240 Hz panel right of that, all scanned out by the RTX 5070. All are matched by
--- desc: connector names follow the driver and the port, and the ASUS has been on HDMI-A-1 and on
+-- desc: connector names follow the driver and the port, and the desk monitor moves between HDMI and
 -- USB-C DisplayPort.
 local panel = "desc:BOE NE180QDM-NZC"
-local desk = "desc:ASUSTek COMPUTER INC PA278CGV T1LMQS063802"
+local desk = "desc:AOC Q27G4ZDR"
 local portable = "desc:ASUSTek COMPUTER INC MB16QHG RCLMTF037964"
 local workspaces = {}
 for i = 1, 9 do
@@ -17,7 +17,7 @@ return {
   -- x 0 there. Starting the ASUS at 2560 puts it at the same coordinates in both layouts, which is
   -- what keeps fullscreen Wine games on it from sizing themselves to the panel.
   monitors = {
-    { output = desk, mode = "2560x1440@144", position = "2560x0", scale = 1.0, vrr = 2 },
+    { output = desk, mode = "highrr", position = "2560x0", scale = 1.0, vrr = 2 },
     -- 1.6 makes it 1600x1000 logical, so 5120x440 lines its bottom up with the ASUS's.
     { output = portable, mode = "2560x1600@120", position = "5120x440", scale = 1.6 },
     { output = panel, mode = "2560x1600@240", position = "6720x0", scale = 1.25, vrr = 3 },

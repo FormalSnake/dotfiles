@@ -1,5 +1,5 @@
 # Outputs an app always shares, picked without the dialog. The key is the app id
 # the portal sees, which formalwm's launch scope names after the binary.
 [pick]
-# Sunbird's Discord Phoenix, so the Stream Deck's share key goes live on the PA27 at once.
-sunbird = "PA278CGV"
+# Sunbird's Discord Phoenix, so the Stream Deck's share key goes live on the desk monitor at once.
+sunbird = "Q27G4ZDR"
