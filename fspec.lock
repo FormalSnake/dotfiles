@@ -200,15 +200,15 @@ hash = "sha256-tjan5+WkF/PzQlFnATuEipgpuWHyE3JgNlSlUjUk3/Q="
 [[pkg]]
 name = "canarycode"
 source = "github:CanaryCoders/CanaryCodeCli"
-version = "0.6.4"
+version = "0.6.5"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.6.4/canarycode-darwin-arm64.tar.gz"
-hash = "sha256-yjTBpb2bh6+Da7N2a6xyPvFJ5EvSC9i0XTO6eFQ5cCA="
+url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.6.5/canarycode-darwin-arm64.tar.gz"
+hash = "sha256-fOOYExi37F2qsSEoxb9gWAEwDrsV+Gj9yZjHMLxvLDE="
 
 [pkg.x86_64-linux]
-url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.6.4/canarycode-linux-x64.tar.gz"
-hash = "sha256-rQBenoYR3nki9q8OXY28qQEaBPzWBhMozOxDOFdR/4I="
+url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.6.5/canarycode-linux-x64.tar.gz"
+hash = "sha256-h4GUegLB9qeA9tkim7YIvKkavIpDWxMHtp+2mMxBaj8="
 
 [[pkg]]
 name = "chafa"

@@ -10,12 +10,16 @@ MODEL = "qwen3.5:4b"
 # 16k is the most that keeps the model inside the 5 GB of video memory the desktop leaves free.
 MODELFILE = "FROM %s\nPARAMETER num_ctx 16384\n" % MODEL
 
-# The ollama client panics without HOME, which a system unit does not set.
+# The ollama client panics without HOME, which a system unit does not set. The base tag is removed
+# after the create (quickfix keeps its layers): under its own name it runs at Ollama's 4k default
+# while canarycode reads 262k from it, so picking it there fails every prompt.
 CREATE = """#!/bin/sh
 export HOME=/root
+stamp=/var/lib/fspec-ollama-quickfix
 until ollama list >/dev/null 2>&1; do sleep 1; done
-ollama show %s >/dev/null 2>&1 || ollama pull %s
-ollama create quickfix -f /etc/ollama/quickfix.Modelfile
+if cmp -s /etc/ollama/quickfix.Modelfile "$stamp" && ollama show quickfix >/dev/null 2>&1; then exit 0; fi
+ollama pull %s && ollama create quickfix -f /etc/ollama/quickfix.Modelfile && ollama rm %s &&
+    cp /etc/ollama/quickfix.Modelfile "$stamp"
 """ % (MODEL, MODEL)
 
 # bare: without it canarycode sends CLAUDE.md, which is larger than the model's whole context.
