@@ -1,4 +1,4 @@
-// g815: the desk monitor (highrr: 240 Hz once its OSD has the HDMI input on PC, Console caps the EDID at 144), the portable one beside it, the laptop's own panel.
+// g815: the desk monitor (highrr: 240 Hz once its OSD has the HDMI input on PC, Console caps the EDID at 144), the LG DualUp right of it, the laptop's own panel.
 {
   "outputs": [
     {
@@ -11,17 +11,18 @@
       "defaultWorkspace": 1
     },
     {
-      "description": "ASUSTek COMPUTER INC MB16QHG RCLMTF037964",
-      "mode": "2560x1600@120",
-      "position": [5120, 440],
-      "scale": 1.6,
+      // 2560x2880 at 1.25 is 2048x2304 logical; y -432 centres it on the AOC's 1440.
+      "description": "LG Electronics LG SDQHD 303NTJJ29124",
+      "mode": "2560x2880",
+      "position": [5120, -432],
+      "scale": 1.25,
       "workspaces": [4, 8],
       "defaultWorkspace": 4
     },
     {
       "description": "BOE NE180QDM-NZC",
       "mode": "2560x1600@240",
-      "position": [6720, 0],
+      "position": [7168, 0],
       "scale": 1.25,
       "vrr": 3
     }

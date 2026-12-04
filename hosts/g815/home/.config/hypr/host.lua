@@ -1,13 +1,13 @@
--- The g815: the AOC Q27G4ZDR as the main display, the ASUS MB16QHG portable below its right edge,
+-- The g815: the AOC Q27G4ZDR as the main display, the LG DualUp right of it,
 -- the internal 240 Hz panel right of that, all scanned out by the RTX 5070. All are matched by
 -- desc: connector names follow the driver and the port, and the desk monitor moves between HDMI and
 -- USB-C DisplayPort.
 local panel = "desc:BOE NE180QDM-NZC"
 local desk = "desc:AOC Q27G4ZDR"
-local portable = "desc:ASUSTek COMPUTER INC MB16QHG RCLMTF037964"
+local dualup = "desc:LG Electronics LG SDQHD 303NTJJ29124"
 local workspaces = {}
 for i = 1, 9 do
-  workspaces[i] = { monitor = (i == 4 or i == 8) and portable or desk, default = (i == 1 or i == 4) }
+  workspaces[i] = { monitor = (i == 4 or i == 8) and dualup or desk, default = (i == 1 or i == 4) }
 end
 return {
   -- vrr = 1 on the ASUS over HDMI-A-1 came up black at boot: the link trains, EDID and ELD read fine, the CRTC
@@ -18,9 +18,9 @@ return {
   -- what keeps fullscreen Wine games on it from sizing themselves to the panel.
   monitors = {
     { output = desk, mode = "highrr", position = "2560x0", scale = 1.0, vrr = 2 },
-    -- 1.6 makes it 1600x1000 logical, so 5120x440 lines its bottom up with the ASUS's.
-    { output = portable, mode = "2560x1600@120", position = "5120x440", scale = 1.6 },
-    { output = panel, mode = "2560x1600@240", position = "6720x0", scale = 1.25, vrr = 3 },
+    -- 1.25 makes it 2048x2304 logical, so y -432 centres it on the desk monitor's 1440.
+    { output = dualup, mode = "2560x2880@60", position = "5120x-432", scale = 1.25 },
+    { output = panel, mode = "2560x1600@240", position = "7168x0", scale = 1.25, vrr = 3 },
   },
   workspaces = workspaces,
   -- Off with the lid shut.
