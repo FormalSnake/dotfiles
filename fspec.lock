@@ -779,15 +779,6 @@ url = "https://github.com/HexFiend/HexFiend/releases/download/v2.18.1/Hex_Fiend_
 hash = "sha256-g3BBYjoh6q5ZubbAu391Uzk4q5ZYCGHufidruSbg4HY="
 
 [[pkg]]
-name = "horizon-launcher"
-source = "github:horizon-rust/horizon"
-version = "launcher@0.2.58"
-
-[pkg.x86_64-linux]
-url = "https://github.com/horizon-rust/horizon/releases/download/launcher%400.2.58/horizon-launcher-linux-x86_64.AppImage"
-hash = "sha256-DUBAsIt3JAz9ypUQeLkpUNAHqRNUxau1tvHpk5qjoBE="
-
-[[pkg]]
 name = "hypr-dynamic-cursors"
 source = "git:https://github.com/VirtCode/hypr-dynamic-cursors@2749c9d2c4377a3bb8d37bb3358c7f11fb77f2d2"
 rev = "2749c9d2c4377a3bb8d37bb3358c7f11fb77f2d2"
