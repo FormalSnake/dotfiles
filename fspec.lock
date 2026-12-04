@@ -112,7 +112,7 @@ source = "pacman:"
 version = "6.5.0-1"
 
 [pkg.x86_64-linux]
-url = "https://geo.mirror.pkgbuild.com/extra/os/x86_64/asusctl-6.5.0-1-x86_64.pkg.tar.zst"
+url = "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/asusctl-6.5.0-1-x86_64.pkg.tar.zst"
 hash = "sha256-GdS9hO9cQDO8fw70Pw+h3tfCkvkQOCAx/c/NM1becZw="
 
 [[pkg]]
@@ -185,7 +185,7 @@ source = "pacman:"
 version = "1-2"
 
 [pkg.x86_64-linux]
-url = "https://mirror.cachyos.org/repo/x86_64/cachyos/cachyos-eac-signing-key-1-2-any.pkg.tar.zst"
+url = "https://cdn77.cachyos.org/repo/x86_64/cachyos/cachyos-eac-signing-key-1-2-any.pkg.tar.zst"
 hash = "sha256-qnr47+0KwggYoPxCMiFQckI3arqzJJusQVJN3ztLxI0="
 
 [[pkg]]
@@ -448,7 +448,7 @@ source = "pacman:"
 version = "18-4.1"
 
 [pkg.x86_64-linux]
-url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-core-v3/efibootmgr-18-4.1-x86_64_v3.pkg.tar.zst"
+url = "file:///var/cache/pacman/pkg/efibootmgr-18-4.1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-UTmx9gTMaVaxJIMtUz8o12KM/0x3vDdvL24dxnPpnDI="
 
 [[pkg]]
@@ -871,7 +871,7 @@ source = "pacman:"
 version = "620.85.02-1"
 
 [pkg.x86_64-linux]
-url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-v3/lib32-nvidia-utils-620.85.02-1-x86_64_v3.pkg.tar.zst"
+url = "https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-v3/lib32-nvidia-utils-620.85.02-1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-mVDzVsmxRLQDTGYcbYX5duI+qoSsvXZKOGp8R+xj4V0="
 
 [[pkg]]
@@ -907,7 +907,7 @@ source = "pacman:"
 version = "7.3.7-2"
 
 [pkg.x86_64-linux]
-url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-v3/linux-cachyos-eac-nvidia-open-7.3.7-2-x86_64.pkg.tar.zst"
+url = "https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-v3/linux-cachyos-eac-nvidia-open-7.3.7-2-x86_64.pkg.tar.zst"
 hash = "sha256-jt+479MXgIsnZfzR2VqTEHO5OUK9zJqGYNSAkGupzgQ="
 
 [[pkg]]
@@ -916,7 +916,7 @@ source = "pacman:"
 version = "7.3.7-2"
 
 [pkg.x86_64-linux]
-url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-v3/linux-cachyos-nvidia-open-7.3.7-2-x86_64_v3.pkg.tar.zst"
+url = "file:///var/cache/pacman/pkg/linux-cachyos-nvidia-open-7.3.7-2-x86_64_v3.pkg.tar.zst"
 hash = "sha256-IOJfVOTTZIfACkTInCMdUBxmW7yk7ivczFFtPJOo7KY="
 
 [[pkg]]
@@ -1059,7 +1059,7 @@ source = "pacman:"
 version = "3.2.1-1.1"
 
 [pkg.x86_64-linux]
-url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-core-v3/nfs-utils-3.2.1-1.1-x86_64_v3.pkg.tar.zst"
+url = "https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-core-v3/nfs-utils-3.2.1-1.1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-ihOucLCvGbo3lGWZ9CripMcEoQ1TzEIXSxQkNdfwKIM="
 
 [[pkg]]
@@ -1116,7 +1116,7 @@ source = "pacman:"
 version = "620.85.02-1"
 
 [pkg.x86_64-linux]
-url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-v3/nvidia-settings-620.85.02-1-x86_64_v3.pkg.tar.zst"
+url = "https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-v3/nvidia-settings-620.85.02-1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-Eb3zRrjmQPOdk5QbYqJ57lYaf45mRUBlzxtWZ5VMXZA="
 
 [[pkg]]
@@ -1125,7 +1125,7 @@ source = "pacman:"
 version = "620.85.02-1"
 
 [pkg.x86_64-linux]
-url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-v3/nvidia-utils-620.85.02-1-x86_64_v3.pkg.tar.zst"
+url = "file:///var/cache/pacman/pkg/nvidia-utils-620.85.02-1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-5zcyYG1WxBV65byQZJk2euJ1JoJaD3cmjKO0bErkFwk="
 
 [[pkg]]
@@ -1147,7 +1147,7 @@ source = "pacman:"
 version = "0.40.19-1.1"
 
 [pkg.x86_64-linux]
-url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/ollama-cuda-0.40.19-1.1-x86_64_v3.pkg.tar.zst"
+url = "file:///var/cache/pacman/pkg/ollama-cuda-0.40.19-1.1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-NCTDipCgxDGhHHUojXARXNS/YJcVfA8me9++kIL72aE="
 
 [[pkg]]
@@ -1170,7 +1170,7 @@ source = "pacman:openscad"
 version = "2021.01-23.1"
 
 [pkg.x86_64-linux]
-url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/openscad-2021.01-23.1-x86_64_v3.pkg.tar.zst"
+url = "https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/openscad-2021.01-23.1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-KU/wsBH5rVa1JSG6T9knE3MCxWhIiYi+DHpe813IUEg="
 
 [[pkg]]
@@ -1317,7 +1317,7 @@ source = "pacman:"
 version = "0.18-2.1"
 
 [pkg.x86_64-linux]
-url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/sbctl-0.18-2.1-x86_64_v3.pkg.tar.zst"
+url = "https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/sbctl-0.18-2.1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-p2g7eahYDb+ePAOiTLYbxcsL6GIkdQyKGPgu+VOrNHE="
 
 [[pkg]]
@@ -1326,7 +1326,7 @@ source = "pacman:"
 version = "0.9.5-5.1"
 
 [pkg.x86_64-linux]
-url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/sbsigntools-0.9.5-5.1-x86_64_v3.pkg.tar.zst"
+url = "file:///var/cache/pacman/pkg/sbsigntools-0.9.5-5.1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-+OFs4upsmXgAqR6LKZEf0i+bPBzq2RvQD+ZPZtIEVe8="
 
 [[pkg]]
@@ -1391,7 +1391,7 @@ source = "pacman:"
 version = "262.2_1-1"
 
 [pkg.x86_64-linux]
-url = "https://mirror.cachyos.org/repo/x86_64/cachyos/systemd-boot-cachyos-signed-262.2_1-1-x86_64.pkg.tar.zst"
+url = "https://cdn77.cachyos.org/repo/x86_64/cachyos/systemd-boot-cachyos-signed-262.2_1-1-x86_64.pkg.tar.zst"
 hash = "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY="
 
 [[pkg]]
@@ -1494,7 +1494,7 @@ source = "pacman:"
 version = "5.8-2.1"
 
 [pkg.x86_64-linux]
-url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/tpm2-tools-5.8-2.1-x86_64_v3.pkg.tar.zst"
+url = "file:///var/cache/pacman/pkg/tpm2-tools-5.8-2.1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-YRmEwaOH0u4U7pzymGcr2wu4fPoMIiCfNbnd4Z5ImJM="
 
 [[pkg]]
