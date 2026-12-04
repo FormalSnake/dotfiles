@@ -216,6 +216,9 @@ CACHYOS_PACKAGES = [
     # Steam's vulkan-driver and lib32-vulkan-driver; without a provider in the same transaction
     # pacman takes the first one in repo order, CachyOS's mesa-git.
     "vulkan-intel", "lib32-vulkan-intel",
+    # Makes PipeWire ALSA's default device. Without it `default` is card 0, the NVIDIA HDMI
+    # output on g815, and an app that plays through ALSA (kopuz) finds no device.
+    "pipewire-alsa",
     # Defaults of a CachyOS install the spec does otherwise: firewalld, fspec generations and
     # explicit NVIDIA packages with prebuilt signed modules.
     "!ufw", "!earlyoom", "!cachy-update", "!cachyos-hello", "!snap-pac", "!chwd", "!nvidia-open-dkms", "!linux-cachyos-lts",
