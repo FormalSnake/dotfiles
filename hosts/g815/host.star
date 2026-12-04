@@ -16,6 +16,7 @@ load("//modules/tools.star", "tools")
 load("//modules/gaming/gaming.star", "GAMING_CACHYOS", "GAMING_PACKAGES", "gaming")
 load("//modules/gamedev/gamedev.star", "gamedev")
 load("//modules/nfs_projects.star", "nfs_projects")
+load("//modules/local_llm.star", "local_llm")
 load("//hosts/g815/airplay.star", "AIRPLAY")
 load("//hosts/g815/drive.star", "DRIVE")
 load("//hosts/g815/hardware.star", "HARDWARE")
@@ -130,6 +131,7 @@ g815 = host(
         artcraft,
         gamedev,
         nfs_projects,
+        local_llm(),
         apps,
         fspec,
         fastfetch,
