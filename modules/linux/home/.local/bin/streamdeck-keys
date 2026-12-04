@@ -25,7 +25,7 @@ SOUNDBOARD_PINS = []
 T3_SERVERS = ["macbook", "g815"]
 SSH = ["/usr/bin/ssh", "-o", "BatchMode=yes", "-o", "ClearAllForwardings=yes", "-o", "ConnectTimeout=10"]
 WPCTL = "/usr/bin/wpctl"
-HYPRCTL = "/usr/bin/hyprctl"
+WLRCTL = "/usr/bin/wlrctl"
 WTYPE = "/usr/bin/wtype"
 LOCK = ["/opt/fspec/current/bin/formalshell", "ipc", "--any-display", "call", "lock", "lock"]
 SCREENSHOT = ["/opt/fspec/current/bin/formalshell", "ipc", "--any-display", "call", "screenshot", "pick", "smart", "default"]
@@ -192,12 +192,10 @@ def t3(*urls):
     spawn([T3_APP, *urls])
 
 
+# wlr-foreign-toplevel answers under both Hyprland and formalwm; hyprctl only under Hyprland.
 def t3_focused():
-    out = subprocess.run([HYPRCTL, "activewindow", "-j"], capture_output=True, text=True, check=False).stdout
-    try:
-        return json.loads(out).get("class") == "com.t3tools.T3Code"
-    except ValueError:
-        return False
+    cmd = [WLRCTL, "toplevel", "find", "app_id:com.t3tools.T3Code", "state:active"]
+    return subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False).returncode == 0
 
 
 # t3code://new opens nothing without a prompt, so a blank thread goes through
