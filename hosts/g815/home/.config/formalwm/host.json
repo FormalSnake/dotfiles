@@ -1,4 +1,4 @@
-// g815: the desk monitor (240 Hz on DisplayPort, 144 on HDMI, so highrr), the portable one beside it, the laptop's own panel.
+// g815: the desk monitor (highrr: 240 Hz once its OSD has the HDMI input on PC, Console caps the EDID at 144), the portable one beside it, the laptop's own panel.
 {
   "outputs": [
     {
