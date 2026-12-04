@@ -20,11 +20,12 @@ ends with `BACKUP OK`.
 
 - `home/` mirrors `~` of the old macbook: every checkout and worktree with its `.git`, config,
   keys, agent sessions and memory (`.claude`, `.claude-pulse`, `.codex`), T3 Code threads.
-- `services/` holds the CouchDB data directory and one `.tgz` per named Postgres volume.
+- `services/` holds the CouchDB data directory.
 - `inventory/` lists what was installed (Brewfile, apps, launchd jobs, `git-state.tsv`).
 - `bootstrap/fspec` is the arm64 engine binary for the first apply.
 
-The lima guests, Messages, simulators and build output are not in it.
+The lima guests, Docker volumes, simulators and build output are not in it. Messages history
+comes back through Messages in iCloud, turned on for the old macbook on 2026-12-04.
 
 ## State of the spec
 
@@ -66,9 +67,8 @@ Order matters: the host in the spec first, then accounts, then data, then servic
 5. Services, from `hosts/macbook/services.star`:
    - CouchDB (Obsidian LiveSync): stop it, copy `services/couchdb` to `/opt/homebrew/var/couchdb`,
      give the directory back to the account that runs it after the `chown -R brew`.
-   - Postgres volumes: start OrbStack, then for each archive
-     `docker run --rm -v <volume>:/v -v <backup>/services:/in alpine tar xzf /in/docker-volume-<volume>.tgz -C /v`
-     before the first `docker compose up` of that project.
+   - Local dev Postgres databases are not in the backup: recreate them with each project's
+     `docker compose up` and its migrations or seed.
    - `cloudflared-t3` reads `~/.cloudflared/t3.yml` and its credentials file, both in the backup.
    - `meshtop-web` and the tailscale serve ports carry the old machine's tailnet name
      (`macbook-pro-2`). Change them to the Studio's.
@@ -86,4 +86,4 @@ Order matters: the host in the spec first, then accounts, then data, then servic
 - `meshtop hosts status` shows both, and `meshtop who` on the Studio lists every account.
 - A T3 Code thread started from the mbp14 runs on the Studio, and an old thread from the backup
   opens there.
-- Obsidian LiveSync syncs a note, and KangaPlanner's database has its rows.
+- Obsidian LiveSync syncs a note.
