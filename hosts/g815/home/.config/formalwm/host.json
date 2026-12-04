@@ -16,6 +16,8 @@
       "mode": "2560x2880",
       "position": [5120, -432],
       "scale": 1.25,
+      // Tall: new windows stack under the focused one instead of opening beside it.
+      "stack": true,
       "workspaces": [4, 8],
       "defaultWorkspace": 4
     },

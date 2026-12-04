@@ -601,12 +601,8 @@ build = "6cab1b2a"
 
 [[pkg]]
 name = "formalwm"
-source = "git:https://github.com/FormalStudio/FormalShell@62d4bda2797aeec0f409372ee17797e0a78ec619"
-rev = "62d4bda2797aeec0f409372ee17797e0a78ec619"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalwm@sha256:1356ee118907f444b2cb04ac22358740aea52ac564a97a1e55fb0a96a10af9e1"
-build = "075a5c9f"
+source = "git:https://github.com/FormalStudio/FormalShell@47b4bcf6d991edb69f08e64f92e4144ae6343392"
+rev = "47b4bcf6d991edb69f08e64f92e4144ae6343392"
 
 [[pkg]]
 name = "fspec"
@@ -785,11 +781,6 @@ version = "2.18.1"
 [pkg.x86_64-linux]
 url = "https://github.com/HexFiend/HexFiend/releases/download/v2.18.1/Hex_Fiend_2.18.1.dmg"
 hash = "sha256-g3BBYjoh6q5ZubbAu391Uzk4q5ZYCGHufidruSbg4HY="
-
-[[pkg]]
-name = "hypr-dynamic-cursors"
-source = "git:https://github.com/VirtCode/hypr-dynamic-cursors@2749c9d2c4377a3bb8d37bb3358c7f11fb77f2d2"
-rev = "2749c9d2c4377a3bb8d37bb3358c7f11fb77f2d2"
 
 [[pkg]]
 name = "ideviceinstaller"
