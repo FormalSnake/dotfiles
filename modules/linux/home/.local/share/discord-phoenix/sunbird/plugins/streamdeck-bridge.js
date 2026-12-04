@@ -18,6 +18,8 @@ phoenix.onUnload(() => {
 const command = (name, args = {}) => phoenix.discord.command(name, args);
 
 let voice = null;
+let me = null;
+let streamers = [];
 
 async function get(path) {
   const res = await phoenix.discord.get(path);
@@ -40,8 +42,12 @@ async function snapshot() {
   voice = await command("voice_state");
   const channel = voice?.connected ? voice.channel_id : null;
   if (channel == null) {
-    return JSON.stringify({ inCall: false, mute: !!voice?.self_mute, deaf: !!voice?.self_deaf, video: false, sharing: false, sounds: [] });
+    streamers = [];
+    return JSON.stringify({ inCall: false, mute: !!voice?.self_mute, deaf: !!voice?.self_deaf, video: false, sharing: false, streams: 0, sounds: [] });
   }
+  me ??= (await phoenix.discord.me())?.id ?? null;
+  const people = await command("voice_participants", { channel_id: channel });
+  streamers = people.filter((p) => p.streaming && p.user_id !== me).map((p) => p.user_id);
   if (sounds.channel !== channel) {
     sounds = { channel, list: await soundboard(voice.guild_id) };
   }
@@ -51,6 +57,7 @@ async function snapshot() {
     deaf: !!voice.self_deaf,
     video: !!voice.self_video,
     sharing: !!voice.streaming,
+    streams: streamers.length,
     sounds: sounds.list.map((sound) => ({
       id: sound.sound_id,
       guild: sound.guild_id ?? "0",
@@ -71,13 +78,14 @@ async function run(msg) {
     case "camera":
       if (channel != null) return command(voice.self_video ? "stop_camera" : "start_camera");
       return;
-    case "share": {
+    case "share":
       if (channel == null) return;
+      // The shojiwm portal picks the output for Sunbird itself (screencast.toml), so no dialog opens.
       if (!voice.streaming) return command("start_stream");
-      const me = await phoenix.discord.me();
-      const key = voice.guild_id ? `guild:${voice.guild_id}:${channel}:${me.id}` : `call:${channel}:${me.id}`;
-      return command("stop_stream", { stream_key: key });
-    }
+      return command("stop_stream", { stream_key: streamKey(me) });
+    case "watch":
+      for (const user of streamers) await command("watch_stream", { stream_key: streamKey(user) });
+      return;
     case "sound":
       if (channel == null) return;
       // Discord's own endpoint for it; a default sound names no source guild.
@@ -86,6 +94,11 @@ async function run(msg) {
         ...(msg.guild && msg.guild !== "0" ? { source_guild_id: msg.guild } : {}),
       });
   }
+}
+
+function streamKey(user) {
+  const channel = voice.channel_id;
+  return voice.guild_id ? `guild:${voice.guild_id}:${channel}:${user}` : `call:${channel}:${user}`;
 }
 
 let sent = "";

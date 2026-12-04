@@ -55,7 +55,7 @@ FORMALSHELL = pkg(
 # the rev formalwm's Cargo.lock pins. Both link Smithay's system libraries, too new for the
 # shell's Debian image. The toolchain, cargo's registry and target live in the cache, so a rev
 # bump builds incrementally.
-SHOJI_REV = "0e61f3a0bbd048a0910f825cfc558bffe33b816e"
+SHOJI_REV = "a4e41f40003211dc33fe8300fa97c45493dcf87b"
 
 SHOJI_DEPS = {
     "opensuse-tumbleweed": [

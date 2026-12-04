@@ -350,8 +350,8 @@ def discord_page(d, blocked):
         toggle_key(online and d["deaf"], "md-headphones_off", "deafened", "md-headphones", "deafen", "deaf", online),
         toggle_key(call and d["video"], "md-video", "camera on", "md-video_off", "camera", "camera", call),
         toggle_key(call and d["sharing"], "md-monitor_share", "sharing", "md-monitor_share", "share", "share", call),
-        ("md-music_box_multiple", "sounds", FG, BG, lambda: STATE.update(page="soundboard", sound_page=0))
-        if call and d["sounds"] else ("md-music_box_multiple", "sounds", DIM, BG, None),
+        ("md-dots_horizontal", "more", FG, BG, lambda: STATE.update(page="soundboard", sound_page=0))
+        if call else ("md-dots_horizontal", "more", DIM, BG, None),
         page_key("discord", blocked),
     ]
 
@@ -360,19 +360,22 @@ def soundboard_page(d, sound_page):
     rank = {name.lower(): i for i, name in enumerate(SOUNDBOARD_PINS)}
     sounds = sorted(d["sounds"] if d and d["inCall"] else [], key=lambda s: rank.get(s["name"].lower(), len(rank)))
     back = ("md-arrow_left", "back", FG, BG, lambda: STATE.update(page="discord"))
-    if len(sounds) <= 5:
+    streams = d.get("streams", 0) if d and d["inCall"] else 0
+    watch = (("md-television_play", f"watch {streams}", FG, BG, lambda: discord("watch")) if streams
+             else ("md-television_play", "watch", DIM, BG, None))
+    if len(sounds) <= 4:
         shown, more = sounds, []
     else:
-        pages = -(-len(sounds) // 4)
-        start = (sound_page % pages) * 4
-        shown = sounds[start:start + 4]
+        pages = -(-len(sounds) // 3)
+        start = (sound_page % pages) * 3
+        shown = sounds[start:start + 3]
         more = [("md-chevron_right", f"{sound_page % pages + 1}/{pages}", FG, BG,
                  lambda: STATE.update(sound_page=(sound_page + 1) % pages))]
     keys = [
         (s, s["name"], FG, BG, lambda s=s: discord("sound", guild=s["guild"], id=s["id"]))
         for s in shown
     ]
-    return keys + [None] * (5 - len(keys) - len(more)) + more + [back]
+    return [watch] + keys + [None] * (4 - len(keys) - len(more)) + more + [back]
 
 
 EMOJI_CACHE = {}

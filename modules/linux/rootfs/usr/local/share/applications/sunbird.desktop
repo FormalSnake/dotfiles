@@ -1,0 +1,9 @@
+# Gives Sunbird's Discord Phoenix an app id: the screencast portal names a host app after its
+# launch scope (app-formalwm-sunbird-*) only when a desktop file of that name exists, and
+# ~/.config/xdg-desktop-portal-shojiwm/screencast.toml keys its output on it. Not in
+# ~/.local/share/applications, where Sunbird's launcher deletes a sunbird.desktop on every refresh.
+[Desktop Entry]
+Type=Application
+Name=Sunbird
+NoDisplay=true
+Exec=/home/kyandesutter/.local/share/sunbird/sunbird

@@ -1672,12 +1672,8 @@ version = "2.49.0"
 
 [[pkg]]
 name = "xdg-desktop-portal-shojiwm"
-source = "git:https://github.com/FormalSnake/ShojiWM@0e61f3a0bbd048a0910f825cfc558bffe33b816e"
-rev = "0e61f3a0bbd048a0910f825cfc558bffe33b816e"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/xdg-desktop-portal-shojiwm@sha256:42805517f42147bf594530347b262da5c237d9281caf80f15fa261f5215205a9"
-build = "5770ba91"
+source = "git:https://github.com/FormalSnake/ShojiWM@a4e41f40003211dc33fe8300fa97c45493dcf87b"
+rev = "a4e41f40003211dc33fe8300fa97c45493dcf87b"
 
 [[pkg]]
 name = "yaml-language-server"
