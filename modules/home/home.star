@@ -5,6 +5,7 @@ load("//modules/home/claude.star", "claude")
 load("//modules/home/discord.star", "DISCORD")
 load("//modules/home/kde.star", "HIDDEN_APPS", "KDE_APPS", "KDE_SERVICES")
 load("//modules/home/services.star", "SERVICES")
+load("//modules/home/sunbird.star", "SUNBIRD")
 load("//modules/t3code/t3code.star", "t3code")
 
 # Where macOS keeps what Linux keeps in ~/.config.
@@ -26,7 +27,7 @@ def home(linked = []):
         files += [file("~/" + d, src = src, mode = "link") for src, d in dests.items()]
         files += claude(host) + t3code(host)
         if linux:
-            files += SERVICES + HIDDEN_APPS + FLATPAKS + DISCORD + TOOLS
+            files += SERVICES + HIDDEN_APPS + FLATPAKS + DISCORD + SUNBIRD + TOOLS
             if host.name in KDE_HOSTS:
                 files += KDE_SERVICES + KDE_APPS
         return files

@@ -127,6 +127,14 @@ output_path = "~/.config/formalmusic/theme.json"
 input_path = "~/.config/matugen/templates/discord.css.tmpl"
 output_path = "~/.config/moonlight-mod/matugen.css"
 
+# Discord Phoenix (Sunbird). The matugen-theme plugin applies this file, and
+# Sunbird polls the active theme and re-applies it on write, so no post_hook.
+# It has to be a real file inside the themes dir: Sunbird skips a symlink
+# that resolves outside it.
+[templates.sunbird]
+input_path = "~/.config/matugen/templates/sunbird.theme.css.tmpl"
+output_path = "~/.local/share/discord-phoenix/sunbird/themes/matugen.theme.css"
+
 # Beeper (Beeper Desktop v4). This path is the file Settings > Appearance
 # > "Open CSS file in editor" opens. No post_hook: Beeper reads custom.css
 # at launch and when its own "Reload CSS" button is pressed, it does not

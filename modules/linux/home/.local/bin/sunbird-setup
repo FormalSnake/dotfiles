@@ -1,0 +1,16 @@
+#!/bin/sh
+# Sunbird's launcher runs Discord Phoenix from the path it was installed against, so the AppImage
+# sits at a fixed path outside the store, recopied when the spec bumps it.
+set -eu
+img="$HOME/Applications/discord-desktop-phoenix.AppImage"
+src=$(readlink -f /opt/fspec/current/bin/discord-phoenix-appimage)
+seeded="$HOME/Applications/.discord-desktop-phoenix.src"
+if [ ! -e "$img" ] || [ "$(cat "$seeded" 2>/dev/null)" != "$src" ]; then
+	mkdir -p "$HOME/Applications"
+	install -m 755 "$src" "$img"
+	echo "$src" >"$seeded"
+fi
+# The launcher updates itself and Sunbird's loader on every start, so only a missing one is installed.
+if [ ! -x "$HOME/.local/share/sunbird/sunbird" ]; then
+	curl -fsSL https://assets.sunbird.tools/plugins/sunbird-linux.sh | sh -s -- "$img"
+fi

@@ -1,0 +1,37 @@
+/*
+ * @name Matugen
+ * @description Wallpaper palette, rendered by matugen
+ * @author FormalSnake
+ *
+ * matugen -> Discord Phoenix (Sunbird). The matugen-theme plugin applies this
+ * file and Sunbird re-reads it when it changes, so no reload hook. Sunbird
+ * maps these nine tokens onto Phoenix's own palette; a theme cannot reach
+ * anything finer.
+ *
+ * Both modes are written out and Discord's own appearance setting picks one,
+ * because Sunbird derives hover and border shades in the direction of
+ * Discord's mode, not the palette's. Discord orders its surfaces rail <
+ * sidebar < chat in dark and the other way round in light, so the container
+ * ladder runs in opposite directions below.
+ */
+.theme-dark {
+  --bg-tertiary: {{colors.surface.dark.hex}};
+  --bg-secondary: {{colors.surface_container_low.dark.hex}};
+  --bg-primary: {{colors.surface_container.dark.hex}};
+  --bg-elevated: {{colors.surface_container_high.dark.hex}};
+  --accent-color: {{colors.primary.dark.hex}};
+  --text-normal: {{colors.on_surface.dark.hex}};
+  --text-muted: {{colors.on_surface_variant.dark.hex}};
+  --ui-border-color: {{colors.outline_variant.dark.hex}};
+}
+
+.theme-light {
+  --bg-tertiary: {{colors.surface_container.light.hex}};
+  --bg-secondary: {{colors.surface_container_low.light.hex}};
+  --bg-primary: {{colors.surface.light.hex}};
+  --bg-elevated: {{colors.surface_container_lowest.light.hex}};
+  --accent-color: {{colors.primary.light.hex}};
+  --text-normal: {{colors.on_surface.light.hex}};
+  --text-muted: {{colors.on_surface_variant.light.hex}};
+  --ui-border-color: {{colors.outline_variant.light.hex}};
+}

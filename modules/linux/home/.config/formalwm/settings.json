@@ -54,7 +54,7 @@
     // An app's window takes the view to its workspace. No terminal rule: ghostty opens where you are.
     {"match": {"appId": "[Hh]elium"}, "workspace": 1},
     {"match": {"appId": "[Cc]ode|[Zz]ed|dev.zed.Zed"}, "workspace": 3},
-    {"match": {"appId": "[Ss]lack|WhatsApp|discord|[Bb]eeper|org.signal.Signal"}, "workspace": 4},
+    {"match": {"appId": "[Ss]lack|WhatsApp|discord|com.discord.libdiscord|[Bb]eeper|org.signal.Signal"}, "workspace": 4},
     // Messages (GPUI) sets no app id.
     {"match": {"title": "Messages"}, "workspace": 4},
     // Beeper maps its main window floating.
