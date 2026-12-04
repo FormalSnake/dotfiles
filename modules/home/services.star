@@ -91,6 +91,25 @@ WantedBy=paths.target
     gui("dualsense-agents", BIN + "/dualsense-agents", "Mirror T3 Code agent state onto the DualSense lightbar", restart = "always", RestartSec = 30),
     timer("dualsense-battery", exec = BIN + "/dualsense-sync", schedule = "*/2 * * * *", user = True),
     gui("streamdeck-keys", BIN + "/streamdeck-keys", "Stream Deck keys for T3 Code agents, system and Discord controls", restart = "always", RestartSec = 5),
+    # An apply that swaps the script leaves the old one running, Phoenix bridge and all.
+    oneshot(
+        "streamdeck-keys-restart",
+        "/usr/bin/systemctl --user try-restart fspec-streamdeck-keys.service",
+        "Restart streamdeck-keys when its script changes",
+        user = True,
+        remain = False,
+    ),
+    file("~/.config/systemd/user/streamdeck-keys-restart.path", content = """[Unit]
+Description=Restart streamdeck-keys when its script changes
+
+[Path]
+PathChanged=%h/.local/bin/streamdeck-keys
+Unit=fspec-streamdeck-keys-restart.service
+
+[Install]
+WantedBy=paths.target
+"""),
+    service("streamdeck-keys-restart.path", user = True),
     # Without a delay it burns its start limit while the compositor goes away at logout.
     gui(
         "swayidle",
