@@ -11,11 +11,11 @@
       "defaultWorkspace": 1
     },
     {
-      // 2560x2880 at 1.25 is 2048x2304 logical; y -432 centres it on the AOC's 1440.
+      // 2560x2880 at 1.6 is 1600x1800 logical; y -180 centres it on the AOC's 1440.
       "description": "LG Electronics LG SDQHD 303NTJJ29124",
       "mode": "2560x2880",
-      "position": [5120, -432],
-      "scale": 1.25,
+      "position": [5120, -180],
+      "scale": 1.6,
       // Tall: new windows stack under the focused one instead of opening beside it.
       "stack": true,
       "workspaces": [4, 8],
@@ -24,7 +24,7 @@
     {
       "description": "BOE NE180QDM-NZC",
       "mode": "2560x1600@240",
-      "position": [7168, 0],
+      "position": [6720, 0],
       "scale": 1.25,
       "vrr": 3
     }

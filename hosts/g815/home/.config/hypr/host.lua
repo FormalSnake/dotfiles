@@ -18,9 +18,9 @@ return {
   -- what keeps fullscreen Wine games on it from sizing themselves to the panel.
   monitors = {
     { output = desk, mode = "highrr", position = "2560x0", scale = 1.0, vrr = 2 },
-    -- 1.25 makes it 2048x2304 logical, so y -432 centres it on the desk monitor's 1440.
-    { output = dualup, mode = "2560x2880@60", position = "5120x-432", scale = 1.25 },
-    { output = panel, mode = "2560x1600@240", position = "7168x0", scale = 1.25, vrr = 3 },
+    -- 1.6 makes it 1600x1800 logical, so y -180 centres it on the desk monitor's 1440.
+    { output = dualup, mode = "2560x2880@60", position = "5120x-180", scale = 1.6 },
+    { output = panel, mode = "2560x1600@240", position = "6720x0", scale = 1.25, vrr = 3 },
   },
   workspaces = workspaces,
   -- Off with the lid shut.
