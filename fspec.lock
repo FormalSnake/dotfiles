@@ -1675,6 +1675,10 @@ name = "xdg-desktop-portal-shojiwm"
 source = "git:https://github.com/FormalSnake/ShojiWM@a4e41f40003211dc33fe8300fa97c45493dcf87b"
 rev = "a4e41f40003211dc33fe8300fa97c45493dcf87b"
 
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/xdg-desktop-portal-shojiwm@sha256:824c67c461214d686ee3a94499ae347919a5cca38aa42402db9a44ab695aeae3"
+build = "da920de9"
+
 [[pkg]]
 name = "yaml-language-server"
 source = "brew"
