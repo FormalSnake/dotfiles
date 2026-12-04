@@ -18,6 +18,22 @@ phoenix.onUnload(() => {
 const command = (name, args = {}) => phoenix.discord.command(name, args);
 
 let voice = null;
+
+async function get(path) {
+  const res = await phoenix.discord.get(path);
+  if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+  return res.json();
+}
+
+// The server's own sounds, then Discord's defaults, as the call's soundboard
+// offers them without Nitro. Over the API rather than the client's
+// usable_soundboard_sounds, which aborts the whole client when the channel
+// isn't in its store yet, as right after a start rejoins a call.
+async function soundboard(guild) {
+  const own = guild ? (await get(`/guilds/${guild}/soundboard-sounds`)).items : [];
+  const defaults = await get("/soundboard-default-sounds");
+  return [...own, ...defaults].filter((sound) => sound.available !== false);
+}
 let sounds = { channel: null, list: [] };
 
 async function snapshot() {
@@ -26,10 +42,8 @@ async function snapshot() {
   if (channel == null) {
     return JSON.stringify({ inCall: false, mute: !!voice?.self_mute, deaf: !!voice?.self_deaf, video: false, sharing: false, sounds: [] });
   }
-  // The server's own sounds, then Discord's defaults, as the call's soundboard offers them.
   if (sounds.channel !== channel) {
-    const list = await command("usable_soundboard_sounds", { channel_id: channel });
-    sounds = { channel, list: list.filter((sound) => sound.available !== false) };
+    sounds = { channel, list: await soundboard(voice.guild_id) };
   }
   return JSON.stringify({
     inCall: true,

@@ -1,13 +1,21 @@
 load("//lib/paths.star", "BIN")
 load("//lib/units.star", "oneshot")
+load("//modules/linux/store.star", "sh")
 
-# Discord Phoenix, Discord's native Rust client, from the mirror sunbird.tools links to: Discord
-# publishes no Linux build of it. sunbird.tools lists SHA-256 7e7680a3...6d359 for this one.
-PHOENIX = "https://dl.redeem.saarland/desktop/gef01fa9/linux-x64.AppImage"
+# Discord Phoenix, Discord's native Rust client, from its development distro. Sunbird supports one
+# Phoenix build at a time (`desktop.linux` in its web/discord.json), so this tracks that pin.
+PHOENIX = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro"
+
+# The distro nests its install prefix under files/; lifting it to the root puts bin/discord-phoenix
+# where fspec links executables from, with lib/ beside it where the binary looks.
+PHOENIX_BUILD = """set -e
+cd "$FSPEC_SRC"
+cp -a files/. "$FSPEC_OUT/"
+"""
 
 # Sunbird's plugins and the matugen theme they apply are plain files under
 # modules/linux/home/.local/share/discord-phoenix/sunbird/.
 SUNBIRD = [
-    pkg("discord-phoenix-appimage", source = url(PHOENIX)),
-    oneshot("sunbird", BIN + "/sunbird-setup", "Seed Discord Phoenix and install the Sunbird launcher", user = True, remain = False),
+    pkg("discord-phoenix", source = url(PHOENIX), build = sh(PHOENIX_BUILD)),
+    oneshot("sunbird", BIN + "/sunbird-setup", "Install the Sunbird launcher for Discord Phoenix", user = True, remain = False),
 ]

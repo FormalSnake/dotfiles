@@ -407,12 +407,12 @@ url = "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.168/ful
 hash = "sha256-rlIVKuhx5KF81QMldCO+cxlgU95vSep3H03Bix18hHI="
 
 [[pkg]]
-name = "discord-phoenix-appimage"
-source = "url:https://dl.redeem.saarland/desktop/gef01fa9/linux-x64.AppImage"
+name = "discord-phoenix"
+source = "url:https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro"
 
 [pkg.any]
-url = "https://dl.redeem.saarland/desktop/gef01fa9/linux-x64.AppImage"
-hash = "sha256-fnaAoyiDIgMgkk+hsIZiS0HeIwP44hjSH4ZyP8kW01k="
+url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro"
+hash = "sha256-HBLOjhvHxbapC8wt4s+F9R3gOUfHZTjxF+Q3zo+lI9c="
 
 [[pkg]]
 name = "docker-compose-langserver"
