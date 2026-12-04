@@ -142,52 +142,12 @@ StartupWMClass=herdr-app
 EOF
 """
 
-# A Hyprland plugin must be built against the headers of the exact Hyprland it loads into, and
-# the image's live repos are already past the hosts' locked snapshot. The build takes the image
-# back to the snapshot of fspec.lock's [zypper.<host>] first. Both it and the rev move with each
-# Hyprland bump: the rev is upstream's hyprpm.toml pin for that Hyprland. hyprland-devel requires
-# none of glslang-devel, lua55-devel and libgbm-devel, though its headers include all three, and
-# its pkg-config file leaves out lua's include directory.
-DYNAMIC_CURSORS_SNAPSHOT = "20261024"
-
-DYNAMIC_CURSORS_BUILD = """set -e
-zypper -q mr -d -a
-zypper -q ar https://download.opensuse.org/history/%s/tumbleweed/repo/oss/ fspec-oss
-zypp="zypper --non-interactive --gpg-auto-import-keys --cache-dir $FSPEC_CACHE/zypp"
-$zypp dup --allow-downgrade --no-recommends
-$zypp install --no-recommends hyprland-devel glslang-devel lua55-devel libgbm-devel gcc-c++ make pkgconf
-make -C "$FSPEC_SRC" -j"$(nproc)" all CXX=g++ EXTRA_CXXFLAGS="$(pkg-config --cflags lua5.5)"
-mkdir -p "$FSPEC_OUT/lib"
-cp "$FSPEC_SRC/out/dynamic-cursors.so" "$FSPEC_OUT/lib/"
-""" % DYNAMIC_CURSORS_SNAPSHOT
-
-# CachyOS keeps no snapshots, so this builds against the image's hyprland, which has to be the
-# version fspec.lock gave the host.
-DYNAMIC_CURSORS_BUILD_CACHYOS = """set -e
-make -C "$FSPEC_SRC" -j"$(nproc)" all CXX=g++ EXTRA_CXXFLAGS="$(pkg-config --cflags lua)"
-mkdir -p "$FSPEC_OUT/lib"
-cp "$FSPEC_SRC/out/dynamic-cursors.so" "$FSPEC_OUT/lib/"
-"""
-
 BIBATA = pkg(
     "bibata",
     version = "2.0.7",
     source = github("ful1e5/Bibata_Cursor", asset = "Bibata-Modern-Classic.tar.xz"),
     share = {"icons/Bibata-Modern-Classic": "Bibata-Modern-Classic"},
 )
-
-def _dynamic_cursors(host):
-    cachyos = host.distro == "cachyos"
-    return pkg(
-        "hypr-dynamic-cursors",
-        source = git(
-            "https://github.com/VirtCode/hypr-dynamic-cursors",
-            rev = "2749c9d2c4377a3bb8d37bb3358c7f11fb77f2d2",
-            image = IMAGES[host.distro],
-            **({"deps": ["hyprland", "glslang", "lua", "mesa", "gcc", "make", "pkgconf"]} if cachyos else {})
-        ),
-        build = sh(DYNAMIC_CURSORS_BUILD_CACHYOS if cachyos else DYNAMIC_CURSORS_BUILD),
-    )
 
 # CachyOS packages both, with the same rules.
 def _ananicy(host):
@@ -334,8 +294,6 @@ STORE = [
         build = sh(ANCS4LINUX_BUILD.replace("python3.13", PYTHON[host.distro])),
     ),
     _ananicy,
-    # Loaded by hyprland.lua from /opt/fspec/current/pkgs/hypr-dynamic-cursors/lib.
-    _dynamic_cursors,
 ]
 
 KDE_STORE = [

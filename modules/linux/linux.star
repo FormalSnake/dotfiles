@@ -4,7 +4,7 @@ load("//modules/linux/sessions.star", "sessions")
 load("//modules/linux/store.star", "AUR", "KDE_STORE", "SHOJI", "STORE")
 load("//modules/storage-gc/storage-gc.star", "storage_gc")
 
-def linux(host, gaming = False, ports = None, low_free_gb = None, session = "hyprland-uwsm"):
+def linux(host, gaming = False, ports = None, low_free_gb = None, session = "formalwm-uwsm"):
     """The system layer every Linux host shares, plus hosts/<host>/rootfs. `session` is what
     the host logs into at boot and what the greeter offers first."""
 

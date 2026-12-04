@@ -1,8 +1,8 @@
 #!/bin/sh
 # greetd's initial_session at boot, through session-switch-login: the host's default session
 # (sessions.star) locked before its first output, the shell finding the marker and taking the lock
-# over the splash's finished frame (FormalShell's 2026-10-30-locked-login.md). Hyprland locks with
-# --locked-cmd, which starts the shell; formalwm with --locked, and starts it itself. The picture
+# over the splash's finished frame (FormalShell's 2026-10-30-locked-login.md). formalwm locks with
+# --locked and starts the shell itself. The picture
 # is picked as the greeter session script picks its own.
 case "${XDG_RUNTIME_DIR:-}" in
   /*) runtime=$XDG_RUNTIME_DIR session=yes ;;
@@ -31,11 +31,7 @@ if [ -n "$session" ] && private "$runtime" && [ ! -L "$runtime/formalshell" ]; t
   next=$runtime/formalshell/login-session
   rm -f "$next" && [ ! -e "$next" ] && [ ! -L "$next" ] || next=
 fi
-if [ "$(cat /etc/formalshell-greeter/default-session 2>/dev/null)" = formalwm-uwsm ]; then
-  /usr/bin/uwsm start -g -1 -e -D ShojiWM -- formalwm.desktop --locked
-else
-  /usr/bin/uwsm start -g -1 -e -D Hyprland -- hyprland.desktop -- --locked-cmd 'systemctl --user import-environment WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP XDG_SESSION_TYPE && systemctl --user start formalshell.service'
-fi
+/usr/bin/uwsm start -g -1 -e -D ShojiWM -- formalwm.desktop --locked
 status=$?
 # A compositor that ended before the shell took its lock leaves the marker, and the
 # shell of the next session would lock on it.

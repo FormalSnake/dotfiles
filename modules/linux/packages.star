@@ -3,16 +3,18 @@ load("//modules/tools.star", "cli")
 # The packages every Linux host installs, beside modules/tools.star's, by their Tumbleweed names.
 # for_distro() turns a list into another distro's names. A `!name` removes one.
 
+# hyprland stays only for the compositor FormalShell's smoke rig and Lynk's tests nest; the
+# desktop session is formalwm.
 # lsp-plugins carries the LV2 filter and equalizer every EasyEffects preset here loads; without it
 # EasyEffects runs with those plugins as passthrough.
 DESKTOP = [
-    "hyprland", "uwsm", "xdg-desktop-portal-hyprland", "xdg-desktop-portal-gtk", "greetd", "sway", "swaybg",
+    "hyprland", "uwsm", "xdg-desktop-portal-gtk", "greetd", "sway", "swaybg",
     "swayidle", "wl-clipboard", "grim", "slurp", "wf-recorder", "brightnessctl", "ddcutil", "wlsunset",
     "cava", "playerctl", "mpv", "qrencode", "wtype", "tesseract-ocr", "tesseract-ocr-traineddata-eng",
     "xdg-utils", "evolution-data-server", "geoclue2", "libgtk-4-1", "libadwaita-1-0", "python313-gobject",
-    "hyprlock", "hypridle", "hyprpicker", "ghostty", "adwaita-icon-theme", "libhidapi-hidraw0",
+    "ghostty", "adwaita-icon-theme", "libhidapi-hidraw0",
     "python313-evdev", "python313-FontTools", "python313-Pillow", "xrdb", "gnome-keyring",
-    "gnome-keyring-pam", "hyprland-guiutils", "apparmor-abstractions", "gvfs", "tumbler", "nautilus",
+    "gnome-keyring-pam", "apparmor-abstractions", "gvfs", "tumbler", "nautilus",
     "qt6ct", "qt5ct", "dconf", "gsettings-backend-dconf", "glib2-tools", "adwaita-fonts",
     "google-noto-sans-symbols2-fonts", "google-noto-coloremoji-fonts", "google-noto-sans-cjk-fonts",
     "liberation-fonts", "easyeffects", "lsp-plugins", "pipewire-tools", "wvkbd", "dualsensectl", "flatpak", "xrandr",

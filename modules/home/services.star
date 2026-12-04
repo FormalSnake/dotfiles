@@ -138,8 +138,8 @@ WantedBy=paths.target
         "Point GTK's session.css at the FormalShell desktop's theme",
         user = True,
         remain = False,
-        unit = {"Before": ["wayland-session-pre@hyprland.desktop.target", "wayland-session-pre@formalwm.desktop.target"]},
-        install = {"WantedBy": ["wayland-session-pre@hyprland.desktop.target", "wayland-session-pre@formalwm.desktop.target"]},
+        unit = {"Before": ["wayland-session-pre@formalwm.desktop.target"]},
+        install = {"WantedBy": ["wayland-session-pre@formalwm.desktop.target"]},
     ),
     gui(
         "nordvpn-tray-off",

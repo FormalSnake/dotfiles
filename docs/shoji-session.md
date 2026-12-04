@@ -1,11 +1,10 @@
 # The formalwm session
 
 formalwm is FormalShell's window manager on ShojiWM (FormalStudio/FormalShell `wm/`, the
-design in its `docs/superpowers/specs/2026-11-11-shoji.md`). It is a second session beside
-Hyprland, and the default one per host is the `session` argument of `linux()` in
-`hosts/<host>/host.star`: `hyprland-uwsm` or `formalwm-uwsm`. This file is the checklist for
-switching a host: what `hyprland.lua` does besides managing windows, and where each of those
-now lives.
+design in its `docs/superpowers/specs/2026-11-11-shoji.md`). It is the only desktop session on
+the real hosts; the Hyprland session was removed on 2026-12-04, and the `hyprland` package stays
+only for the compositor FormalShell's smoke rig and Lynk's tests nest. The tables below record
+what `hyprland.lua` did besides managing windows, and where each of those moved.
 
 ## How the session starts
 
@@ -73,7 +72,7 @@ Engine paths are in FormalStudio/FormalShell, `wm/`, at the rev `formalwm` is pi
 | Screencast and screenshot portals | spec: ShojiWM's portal for ScreenCast and Screenshot, gtk for the rest, gnome-keyring and trove as for Hyprland |
 | The greeter's default | spec: `greeter.defaultSession` per host; needs the shell at or past FormalShell `b8e8eb0e` |
 | Starting locked | engine: `FORMALWM_START_LOCKED=1` drives `ConfigBuilder::start_locked`: nothing but the lock surface is drawn, the start script still runs and starts the shell, which takes the lock on `$XDG_RUNTIME_DIR/formalshell/login-lock` as under Hyprland (`formalshell-login.sh` writes it for both). Until the shell locks the screen is black and takes no input; with no shell it stays so and binds do nothing |
-| logind's `Desktop` at the boot login | `/etc/formalshell/login-env.conf` defaults `XDG_SESSION_DESKTOP` to Hyprland, so a formalwm boot login is recorded as Hyprland in `loginctl`. Cosmetic: uwsm and the core set the desktop the session uses |
+| logind's `Desktop` at the boot login | spec: `/etc/formalshell/login-env.conf` defaults `XDG_SESSION_DESKTOP` to ShojiWM, the desktop both real hosts boot |
 | The login keyring at an autologin | spec: `gnome-keyring-daemon.socket` in the user manager. The daemon PAM starts for a login with no password has no pkcs11 or secrets part (`module_instances: assertion 'funcs != NULL'`), so it refused the boot lock's unlock under either compositor, and the distro's autostart entries that add those parts show only under GNOME, MATE and Xfce. The socket's daemon carries both from the start |
 | `~/.config/hypr/formalshell.lua` | the shell installer's Hyprland include, which `hyprland.lua` does not load. Nothing to move |
 

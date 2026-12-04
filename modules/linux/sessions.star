@@ -4,20 +4,18 @@
 # What each FormalShell session's greeter entry runs; the boot's locked login starts the same
 # compositor (rootfs/etc/greetd/formalshell-login.sh).
 DEFAULTS = {
-    "hyprland-uwsm": "/usr/bin/uwsm start -e -D Hyprland hyprland.desktop",
     "formalwm-uwsm": "/usr/bin/uwsm start -e -D ShojiWM formalwm.desktop",
 }
 
-def sessions(gaming = False, default = "hyprland-uwsm"):
+def sessions(gaming = False, default = "formalwm-uwsm"):
     if default not in DEFAULTS:
         fail("no FormalShell session %s, only %s" % (default, ", ".join(DEFAULTS.keys())))
     alternate = "gamescope-session-steam" if gaming else "plasma"
     labels = {
         alternate: "Gaming Mode" if gaming else "Switch to Plasma",
-        "hyprland-uwsm": "Switch to Hyprland",
         "formalwm-uwsm": "Switch to formalwm",
     }
-    icons = {alternate: "steam" if gaming else "kde", "hyprland-uwsm": "hyprland", "formalwm-uwsm": "preferences-system-windows"}
+    icons = {alternate: "steam" if gaming else "kde", "formalwm-uwsm": "preferences-system-windows"}
     units = ", ".join(['"session-switch@%s.service"' % s for s in labels])
     out = [
         file("/etc/formalshell-greeter/default-session", content = default + "\n"),
