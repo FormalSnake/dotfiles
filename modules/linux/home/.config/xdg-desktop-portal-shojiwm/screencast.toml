@@ -2,4 +2,5 @@
 # the portal sees, which formalwm's launch scope names after the binary.
 [pick]
 # Sunbird's Discord Phoenix, so the Stream Deck's share key goes live on the desk monitor at once.
-sunbird = "Q27G4ZDR"
+# The connector, not the model, so swapping the desk monitor keeps working.
+sunbird = "HDMI-A-1"
