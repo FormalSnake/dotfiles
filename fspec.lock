@@ -584,7 +584,7 @@ source = "git:https://github.com/FormalStudio/FormalShell@1f39304d5f5a5bf4df472c
 rev = "1f39304d5f5a5bf4df472cd2a2891f323edebfa7"
 
 [pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:4ba3dbe8d5530a58944bb93aa9ec8ce759141909b4b20c3b20c2753ef0136889"
+oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:6154d089e2ecbd794416b7220629d2549d247c3b7106d3c225dff345b3a851b3"
 build = "6cab1b2a"
 
 [pkg.x86_64-linux]
