@@ -12,9 +12,6 @@ APPS = {
               "dbus": ["org.freedesktop.impl.portal.desktop.trove", "org.freedesktop.FileManager1"], "portal": "trove"},
 }
 
-# The AppImage carries its own kopuzd.
-KOPUZ = "1.1.0"
-
 ND_DEPS = {
     "opensuse-tumbleweed": [
         "gcc", "gcc-c++", "make", "pkgconf", "git-core", "curl", "tar", "xz", "fontconfig-devel",
@@ -131,9 +128,9 @@ def my_apps(host):
     linux = host.platform.is_linux
     return [_nd_app(host, name, app) for name, app in APPS.items() if linux or not app.get("linux_only")] + ([
         # A desktop music player: not on the headless macbook.
+        # The AppImage carries its own kopuzd.
         pkg(
             "kopuz",
-            version = KOPUZ,
             source = github("Kopuz-org/kopuz", asset = "Kopuz_*_x86_64.AppImage"),
             build = ["sh", "-c", KOPUZ_LINUX],
             share = {p: p for p in KOPUZ_SHARE},

@@ -833,11 +833,11 @@ hash = "sha256-JaTa8EkrfjvKBDyKe6Gul1B92Nv4coEdr3SwHxahISU="
 [[pkg]]
 name = "kopuz"
 source = "github:Kopuz-org/kopuz"
-version = "1.1.0"
+version = "1.1.1"
 
 [pkg.x86_64-linux]
-url = "https://github.com/Kopuz-org/kopuz/releases/download/v1.1.0/Kopuz_1.1.0_x86_64.AppImage"
-hash = "sha256-6Db43xYmwrXrMg7vi/BcQv7gey3cySIq22VNbvSwJxQ="
+url = "https://github.com/Kopuz-org/kopuz/releases/download/v1.1.1/Kopuz_1.1.1_x86_64.AppImage"
+hash = "sha256-rsACYKXCNkmCiZ7fnujsvXjc4rtUL9KubUVkc6TX6xU="
 
 [[pkg]]
 name = "ladybird"
