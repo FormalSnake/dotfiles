@@ -1,6 +1,7 @@
 load("//lib/paths.star", "IMAGES", "STORE")
 load("//lib/tree.star", "tree")
 load("//lib/units.star", "oneshot")
+load("//modules/linux/store.star", "sh")
 load("//modules/my_apps.star", "ND_DEPS", "ZIG")
 
 # Steam, launchers and frame pacing for a Linux gaming host. docs/gaming.md has the commands.
@@ -142,6 +143,14 @@ def gaming():
         # It replaces its own AppImage to update, so /usr/local/bin/epic-games-launcher seeds a
         # writable copy in the home.
         pkg("epic-games-launcher-appimage", source = url("https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.126.0%2Bgcd2ec5e/Linux/EpicGamesLauncher-x86_64.AppImage")),
+        # Mouse settings over hidraw; the receiver's access is the uaccess rule in 70-kyan-devices.rules.
+        pkg(
+            "openmouse-desktop",
+            version = "1.4.0",
+            source = github("OpenMouse-Project/Desktop", asset = "openmouse-desktop-linux-x86_64.tar.gz"),
+            build = sh('cp -a "$FSPEC_SRC"/*/. "$FSPEC_OUT/"'),
+            bins = ["openmouse-desktop"],
+        ),
         pkg("modrinth-app", version = "0.21.6", source = github("modrinth/code", asset = "Modrinth.App_*_amd64.AppImage")),
         pkg("sober", source = flatpak("org.vinegarhq.Sober")),
         pkg("mangohud-vulkan-layer", source = flatpak("org.freedesktop.Platform.VulkanLayer.MangoHud/x86_64/25.08")),

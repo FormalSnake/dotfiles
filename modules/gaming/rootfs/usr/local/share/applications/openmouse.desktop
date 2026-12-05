@@ -2,6 +2,6 @@
 Type=Application
 Name=OpenMouse
 Comment=Mouse configurator (DPI, polling rate, buttons, lighting)
-Exec=/opt/fspec/current/bin/helium --app=https://control.openmouse.app/
+Exec=/opt/fspec/current/bin/openmouse-desktop
 Icon=openmouse
 Categories=Settings;HardwareSettings;

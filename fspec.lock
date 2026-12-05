@@ -1049,6 +1049,15 @@ url = "https://github.com/acidanthera/OpenCorePkg/releases/download/1.0.7/OpenCo
 hash = "sha256-L/q26/WMeu+wvLOho4XSB3RoI9bdh9RL1mbhKGk5lD4="
 
 [[pkg]]
+name = "openmouse-desktop"
+source = "github:OpenMouse-Project/Desktop"
+version = "1.4.0"
+
+[pkg.x86_64-linux]
+url = "https://github.com/OpenMouse-Project/Desktop/releases/download/v1.4.0/openmouse-desktop-linux-x86_64.tar.gz"
+hash = "sha256-0HOWUDbvO/aFJPZyqN9wCyHk5zY1HAKORVzIWluP9LM="
+
+[[pkg]]
 name = "openscad"
 source = "pacman:openscad"
 version = "2021.01-23.1"
