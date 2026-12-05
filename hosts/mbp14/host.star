@@ -9,7 +9,7 @@ load("//modules/storage-gc/storage-gc.star", "storage_gc")
 load("//modules/sync.star", "wallpaper_sync")
 load("//modules/tools.star", "tools")
 
-# The laptop Kyan sits at, the only Mac and the Xcode host. Long builds and agent runs go to the g815.
+# The laptop Kyan sits at, his own Mac and Xcode host. Long builds and agent runs go to the g815.
 
 FORMULAE = ["coreutils", "mas"]
 

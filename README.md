@@ -4,8 +4,9 @@ The [FormalSpec](https://github.com/FormalStudio/formalspec) spec for my machine
 
 | Host | What it is | OS |
 | --- | --- | --- |
-| `g815` | Compiler, tester and GPU host, and the T3 Code server agents run on | CachyOS |
-| `mbp14` | The laptop I sit at (the macbook), the only Mac and the Xcode host | macOS |
+| `g815` | Compiler, tester and GPU host, with a T3 Code server of its own | CachyOS |
+| `mbp14` | The laptop I sit at (the macbook), my own Mac and Xcode host | macOS |
+| `studio` | The Mac Studio in the office, the dev server agents run on. Shared: Kai's machine, with an account each for me and Alejandro (`docs/shared-server.md`) | macOS |
 | `fstestvm0`..`3`, `fstestmac` | FormalShell's test rigs: VMs on the g815 and a lima guest on a Mac | openSUSE Tumbleweed |
 
 ```sh

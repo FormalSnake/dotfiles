@@ -374,10 +374,11 @@ history uses one. No body unless it closes an issue. Never claim co-authorship.
 ### Hosts and rebuilds
 
 Roles, fspec plan and apply and disk cleanup are in
-the `host-ops` skill. Short form: g815 is the compiler, tester and GPU host,
-and the T3 Code server where agents run. mbp14 (I call it the macbook) is the
-laptop I sit at, the only Mac and the Xcode host; no long builds or agent runs
-there.
+the `host-ops` skill. Short form: studio is the shared Mac Studio, the dev
+server where agents run (it is Kai's machine: nothing of his may break). g815
+is the compiler, tester and GPU host. mbp14 (I call it the macbook) is the
+laptop I sit at and my own Xcode host; long builds and agent runs go to the
+studio or the g815.
 `fspec apply` is allowed. Confirm first before network changes that can cut SSH.
 
 ### Subagent model routing
