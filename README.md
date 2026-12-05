@@ -98,3 +98,19 @@ or `cargo install --git https://github.com/FormalStudio/formalspec --locked fspe
 
 After that the Mac takes applies over ssh: add it to `home/.ssh/config` under the host's name
 once Tailscale is signed in.
+
+The first apply can also come from a host that already runs fspec, which is how the mbp14 was set
+up from the g815. On the Mac:
+
+1. System Settings > General > Sharing: turn on Remote Login, then in its (i) sheet "Allow full
+   disk access for remote users". Without it an ssh session cannot read an external drive or run
+   `systemsetup`. File Sharing has a switch of the same name on the row above; that is not it.
+2. Put the controller's public key in `~/.ssh/authorized_keys` and give the account passwordless
+   sudo in `/etc/sudoers.d/10-fspec` (`Defaults env_keep+=SSH_AUTH_SOCK`, then
+   `kyandesutter ALL=(ALL) NOPASSWD: ALL`).
+3. Name it: `sudo scutil --set` for `ComputerName`, `LocalHostName` and `HostName`.
+4. Install Homebrew, restore the age identity (step 3 above) and put `fspec` in `/usr/local/bin`.
+
+Then `fspec apply --host <name>` from the controller, twice. The first installs Homebrew's
+packages and leaves what needs them for the second: the npm packages, the cached builds (`oras`)
+and the login shell. `fspec plan` comes back empty after the second.

@@ -29,7 +29,7 @@ comes back through Messages in iCloud, turned on for the old macbook on 2026-12-
 
 ## State of the spec
 
-- `mbp14` is declared (`hosts/mbp14/host.star`) and has never been applied to real hardware.
+- `mbp14` is applied (2026-12-05, from the g815 over ssh) and its plan is empty.
 - The Mac Studio has no host yet. `macbook` (`hosts/macbook/`) is the old server and is the
   starting point for it. Ask Kyan for the host name and who gets an account before writing it.
 - The multi-user engine features (`users`, per-user `modules`, `brew_user`) were tested on the
@@ -46,6 +46,13 @@ comes back through Messages in iCloud, turned on for the old macbook on 2026-12-
    `home/Developer` belongs on the server.
 4. Add the host to `home/.ssh/config` and to meshtop's host list so applies and status work over
    ssh.
+5. Clone this repo to `~/.config/formalspec` on it. The `wallpaper-sync` agent reads the spec
+   there to keep `~/Pictures/Wallpapers` level with the Linux pair, and fails every round
+   without it.
+6. Rust is not in the spec for a Mac: `rustup` from sh.rustup.rs, for the checkouts in
+   `~/Developer/ecosystem`.
+7. Discord is Sunbird (`modules/home/sunbird.star`). The apply installs Discord Phoenix and runs
+   Sunbird's installer once; open Sunbird, not Discord Phoenix, and sign in.
 
 ## The Mac Studio, the shared server
 

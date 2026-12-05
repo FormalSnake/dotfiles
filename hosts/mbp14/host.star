@@ -29,7 +29,7 @@ SYSTEM = mac_defaults({
         "persistent-apps": dock(
             "/Applications/Helium.app",
             "/Applications/Ghostty.app",
-            "/Applications/T3 Code.app",
+            "/Applications/T3 Code (Beta).app",
             "/System/Applications/Calendar.app",
             "/System/Applications/Messages.app",
         ),
