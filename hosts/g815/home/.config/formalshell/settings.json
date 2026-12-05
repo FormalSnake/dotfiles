@@ -63,7 +63,7 @@
     "directory": "/home/kyandesutter/Pictures/Wallpapers"
   },
   "render": {
-    "backend": "cpu"
+    "backend": "gpu"
   },
   "screensaver": {
     "timeoutSeconds": 600
