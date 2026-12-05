@@ -33,8 +33,6 @@
   "lidOutput": "BOE NE180QDM-NZC",
   // Wine sizes a fullscreen game to XWayland's first output.
   "xwaylandPrimary": "HDMI-A-1",
-  // A little see-through on every window, so the blur behind has something to show.
-  "opacity": 0.96,
   "directScanout": true,
   "env": {
     "__GL_GSYNC_ALLOWED": "1"
