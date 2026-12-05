@@ -634,6 +634,10 @@ name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
 rev = "860374c966d35e0c3f40a47d3e77e222a759aa86"
 
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:dac075be7ff0a31e6e8c302c0e3b6d1315a99b1419bcabc719e7fbb6412261db"
+build = "7958ebcd"
+
 [pkg.aarch64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:e324293edf00394d621920d0265967678cf464700dc3a69ba9ed376acc52bc4f"
 build = "14c4954f"
