@@ -17,6 +17,11 @@ command = "/opt/fspec/current/bin/meshtop"
 name = "e1504g"
 role = "client"
 
+[[hosts]]
+command = "/opt/fspec/current/bin/meshtop"
+name = "mbp14"
+role = "client"
+
 [ports]
 1234 = "bluebubbles"
 
