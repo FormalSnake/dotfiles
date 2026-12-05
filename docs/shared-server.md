@@ -138,7 +138,7 @@ macbook = host(
   take `home = home_of(host)`; the other modules that use them still pass nothing and need it
   before they go into someone else's modules.
 - Homebrew insists on owning `/opt/homebrew/var/log`. A service that runs as a person and keeps
-  data under `/opt/homebrew/var` (CouchDB here) needs its own directory given back after the
+  data under `/opt/homebrew/var` needs its own directory given back after the
   `chown -R brew`. The `brew` account also has to `brew trust` the taps in use.
 - While a second person's session is open, `/dev/console` and the system's "console user" name
   that person, not whoever is on the display. Killing such a session by force leaves that record

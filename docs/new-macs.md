@@ -20,7 +20,8 @@ ends with `BACKUP OK`.
 
 - `home/` mirrors `~` of the old macbook: every checkout and worktree with its `.git`, config,
   keys, agent sessions and memory (`.claude`, `.claude-pulse`, `.codex`), T3 Code threads.
-- `services/` holds the CouchDB data directory.
+- `services/` holds the old CouchDB data directory, which nothing restores: Obsidian and its
+  LiveSync were dropped for Notion on 2026-12-05.
 - `inventory/` lists what was installed (Brewfile, apps, launchd jobs, `git-state.tsv`).
 - `bootstrap/fspec` is the arm64 engine binary for the first apply.
 
@@ -43,8 +44,7 @@ comes back through Messages in iCloud, turned on for the old macbook on 2026-12-
   before the first apply.
 - Running there: T3 Code (3773, Alejandro's on 3774 once he logs in), the `t3.formalsnake.dev`
   and `mesh.formalsnake.dev` tunnel, meshtop web, `t3-pick-claude`, `poke-me`.
-- Still to do there: steps 4 (the backup, which needs the SSD plugged in), the CouchDB and
-  Obsidian part of 5, and 7. Alejandro needs a password (`sudo passwd alejandro`), his ssh key in
+- Still to do there: steps 4 (the backup, which needs the SSD plugged in) and 7. Alejandro needs a password (`sudo passwd alejandro`), his ssh key in
   `hosts/studio/host.star`, and Screen Sharing access for both new accounts
   (`docs/shared-server.md`, "What the tests turned up").
 - The multi-user engine features (`users`, per-user `modules`, `brew_user`) were tested on the
@@ -95,16 +95,14 @@ Order matters: the host in the spec first, then accounts, then data, then servic
 3. Bootstrap as in "A new Mac", apply, then work through "What the tests turned up" in
    `docs/shared-server.md`. Every item there is a step that is still manual.
 4. Restore Kyan's home from the backup: `home/Developer`, `home/.t3`, `home/.claude`,
-   `home/.claude-pulse`, `home/.codex`, `home/.config`, `home/.cloudflared`, `home/Notes`,
-   `home/Obsidian`. Reinstall dependencies per repo; `inventory/git-state.tsv` says which repos
+   `home/.claude-pulse`, `home/.codex`, `home/.config`, `home/.cloudflared`, `home/Notes`.
+   Reinstall dependencies per repo; `inventory/git-state.tsv` says which repos
    had dirty or unpushed work at backup time.
 5. Services, from the old `hosts/macbook/services.star`:
-   - CouchDB (Obsidian LiveSync): stop it, copy `services/couchdb` to `/opt/homebrew/var/couchdb`,
-     give the directory back to the account that runs it after the `chown -R brew`.
    - Local dev Postgres databases are not in the backup: recreate them with each project's
      `docker compose up` and its migrations or seed.
    - `cloudflared-t3` reads `~/.cloudflared/t3.yml` and its credentials file, both in the backup.
-     The `cloudflared-t3`, `livesync-passphrase` and `poke-api-key` secrets left `secrets/` with
+     The `cloudflared-t3` and `poke-api-key` secrets left `secrets/` with
      the host; restore them from `4508626e` and list them in `secrets.star` again.
    - `meshtop-web` and the tailscale serve ports carry the old machine's tailnet name
      (`macbook-pro-2`). Change them to the Studio's.
@@ -121,4 +119,3 @@ Order matters: the host in the spec first, then accounts, then data, then servic
 - `meshtop hosts status` shows both, and `meshtop who` on the Studio lists every account.
 - A T3 Code thread started from the mbp14 runs on the Studio, and an old thread from the backup
   opens there.
-- Obsidian LiveSync syncs a note.

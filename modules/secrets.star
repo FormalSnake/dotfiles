@@ -1,7 +1,7 @@
 load("//secrets.star", "ENV", "FILES")
 
 # Hosts a secret is limited to; the rest go everywhere.
-ONLY = {"livesync-passphrase": ["studio"], "cloudflared-t3": ["studio"], "poke-api-key": ["studio"]}
+ONLY = {"cloudflared-t3": ["studio"], "poke-api-key": ["studio"]}
 
 def secrets(dir, owner, identities, host = None):
     """Every secret in secrets.star that `host` gets decrypted into `dir`, and a fish conf.d file

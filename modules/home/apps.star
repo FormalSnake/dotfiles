@@ -33,7 +33,6 @@ FLATPAKS = [
         "~/.local/share/flatpak/overrides/org.signal.Signal",
         content = "[Environment]\nSIGNAL_PASSWORD_STORE=gnome-libsecret\n",
     ),
-    pkg("obsidian", source = flatpak("md.obsidian.Obsidian")),
     pkg("apostrophe", source = flatpak("org.gnome.gitlab.somas.Apostrophe")),
     # Remote desktop into a Sunshine host.
     pkg("moonlight", source = flatpak("com.moonlight_stream.Moonlight")),

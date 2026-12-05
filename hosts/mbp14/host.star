@@ -19,7 +19,7 @@ CASKS = [
     # Remote desktop into a Sunshine host.
     "moonlight",
     # Discord is Sunbird's Discord Phoenix (modules/home/sunbird.star).
-    "obsidian", "signal", "beeper",
+    "signal", "beeper",
 ]
 
 BREW = [pkg(n, source = brew()) for n in FORMULAE] + [pkg(n, source = brew(cask = True)) for n in CASKS]
