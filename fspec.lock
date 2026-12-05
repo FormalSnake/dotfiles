@@ -526,6 +526,10 @@ name = "formalpacer"
 source = "git:https://github.com/FormalStudio/FormalPacer@73a549e92da048d65bbd7b1b30243e9f4e6ecec3"
 rev = "73a549e92da048d65bbd7b1b30243e9f4e6ecec3"
 
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalpacer@sha256:6201300ff96a1e85f310b8dacaa8fa14e9fb9d6877ab690f3ed9f42a3b3957d2"
+build = "87449372"
+
 [[pkg]]
 name = "formalshell"
 source = "git:https://github.com/FormalStudio/FormalShell@02a31c0563afaa6e336e3fedb7f2f2592929a274"
@@ -536,10 +540,26 @@ name = "formalwm"
 source = "git:https://github.com/FormalStudio/FormalShell@02a31c0563afaa6e336e3fedb7f2f2592929a274"
 rev = "02a31c0563afaa6e336e3fedb7f2f2592929a274"
 
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalwm@sha256:a89cf3958065ed905b87fcbc0bf93f705c543f740293cb786c7ea5a4b30a8242"
+build = "9df41c50"
+
 [[pkg]]
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
 rev = "b069624d71789eb68fd77ac676f5e9823e5f9c78"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:0cb9b9d5d6e14fd23dc3c83055140d8a341aedc7ef90d0cb37082d171a6b8d93"
+build = "a7ef34c8"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:a7e92059762793c81c5ee78c785c45c2b2926ab282af7f086e6e22ae294f7aaa"
+build = "0a7ab090"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:339b71bfe37949ed94dbcbd7bdb1c64aa1d1d6bf928aedeba76568e404f75e9d"
+build = "0a7ab090"
 
 [[pkg]]
 name = "fut"
