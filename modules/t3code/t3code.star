@@ -2,9 +2,11 @@ load("//lib/launchd.star", "BREW", "PATH", "agent", "poll", MAC_BIN = "BIN")
 load("//lib/paths.star", "BIN", "STORE", "home_of")
 load("//modules/tailscale.star", "serve")
 
-# The desktop app always starts its own backend and refuses a data directory a server owns, so it
-# gets ~/.t3-desktop and reaches every server over ssh. saved-environments.json is read once, to
-# migrate into its encrypted catalog; ids are each server's ~/.t3/userdata/environment-id.
+# The desktop app always starts its own backend and refuses a data directory a server owns, so on
+# Linux its launcher gives it ~/.t3-desktop. A Mac starts it from the Dock with no environment, so
+# there it keeps ~/.t3, which is free on a Mac that runs no server. It reaches every server over
+# ssh. saved-environments.json is read once, while there is no connection-catalog.json, to migrate
+# into that encrypted catalog; ids are each server's ~/.t3/userdata/environment-id.
 SERVERS = {
     "macbook": {"alias": "macbook-t3", "id": "5c911926-9553-4e77-afea-49eacc89b011"},
     "g815": {"alias": "g815", "id": "d0c1975c-343f-40d3-8370-2689724f8040"},
@@ -50,9 +52,10 @@ def t3code(host):
     pulse = {"providerInstances.claude-pulse": pulse_provider(home)}
     out = []
     if not mac or host.name not in SERVERS:
+        desktop = "~/.t3/userdata/" if mac else "~/.t3-desktop/userdata/"
         out += [
-            file("~/.t3-desktop/userdata/settings.json", mode = "patch", owns = pulse),
-            file("~/.t3-desktop/userdata/saved-environments.json", mode = "seed", perms = "0600", content = {
+            file(desktop + "settings.json", mode = "patch", owns = pulse),
+            file(desktop + "saved-environments.json", mode = "seed", perms = "0600", content = {
                 "version": 1,
                 "records": [_environment(name, s) for name, s in SERVERS.items()],
             }),
