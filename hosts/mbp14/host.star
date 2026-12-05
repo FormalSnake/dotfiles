@@ -24,6 +24,20 @@ CASKS = [
 
 BREW = [pkg(n, source = brew()) for n in FORMULAE] + [pkg(n, source = brew(cask = True)) for n in CASKS]
 
+# 1Password writes its native messaging manifest only into the browsers it knows, so its
+# extension in Helium finds no desktop app. Helium also has to be added under Settings > Browser
+# in 1Password, which checks the signature of whoever connects.
+HELIUM_1PASSWORD = [file(
+    "~/Library/Application Support/net.imput.helium/NativeMessagingHosts/com.1password.1password.json",
+    content = {
+        "name": "com.1password.1password",
+        "description": "1Password BrowserSupport",
+        "path": "/Applications/1Password.app/Contents/Library/LoginItems/1Password Browser Helper.app/Contents/MacOS/1Password-BrowserSupport",
+        "type": "stdio",
+        "allowed_origins": ["chrome-extension://aeblfdkhhhdcdjpifhhbdiojplfjncoa/"],
+    },
+)]
+
 SYSTEM = mac_defaults({
     "com.apple.dock": {
         "persistent-apps": dock(
@@ -41,5 +55,5 @@ mbp14 = host(
     platform = "aarch64-darwin",
     # The first account macOS setup creates.
     users = [user("kyandesutter", uid = 501, shell = "/opt/homebrew/bin/fish")],
-    modules = [fspec, tools, my_apps, apps, BREW, home(), fastfetch, darwin, SYSTEM, storage_gc(), wallpaper_sync],
+    modules = [fspec, tools, my_apps, apps, BREW, home(), fastfetch, darwin, SYSTEM, HELIUM_1PASSWORD, storage_gc(), wallpaper_sync],
 )
