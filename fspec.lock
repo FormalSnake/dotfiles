@@ -133,6 +133,15 @@ source = "brew"
 version = "1.4.5"
 
 [[pkg]]
+name = "bun"
+source = "github:oven-sh/bun"
+version = "bun-v1.4.5"
+
+[pkg.aarch64-darwin]
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip"
+hash = "sha256-tda8LhPK8U5XyJZh6J79Bz/xYWW0G/5DiCYWQQYJzRA="
+
+[[pkg]]
 name = "cachyos-eac-signing-key"
 source = "pacman:"
 version = "1-2"

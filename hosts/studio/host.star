@@ -4,6 +4,7 @@ load("//modules/apps.star", "apps")
 load("//modules/fastfetch/fastfetch.star", "fastfetch")
 load("//modules/fspec.star", "fspec")
 load("//modules/home/home.star", "home")
+load("//modules/t3code/t3code.star", "mac_server")
 load("//modules/tools.star", "tools")
 
 # The Mac Studio in the office, a dev server several people share, each in an account and a
@@ -32,10 +33,13 @@ PACKAGES = [pkg(n, source = brew(cask = True)) for n in CASKS] + [
     pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "3761c931c7256e79ca5b2bc6c2d512255427dcd1")),
 ]
 
+# kyandesutter's is 3773 (modules/t3code).
+T3_PORTS = {"alejandro": 3774}
+
 def member(host):
     """What every account but the first gets: the tools on PATH, and its own `fspec app` list."""
     path = 'export PATH="$HOME/.local/bin:%s:%s/bin:%s/sbin:$PATH"\n' % (STORE, BREW, BREW)
-    return [file("~/.zprofile", content = path)] + apps(host)
+    return [file("~/.zprofile", content = path)] + apps(host) + mac_server(host, host.user.home, T3_PORTS[host.user.name], "/bin/zsh")
 
 studio = host(
     name = "studio",

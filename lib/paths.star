@@ -21,5 +21,9 @@ BREW_PREFIX = {"studio": "/opt/fspec-brew"}
 def brew_of(host):
     return BREW_PREFIX.get(host.name, "/opt/homebrew")
 
+def bun_of(host):
+    """bun on a Mac: Homebrew's, or the store's where Homebrew would compile it (modules/tools.star)."""
+    return (STORE if host.name in BREW_PREFIX else brew_of(host) + "/bin") + "/bun"
+
 def home_of(host):
     return ("/Users/" if host.platform.is_darwin else "/home/") + USER

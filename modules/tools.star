@@ -1,4 +1,5 @@
 load("//modules/herdr_view/herdr_view.star", "herdr_view")
+load("//lib/paths.star", "BREW_PREFIX")
 load("//modules/linux/store.star", "sh", "usr_bin")
 
 # The tools every host has, each declared once. Where the platforms get one differently, on(linux,
@@ -209,5 +210,10 @@ def tools(host):
         pkg("parsec", source = flatpak("com.parsecgaming.parsec")),
     ] + (CACHYOS_VENDOR["oras"] if cachyos else [])
 
-    system = [pkg(n, source = brew()) for n in cli("darwin")] if mac else []
+    # Outside /opt/homebrew a formula whose bottle cannot be relocated compiles, and bun's build
+    # is llvm and rust: its own release there.
+    upstream = ["bun"] if host.name in BREW_PREFIX else []
+    if upstream:
+        store.append(pkg("bun", version = "bun-v1.4.5", source = github("oven-sh/bun", asset = "bun-darwin-aarch64.zip"), bins = ["bun"]))
+    system = [pkg(n, source = brew()) for n in cli("darwin") if n not in upstream] if mac else []
     return system + apps + linux_only + nvim + store + herdr_view(host)

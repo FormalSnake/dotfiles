@@ -13,8 +13,8 @@ def home_of(host):
     user = getattr(host, "user", None)
     return HOME if user == None else user.home
 
-def path_of(home):
-    return ":".join([home + "/.local/bin", STORE, BREW, "/opt/homebrew/opt/node@24/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"])
+def path_of(home, brew = "/opt/homebrew"):
+    return ":".join([home + "/.local/bin", STORE, brew + "/bin", brew + "/opt/node@24/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"])
 
 def logs(name, extra = {}, home = HOME):
     log = home + "/Library/Logs/" + name + ".log"

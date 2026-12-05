@@ -1,4 +1,5 @@
-load("//lib/paths.star", "BIN", "STORE", "home_of")
+load("//lib/launchd.star", "logs", "path_of")
+load("//lib/paths.star", "BIN", "STORE", "brew_of", "home_of")
 load("//modules/tailscale.star", "serve")
 
 # The desktop app always starts its own backend and refuses a data directory a server owns, so on
@@ -8,7 +9,26 @@ load("//modules/tailscale.star", "serve")
 # into that encrypted catalog; ids are each server's ~/.t3/userdata/environment-id.
 SERVERS = {
     "g815": {"alias": "g815", "id": "d0c1975c-343f-40d3-8370-2689724f8040"},
+    # Not on the tailnet, so nothing serves it there.
+    "studio": {"alias": "studio", "id": "76f395b8-7420-45e8-928e-c43b0dae0de0", "tailnet": False},
 }
+
+# A Mac's server drives its iOS simulators and devices.
+DEVICES = {"enableDeviceSupport": True, "deviceOnboardingCompleted": True, "enableAgentDeviceAccess": True}
+
+def mac_server(host, home, port, shell):
+    """A T3 Code server in one account's session. Each account on a shared Mac has its own port."""
+    return [
+        file("~/Developer/.keep", mode = "seed", content = ""),
+        service(
+            "t3code",
+            exec = "%s/t3 serve --host 127.0.0.1 --port %d %s/Developer" % (STORE, port, home),
+            user = True,
+            restart = "always",
+            env = {"PATH": path_of(home, brew_of(host)), "SHELL": shell},
+            launchd = logs("t3code", {"WorkingDirectory": home, "ProcessType": "Interactive"}, home),
+        ),
+    ]
 
 # The second Claude account as its own provider, so the model picker switches logins.
 def pulse_provider(home):
@@ -37,18 +57,23 @@ def t3code(host):
     mac = host.platform.is_darwin
     home = home_of(host)
     pulse = {"providerInstances.claude-pulse": pulse_provider(home)}
-    desktop = "~/.t3/userdata/" if mac else "~/.t3-desktop/userdata/"
-    out = [
-        file(desktop + "settings.json", mode = "patch", owns = pulse),
-        file(desktop + "saved-environments.json", mode = "seed", perms = "0600", content = {
-            "version": 1,
-            "records": [_environment(name, s) for name, s in SERVERS.items()],
-        }),
-    ]
+    out = []
+    if not mac or host.name not in SERVERS:
+        desktop = "~/.t3/userdata/" if mac else "~/.t3-desktop/userdata/"
+        out += [
+            file(desktop + "settings.json", mode = "patch", owns = pulse),
+            file(desktop + "saved-environments.json", mode = "seed", perms = "0600", content = {
+                "version": 1,
+                "records": [_environment(name, s) for name, s in SERVERS.items()],
+            }),
+        ]
     if host.name in SERVERS:
         exec = STORE + "/t3 serve --host 127.0.0.1 --port 3773 " + home + "/Developer"
         out += [
-            file("~/.t3/userdata/settings.json", mode = "patch", owns = pulse),
+            file("~/.t3/userdata/settings.json", mode = "patch", owns = dict(pulse, **DEVICES) if mac else pulse),
+        ] + (mac_server(host, home, 3773, brew_of(host) + "/bin/fish") + [
+            file("~/.t3/userdata/environment-id", mode = "seed", content = SERVERS[host.name]["id"]),
+        ] if mac else [
             service(
                 "t3code",
                 exec = exec,
@@ -59,6 +84,5 @@ def t3code(host):
                 env = {"PATH": BIN + ":" + STORE + ":" + home + "/.bun/bin:/usr/bin:/bin", "SHELL": "/usr/bin/fish"},
                 systemd = {"RestartSec": 5, "WorkingDirectory": home, "unit": {"ConditionPathExists": STORE + "/t3"}},
             ),
-            serve("t3code-serve", 8773, "http://127.0.0.1:3773"),
-        ]
+        ]) + ([serve("t3code-serve", 8773, "http://127.0.0.1:3773")] if SERVERS[host.name].get("tailnet", True) else [])
     return out + agents(host.name)
