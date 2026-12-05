@@ -527,7 +527,7 @@ source = "git:https://github.com/FormalStudio/FormalPacer@73a549e92da048d65bbd7b
 rev = "73a549e92da048d65bbd7b1b30243e9f4e6ecec3"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalpacer@sha256:6201300ff96a1e85f310b8dacaa8fa14e9fb9d6877ab690f3ed9f42a3b3957d2"
+oci = "ghcr.io/formalsnake/fspec-cache/formalpacer@sha256:c8e62f66e726d0583ae1e6e21c8d1a4dd806fd06bf94615e9f33745c570863ff"
 build = "87449372"
 
 [[pkg]]
@@ -1466,6 +1466,10 @@ build = "1cccb180"
 name = "xdg-desktop-portal-shojiwm"
 source = "git:https://github.com/FormalSnake/ShojiWM@117776625b1b505604f4cf29c162025dd687c3ea"
 rev = "117776625b1b505604f4cf29c162025dd687c3ea"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/xdg-desktop-portal-shojiwm@sha256:3e8350d8b41bd7a7d439f77c9ac9d42c72bbd3d307cacf194e4fa4fb6d199cbb"
+build = "53934192"
 
 [[pkg]]
 name = "yaml-language-server"
