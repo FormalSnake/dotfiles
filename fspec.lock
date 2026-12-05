@@ -593,12 +593,8 @@ rev = "8ba8142f431314454eb4db138cdfc11b50a49cfe"
 
 [[pkg]]
 name = "formalwm"
-source = "git:https://github.com/FormalStudio/FormalShell@e0ed6bfa1c82f0638e7cb50f923ae54fdbd6c44e"
-rev = "e0ed6bfa1c82f0638e7cb50f923ae54fdbd6c44e"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalwm@sha256:ccff82e44af324ddb3cd97663781fce039d4c8bbed74e411187fb7fc35497a1d"
-build = "33c7dc26"
+source = "git:https://github.com/FormalStudio/FormalShell@53629131d77c6a4bf281225fe69e911e226499f7"
+rev = "53629131d77c6a4bf281225fe69e911e226499f7"
 
 [[pkg]]
 name = "fspec"
