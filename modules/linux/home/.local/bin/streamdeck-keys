@@ -25,7 +25,7 @@ DISCORD_SOCKET = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "discor
 # Discord Phoenix's streamdeck-bridge Sunbird plugin long-polls this; plugins get no sockets.
 PHOENIX_PORT = 47823
 SOUNDBOARD_PINS = []
-T3_SERVERS = ["macbook", "g815"]
+T3_SERVERS = ["g815"]
 SSH = ["/usr/bin/ssh", "-o", "BatchMode=yes", "-o", "ClearAllForwardings=yes", "-o", "ConnectTimeout=10"]
 WPCTL = "/usr/bin/wpctl"
 WLRCTL = "/usr/bin/wlrctl"

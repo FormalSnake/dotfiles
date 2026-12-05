@@ -1,6 +1,6 @@
 load("//lib/paths.star", "LIBEXEC")
 load("//lib/units.star", "oneshot")
-load("//modules/home/kde.star", "hide_app")
+load("//modules/home/hidden_apps.star", "hide_app")
 
 # FormalShell's smoke rig runs as throwaway users, one per slot, each with a headless labwc its
 # Hyprland nests in (etc/systemd/user/formalshell-rig-*.service, kept to their group). A running
@@ -8,9 +8,9 @@ load("//modules/home/kde.star", "hide_app")
 # The uids are pinned for the slice drop-ins below; dev/remote.sh's FS_G815_SLOTS matches the count.
 RIG_USERS = ["fstest%d" % n for n in range(8)]
 RIG_UID = 1001
-# The mac and g815 itself both start rig runs (dev/remote.sh).
+# The mbp14 and g815 itself both start rig runs (dev/remote.sh).
 RIG_KEYS = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJi88WllIdjMaW5UJYbT7+NRYzSCrnKKYjGR7wL4n4io macbook",
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJi88WllIdjMaW5UJYbT7+NRYzSCrnKKYjGR7wL4n4io mbp14",
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGxYo1mVlFzYfDSiHH4nWXYs+ZFz29vYlkRkWxQKxMFv kyandesutter@g815",
 ]
 

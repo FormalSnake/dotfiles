@@ -14,7 +14,7 @@ load("//modules/linux/store.star", "BIBATA", "FORMALSHELL", "SHOJI")
 # FormalShell greeter and a desktop. formalspec's docs/formalshell-vm-rig.md is the hand-off.
 
 KEYS = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJi88WllIdjMaW5UJYbT7+NRYzSCrnKKYjGR7wL4n4io macbook",
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJi88WllIdjMaW5UJYbT7+NRYzSCrnKKYjGR7wL4n4io mbp14",
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGxYo1mVlFzYfDSiHH4nWXYs+ZFz29vYlkRkWxQKxMFv kyandesutter@g815",
 ]
 VM_USER = "kyan"
@@ -37,7 +37,7 @@ PACKAGES = [
     "jetbrains-mono-fonts", "google-noto-coloremoji-fonts", "adwaita-icon-theme", "fontconfig",
     # g815's sans families, so sans-serif is not the mono face, and the legs' PIL.
     "adwaita-fonts", "liberation-fonts", "google-noto-sans-symbols2-fonts", "python313-Pillow",
-    # The hosts' keyring, started by the login's PAM session as on g815 and e1504g.
+    # The hosts' keyring, started by the login's PAM session as on g815.
     "gnome-keyring", "gnome-keyring-pam",
     # The formalwm session's, as modules/linux/packages.star has them for the real hosts.
     "xdg-desktop-portal", "xdg-desktop-portal-gtk", "xwayland", "libxcb-cursor0",
@@ -193,7 +193,7 @@ fstestvm = [
     host(
         name = "fstestvm%d" % n,
         platform = "x86_64-linux",
-        # e1504g's and the g815's quiet boot, so the boot screen is all that shows.
+        # the g815's quiet boot, so the boot screen is all that shows.
         system = tumbleweed(packages = PACKAGES, kernel_args = QUIET_ARGS),
         users = [user(VM_USER, uid = 1000, shell = "bash", groups = ["wheel", "video", "render", "input", "audio"])],
         builders = [builder("g815")],

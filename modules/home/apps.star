@@ -35,7 +35,7 @@ FLATPAKS = [
     ),
     pkg("obsidian", source = flatpak("md.obsidian.Obsidian")),
     pkg("apostrophe", source = flatpak("org.gnome.gitlab.somas.Apostrophe")),
-    # Remote desktop into the macbook's Sunshine.
+    # Remote desktop into a Sunshine host.
     pkg("moonlight", source = flatpak("com.moonlight_stream.Moonlight")),
     pkg("ladybird", source = flatpak(
         "org.ladybird.Ladybird",

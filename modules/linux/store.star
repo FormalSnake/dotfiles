@@ -24,8 +24,6 @@ done
 # The interpreter the ancs4linux wrappers run, the one the distro's python-gobject and dasbus are for.
 PYTHON = {"opensuse-tumbleweed": "python3.13", "cachyos": "python3"}
 
-STEAMED = "Steamed-14e8a1c0db188870ab3ac2059dbf941fad9c3065"
-
 def sh(script):
     return ["sh", "-c", script]
 
@@ -294,20 +292,6 @@ STORE = [
         build = sh(ANCS4LINUX_BUILD.replace("python3.13", PYTHON[host.distro])),
     ),
     _ananicy,
-]
-
-KDE_STORE = [
-    pkg(
-        "steamed",
-        source = url("https://github.com/gaspar-of-time/Steamed/archive/14e8a1c0db188870ab3ac2059dbf941fad9c3065.tar.gz"),
-        share = {
-            "color-schemes/Steamed.colors": STEAMED + "/color-schemes/Steamed.colors",
-            "aurorae/themes/Steamed": STEAMED + "/aurorae/themes/Steamed",
-            "plasma/desktoptheme/Steamed": STEAMED + "/plasma/desktoptheme/Steamed",
-            "plasma/look-and-feel/Steamed": STEAMED + "/plasma/look-and-feel/Steamed",
-            "fonts/Steamed": STEAMED + "/fonts",
-        },
-    ),
 ]
 
 def usr_bin(command):

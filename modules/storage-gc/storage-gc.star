@@ -5,7 +5,7 @@ SCRIPT = "modules/storage-gc/storage-gc"
 
 def storage_gc(low_free_gb = None):
     """Prunes build output and agent worktrees: hourly on Linux, since a day of agent builds can
-    eat 35 GB, and daily on the macbook. `low_free_gb` is where Chromium's storage-pressure bubble
+    eat 35 GB, and daily on a Mac. `low_free_gb` is where Chromium's storage-pressure bubble
     starts on a small root."""
     def module(host):
         if host.platform.is_darwin:

@@ -1,11 +1,11 @@
-# FormalShell's night rig: a Tumbleweed guest on the macbook's Virtualization framework, for the
+# FormalShell's night rig: a Tumbleweed guest on a Mac's Virtualization framework, for the
 # hours the g815 is off. FormalShell's dev/mac-vm.sh creates and starts it from this file
 # (fspec's vm() drives qemu on a KVM host only), and `fspec apply --host fstestmac` makes it the
 # rig hosts/fstestmac/host.star says.
 minimumLimaVersion: 2.0.0
 vmType: vz
 arch: aarch64
-# Half the cores and memory stay with the macbook's agents: at 8 vCPUs a rig build held
+# Half the cores and memory stay with the Mac: at 8 vCPUs a rig build held
 # the host at 700% CPU.
 cpus: 4
 memory: 16GiB
@@ -26,7 +26,7 @@ user:
   home: /home/kyan.linux
 ssh:
   localPort: 60922
-  # The macbook key the slot users' authorized_keys carry also lets fspec in as kyan.
+  # The mbp14 key the slot users' authorized_keys carry also lets fspec in as kyan.
   loadDotSSHPubKeys: true
   forwardAgent: false
 provision:

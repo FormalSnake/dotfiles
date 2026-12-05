@@ -3,7 +3,7 @@
 Source: the NixOS and Home Manager generations on the e1504g and the g815. README.md maps where
 each part of the Linux hosts now lives.
 
-## Both Linux hosts
+## The shared Linux layer
 
 ### Not verified
 
@@ -51,7 +51,7 @@ each part of the Linux hosts now lives.
 - Store tools live in `/opt/fspec/current/bin`, which `environment.d` and fish put on PATH;
   Hyprland binds, meshtop's entries and the scripts call them there.
 - `dualsense-agents` and `streamdeck-keys` run `~/.local/bin/t3-agents` on each T3 Code server
-  (macbook, g815) over ssh.
+  (the g815) over ssh.
 - Units are `fspec-<name>.service` and exec directly instead of `bash -lc`.
 - ananicy-cpp and asusd run from a `service()` with the store path, since their upstream units
   name `/usr/bin`; asusd's dbus policy is linked from its package with `etc`.
@@ -62,10 +62,6 @@ each part of the Linux hosts now lives.
   `nix.gc` is the `fspec-gc` timer; scripts NixOS wrapped live in `/usr/local/libexec`.
 - `/home` is shared with the NixOS root, which has no Home Manager, so the home belongs to this
   layer.
-
-## e1504g
-
-Nothing beyond the shared list.
 
 ## g815
 
@@ -129,7 +125,3 @@ the FAT inside p1 grows. Every step keeps the g815 on Wi-Fi, ssh and tailscale.
 - `checkReversePath = false`: no longer in the nix config. Tumbleweed's IPv4 rp_filter is loose.
 - aarch64-linux binfmt emulation and nix's min-free/max-free: they only serve nix builds.
 - gamescope's `cap_sys_nice`: fspec has no file capabilities and Tumbleweed's gamescope ships none.
-
-## macbook
-
-See `gaps-macbook.md`.

@@ -15,13 +15,12 @@ load("//modules/sync.star", "sync_items")
 load("//modules/tools.star", "tools")
 load("//modules/gaming/gaming.star", "GAMING_CACHYOS", "GAMING_PACKAGES", "gaming")
 load("//modules/gamedev/gamedev.star", "gamedev")
-load("//modules/nfs_projects.star", "nfs_projects")
 load("//modules/local_llm.star", "local_llm")
 load("//hosts/g815/airplay.star", "AIRPLAY")
-load("//hosts/g815/drive.star", "DRIVE")
 load("//hosts/g815/hardware.star", "HARDWARE")
 load("//hosts/g815/mac_apps.star", "MAC_APPS")
 load("//hosts/g815/oled.star", "OLED")
+load("//hosts/g815/overflow.star", "OVERFLOW")
 load("//hosts/g815/padbridge.star", "PADBRIDGE")
 load("//hosts/g815/rig.star", "RIG", "rig_users")
 load("//hosts/g815/windows.star", "VMS", "WINDOWS", "WINDOWS_ESP")
@@ -114,7 +113,7 @@ g815 = host(
     users = [user(USER, uid = 1000, shell = "fish", groups = GROUPS + ["gamemode", "libvirt"])] + rig_users(),
     modules = [
         # The 256 GB root counts as low under 45 GB.
-        linux("g815", gaming = True, ports = PORTS, low_free_gb = 45, session = "formalwm-uwsm"),
+        linux("g815", ports = PORTS, low_free_gb = 45, session = "formalwm-uwsm"),
         HARDWARE,
         gaming(),
         AIRPLAY,
@@ -122,11 +121,11 @@ g815 = host(
         WINDOWS,
         VMS,
         RIG,
-        DRIVE,
+        OVERFLOW,
         OLED,
         swapfile(),
         WLRCTL,
-        linux_secrets("g815"),
+        linux_secrets(),
         sync_items(),
         home(),
         tools,
@@ -134,7 +133,6 @@ g815 = host(
         MAC_APPS,
         artcraft,
         gamedev,
-        nfs_projects,
         local_llm(),
         apps,
         fspec,

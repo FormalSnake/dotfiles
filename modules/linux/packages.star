@@ -22,9 +22,6 @@ DESKTOP = [
     "kf6-kconfig", "qbittorrent", "socat",
 ]
 
-# Only on lib/paths.star's KDE_HOSTS.
-KDE_PACKAGES = ["patterns-kde-kde_plasma", "kscreen6"]
-
 # What the store's apps load at runtime: Messages, librepods, kopuz, formalmusic, the Electron
 # apps, ancs4linux and ananicy-cpp. atoll install fetches Linux Electron with curl, and atoll's
 # WebKit.framework dlopens WPE WebKit.

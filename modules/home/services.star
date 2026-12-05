@@ -1,8 +1,6 @@
 load("//lib/paths.star", "BIN", "HOME", "STORE")
 load("//lib/units.star", "autostart", "gui", "oneshot")
 
-MACBOOK_MOUNT = HOME + "/.macbook"
-
 SERVICES = [
     # `formalshell install` names these units, and its watchdog restarts them by name.
     service("formalshell.service", user = True),
@@ -70,16 +68,6 @@ WantedBy=paths.target
         restart = "on_failure",
         env = {"QT_LOGGING_RULES": "openpods.debug=false"},
         RestartSec = 5,
-    ),
-    gui(
-        "macbook-mount",
-        "/usr/bin/sshfs -f -o reconnect -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o ConnectTimeout=10 -o idmap=user macbook: " + MACBOOK_MOUNT,
-        "SSHFS mount of the macbook's home at ~/.macbook",
-        restart = "on_failure",
-        unit = {"After": ["graphical-session.target", "fspec-1password.service"], "Wants": "fspec-1password.service", "StartLimitIntervalSec": 0},
-        RestartSec = 30,
-        ExecStartPre = ["-/usr/bin/fusermount3 -uz " + MACBOOK_MOUNT, "/usr/bin/mkdir -p " + MACBOOK_MOUNT],
-        ExecStopPost = "-/usr/bin/fusermount3 -uz " + MACBOOK_MOUNT,
     ),
     gui(
         "dualsense-sync",

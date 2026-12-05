@@ -70,7 +70,6 @@
   },
   "workspaces": {
     "agentHosts": [
-      "macbook",
       "g815"
     ]
   },

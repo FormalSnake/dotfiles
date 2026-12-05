@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reclaim disk on the macbook and the Linux hosts by deleting only things one
+# Reclaim disk on a Mac and the Linux hosts by deleting only things one
 # command regenerates: stale build artifacts, package-manager caches and Xcode
 # derived data (mac).
 # Nothing here touches source, media, or app data.
@@ -110,17 +110,12 @@ fi
 # and Claude check out throwaway branches, and they accumulate their own
 # node_modules and target/ copies. Scanning them reclaims that without touching
 # the worktrees themselves, which may hold another agent's uncommitted work.
-# dev-cache.noindex on the external SSD holds every cargo build dir on the
-# macbook (~/.cargo/config.toml, and nativedesktop's own per-worktree config),
-# next to the CEF downloads, sccache and zed caches. The g815 keeps cold data
-# on the same drive, so it is swept as hard as ~/Developer.
 if [[ -n "${ROOTS:-}" ]]; then
   read -r -a SCAN_ROOTS <<<"$ROOTS"
 else
   # ~/build is where agents point CARGO_TARGET_DIR and drop screenshot runs;
   # fspec's per-package build dirs hold a cargo target each.
   SCAN_ROOTS=("$HOME/Developer" "$HOME/.herdr/worktrees" "$HOME/.claude-worktrees" "$HOME/build" "${XDG_CACHE_HOME:-$HOME/.cache}/fspec/build")
-  [[ "$OS" == Darwin ]] && SCAN_ROOTS+=("/Volumes/Kyan Drive/dev-cache.noindex")
 fi
 WORKTREE_PATH='/\.claude/worktrees/|/\.herdr/worktrees/|/\.claude-worktrees/'
 
@@ -372,7 +367,7 @@ fi
 ### 2. Xcode and iOS tooling
 
 if [[ "$OS" == Darwin ]]; then
-  queue "xcode-derived" "/Volumes/Kyan Drive/DerivedData"
+  queue "xcode-derived" "$HOME/Library/Developer/Xcode/DerivedData"
   queue "xcode-modcache" "$HOME/Library/Developer/Xcode/ModuleCache.noindex"
   queue "simulator-cache" "$HOME/Library/Developer/CoreSimulator/Caches"
   # Devices whose runtime is gone keep their disk image until deleted. Each

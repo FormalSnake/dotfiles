@@ -2,14 +2,14 @@ load("//modules/herdr_view/herdr_view.star", "herdr_view")
 load("//modules/linux/store.star", "sh", "usr_bin")
 
 # The tools every host has, each declared once. Where the platforms get one differently, on(linux,
-# darwin) picks: Homebrew on the macbook, the distro, flatpak and pinned releases on Linux.
+# darwin) picks: Homebrew on a Mac, the distro, flatpak and pinned releases on Linux.
 
 # From the system package manager. A dict names a package that differs.
 CLI = [
     "fish", "tmux", "mosh", "bat", "btop", "lsd", "fd", "fzf", "ripgrep", "zoxide", "yazi", "fastfetch",
     "direnv", "just", "jq", "wget", "chafa", "git", "git-lfs", "gh", "lazygit", "neovim", "bun",
     "ghostscript", "gopls",
-    # The macbook's comes inside the App Store app, see hosts/macbook/host.star.
+    # A Mac's comes with the Tailscale app (hosts/mbp14/host.star).
     {"linux": "tailscale", "darwin": []},
     # The store pulls CI builds with it.
     "oras",
@@ -170,7 +170,7 @@ def tools(host):
     store = [
         pkg("t3", version = "0.1.13", source = github("pingdotgg/t3code", asset = on("t3-*-linux-x64.tar.gz", "t3-*-darwin-arm64.tar.gz"))),
         # The platform tarball holds the real binary; the main package's bin is a postinstall stub.
-        # On the macbook Claude Code updates itself.
+        # On a Mac Claude Code updates itself.
         pkg(
             "claude",
             source = url("https://registry.npmjs.org/@anthropic-ai/claude-code-%s/-/claude-code-%s-2.1.310.tgz" % (on("linux-x64", "darwin-arm64"), on("linux-x64", "darwin-arm64"))),
@@ -190,14 +190,14 @@ def tools(host):
             )],
             bins = ["clipssh"],
         ),
-        # Its releases ship Linux binaries only, so the macbook builds it.
+        # Its releases ship Linux binaries only, so a Mac builds it.
         on(
             pkg("tmux-agent-sidebar", version = "0.13.0", source = github("hiroppy/tmux-agent-sidebar", asset = "tmux-agent-sidebar-linux-*")),
             pkg("tmux-agent-sidebar", source = git("https://github.com/hiroppy/tmux-agent-sidebar", rev = "2cff1cb955363394f8dd9c52d040d027536cfbd8")),
         ),
     ]
 
-    # The headless macbook gets in through the Tailscale app and Sunshine instead.
+    # A Mac runs the Tailscale app instead.
     linux_only = [] if mac else [
         service("tailscaled"),
         CACHYOS_VENDOR["nordvpn"] if cachyos else pkg(

@@ -1,9 +1,8 @@
-load("//lib/paths.star", "KDE_HOSTS")
 load("//lib/tree.star", "tree")
 load("//modules/home/apps.star", "FLATPAKS", "TOOLS")
 load("//modules/home/claude.star", "claude")
 load("//modules/home/discord.star", "DISCORD")
-load("//modules/home/kde.star", "HIDDEN_APPS", "KDE_APPS", "KDE_SERVICES")
+load("//modules/home/hidden_apps.star", "HIDDEN_APPS")
 load("//modules/home/services.star", "SERVICES")
 load("//modules/home/sunbird.star", "sunbird")
 load("//modules/t3code/t3code.star", "t3code")
@@ -28,8 +27,6 @@ def home(linked = []):
         files += claude(host) + t3code(host) + sunbird(host)
         if linux:
             files += SERVICES + HIDDEN_APPS + FLATPAKS + DISCORD + TOOLS
-            if host.name in KDE_HOSTS:
-                files += KDE_SERVICES + KDE_APPS
         return files
     return module
 

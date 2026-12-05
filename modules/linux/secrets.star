@@ -1,10 +1,9 @@
 load("//lib/paths.star", "USER")
 load("//modules/secrets.star", "secrets")
 
-def linux_secrets(host):
+def linux_secrets():
     """secrets.star's files in /run/fspec/secrets, decrypted again at every boot."""
     return secrets(
-        host,
         dir = "/run/fspec/secrets",
         owner = USER + ":users",
         identities = ["/etc/ssh/ssh_host_ed25519_key", "~/.config/age/keys.txt"],

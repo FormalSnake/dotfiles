@@ -1,6 +1,6 @@
 load("//lib/paths.star", "STORE", "USER")
 
-# The macbook's launchd shorthands, the counterpart of units.star.
+# A Mac's launchd shorthands, the counterpart of units.star.
 
 HOME = "/Users/" + USER
 BIN = HOME + "/.local/bin"

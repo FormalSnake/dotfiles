@@ -2,7 +2,7 @@
 
 Written 2026-12-04, the day the old macbook (M1 Pro, the dev server until now) is wiped. Its
 server role moves to a Mac Studio that several people share. Kyan's own machine becomes `mbp14`,
-a base M4 MacBook Pro that is a client of that server, like the e1504g.
+a base M4 MacBook Pro. Until the Studio is set up, the g815 runs the only T3 Code server.
 
 Read this first, then the three documents it points to:
 
@@ -30,8 +30,12 @@ comes back through Messages in iCloud, turned on for the old macbook on 2026-12-
 ## State of the spec
 
 - `mbp14` is applied (2026-12-05, from the g815 over ssh) and its plan is empty.
-- The Mac Studio has no host yet. `macbook` (`hosts/macbook/`) is the old server and is the
-  starting point for it. Ask Kyan for the host name and who gets an account before writing it.
+- `macbook` is gone from the spec (2026-12-05), and so is `e1504g`. The old server's last
+  definition is the starting point for the Studio: `git show 4508626e:hosts/macbook/host.star`
+  (and `services.star`, `packages.star`, `defaults.star` beside it, and `modules/reaper/`).
+  meshtop's host list (`~/Developer/ecosystem/agent-config/hosts.toml`) already has neither.
+- The Mac Studio has no host yet. Ask Kyan for the host name and who gets an account before
+  writing it.
 - The multi-user engine features (`users`, per-user `modules`, `brew_user`) were tested on the
   old macbook with throwaway accounts on 2026-12-01. No real second person has used them.
 
@@ -43,11 +47,11 @@ comes back through Messages in iCloud, turned on for the old macbook on 2026-12-
    Keychains do not restore by copying.
 3. Copy back only what a client needs: `home/.ssh`, `home/.config/gh`, `home/.claude.json`,
    `home/.claude/secrets`, and the checkouts Kyan works in on the road. The rest of
-   `home/Developer` belongs on the server.
+   `home/Developer` belongs on the g815 or the Studio.
 4. Add the host to `home/.ssh/config` and to meshtop's host list so applies and status work over
    ssh.
 5. Clone this repo to `~/.config/formalspec` on it. The `wallpaper-sync` agent reads the spec
-   there to keep `~/Pictures/Wallpapers` level with the Linux pair, and fails every round
+   there to keep `~/Pictures/Wallpapers` level with the g815, and fails every round
    without it.
 6. Rust is not in the spec for a Mac: `rustup` from sh.rustup.rs, for the checkouts in
    `~/Developer/ecosystem`.
@@ -70,7 +74,7 @@ comes back through Messages in iCloud, turned on for the old macbook on 2026-12-
 
 Order matters: the host in the spec first, then accounts, then data, then services.
 
-1. Write the host from `hosts/macbook/`, in the shape `docs/shared-server.md` gives under "What
+1. Write the host from the old `hosts/macbook/` (see "State of the spec"), in the shape `docs/shared-server.md` gives under "What
    the spec says": `brew_user = "brew"`, one `user()` per person, Kyan `admin = True`. Move what
    the host's own modules put under `~` (`home()`, `tools`, the linked files) into a `kyan` module
    and a shared `dev` module before adding a second person.
@@ -83,18 +87,19 @@ Order matters: the host in the spec first, then accounts, then data, then servic
    `home/.claude-pulse`, `home/.codex`, `home/.config`, `home/.cloudflared`, `home/Notes`,
    `home/Obsidian`. Reinstall dependencies per repo; `inventory/git-state.tsv` says which repos
    had dirty or unpushed work at backup time.
-5. Services, from `hosts/macbook/services.star`:
+5. Services, from the old `hosts/macbook/services.star`:
    - CouchDB (Obsidian LiveSync): stop it, copy `services/couchdb` to `/opt/homebrew/var/couchdb`,
      give the directory back to the account that runs it after the `chown -R brew`.
    - Local dev Postgres databases are not in the backup: recreate them with each project's
      `docker compose up` and its migrations or seed.
    - `cloudflared-t3` reads `~/.cloudflared/t3.yml` and its credentials file, both in the backup.
+     The `cloudflared-t3`, `livesync-passphrase` and `poke-api-key` secrets left `secrets/` with
+     the host; restore them from `4508626e` and list them in `secrets.star` again.
    - `meshtop-web` and the tailscale serve ports carry the old machine's tailnet name
      (`macbook-pro-2`). Change them to the Studio's.
    - T3 Code: one server per account, each on its own port and tailscale serve port.
-6. The hostname `macbook` is in the agents' instructions (`home/.claude/rules/host.md` through
-   `modules/home/claude.star`), in meshtop, in the `host-ops` skill and in shared memory entries
-   scoped `host:macbook`. Rename or re-scope them once the Studio has its name.
+6. Give the Studio its role in the agents' instructions (`ROLES` in `modules/home/claude.star`,
+   `home/.claude/CLAUDE.md`), in meshtop and in the `host-ops` skill once it has its name.
 7. Rebuild what the backup left out: Xcode and simulator runtimes, the Android SDK, the
    `fstestmac` lima guest (declared in `hosts/fstestmac`). `atoll-arm64` was not declared and is
    gone.

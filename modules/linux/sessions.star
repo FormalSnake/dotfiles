@@ -7,15 +7,14 @@ DEFAULTS = {
     "formalwm-uwsm": "/usr/bin/uwsm start -e -D ShojiWM formalwm.desktop",
 }
 
-def sessions(gaming = False, default = "formalwm-uwsm"):
+def sessions(default = "formalwm-uwsm"):
     if default not in DEFAULTS:
         fail("no FormalShell session %s, only %s" % (default, ", ".join(DEFAULTS.keys())))
-    alternate = "gamescope-session-steam" if gaming else "plasma"
     labels = {
-        alternate: "Gaming Mode" if gaming else "Switch to Plasma",
+        "gamescope-session-steam": "Gaming Mode",
         "formalwm-uwsm": "Switch to formalwm",
     }
-    icons = {alternate: "steam" if gaming else "kde", "formalwm-uwsm": "preferences-system-windows"}
+    icons = {"gamescope-session-steam": "steam", "formalwm-uwsm": "preferences-system-windows"}
     units = ", ".join(['"session-switch@%s.service"' % s for s in labels])
     out = [
         file("/etc/formalshell-greeter/default-session", content = default + "\n"),

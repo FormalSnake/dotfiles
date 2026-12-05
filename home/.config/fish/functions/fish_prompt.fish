@@ -31,7 +31,6 @@ function fish_prompt --description="One-line prompt: [host] dir branch* →"
 
     if set -q SSH_CONNECTION; or set -q SSH_TTY; or set -q SSH_CLIENT
         set -l host (string lower (string replace -r '\..*$' "" -- $hostname))
-        string match -q 'macbook*' -- $host; and set host macbook
         echo -n (set_color brblack)$host" "$normal
     end
 

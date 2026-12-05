@@ -4,16 +4,15 @@ The [FormalSpec](https://github.com/FormalStudio/formalspec) spec for my machine
 
 | Host | What it is | OS |
 | --- | --- | --- |
-| `macbook` | Always-on dev server, reached over ssh and mosh | macOS |
-| `g815` | Compiler, tester and GPU host | CachyOS |
-| `e1504g` | Light client | openSUSE Tumbleweed |
-| `mbp14` | The laptop I sit at, a client of the dev server | macOS |
+| `g815` | Compiler, tester and GPU host, and the T3 Code server agents run on | CachyOS |
+| `mbp14` | The laptop I sit at (the macbook), the only Mac and the Xcode host | macOS |
+| `fstestvm0`..`3`, `fstestmac` | FormalShell's test rigs: VMs on the g815 and a lima guest on a Mac | openSUSE Tumbleweed |
 
 ```sh
 fspec plan                    # what an apply would change on this machine
 fspec apply --host g815       # converge a host, over ssh when it is not this one
 fspec update formalshell      # re-resolve one package into fspec.lock
-fspec eval --host macbook     # the host as the spec declares it, as JSON
+fspec eval --host mbp14       # the host as the spec declares it, as JSON
 ```
 
 ## Layout
@@ -28,13 +27,13 @@ hosts/<host>/
   rootfs/              files for this host only, at their path under /
   home/                files for this host only, at their path under ~
 modules/
-  home/                home(): home/, the platform layer and the host's own; Claude, apps, KDE
+  home/                home(): home/, the platform layer and the host's own; Claude, apps
   linux/               what every Linux host shares: packages, store, services
     home/              the Linux layer of the home: desktop, systemd units, scripts
-    rootfs/            files both Linux hosts share, at their path under /
-  darwin/              what both Macs share: sshd, sudo, fonts, secrets, defaults
+    rootfs/            files every Linux host shares, at their path under /
+  darwin/              what every Mac shares: sshd, sudo, fonts, secrets, defaults
     home/              the macOS layer of the home
-    rootfs/            files both Macs share, at their path under /
+    rootfs/            files every Mac shares, at their path under /
   t3code/              T3 Code servers and the desktop app, and t3-agents for every server
   boot/                the FormalOS boot theme and its assets
   fastfetch/           one config for every host and each host's logo
@@ -44,7 +43,7 @@ modules/
   tailscale.star       serve(): keeps a tailscale serve handler up
   fspec.star           /etc/fspec/host, so a machine knows which host it is
   secrets.star         decrypts secrets.star and writes fish's exports
-  sync.star            app data `fspec sync` moves between the Linux pair
+  sync.star            the wallpaper folder `fspec sync` keeps between the g815 and the mbp14
 lib/                   helpers: paths, keys, tree(), systemd and launchd shorthands
 patches/               patches for store packages
 docs/                  what the nix config had that this one does not
@@ -62,7 +61,7 @@ keep their git mode, so `chmod +x` before committing a script.
 ## Secrets
 
 Secrets are age files in `secrets/`, encrypted to the keys in `secrets.star`, like agenix. Each
-host decrypts them into `/run/fspec/secrets` (`/var/run` on the macbook) on apply and again at
+host decrypts them into `/run/fspec/secrets` (`/var/run` on a Mac) on apply and again at
 boot. Fish exports the ones listed in `secrets.star`'s `ENV`; nothing secret is committed in
 plaintext.
 
@@ -74,7 +73,7 @@ fspec secret rekey            # re-encrypt everything after a recipient change
 ```
 
 The decrypting identity is `~/.config/age/keys.txt`. Its private key is backed up in 1Password
-(item "Agenix (NIX KEY)", field `private key`). To restore it on a new host, run this on the macbook:
+(item "Agenix (NIX KEY)", field `private key`). To restore it on a new host, run this on the mbp14:
 
 ```sh
 op read "op://Personal/cvynwukplablhw7oc3ouzcma3u/private key" </dev/null \

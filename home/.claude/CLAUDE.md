@@ -374,9 +374,10 @@ history uses one. No body unless it closes an issue. Never claim co-authorship.
 ### Hosts and rebuilds
 
 Roles, fspec plan and apply and disk cleanup are in
-the `host-ops` skill. Short form: macbook is the always-on dev server, g815 is
-the compiler, tester and GPU host, e1504g is the weak client
-and runtime tester (never compile on it).
+the `host-ops` skill. Short form: g815 is the compiler, tester and GPU host,
+and the T3 Code server where agents run. mbp14 (I call it the macbook) is the
+laptop I sit at, the only Mac and the Xcode host; no long builds or agent runs
+there.
 `fspec apply` is allowed. Confirm first before network changes that can cut SSH.
 
 ### Subagent model routing
@@ -428,7 +429,7 @@ main checkout so it stays listed, never as a loose sibling in `~/Developer` or
 Removing it is part of the same task, not a follow-up: once its commits are
 merged or pushed, `git worktree remove <path>`, then `git worktree prune`,
 then `rmdir` the `<repo>-wt` directory if it is empty, on whichever host you
-made it (g815 and macbook both). A worktree you made and are about to leave
+made it (g815 and mbp14 both). A worktree you made and are about to leave
 behind is a defect, the same as an uncommitted change. A worktree you did not
 make is someone's work in flight: leave it, per the uncommitted-work rule.
 

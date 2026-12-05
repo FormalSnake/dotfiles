@@ -9,14 +9,14 @@ load("//modules/storage-gc/storage-gc.star", "storage_gc")
 load("//modules/sync.star", "wallpaper_sync")
 load("//modules/tools.star", "tools")
 
-# The laptop Kyan sits at: a client of the dev server, like the e1504g, that can build on the road.
+# The laptop Kyan sits at, the only Mac and the Xcode host. Long builds and agent runs go to the g815.
 
 FORMULAE = ["coreutils", "mas"]
 
 CASKS = [
     "ghostty", "font-geist", "font-geist-mono", "font-geist-serif", "font-sf-pro",
     "helium-browser", "tailscale-app", "t3-code",
-    # Remote desktop into the server's Sunshine.
+    # Remote desktop into a Sunshine host.
     "moonlight",
     # Discord is Sunbird's Discord Phoenix (modules/home/sunbird.star).
     "obsidian", "signal", "beeper",

@@ -3,7 +3,7 @@ load("//lib/tree.star", "tree")
 load("//lib/units.star", "oneshot")
 load("//modules/linux/store.star", "FORMALSHELL")
 
-# FormalShell's night rig: a Tumbleweed guest on the macbook (hosts/fstestmac/lima.yaml, started
+# FormalShell's night rig: a Tumbleweed guest on a Mac (hosts/fstestmac/lima.yaml, started
 # by FormalShell's dev/mac-vm.sh), for building and smoking the shell while the g815 is off. Slot
 # users as on the g815 (hosts/g815/rig.star), but each Hyprland runs on a vkms card of its own
 # instead of nesting: the guest has no GPU, so there is no render node to nest with. No real
@@ -13,7 +13,7 @@ load("//modules/linux/store.star", "FORMALSHELL")
 SLOTS = 4
 SLOT_USERS = ["fstest%d" % n for n in range(SLOTS)]
 SLOT_UID = 1001
-KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJi88WllIdjMaW5UJYbT7+NRYzSCrnKKYjGR7wL4n4io macbook"
+KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJi88WllIdjMaW5UJYbT7+NRYzSCrnKKYjGR7wL4n4io mbp14"
 
 PACKAGES = [
     "kernel-default", "!kernel-default-base",

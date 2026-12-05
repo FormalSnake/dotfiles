@@ -3,10 +3,8 @@ load("//modules/home/claude_settings.star", "SETTINGS")
 
 # What the second profile, ~/.claude-pulse, shares with the first; it signs in separately.
 ROLES = {
-    "macbook": "an unattended, always-on development server reached over ssh. Nobody sits at it, so its screen, cursor and desktop are not the user's. The user sits at e1504g when meshtop hosts status shows it online, otherwise at g815; both run Linux with formalwm",
-    "g815": "the compiler, tester and GPU host",
-    "mbp14": "the laptop the user sits at, a client of the dev server. Long builds and agent runs belong on the server or the g815",
-    "e1504g": "the weak client and runtime tester. Never compile on it",
+    "g815": "the compiler, tester and GPU host, and the T3 Code server where agents run",
+    "mbp14": "the laptop the user sits at, which the user calls the macbook: the only Mac and the Xcode host. Its screen is the user's. Long builds and agent runs belong on the g815",
 }
 
 PULSE = ["CLAUDE.md", "AGENTS.md", "settings.json", "agents", "commands", "hooks", "rules", "skills", "plugins"]

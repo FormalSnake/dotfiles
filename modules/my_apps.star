@@ -64,7 +64,7 @@ def _plist(name, title):
     ])
 
 def _nd_app(host, name, app):
-    """A NativeDesktop app built from source: a bundle like its nix package made on the macbook,
+    """A NativeDesktop app built from source: a bundle like its nix package made on a Mac,
     the bare binary on Linux."""
     url = "https://github.com/" + app.get("repo", "FormalStudio/" + name)
     if host.platform.is_linux:
@@ -127,7 +127,7 @@ def _nd_app(host, name, app):
 def my_apps(host):
     linux = host.platform.is_linux
     return [_nd_app(host, name, app) for name, app in APPS.items() if linux or not app.get("linux_only")] + ([
-        # A desktop music player: not on the headless macbook.
+        # A desktop music player, released as a Linux AppImage.
         # The AppImage carries its own kopuzd.
         pkg(
             "kopuz",

@@ -11,7 +11,7 @@ DRY and gating beat repetition. That is why this is fspec and not GNU stow.
   The parts that differ become data: a dict keyed by host, a file named after the host, an
   argument.
 - A host only gets what it can run. Linux-only things (Stream Deck, the lightbar, FormalShell,
-  KDE, systemd units) never land on the macbook, and macOS-only ones never land on Linux.
+  KDE, systemd units) never land on a Mac, and macOS-only ones never land on Linux.
   Gate them out. Don't fork the module.
 - `hosts/<host>/` holds only what truly belongs to that one machine: hardware, its own
   services, its literal files. If two hosts need it, it goes in `modules/` with a gate.

@@ -15,7 +15,6 @@ def darwin(host):
         # identifier.
         file("~/.local/bin/tailscale", content = "#!/bin/sh\nexec /Applications/Tailscale.app/Contents/MacOS/Tailscale \"$@\"\n", perms = "0755"),
     ] + secrets(
-        host.name,
         dir = "/var/run/fspec/secrets",
         owner = USER + ":staff",
         identities = ["~/.config/age/keys.txt"],

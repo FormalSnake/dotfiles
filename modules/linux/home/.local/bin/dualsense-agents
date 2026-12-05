@@ -53,7 +53,7 @@ watch() {
 }
 
 rm -f "$runtime"/t3-agents.*
-for host in macbook g815; do
+for host in g815; do
   watch "$host" &
 done
 wait
