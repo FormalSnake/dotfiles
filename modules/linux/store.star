@@ -43,7 +43,7 @@ FORMALSHELL = pkg(
     "formalshell",
     source = git(
         "https://github.com/FormalStudio/FormalShell",
-        rev = "df502687cf7418df39abde88bf75444752304d0b",
+        rev = "149a85457fb52b038ea42827aab47c1707f95350",
         image = "docker.io/library/debian:bookworm",
     ),
     build = sh('WORK="$FSPEC_CACHE" bash "$FSPEC_SRC/dev/tarball.sh" "$FSPEC_OUT.tar" && tar -xzf "$FSPEC_OUT.tar"/formalshell-*-linux.tar.gz -C "$FSPEC_OUT" && rm -rf "$FSPEC_OUT.tar"'),
@@ -91,7 +91,7 @@ def _shoji(host):
             "formalwm",
             source = git(
                 "https://github.com/FormalStudio/FormalShell",
-                rev = "df502687cf7418df39abde88bf75444752304d0b",
+                rev = "149a85457fb52b038ea42827aab47c1707f95350",
                 **built_in(host, SHOJI_DEPS)
             ),
             build = sh(_cargo("wm/Cargo.toml", "formalwm")),

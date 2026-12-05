@@ -532,25 +532,13 @@ build = "87449372"
 
 [[pkg]]
 name = "formalshell"
-source = "git:https://github.com/FormalStudio/FormalShell@df502687cf7418df39abde88bf75444752304d0b"
-rev = "df502687cf7418df39abde88bf75444752304d0b"
-
-[pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:6ab8835f6895fe0465e9f296e3a19fcae1a030723072769856a261f50f9dab2c"
-build = "8a61ce8a"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:29da5868c6d0a8e5266a5ee7c16504732eb0b0d8939085a7e68f71bbc7283ff9"
-build = "8a61ce8a"
+source = "git:https://github.com/FormalStudio/FormalShell@149a85457fb52b038ea42827aab47c1707f95350"
+rev = "149a85457fb52b038ea42827aab47c1707f95350"
 
 [[pkg]]
 name = "formalwm"
-source = "git:https://github.com/FormalStudio/FormalShell@df502687cf7418df39abde88bf75444752304d0b"
-rev = "df502687cf7418df39abde88bf75444752304d0b"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalwm@sha256:ba3496f98ebdd4b75203890d595912566abc41d1993c0631fabd9965860018f1"
-build = "af55d2ce"
+source = "git:https://github.com/FormalStudio/FormalShell@149a85457fb52b038ea42827aab47c1707f95350"
+rev = "149a85457fb52b038ea42827aab47c1707f95350"
 
 [[pkg]]
 name = "fspec"
