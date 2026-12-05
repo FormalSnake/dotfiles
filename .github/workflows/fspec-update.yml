@@ -16,11 +16,17 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
+      # fspec sends its own Authorization header to github.com; a persisted one makes it a duplicate.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
       - uses: oras-project/setup-oras@v1
       - run: cargo install --locked --git https://github.com/FormalStudio/formalspec fspec
+      # GITHUB_TOKEN reads only this repository; private sources (atoll) need FSPEC_GIT_TOKEN.
       - name: Resolve the lock
+        env:
+          GITHUB_TOKEN: ${{ secrets.FSPEC_GIT_TOKEN || secrets.GITHUB_TOKEN }}
         run: fspec --spec spec.star update
       # Records the digest of every artifact fspec-packages has pushed. A tag that is not built yet
       # fails the command; the digests that did resolve are saved, and the next night picks up the rest.
