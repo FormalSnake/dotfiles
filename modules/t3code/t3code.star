@@ -45,6 +45,10 @@ def mac_server(host, home, port, shell):
         ),
     ]
 
+# Where a desktop app starts new threads: the app spreads them over its environments by these
+# weights, and one weight sends them all to that server.
+DEFAULT = "studio"
+
 # The second Claude account as its own provider, so the model picker switches logins.
 def pulse_provider(home):
     return {"driver": "claudeAgent", "displayName": "Claude Pulse", "enabled": True, "config": {"homePath": home + "/.claude-pulse"}}
@@ -77,6 +81,10 @@ def t3code(host):
         desktop = "~/.t3/userdata/" if mac else "~/.t3-desktop/userdata/"
         out += [
             file(desktop + "settings.json", mode = "patch", owns = pulse),
+            file(desktop + "client-settings.json", mode = "patch", owns = {
+                "loadBalancingEnabled": True,
+                "loadBalancingWeights": {SERVERS[DEFAULT]["id"]: 100},
+            }),
             file(desktop + "saved-environments.json", mode = "seed", perms = "0600", content = {
                 "version": 1,
                 "records": [_environment(name, s) for name, s in SERVERS.items()],
