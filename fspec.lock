@@ -535,6 +535,14 @@ name = "formalshell"
 source = "git:https://github.com/FormalStudio/FormalShell@a66b6d7e1b0fe7987284cf4d4dd67c789a46d403"
 rev = "a66b6d7e1b0fe7987284cf4d4dd67c789a46d403"
 
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:2b700bec9d43fda646d6040340dfff0c871e1ffca9beb53919eccea6fde36944"
+build = "393efd8b"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:52c0dd206406c293988f54e543bab0cb86f98a3ea89697a89033f2d9868bec06"
+build = "393efd8b"
+
 [[pkg]]
 name = "formalwm"
 source = "git:https://github.com/FormalStudio/FormalShell@a66b6d7e1b0fe7987284cf4d4dd67c789a46d403"
