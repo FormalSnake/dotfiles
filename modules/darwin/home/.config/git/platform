@@ -5,13 +5,6 @@
 	helper = ""
 	helper = "/Library/Developer/CommandLineTools/usr/libexec/git-core/git-credential-osxkeychain"
 
-[credential "https://gist.github.com"]
-	helper = ""
-	helper = "/opt/homebrew/bin/gh auth git-credential"
-
-[credential "https://github.com"]
-	helper = ""
-	helper = "/opt/homebrew/bin/gh auth git-credential"
-
 [include]
+	path = gh
 	path = nfs-projects

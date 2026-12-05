@@ -1,0 +1,52 @@
+load("//lib/keys.star", "AUTHORIZED_KEYS")
+load("//lib/paths.star", "BREW_PREFIX", "STORE", "USER")
+load("//modules/apps.star", "apps")
+load("//modules/fastfetch/fastfetch.star", "fastfetch")
+load("//modules/fspec.star", "fspec")
+load("//modules/home/home.star", "home")
+load("//modules/tools.star", "tools")
+
+# The Mac Studio in the office, a dev server several people share, each in an account and a
+# desktop session of their own. The machine is kdesutter's: that account is not in `users`, so
+# nothing here lands in it, and what it owns stays as it is. That is why Homebrew is a second one
+# under BREW, sshd keeps its own config and the Mac keeps its name.
+
+BREW = BREW_PREFIX["studio"]
+
+# Applies go through sudo without a password, and nothing else does.
+SUDOERS = """kyandesutter ALL=(root) NOPASSWD:SETENV: /usr/local/bin/fspec
+# What a controller runs to put a newer engine in place before an apply.
+kyandesutter ALL=(root) NOPASSWD: /bin/mkdir -p /usr/local/bin, /usr/bin/install -m 0755 * /usr/local/bin/fspec
+"""
+
+SYSTEM = [
+    file("/etc/sudoers.d/10-fspec", content = SUDOERS, perms = "0440"),
+    file("~/.ssh/authorized_keys", content = AUTHORIZED_KEYS, perms = "0600"),
+]
+
+# The apps already in /Applications came from the other Homebrew, and a cask of the same app
+# fails on them.
+CASKS = ["helium-browser"]
+
+PACKAGES = [pkg(n, source = brew(cask = True)) for n in CASKS] + [
+    pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "3761c931c7256e79ca5b2bc6c2d512255427dcd1")),
+]
+
+def member(host):
+    """What every account but the first gets: the tools on PATH, and its own `fspec app` list."""
+    path = 'export PATH="$HOME/.local/bin:%s:%s/bin:%s/sbin:$PATH"\n' % (STORE, BREW, BREW)
+    return [file("~/.zprofile", content = path)] + apps(host)
+
+studio = host(
+    name = "studio",
+    platform = "aarch64-darwin",
+    ssh = "studio",
+    brew_user = "brew",
+    brew_prefix = BREW,
+    users = [
+        user("kyandesutter", uid = 502, shell = BREW + "/bin/fish"),
+        user("brew", full_name = "Homebrew", admin = True),
+        user("alejandro", full_name = "Alejandro", admin = False, modules = [member]),
+    ],
+    modules = [fspec, SYSTEM, tools, apps, PACKAGES, home(), fastfetch],
+)

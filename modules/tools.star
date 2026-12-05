@@ -129,9 +129,11 @@ def tools(host):
     def brew_or(name, linux, cask = False):
         return pkg(name, source = brew(cask = cask)) if mac else linux
 
-    apps = [
+    # The Studio is reached over ssh with the agent forwarded, and its /Applications is shared.
+    apps = ([] if host.name == "studio" else [
         # The CLI's %post runs groupadd, so it installs after shadow.
         brew_or("1password", CACHYOS_VENDOR["1password"] if cachyos else pkg("1password", source = zypper(repo = "1password")), cask = True),
+    ]) + [
         brew_or("1password-cli", CACHYOS_VENDOR["1password-cli"] if cachyos else pkg("1password-cli", source = zypper(repo = "1password")), cask = True),
         # Computer use for agents, through each OS's accessibility tree.
         pkg("agent-desktop", version = "1.1.0", source = npm("agent-desktop")),

@@ -14,5 +14,12 @@ def built_in(host, deps):
     named the way that distro names them."""
     return {"image": IMAGES[host.distro], "deps": deps[host.distro]}
 
+# Where a Mac's Homebrew is. The Studio's /opt/homebrew is its owner's, so the spec's is a second
+# one, owned by the brew account (host(brew_prefix = ...)).
+BREW_PREFIX = {"studio": "/opt/fspec-brew"}
+
+def brew_of(host):
+    return BREW_PREFIX.get(host.name, "/opt/homebrew")
+
 def home_of(host):
     return ("/Users/" if host.platform.is_darwin else "/home/") + USER
