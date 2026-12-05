@@ -1443,6 +1443,11 @@ oci = "ghcr.io/formalsnake/fspec-cache/wvkbd@sha256:94ace6954fe6eaba5b50f8e09101
 build = "1cccb180"
 
 [[pkg]]
+name = "xdg-desktop-portal-shojiwm"
+source = "git:https://github.com/FormalSnake/ShojiWM@117776625b1b505604f4cf29c162025dd687c3ea"
+rev = "117776625b1b505604f4cf29c162025dd687c3ea"
+
+[[pkg]]
 name = "yaml-language-server"
 source = "brew"
 version = "2.0.0"
