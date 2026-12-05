@@ -49,8 +49,8 @@ rev = "138451721ff10d3c8634b32656ae3d38a99b9163"
 patches = "sha256-fMZ2hbqA0i+EUk2vaRppPoxZT3pSeOu/5hqhmPRpOnQ="
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/ancs4linux@sha256:6698f0ce8d71447beaba636123d42c02dedde6c47a58d641a32a4b89dbabeaff"
-build = "4ef3a078"
+oci = "ghcr.io/formalsnake/fspec-cache/ancs4linux@sha256:7711c56f13b75280b6c51e43fb1c5820cfc05b97bc7f37ccc0bcb7d193b2e0a5"
+build = "7fe41380"
 
 [[pkg]]
 name = "apostrophe"
@@ -203,8 +203,8 @@ source = "git:https://github.com/vinceliuice/Colloid-icon-theme@e3a8f89fac888af7
 rev = "e3a8f89fac888af715233f8f8ef0a5b1e350f0dd"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/colloid-icon-theme@sha256:b7a6050f6a061ed14b685415c9878d06af343a4d49f66cf42a9a815764a636cc"
-build = "4c44efd0"
+oci = "ghcr.io/formalsnake/fspec-cache/colloid-icon-theme@sha256:17b75e62598854ece5e0f582902c684d80d4bb656de9c224bcb8e0dd21637d07"
+build = "e4b3b184"
 
 [[pkg]]
 name = "com.bambulab.BambuStudio"
@@ -469,8 +469,8 @@ source = "git:https://github.com/FormalStudio/formalboot@e8b4b1a349e5993adac7a64
 rev = "e8b4b1a349e5993adac7a64a2d4fea00ebd44287"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalboot@sha256:dae9b4f11725b041fe05144505f28ee088bdf990a0d5d12d3df65b77996884b2"
-build = "0abc3206"
+oci = "ghcr.io/formalsnake/fspec-cache/formalboot@sha256:48c4a03301fe4f1152d1e0efcfe83d8b1142896c83f5e4ec5c7bc5249c29b23b"
+build = "8e44d0e8"
 
 [[pkg]]
 name = "formalmusic"
@@ -482,8 +482,8 @@ oci = "ghcr.io/formalsnake/fspec-cache/formalmusic@sha256:e78bccc98fd72b3e991384
 build = "f57a8fb2"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalmusic@sha256:f470dc3d7d35e1ee5c2627d65e1168c6284d0772630fb73d808dd5500523938a"
-build = "7272611d"
+oci = "ghcr.io/formalsnake/fspec-cache/formalmusic@sha256:4b5202c5b28d88c8c8e1c643f330675961e8f965078de8c21344aeb76611edb5"
+build = "7f98f44b"
 
 [[pkg]]
 name = "formalnotes"
@@ -495,8 +495,8 @@ oci = "ghcr.io/formalsnake/fspec-cache/formalnotes@sha256:e503b854c1d9c4e7c52985
 build = "4a452527"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalnotes@sha256:db5c89eac84fd9784323f95e027de983269fed936369ca90cbbf276c92b115c3"
-build = "be2193d6"
+oci = "ghcr.io/formalsnake/fspec-cache/formalnotes@sha256:b66e3067d8aee29128ffee695a2c0a69638b0915fc40d8354aa739a212b4a0f8"
+build = "6e806ee6"
 
 [[pkg]]
 name = "formalos-chime"
@@ -521,19 +521,39 @@ name = "formalshell"
 source = "git:https://github.com/FormalStudio/FormalShell@e7baf4223490fb8feea4b43ac123701aeb483522"
 rev = "e7baf4223490fb8feea4b43ac123701aeb483522"
 
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:3a4a3565cad5eb068498b115e67724e4e02ed25be489425ef75b11d65fbf02f1"
+build = "148465da"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:cd43ead9d98a4683bf611fa4b0c897224d60f45ec4bf8469ad687c4fc9311e59"
+build = "148465da"
+
 [[pkg]]
 name = "formalwm"
 source = "git:https://github.com/FormalStudio/FormalShell@e7baf4223490fb8feea4b43ac123701aeb483522"
 rev = "e7baf4223490fb8feea4b43ac123701aeb483522"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalwm@sha256:b8f837b784dca4635505c9429a2c772bb0a3aba9a170a9bdc524d89d8f2a4be5"
-build = "d4f19ecf"
+oci = "ghcr.io/formalsnake/fspec-cache/formalwm@sha256:4767fe0657b0a36e056d83137a39b5f24f2ecf4e992488399f0b4d704f00d2bd"
+build = "83a869dc"
 
 [[pkg]]
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
 rev = "e4b001e0eeb77984a8cd74e9dc5245fb3737fad4"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:9c357ac93545872759042da8b9c5fb9fd9366fd383dafa6754d0c811df1aeb3c"
+build = "7a76291c"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:8692cf79b6bf3c74df1e3accbfef9a3dbb17b5e4919cae5fd478bd23ffd3821f"
+build = "2bf55c65"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:c5d03f61cba8a3c08fd29293ba34d1af273a9c22955d54bb0e06f2f96dd4523c"
+build = "2bf55c65"
 
 [[pkg]]
 name = "fut"
@@ -787,8 +807,8 @@ source = "git:https://github.com/FormalSnake/omarchy-pods@bed4b892f6af2d7d9a206e
 rev = "bed4b892f6af2d7d9a206eec14351dad81671f45"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/librepods@sha256:d75aa38748e6a3320a23a8f4ed5b93a87a57c9cdf10220b7a55a36d75817f50f"
-build = "9c844520"
+oci = "ghcr.io/formalsnake/fspec-cache/librepods@sha256:f96ed0e0af8308c5f8ab5bbfd7df32798308523951a5e0f7dca6b88fc4a9a4f5"
+build = "ad52ec06"
 
 [[pkg]]
 name = "limine"
@@ -906,8 +926,8 @@ oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:be4ceecf8189b574d7fde42cc
 build = "09d74102"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:02084fbff6ee35b38800b974d2de895236f4ca4bd8e2b483a8bc8c37308b98f6"
-build = "59954cbf"
+oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:43227de0b6093cc75e5778ad77643ffb8d03607bc9736aac59ef5dbee8124623"
+build = "607f0060"
 
 [[pkg]]
 name = "modrinth-app"
@@ -1313,8 +1333,8 @@ oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:5f72c033bf6e4dfb0a888b50386b
 build = "64eb52e3"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:ce689aba983977c5794b48c27b6d332819b9bdd68baa2a3a09697295b0e4cc0f"
-build = "c421977d"
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:5bada65ca8ebe8fc13ca210354fb0ba66ba615c26f1e76f9f08d6eba42c1814e"
+build = "168f9b09"
 
 [[pkg]]
 name = "typescript"
@@ -1442,8 +1462,8 @@ source = "git:https://github.com/FormalSnake/ShojiWM@91b0a76fbede55995635dc81637
 rev = "91b0a76fbede55995635dc816370161c316bd1a3"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/xdg-desktop-portal-shojiwm@sha256:b3c385eeea80d5bf70f5db79924277cb3989cc485ee1551943cb3b239d7de180"
-build = "31804130"
+oci = "ghcr.io/formalsnake/fspec-cache/xdg-desktop-portal-shojiwm@sha256:d9974edece88cb169311e34963429f928e91e68801d57c285e7cf88d9e01532a"
+build = "a8bb19d0"
 
 [[pkg]]
 name = "yaml-language-server"
