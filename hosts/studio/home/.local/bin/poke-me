@@ -4,6 +4,8 @@
 set -eu
 [ $# -gt 0 ] || { echo "usage: poke-me <message>" >&2; exit 2; }
 key=$(cat /var/run/fspec/secrets/poke-api-key)
-jq -n --arg m "$*" '{message: $m}' |
+body=$(jq -n --arg m "$*" '{message: $m}')
+# The key goes in on stdin: other accounts on this Mac can read a process's arguments.
+printf 'header = "Authorization: Bearer %s"\n' "$key" |
   curl -fsS -X POST https://poke.com/api/v1/inbound/api-message \
-    -H "Authorization: Bearer $key" -H 'Content-Type: application/json' --data-binary @- >/dev/null
+    --config - -H 'Content-Type: application/json' --data-binary "$body" >/dev/null
