@@ -617,6 +617,10 @@ name = "formalwm"
 source = "git:https://github.com/FormalStudio/FormalShell@e7baf4223490fb8feea4b43ac123701aeb483522"
 rev = "e7baf4223490fb8feea4b43ac123701aeb483522"
 
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalwm@sha256:b8f837b784dca4635505c9429a2c772bb0a3aba9a170a9bdc524d89d8f2a4be5"
+build = "d4f19ecf"
+
 [[pkg]]
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
@@ -1698,6 +1702,10 @@ version = "2.49.0"
 name = "xdg-desktop-portal-shojiwm"
 source = "git:https://github.com/FormalSnake/ShojiWM@91b0a76fbede55995635dc816370161c316bd1a3"
 rev = "91b0a76fbede55995635dc816370161c316bd1a3"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/xdg-desktop-portal-shojiwm@sha256:b3c385eeea80d5bf70f5db79924277cb3989cc485ee1551943cb3b239d7de180"
+build = "31804130"
 
 [[pkg]]
 name = "yaml-language-server"
