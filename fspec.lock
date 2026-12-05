@@ -1584,7 +1584,7 @@ bins = ["uv-x86_64-unknown-linux-musl/uv", "uv-x86_64-unknown-linux-musl/uvx"]
 [[pkg]]
 name = "uv"
 source = "brew"
-version = "0.13.12"
+version = "0.13.13"
 
 [[pkg]]
 name = "uxplay"
