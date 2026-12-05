@@ -592,11 +592,11 @@ source = "git:https://github.com/FormalStudio/FormalShell@8ba8142f431314454eb4db
 rev = "8ba8142f431314454eb4db138cdfc11b50a49cfe"
 
 [pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:799838d0e82cad1730b92634af0053d3ae7e82d2e3c0d323777326cf1e285645"
+oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:b3d9dc990fda98253bc1cd20c225ae50424a57cb273394a8c63ae1015da6e072"
 build = "3b00b653"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:1e3d2af3ac99a44baa5b9a735fffaf78c292c54c38b0904e35c8967598de152d"
+oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:84489caa54fabd9bb52ab9a9ca837b52b9a4db49bf83caadd1b3f1a38f1d20bf"
 build = "3b00b653"
 
 [[pkg]]
