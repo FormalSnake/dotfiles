@@ -541,13 +541,17 @@ source = "git:https://github.com/FormalStudio/FormalShell@856dedcdd91d21449f0429
 rev = "856dedcdd91d21449f04299de991dc73a4c1630f"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalwm@sha256:8c0110dd27f974d4c31b1ccbb45e128d527ca9baec88a29baa6bf6180f3753cd"
+oci = "ghcr.io/formalsnake/fspec-cache/formalwm@sha256:fc84ce80b87f275102392b3f0377e73be10ec1f3215674940dd18b3d62b2c482"
 build = "3f12b25a"
 
 [[pkg]]
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
 rev = "cc239eee71970c2f16f564f83cc91e9ddcc8c2a5"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:b510219a4d16bc5642f5bc489f5467db1a9ba0043cfb5a2007db22d0ac098bf6"
+build = "28aa316b"
 
 [pkg.aarch64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:55c35dff1cec4f8ffb8f797aa0583e919b315575adf451701fb5ae118ba51fe1"
@@ -1451,7 +1455,7 @@ source = "git:https://github.com/FormalSnake/ShojiWM@b9a957fde8f4fe76761f21696c9
 rev = "b9a957fde8f4fe76761f21696c9581ac457166e5"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/xdg-desktop-portal-shojiwm@sha256:df2f3d06ea9fcf6db5aab946bc7c00408059cefdc4f29549386956ddabfca15c"
+oci = "ghcr.io/formalsnake/fspec-cache/xdg-desktop-portal-shojiwm@sha256:e05f3dfa16216d53bfa426cc129314c6f404afee71bbf07c78a003cd3aa67e1d"
 build = "743eee60"
 
 [[pkg]]
