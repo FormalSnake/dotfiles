@@ -672,7 +672,7 @@ hash = "sha256-bKbkoA/vWRaCH7GvipYHzGs4b2eKfrQi5V8ZEWujBGk="
 [[pkg]]
 name = "helium-browser"
 source = "brew:cask"
-version = "0.22.6.1"
+version = "0.22.7.1"
 
 [[pkg]]
 name = "herdr"
