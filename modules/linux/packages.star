@@ -23,7 +23,7 @@ DESKTOP = [
 ]
 
 # What the store's apps load at runtime: Messages, librepods, kopuz, formalmusic, the Electron
-# apps, ancs4linux and ananicy-cpp. atoll install fetches Linux Electron with curl, and atoll's
+# apps and ancs4linux. atoll install fetches Linux Electron with curl, and atoll's
 # WebKit.framework dlopens WPE WebKit.
 RUNTIME = [
     "ffmpeg-8", "libnotify4", "libvulkan1", "gstreamer-plugins-good", "gstreamer-plugins-bad",

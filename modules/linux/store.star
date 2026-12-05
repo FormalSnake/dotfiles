@@ -1,4 +1,4 @@
-load("//lib/paths.star", "CACHYOS", "IMAGES", "LIBEXEC", "TUMBLEWEED", "built_in", STORE_BIN = "STORE")
+load("//lib/paths.star", "CACHYOS", "IMAGES", "LIBEXEC", "built_in", STORE_BIN = "STORE")
 
 # What the distro repos do not carry: vendor repos, upstream releases and source builds.
 
@@ -147,42 +147,6 @@ BIBATA = pkg(
     share = {"icons/Bibata-Modern-Classic": "Bibata-Modern-Classic"},
 )
 
-# CachyOS packages both, with the same rules.
-def _ananicy(host):
-    if host.distro == "cachyos":
-        return []
-    return [
-        # Past v1.2.0, whose tag misses headers glibc 2.42 no longer pulls in.
-        pkg(
-            "ananicy-cpp",
-            source = git(
-                "https://gitlab.com/ananicy-cpp/ananicy-cpp",
-                rev = "3554447c1ca495478bd00e002078847dfd2205d6",
-                image = TUMBLEWEED,
-                deps = [
-                    "cmake", "make", "gcc-c++", "pkgconf", "fmt-devel", "spdlog-devel", "nlohmann_json-devel",
-                    "systemd-devel", "pcre2-devel", "clang", "bpftool", "libbpf-devel", "libelf-devel", "zlib-devel",
-                ],
-            ),
-            build_flags = [
-                "-DUSE_BPF_PROC_IMPL=ON", "-DBPF_BUILD_LIBBPF=OFF", "-DENABLE_SYSTEMD=ON", "-DENABLE_REGEX_SUPPORT=ON",
-                "-DUSE_EXTERNAL_FMTLIB=ON", "-DUSE_EXTERNAL_JSON=ON", "-DUSE_EXTERNAL_SPDLOG=ON", "-DVERSION=1.2.0",
-            ],
-            bins = ["ananicy-cpp"],
-        ),
-        pkg(
-            "ananicy-rules",
-            source = git(
-                "https://github.com/CachyOS/ananicy-rules",
-                rev = "03ef03fbf7e834385377432ccecaedd32e3414bb",
-                image = TUMBLEWEED,
-            ),
-            patches = ["patches/ananicy-rules-steam.patch"],
-            build = sh('mkdir -p "$FSPEC_OUT/rules" && cp -a "$FSPEC_SRC"/. "$FSPEC_OUT/rules/" && rm -rf "$FSPEC_OUT/rules/.git"'),
-            share = {"ananicy-rules/cachyos": "rules"},
-        ),
-    ]
-
 STORE = [
     # Pinned rather than left to its updater, which writes under ~/.local/share.
     pkg(
@@ -291,7 +255,6 @@ STORE = [
         patches = ["patches/ancs4linux-0-metadata.patch", "patches/ancs4linux-authorize.patch"],
         build = sh(ANCS4LINUX_BUILD.replace("python3.13", PYTHON[host.distro])),
     ),
-    _ananicy,
 ]
 
 def usr_bin(command):
