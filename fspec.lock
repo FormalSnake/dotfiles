@@ -170,19 +170,19 @@ version = "1.18.3"
 
 [[pkg]]
 name = "claude"
-source = "url:https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.310.tgz"
+source = "url:https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.337.tgz"
 
 [pkg.any]
-url = "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.310.tgz"
-hash = "sha256-4CR7748Sc63Ef7Sy5b0NouiGekMMk0ehxi2bARdBcus="
+url = "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.337.tgz"
+hash = "sha256-1bi9Mfds1Wkbb0T6MTttzdcgMamGOL5c99j+DLbBc4g="
 
 [[pkg]]
 name = "claude"
-source = "url:https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.310.tgz"
+source = "url:https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.337.tgz"
 
 [pkg.any]
-url = "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.310.tgz"
-hash = "sha256-jJCwFw0I/bNw2ygsYddIl7g0/CVp3RTDXrHkkSEtxt4="
+url = "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.337.tgz"
+hash = "sha256-cHrX4GGocdBruLxu8tC46pt1QCsQa/wx+uCz4IBnQOk="
 
 [[pkg]]
 name = "clipssh"

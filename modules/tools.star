@@ -172,11 +172,10 @@ def tools(host):
     store = [
         pkg("t3", version = "0.1.13", source = github("pingdotgg/t3code", asset = on("t3-*-linux-x64.tar.gz", "t3-*-darwin-arm64.tar.gz"))),
         # The platform tarball holds the real binary; the main package's bin is a postinstall stub.
-        # On a Mac Claude Code updates itself.
         pkg(
             "claude",
-            source = url("https://registry.npmjs.org/@anthropic-ai/claude-code-%s/-/claude-code-%s-2.1.310.tgz" % (on("linux-x64", "darwin-arm64"), on("linux-x64", "darwin-arm64"))),
-            mode = on("pinned", "self_managed"),
+            source = url("https://registry.npmjs.org/@anthropic-ai/claude-code-%s/-/claude-code-%s-2.1.337.tgz" % (on("linux-x64", "darwin-arm64"), on("linux-x64", "darwin-arm64"))),
+            mode = "pinned",
         ),
         # A coding agent for the open-weight models behind CanaryLLM (CANARYLLM_API_KEY).
         pkg("canarycode", version = "0.6.5", source = github("CanaryCoders/CanaryCodeCli", asset = on("canarycode-linux-x64.tar.gz", "canarycode-darwin-arm64.tar.gz"))),
