@@ -555,19 +555,7 @@ build = "087bfd63"
 [[pkg]]
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
-rev = "b069624d71789eb68fd77ac676f5e9823e5f9c78"
-
-[pkg.aarch64-darwin]
-oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:0cb9b9d5d6e14fd23dc3c83055140d8a341aedc7ef90d0cb37082d171a6b8d93"
-build = "a7ef34c8"
-
-[pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:a7e92059762793c81c5ee78c785c45c2b2926ab282af7f086e6e22ae294f7aaa"
-build = "0a7ab090"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:339b71bfe37949ed94dbcbd7bdb1c64aa1d1d6bf928aedeba76568e404f75e9d"
-build = "0a7ab090"
+rev = "cc239eee71970c2f16f564f83cc91e9ddcc8c2a5"
 
 [[pkg]]
 name = "fut"
@@ -1045,19 +1033,6 @@ version = "620.85.02-1"
 [pkg.x86_64-linux]
 url = "file:///var/cache/pacman/pkg/nvidia-utils-620.85.02-1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-5zcyYG1WxBV65byQZJk2euJ1JoJaD3cmjKO0bErkFwk="
-
-[[pkg]]
-name = "obsidian"
-source = "brew:cask"
-version = "1.15.1"
-
-[[pkg]]
-name = "obsidian"
-source = "flatpak:md.obsidian.Obsidian"
-version = "1.15.1"
-
-[pkg.any]
-commit = "90a423fc974ebdf0476eef58abfd6e580802c93db5383e301162ecff9dec2bea"
 
 [[pkg]]
 name = "ollama-cuda"
