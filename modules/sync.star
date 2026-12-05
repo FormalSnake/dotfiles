@@ -1,3 +1,4 @@
+load("//lib/launchd.star", "agent", "home_of")
 load("//lib/paths.star", "STORE")
 
 # App data `fspec sync` moves between the Linux pair. `live` items merge both ways, newest wins;
@@ -6,16 +7,23 @@ load("//lib/paths.star", "STORE")
 
 PAIR = ["g815", "e1504g"]
 
+# The wallpaper folder also goes to the laptop Mac. Which one is showing stays between the pair:
+# FormalShell sets it, and macOS has none.
+WALLPAPER_PEERS = PAIR + ["mbp14"]
+
 def _portal(app_id):
     return keyring(schema = "org.freedesktop.portal.Secret", attrs = {"app_id": app_id})
 
+def _wallpaper_folder():
+    return sync(
+        "wallpapers",
+        peers = WALLPAPER_PEERS,
+        paths = ["~/Pictures/Wallpapers/"],
+    )
+
 def _wallpapers():
     return [
-        sync(
-            "wallpapers",
-            peers = PAIR,
-            paths = ["~/Pictures/Wallpapers/"],
-        ),
+        _wallpaper_folder(),
         sync(
             "active-wallpaper",
             peers = PAIR,
@@ -71,3 +79,11 @@ def _live_tokens():
 
 def sync_items():
     return _wallpapers() + _helium() + _seeded() + _live_tokens()
+
+def wallpaper_sync(host):
+    """The folder alone, kept current by a watcher: for a host outside the pair."""
+    spec = "%s/.config/formalspec/spec.star" % home_of(host)
+    return [
+        _wallpaper_folder(),
+        agent("wallpaper-sync", "/usr/local/bin/fspec --spec %s sync wallpapers --watch 300" % spec, ThrottleInterval = 60),
+    ]

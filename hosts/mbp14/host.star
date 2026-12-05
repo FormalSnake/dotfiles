@@ -6,6 +6,7 @@ load("//modules/fspec.star", "fspec")
 load("//modules/home/home.star", "home")
 load("//modules/my_apps.star", "my_apps")
 load("//modules/storage-gc/storage-gc.star", "storage_gc")
+load("//modules/sync.star", "wallpaper_sync")
 load("//modules/tools.star", "tools")
 
 # The laptop Kyan sits at: a client of the dev server, like the e1504g, that can build on the road.
@@ -17,7 +18,8 @@ CASKS = [
     "helium-browser", "tailscale-app", "t3-code",
     # Remote desktop into the server's Sunshine.
     "moonlight",
-    "obsidian", "signal", "beeper", "discord",
+    # Discord is Sunbird's Discord Phoenix (modules/home/sunbird.star).
+    "obsidian", "signal", "beeper",
 ]
 
 BREW = [pkg(n, source = brew()) for n in FORMULAE] + [pkg(n, source = brew(cask = True)) for n in CASKS]
@@ -39,5 +41,5 @@ mbp14 = host(
     platform = "aarch64-darwin",
     # The first account macOS setup creates.
     users = [user("kyandesutter", uid = 501, shell = "/opt/homebrew/bin/fish")],
-    modules = [fspec, tools, my_apps, apps, BREW, home(), fastfetch, darwin, SYSTEM, storage_gc()],
+    modules = [fspec, tools, my_apps, apps, BREW, home(), fastfetch, darwin, SYSTEM, storage_gc(), wallpaper_sync],
 )
