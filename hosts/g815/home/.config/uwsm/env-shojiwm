@@ -1,4 +1,7 @@
-# Hyprland's session on the NVIDIA card, which formalwm takes by SHOJI_TTY_DRM_DEVICE.
+# formalwm opens both GPUs and draws each output on the one that drives it.
+# Clients default to the Intel GPU; a game is offered the NVIDIA one. A
+# variable that forces one vendor would pin every app to it, so Hyprland's
+# NVIDIA-only set is dropped here.
 . "$HOME/.config/uwsm/env-hyprland"
-export SHOJI_TTY_DRM_DEVICE="$AQ_DRM_DEVICES"
-unset AQ_DRM_DEVICES
+unset AQ_DRM_DEVICES LIBVA_DRIVER_NAME NVD_BACKEND __GLX_VENDOR_LIBRARY_NAME
+export SHOJI_RENDER_DEVICE=integrated
