@@ -237,7 +237,8 @@ source = "git:https://github.com/samuellawrentz/clipssh@c7f4e8ddcf102302c6375ba5
 rev = "c7f4e8ddcf102302c6375ba51534c7505ddc2616"
 
 [pkg.aarch64-darwin]
-oci = "ghcr.io/formalsnake/fspec-cache/clipssh@sha256:7f63d2f465b6d94c206afca75d316579afcde28b5ae757492197c08687b6e6e1"
+oci = "ghcr.io/formalsnake/fspec-cache/clipssh@sha256:b3fc89fc6451bef39a0945b34345dcc08625534a25397141c55ce9a5685978d0"
+build = "a253d047"
 
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/clipssh@sha256:1c6abc7c9b383e8fae2466c842dae6a4132a12f50d90408759e37a1a4af393d4"
@@ -450,6 +451,10 @@ name = "dualsensectl"
 source = "git:https://github.com/nowrep/dualsensectl@v0.7"
 rev = "ca4b302584c12c5bf995fa5cbce2bcacef763991"
 
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/dualsensectl@sha256:0567c8bf10c94b2fec9c5681d12fbbf0b8c25d7d578ea549b5c02bd3ad20884e"
+build = "9cbe806b"
+
 [[pkg]]
 name = "efibootmgr"
 source = "pacman:"
@@ -477,7 +482,8 @@ source = "git:https://github.com/maaslalani/fast@26d8fc9c189ba748c68f8930af11dee
 rev = "26d8fc9c189ba748c68f8930af11dee5c2467f7e"
 
 [pkg.aarch64-darwin]
-oci = "ghcr.io/formalsnake/fspec-cache/fast@sha256:f30c222a379b7a2e41a39dccf9f62f2107c9f7459badea14c00c81b1c01e0080"
+oci = "ghcr.io/formalsnake/fspec-cache/fast@sha256:e67e03adaa8eeede503b39890e0a9f9a8eaa44de078fca85baf99c2e4dbe0d35"
+build = "36e56211"
 
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/fast@sha256:973f61f083976c8a8ae65a864ee8fa7b597faa3f76300da5bcac8adcb93719d8"
@@ -559,6 +565,10 @@ name = "formalmusic"
 source = "git:https://github.com/FormalStudio/formalmusic@4aeef799e584f6a69a40eef9fb69d92f73b1611d"
 rev = "4aeef799e584f6a69a40eef9fb69d92f73b1611d"
 
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/formalmusic@sha256:e78bccc98fd72b3e9913849e166402fd4de1f2379a6a438d6167894e3dfcaf8f"
+build = "f57a8fb2"
+
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/formalmusic@sha256:f470dc3d7d35e1ee5c2627d65e1168c6284d0772630fb73d808dd5500523938a"
 build = "7272611d"
@@ -567,6 +577,10 @@ build = "7272611d"
 name = "formalnotes"
 source = "git:https://github.com/FormalStudio/formalnotes@3b664864da8c08cdfdd54fbd98f70bda6679a7c1"
 rev = "3b664864da8c08cdfdd54fbd98f70bda6679a7c1"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/formalnotes@sha256:e503b854c1d9c4e7c5298583d860720bf2b4170d374112171d08eb01d4191257"
+build = "4a452527"
 
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/formalnotes@sha256:db5c89eac84fd9784323f95e027de983269fed936369ca90cbbf276c92b115c3"
@@ -585,6 +599,10 @@ build = "67889dec"
 name = "formalpacer"
 source = "git:https://github.com/FormalStudio/FormalPacer@2ffc081dd9d275f03d734a39c5ea8915542c4273"
 rev = "2ffc081dd9d275f03d734a39c5ea8915542c4273"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalpacer@sha256:f5c5b34f58b48d2233100d636b2c059504c56232a2e5b6777742b4fed19e7ff7"
+build = "1af40e17"
 
 [[pkg]]
 name = "formalshell"
@@ -612,6 +630,18 @@ build = "3ce1be00"
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
 rev = "be3731464064325983ef2c26ed4127b409684d31"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:bff59713dd61c6cac162c714cf30b2dea508a4399a7d187554c2f4e5c5c98d2d"
+build = "0192549e"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:e4cc659eff4635c3fc942a30480d3f0bcccb516db09e81872521880d9ca6701b"
+build = "64f66989"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:3505f5153a61c643d78e3e75b3438be23f24905540d32bdb02f90fb1df3b42f2"
+build = "64f66989"
 
 [[pkg]]
 name = "fut"
@@ -1002,6 +1032,10 @@ build = "43501ad1"
 name = "messages"
 source = "git:https://github.com/FormalStudio/messages@c51a96332f874a9665a8b81be81763ea70ff12b5"
 rev = "c51a96332f874a9665a8b81be81763ea70ff12b5"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:be4ceecf8189b574d7fde42cc9a51629e7c968e314db211ad346a8ea4bf2e2ad"
+build = "09d74102"
 
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:02084fbff6ee35b38800b974d2de895236f4ca4bd8e2b483a8bc8c37308b98f6"
@@ -1512,6 +1546,10 @@ name = "trove"
 source = "git:https://github.com/FormalStudio/trove@f4b2889e9d81dda0b2c253545b8def33314f27dd"
 rev = "f4b2889e9d81dda0b2c253545b8def33314f27dd"
 
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:5f72c033bf6e4dfb0a888b50386bcc56878267eed4e5f9d4d93f056bb7cbd4ad"
+build = "64eb52e3"
+
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:ce689aba983977c5794b48c27b6d332819b9bdd68baa2a3a09697295b0e4cc0f"
 build = "c421977d"
@@ -1633,6 +1671,10 @@ name = "wlrctl"
 source = "git:https://git.sr.ht/~brocellous/wlrctl@v0.2.2"
 rev = "afe60da062ea315b92f2a9857e50b77e0b3a4b7e"
 
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/wlrctl@sha256:a3dc3578f4b91556b7a86805301ee3884c45c7bb7ae0c1cbbcca31fb4222d1dc"
+build = "ba4d18b2"
+
 [[pkg]]
 name = "wordcraft"
 source = "github:storytold/wordcraft"
@@ -1646,6 +1688,10 @@ hash = "sha256-9gh+e0rjsezU75/p4y2xB8ojcXzs4aEbe2FA1B6nFq8="
 name = "wvkbd"
 source = "git:https://github.com/jjsullivan5196/wvkbd@v0.21"
 rev = "f7e9ea3a7565decd0d120861c1cb36a7b6836244"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/wvkbd@sha256:94ace6954fe6eaba5b50f8e09101e5aa0a380bac95df967b03220453a8bfc58c"
+build = "1cccb180"
 
 [[pkg]]
 name = "xcbeautify"
