@@ -3,7 +3,18 @@ load("//lib/paths.star", "USER")
 load("//lib/tree.star", "tree")
 load("//modules/secrets.star", "secrets")
 
-# What every Mac shares: sshd and sudo for applies over ssh, the fonts, the secrets.
+def mac_secrets(host):
+    return secrets(
+        dir = "/var/run/fspec/secrets",
+        owner = USER + ":staff",
+        identities = ["~/.config/age/keys.txt"],
+        host = host.name,
+    ) + [
+        # /var/run is emptied at boot.
+        service("secrets", exec = "/usr/local/bin/fspec secret install"),
+    ]
+
+# What every Mac of Kyan's own shares: sshd and sudo for applies over ssh, the fonts, the secrets.
 
 def darwin(host):
     return tree(["modules/darwin/rootfs/"], perms = {"/etc/sudoers.d/10-fspec": "0440"}) + [
@@ -14,11 +25,4 @@ def darwin(host):
         # Tailscale's CLI must run from inside the bundle: a symlink dies on an unknown bundle
         # identifier.
         file("~/.local/bin/tailscale", content = "#!/bin/sh\nexec /Applications/Tailscale.app/Contents/MacOS/Tailscale \"$@\"\n", perms = "0755"),
-    ] + secrets(
-        dir = "/var/run/fspec/secrets",
-        owner = USER + ":staff",
-        identities = ["~/.config/age/keys.txt"],
-    ) + [
-        # /var/run is emptied at boot.
-        service("secrets", exec = "/usr/local/bin/fspec secret install"),
-    ]
+    ] + mac_secrets(host)

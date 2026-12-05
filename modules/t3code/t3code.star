@@ -1,5 +1,5 @@
 load("//lib/launchd.star", "logs", "path_of")
-load("//lib/paths.star", "BIN", "STORE", "brew_of", "home_of")
+load("//lib/paths.star", "BIN", "STORE", "brew_of", "bun_of", "home_of")
 load("//modules/tailscale.star", "serve")
 
 # The desktop app always starts its own backend and refuses a data directory a server owns, so on
@@ -15,6 +15,21 @@ SERVERS = {
 
 # A Mac's server drives its iOS simulators and devices.
 DEVICES = {"enableDeviceSupport": True, "deviceOnboardingCompleted": True, "enableAgentDeviceAccess": True}
+
+# New threads (Poke's, the composer's) go to whichever Claude account has usage left.
+# t3-pick-claude owns defaultModelSelection and fallbackModelSelection on the server it runs on.
+def pick_claude(host):
+    home = home_of(host)
+    return [
+        file("~/.local/bin/t3-pick-claude.ts", src = "modules/t3code/t3-pick-claude.ts", perms = "0755"),
+        service(
+            "t3-pick-claude",
+            exec = "%s %s/.local/bin/t3-pick-claude.ts" % (bun_of(host), home),
+            user = True,
+            env = {"PATH": path_of(home, brew_of(host))},
+            launchd = logs("t3-pick-claude", {"StartInterval": 600}, home),
+        ),
+    ]
 
 def mac_server(host, home, port, shell):
     """A T3 Code server in one account's session. Each account on a shared Mac has its own port."""
@@ -73,7 +88,7 @@ def t3code(host):
             file("~/.t3/userdata/settings.json", mode = "patch", owns = dict(pulse, **DEVICES) if mac else pulse),
         ] + (mac_server(host, home, 3773, brew_of(host) + "/bin/fish") + [
             file("~/.t3/userdata/environment-id", mode = "seed", content = SERVERS[host.name]["id"]),
-        ] if mac else [
+        ] + pick_claude(host) if mac else [
             service(
                 "t3code",
                 exec = exec,
