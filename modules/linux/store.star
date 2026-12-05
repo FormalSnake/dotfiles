@@ -43,7 +43,7 @@ FORMALSHELL = pkg(
     "formalshell",
     source = git(
         "https://github.com/FormalStudio/FormalShell",
-        rev = "8d5e4cfe9ad6b5d468ac3b9d8f71124f7573fc2a",
+        rev = "8284609a70267f317d0d1e5ab49e7b8a19f97b6b",
         image = "docker.io/library/debian:bookworm",
     ),
     build = sh('WORK="$FSPEC_CACHE" bash "$FSPEC_SRC/dev/tarball.sh" "$FSPEC_OUT.tar" && tar -xzf "$FSPEC_OUT.tar"/formalshell-*-linux.tar.gz -C "$FSPEC_OUT" && rm -rf "$FSPEC_OUT.tar"'),
@@ -53,7 +53,7 @@ FORMALSHELL = pkg(
 # the rev formalwm's Cargo.lock pins. Both link Smithay's system libraries, too new for the
 # shell's Debian image. The toolchain, cargo's registry and target live in the cache, so a rev
 # bump builds incrementally.
-SHOJI_REV = "68ad16b84b20133e3ac0c659a7cc78eac41a0873"
+SHOJI_REV = "a100d23282e91e7e0f682da5ab8439ffc49cb58d"
 
 SHOJI_DEPS = {
     "opensuse-tumbleweed": [
@@ -91,7 +91,7 @@ def _shoji(host):
             "formalwm",
             source = git(
                 "https://github.com/FormalStudio/FormalShell",
-                rev = "8d5e4cfe9ad6b5d468ac3b9d8f71124f7573fc2a",
+                rev = "8284609a70267f317d0d1e5ab49e7b8a19f97b6b",
                 **built_in(host, SHOJI_DEPS)
             ),
             build = sh(_cargo("wm/Cargo.toml", "formalwm")),
