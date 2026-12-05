@@ -623,7 +623,7 @@ source = "git:https://github.com/FormalStudio/formalspec@main"
 rev = "860374c966d35e0c3f40a47d3e77e222a759aa86"
 
 [pkg.aarch64-darwin]
-oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:dac075be7ff0a31e6e8c302c0e3b6d1315a99b1419bcabc719e7fbb6412261db"
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:c911a72298553e0dda9eab0292be70b102819fc5fddc2c97f25cb448a6b1fd8b"
 build = "7958ebcd"
 
 [pkg.aarch64-linux]
