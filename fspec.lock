@@ -75,7 +75,7 @@ source = "pacman:"
 version = "6.5.0-1"
 
 [pkg.x86_64-linux]
-url = "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/asusctl-6.5.0-1-x86_64.pkg.tar.zst"
+url = "https://geo.mirror.pkgbuild.com/extra/os/x86_64/asusctl-6.5.0-1-x86_64.pkg.tar.zst"
 hash = "sha256-GdS9hO9cQDO8fw70Pw+h3tfCkvkQOCAx/c/NM1becZw="
 
 [[pkg]]
@@ -147,7 +147,7 @@ source = "pacman:"
 version = "1-2"
 
 [pkg.x86_64-linux]
-url = "https://cdn77.cachyos.org/repo/x86_64/cachyos/cachyos-eac-signing-key-1-2-any.pkg.tar.zst"
+url = "https://mirror.cachyos.org/repo/x86_64/cachyos/cachyos-eac-signing-key-1-2-any.pkg.tar.zst"
 hash = "sha256-qnr47+0KwggYoPxCMiFQckI3arqzJJusQVJN3ztLxI0="
 
 [[pkg]]
@@ -401,7 +401,7 @@ source = "pacman:"
 version = "18-4.1"
 
 [pkg.x86_64-linux]
-url = "file:///var/cache/pacman/pkg/efibootmgr-18-4.1-x86_64_v3.pkg.tar.zst"
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-core-v3/efibootmgr-18-4.1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-UTmx9gTMaVaxJIMtUz8o12KM/0x3vDdvL24dxnPpnDI="
 
 [[pkg]]
@@ -544,6 +544,14 @@ rev = "856dedcdd91d21449f04299de991dc73a4c1630f"
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
 rev = "cc239eee71970c2f16f564f83cc91e9ddcc8c2a5"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:30274c0f53b6d684f676a837ffc46a8a59b378db5619f38682a694dbb98d482c"
+build = "cf4bb49b"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:e9899ba3a169339c422617acae008a250c75308b3a4d2c06751585a68c62c08b"
+build = "cf4bb49b"
 
 [[pkg]]
 name = "fut"
@@ -761,7 +769,7 @@ name = "ladybird"
 source = "flatpak:org.ladybird.Ladybird"
 
 [pkg.any]
-commit = "7a4e7a0abfa0d4427e100e96b1bba86e338e7338e47c41dda21a8a6884b40897"
+commit = "4c275bd2cfafb1d63562a63ae6aac198369a89738ba82e9ef2e1bd889000a73b"
 
 [[pkg]]
 name = "lazydocker"
@@ -788,7 +796,7 @@ source = "pacman:"
 version = "620.85.02-1"
 
 [pkg.x86_64-linux]
-url = "https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-v3/lib32-nvidia-utils-620.85.02-1-x86_64_v3.pkg.tar.zst"
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-v3/lib32-nvidia-utils-620.85.02-1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-mVDzVsmxRLQDTGYcbYX5duI+qoSsvXZKOGp8R+xj4V0="
 
 [[pkg]]
@@ -810,7 +818,7 @@ source = "pacman:"
 version = "7.3.7-2"
 
 [pkg.x86_64-linux]
-url = "https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-v3/linux-cachyos-eac-nvidia-open-7.3.7-2-x86_64.pkg.tar.zst"
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-v3/linux-cachyos-eac-nvidia-open-7.3.7-2-x86_64.pkg.tar.zst"
 hash = "sha256-jt+479MXgIsnZfzR2VqTEHO5OUK9zJqGYNSAkGupzgQ="
 
 [[pkg]]
@@ -819,7 +827,7 @@ source = "pacman:"
 version = "7.3.7-2"
 
 [pkg.x86_64-linux]
-url = "file:///var/cache/pacman/pkg/linux-cachyos-nvidia-open-7.3.7-2-x86_64_v3.pkg.tar.zst"
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-v3/linux-cachyos-nvidia-open-7.3.7-2-x86_64_v3.pkg.tar.zst"
 hash = "sha256-IOJfVOTTZIfACkTInCMdUBxmW7yk7ivczFFtPJOo7KY="
 
 [[pkg]]
@@ -1010,7 +1018,7 @@ source = "pacman:"
 version = "620.85.02-1"
 
 [pkg.x86_64-linux]
-url = "https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-v3/nvidia-settings-620.85.02-1-x86_64_v3.pkg.tar.zst"
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-v3/nvidia-settings-620.85.02-1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-Eb3zRrjmQPOdk5QbYqJ57lYaf45mRUBlzxtWZ5VMXZA="
 
 [[pkg]]
@@ -1019,7 +1027,7 @@ source = "pacman:"
 version = "620.85.02-1"
 
 [pkg.x86_64-linux]
-url = "file:///var/cache/pacman/pkg/nvidia-utils-620.85.02-1-x86_64_v3.pkg.tar.zst"
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-v3/nvidia-utils-620.85.02-1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-5zcyYG1WxBV65byQZJk2euJ1JoJaD3cmjKO0bErkFwk="
 
 [[pkg]]
@@ -1028,7 +1036,7 @@ source = "pacman:"
 version = "0.40.19-1.1"
 
 [pkg.x86_64-linux]
-url = "file:///var/cache/pacman/pkg/ollama-cuda-0.40.19-1.1-x86_64_v3.pkg.tar.zst"
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/ollama-cuda-0.40.19-1.1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-NCTDipCgxDGhHHUojXARXNS/YJcVfA8me9++kIL72aE="
 
 [[pkg]]
@@ -1046,7 +1054,7 @@ source = "pacman:openscad"
 version = "2021.01-23.1"
 
 [pkg.x86_64-linux]
-url = "https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/openscad-2021.01-23.1-x86_64_v3.pkg.tar.zst"
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/openscad-2021.01-23.1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-KU/wsBH5rVa1JSG6T9knE3MCxWhIiYi+DHpe813IUEg="
 
 [[pkg]]
@@ -1118,11 +1126,11 @@ hash = "sha256-Tex3Oi9VDWQUfYjgfZh86BGb3/BF8caZOppe659oSWw="
 [[pkg]]
 name = "rex"
 source = "mac:appcast:https://blob.superlogical.com/public/rex-app/preview/appcast.xml"
-version = "1.0.0+2275"
+version = "1.0.1+2304"
 
 [pkg.any]
-url = "https://blob.superlogical.com/public/rex-app/preview/Rex-1.0.0-2275.dmg"
-hash = "sha256-bDkZ7sG1zKglqY/LvMSTadlmOuCRzz7IHbShTUCkbb0="
+url = "https://blob.superlogical.com/public/rex-app/preview/Rex-1.0.1-2304.dmg"
+hash = "sha256-XANjD+gN7QxCO6Ou9NhgYYR7Ww4fzCKK17uXty92rmw="
 
 [[pkg]]
 name = "ripgrep"
@@ -1150,7 +1158,7 @@ source = "pacman:"
 version = "0.18-2.1"
 
 [pkg.x86_64-linux]
-url = "https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/sbctl-0.18-2.1-x86_64_v3.pkg.tar.zst"
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/sbctl-0.18-2.1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-p2g7eahYDb+ePAOiTLYbxcsL6GIkdQyKGPgu+VOrNHE="
 
 [[pkg]]
@@ -1159,7 +1167,7 @@ source = "pacman:"
 version = "0.9.5-5.1"
 
 [pkg.x86_64-linux]
-url = "file:///var/cache/pacman/pkg/sbsigntools-0.9.5-5.1-x86_64_v3.pkg.tar.zst"
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/sbsigntools-0.9.5-5.1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-+OFs4upsmXgAqR6LKZEf0i+bPBzq2RvQD+ZPZtIEVe8="
 
 [[pkg]]
@@ -1189,7 +1197,7 @@ source = "pacman:"
 version = "262.2_1-1"
 
 [pkg.x86_64-linux]
-url = "https://cdn77.cachyos.org/repo/x86_64/cachyos/systemd-boot-cachyos-signed-262.2_1-1-x86_64.pkg.tar.zst"
+url = "https://mirror.cachyos.org/repo/x86_64/cachyos/systemd-boot-cachyos-signed-262.2_1-1-x86_64.pkg.tar.zst"
 hash = "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY="
 
 [[pkg]]
@@ -1282,7 +1290,7 @@ source = "pacman:"
 version = "5.8-2.1"
 
 [pkg.x86_64-linux]
-url = "file:///var/cache/pacman/pkg/tpm2-tools-5.8-2.1-x86_64_v3.pkg.tar.zst"
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/tpm2-tools-5.8-2.1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-YRmEwaOH0u4U7pzymGcr2wu4fPoMIiCfNbnd4Z5ImJM="
 
 [[pkg]]
@@ -1418,11 +1426,11 @@ build = "ba4d18b2"
 [[pkg]]
 name = "wordcraft"
 source = "github:storytold/wordcraft"
-version = "0.20.0"
+version = "0.20.1"
 
 [pkg.x86_64-linux]
-url = "https://github.com/storytold/wordcraft/releases/download/v0.20.0/wordcraft-0.20.0-linux-x86_64.tar.gz"
-hash = "sha256-9gh+e0rjsezU75/p4y2xB8ojcXzs4aEbe2FA1B6nFq8="
+url = "https://github.com/storytold/wordcraft/releases/download/v0.20.1/wordcraft-0.20.1-linux-x86_64.tar.gz"
+hash = "sha256-NG7zlE8jh4Ovuv9etPSM2hoBokKVBbO0EEpbQO64z7I="
 
 [[pkg]]
 name = "wvkbd"
@@ -1462,17 +1470,14 @@ name = "zoxide"
 source = "brew"
 version = "0.11.0"
 
-[zypper.e1504g]
-snapshot = "20261202"
-
 [zypper.fstestvm0]
-snapshot = "20261202"
+snapshot = "20261204"
 
 [zypper.fstestvm1]
-snapshot = "20261202"
+snapshot = "20261204"
 
 [zypper.fstestvm2]
-snapshot = "20261202"
+snapshot = "20261204"
 
 [zypper.fstestvm3]
-snapshot = "20261202"
+snapshot = "20261204"
