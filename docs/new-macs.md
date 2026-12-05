@@ -51,7 +51,15 @@ comes back through Messages in iCloud, turned on for the old macbook on 2026-12-
    without it.
 6. Rust is not in the spec for a Mac: `rustup` from sh.rustup.rs, for the checkouts in
    `~/Developer/ecosystem`.
-7. Discord is Sunbird (`modules/home/sunbird.star`). The apply installs Discord Phoenix and runs
+7. Xcode comes from the App Store, which the spec does not drive: `mas get 497799835` in the
+   desktop session (over ssh, behind `sudo launchctl asuser 501 sudo -u kyandesutter`), Touch ID
+   at the Mac, then `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`,
+   `sudo xcodebuild -license accept`, `sudo xcodebuild -runFirstLaunch` and
+   `xcodebuild -downloadPlatform iOS`.
+8. agent-desktop over ssh runs under `/usr/libexec/sshd-keygen-wrapper`: add it to Accessibility
+   and to Screen & System Audio Recording in Privacy & Security. Screenshots need the same
+   `launchctl asuser` wrapper as `mas`.
+9. Discord is Sunbird (`modules/home/sunbird.star`). The apply installs Discord Phoenix and runs
    Sunbird's installer once; open Sunbird, not Discord Phoenix, and sign in.
 8. Run `ssh -T git@github.com` once to accept GitHub's host key, then `meshtop skills update`.
    Until the key is known the registry in `~/Developer/ecosystem/agent-config` cannot pull over
