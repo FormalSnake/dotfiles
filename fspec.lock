@@ -540,7 +540,7 @@ oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:540fb36ba0b15302585b58
 build = "d3f6987e"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:14973bf92f59a1579f154c900c31d5b9f6acde29aac13e7a902ba9bf1ad23b6a"
+oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:45925f9856de9112fecddd7974700e598356e1979b9cf3ea7576a53fc83674ee"
 build = "d3f6987e"
 
 [[pkg]]
