@@ -526,15 +526,31 @@ name = "formalpacer"
 source = "git:https://github.com/FormalStudio/FormalPacer@5de2fa6f48b6b41c8a72e66fdfc2398c613728d0"
 rev = "5de2fa6f48b6b41c8a72e66fdfc2398c613728d0"
 
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalpacer@sha256:32ad2187c8fb38db2b09324e1f28a9f28a757e92d78c432004792adbcbd12119"
+build = "d8e4b3f8"
+
 [[pkg]]
 name = "formalshell"
 source = "git:https://github.com/FormalStudio/FormalShell@149a85457fb52b038ea42827aab47c1707f95350"
 rev = "149a85457fb52b038ea42827aab47c1707f95350"
 
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:0e5a29e55053c62e949b28ec7a1933320c2eadd9c49dac2c6fa214fcce7e5a9e"
+build = "d3f6987e"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:2db4b62610201175220f017407f7e46b1f160f332a8e53e039f1a8ec1c126315"
+build = "d3f6987e"
+
 [[pkg]]
 name = "formalwm"
 source = "git:https://github.com/FormalStudio/FormalShell@149a85457fb52b038ea42827aab47c1707f95350"
 rev = "149a85457fb52b038ea42827aab47c1707f95350"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalwm@sha256:e8d2026890562863e6693a219218e4cc374d8f9dafa3fa450163775b1eb12455"
+build = "4dc8381f"
 
 [[pkg]]
 name = "fspec"
