@@ -15,7 +15,4 @@ export WEBKIT_DISABLE_DMABUF_RENDERER=1
 # so every HTTP client it builds after the first errors out. One of them fetches the feature
 # flags, and without them the launcher fails closed: Fortnite reads "not available on Linux".
 export OPENSSL_CONF=/dev/null
-# The launcher's games inherit it. Fortnite runs under Easy Anti-Cheat, which FormalPacer's layer
-# stays out of, so FormalPacer caps it through MangoHud's limiter instead.
-export MANGOHUD=1
 exec "$img" "$@"
