@@ -20,8 +20,8 @@ CASKS = [
     "moonlight",
     # Discord is Sunbird's Discord Phoenix (modules/home/sunbird.star).
     "signal", "beeper", "alcove",
-    # External monitor brightness over DDC, and XDR brightness boost on the internal screen.
-    "betterdisplay",
+    # External monitor brightness and volume over DDC.
+    "monitorcontrol",
 ]
 
 BREW = [pkg(n, source = brew()) for n in FORMULAE] + [pkg(n, source = brew(cask = True)) for n in CASKS]
