@@ -25,9 +25,6 @@
     },
     "position": "top"
   },
-  "caffeinate": {
-    "onStartup": true
-  },
   "desktopClock": {
     "enabled": true
   },
