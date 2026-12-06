@@ -7,7 +7,8 @@ DEFAULTS = {
     "NSGlobalDomain": {
         "AppleInterfaceStyle": "Dark",
         "AppleShowAllExtensions": True,
-        "_HIHideMenuBar": True,
+        "_HIHideMenuBar": False,
+        "AppleMenuBarVisibleInFullscreen": False,
         "KeyRepeat": 2,
         "ApplePressAndHoldEnabled": False,
         "NSAutomaticSpellingCorrectionEnabled": False,
