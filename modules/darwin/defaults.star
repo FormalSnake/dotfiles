@@ -21,7 +21,7 @@ DEFAULTS = {
     },
     "com.apple.dock": {
         "autohide": True,
-        "orientation": "bottom",
+        "orientation": "left",
         "tilesize": 48,
         "minimize-to-application": True,
     },
