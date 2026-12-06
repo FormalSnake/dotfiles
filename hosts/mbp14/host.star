@@ -41,12 +41,11 @@ HELIUM_1PASSWORD = [file(
 SYSTEM = mac_defaults({
     "com.apple.dock": {
         "persistent-apps": dock(
-            "/System/Applications/Apps.app",
             "/Applications/Helium.app",
-            "/System/Applications/Messages.app",
-            "/System/Applications/System Settings.app",
-            "/Applications/T3 Code (Beta).app",
             "/Applications/Ghostty.app",
+            "/Applications/T3 Code (Beta).app",
+            "/System/Applications/Calendar.app",
+            "/System/Applications/Messages.app",
         ),
     },
 })
