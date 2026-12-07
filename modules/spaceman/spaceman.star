@@ -1,4 +1,4 @@
-# Spaceman tiling with the FormalShell binds, Super on a hyper key. Right Option stays AltGr for
+# Spaceman tiling with the FormalShell binds, workspaces and rules, Super on a hyper key. Right Option stays AltGr for
 # the Spanish ISO layout, so right Command is the hyper key: ctrl+alt+cmd, without shift, so the
 # shift binds stay their own chords.
 
@@ -29,6 +29,8 @@ KARABINER = {
         "name": "Default",
         "selected": True,
         "virtual_hid_keyboard": {"keyboard_type_v2": "iso"},
+        # formalwm's caps:escape.
+        "simple_modifications": [{"from": {"key_code": "caps_lock"}, "to": [{"key_code": "escape"}]}],
         "complex_modifications": {"rules": [
             {
                 "description": "Right Command is hyper (ctrl+alt+cmd)",
