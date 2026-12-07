@@ -2,4 +2,14 @@
 # The app rewrites com.t3tools.T3Code.desktop on every start with Exec set to
 # T3CODE_DESKTOP_LAUNCHER_PATH, so URL launches come back through here too.
 export T3CODE_HOME="$HOME/.t3-desktop" T3CODE_DESKTOP_LAUNCHER_PATH="$HOME/.local/bin/t3code-desktop"
-exec /opt/fspec/current/bin/t3code-desktop "$@"
+
+# The app updates itself by replacing its own AppImage, which it cannot do in the store. It runs
+# from a copy here, taken again whenever the spec moves the store to another version.
+store=$(readlink -f /opt/fspec/current/bin/t3code-desktop)
+dir="$HOME/.local/share/canarycode"
+app="$dir/CanaryCode.AppImage"
+if [ ! -x "$app" ] || [ "$(cat "$dir/seeded-from" 2>/dev/null)" != "$store" ]; then
+    mkdir -p "$dir"
+    cp -f "$store" "$app.new" && chmod u+w "$app.new" && mv -f "$app.new" "$app" && printf '%s\n' "$store" >"$dir/seeded-from"
+fi
+exec "$app" "$@"

@@ -173,6 +173,15 @@ url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.6.5/ca
 hash = "sha256-h4GUegLB9qeA9tkim7YIvKkavIpDWxMHtp+2mMxBaj8="
 
 [[pkg]]
+name = "canarycode-desktop"
+source = "github:CanaryCoders/CanaryCode"
+version = "0.1.1402"
+
+[pkg.aarch64-darwin]
+url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1402/CanaryCode-0.1.1402-arm64.dmg"
+hash = "sha256-P4w8youtmLyijZRvE55UaeHtjU1mCwuvDr3HPjf0GKA="
+
+[[pkg]]
 name = "chafa"
 source = "brew"
 version = "1.18.3"
@@ -1202,30 +1211,25 @@ hash = "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY="
 
 [[pkg]]
 name = "t3"
-source = "github:pingdotgg/t3code"
-version = "0.1.13"
+source = "github:CanaryCoders/CanaryCode"
+version = "0.1.1403"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.13/t3-0.1.13-darwin-arm64.tar.gz"
-hash = "sha256-2DsuHvlVfhLzQKcplkYgPNzdXuCvMnLmkiwmQQz+85Y="
+url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1403/t3-0.1.1403-darwin-arm64.tar.gz"
+hash = "sha256-qfkPEsujV9VpUaC+GlQajCEYn8YuFG8e/z5B4fcxGqI="
 
 [pkg.x86_64-linux]
-url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.13/t3-0.1.13-linux-x64.tar.gz"
-hash = "sha256-ZOD4RG0/YYsVfU5aCmgIqzyL8aGz5E6rMQDlVL4F5dc="
-
-[[pkg]]
-name = "t3-code"
-source = "brew:cask"
-version = "0.1.13"
+url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1403/t3-0.1.1403-linux-x64.tar.gz"
+hash = "sha256-BySIvt7qCkOHLPpJI9NPeNoyjYTEFa8/M1C965bV1gw="
 
 [[pkg]]
 name = "t3code-desktop"
-source = "github:pingdotgg/t3code"
-version = "0.1.13"
+source = "github:CanaryCoders/CanaryCode"
+version = "0.1.1403"
 
 [pkg.x86_64-linux]
-url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.13/T3-Code-x86_64.AppImage"
-hash = "sha256-2sG76ek8Gl+wlCMyvvqZhZf2oIYjKod2bvXYI1pE9W0="
+url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1403/CanaryCode-x86_64.AppImage"
+hash = "sha256-cPITEDexKiZiu61ZydhTYVhufvn9TwuEruLM83YSwdY="
 
 [[pkg]]
 name = "tailscale-app"

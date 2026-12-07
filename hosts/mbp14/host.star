@@ -17,7 +17,7 @@ FORMULAE = ["coreutils", "mas"]
 
 CASKS = [
     "ghostty", "font-geist", "font-geist-mono", "font-geist-serif", "font-sf-pro",
-    "helium-browser", "tailscale-app", "t3-code",
+    "helium-browser", "tailscale-app",
     # Remote desktop into a Sunshine host.
     "moonlight",
     # Discord is Sunbird's Discord Phoenix (modules/home/sunbird.star).
@@ -49,7 +49,7 @@ SYSTEM = mac_defaults({
         "persistent-apps": dock(
             "/Applications/Helium.app",
             "/Applications/Ghostty.app",
-            "/Applications/T3 Code (Beta).app",
+            "/Applications/CanaryCode (Beta).app",
             "/System/Applications/Calendar.app",
             "/System/Applications/Messages.app",
         ),

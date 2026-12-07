@@ -164,7 +164,8 @@ def tools(host):
     ]
 
     store = [
-        pkg("t3", version = "0.1.13", source = github("pingdotgg/t3code", asset = on("t3-*-linux-x64.tar.gz", "t3-*-darwin-arm64.tar.gz"))),
+        # CanaryCode, our fork of T3 Code. Its CLI is still named t3.
+        pkg("t3", version = "0.1.1403", source = github("CanaryCoders/CanaryCode", asset = on("t3-*-linux-x64.tar.gz", "t3-*-darwin-arm64.tar.gz"))),
         # The platform tarball holds the real binary; the main package's bin is a postinstall stub.
         pkg(
             "claude",
