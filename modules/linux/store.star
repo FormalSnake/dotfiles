@@ -91,7 +91,7 @@ def _shoji(host):
             "formalwm",
             source = git(
                 "https://github.com/FormalStudio/FormalShell",
-                rev = "166df23c6acf526766bfdac5ba0882bde93532b2",
+                rev = "0a1cbe2e6633f20eece51486321c409201651f7b",
                 **built_in(host, SHOJI_DEPS)
             ),
             build = sh(_cargo("wm/Cargo.toml", "formalwm")),
