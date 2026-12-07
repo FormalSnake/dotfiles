@@ -60,7 +60,8 @@ left = 12
 right = 12
 
 
-# formalwm pins 4 (chat) and 8 (media) to the side display, the rest to the desk monitor.
+# formalwm pins 4 (chat) and 8 (media) to the side display, the rest to the desk monitor. 9 joins
+# them here: it holds Discord, which formalwm keeps on 4.
 [[workspaces]]
 workspace = 1
 monitor = "main"
@@ -95,7 +96,7 @@ monitor = "secondary"
 
 [[workspaces]]
 workspace = 9
-monitor = "main"
+monitor = "secondary"
 
 [[workspaces]]
 workspace = 10
