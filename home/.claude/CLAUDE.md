@@ -375,10 +375,11 @@ history uses one. No body unless it closes an issue. Never claim co-authorship.
 
 Roles, fspec plan and apply and disk cleanup are in
 the `host-ops` skill. Short form: studio is the shared Mac Studio, the dev
-server where agents run (it is Kai's machine: nothing of his may break). g815
-is the compiler, tester and GPU host. mbp14 (I call it the macbook) is the
-laptop I sit at and my own Xcode host; long builds and agent runs go to the
-studio or the g815.
+server: agents, simulators, builds and all other dev work run there by default
+(it is Kai's machine: nothing of his may break). mbp14 (I call it the macbook)
+is the laptop I sit at, a dev client: nothing heavy runs on it. g815 is a dev
+client too and, while it is up in Linux, the fast builder, Linux tester and GPU
+host; when it is not, build on the studio.
 `fspec apply` is allowed. Run `fspec plan` and `fspec apply` as yourself, never
 under `sudo`: root is not a user of any host, so fspec gives it nothing in the
 user scope and plans every user file and service for removal (323 on the

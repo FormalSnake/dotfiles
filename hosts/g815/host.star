@@ -25,7 +25,7 @@ load("//hosts/g815/padbridge.star", "PADBRIDGE")
 load("//hosts/g815/rig.star", "RIG", "rig_users")
 load("//hosts/g815/windows.star", "VMS", "WINDOWS", "WINDOWS_ESP")
 
-# The compiler, tester and GPU host: always on the charger, never asleep, dual-booting Windows.
+# A dev client and, while it runs Linux, the fast builder, tester and GPU host: always on the charger, never asleep, dual-booting Windows.
 # CachyOS with its v3 repos (Core Ultra 9 275HX: x86-64-v3, no AVX-512). The package lists are in
 # Tumbleweed's names, which for_distro() maps.
 
