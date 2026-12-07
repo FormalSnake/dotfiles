@@ -9,8 +9,7 @@ load("//modules/tailscale.star", "serve")
 # into that encrypted catalog; ids are each server's ~/.t3/userdata/environment-id.
 SERVERS = {
     "g815": {"alias": "g815", "id": "d0c1975c-343f-40d3-8370-2689724f8040"},
-    # Not on the tailnet, so nothing serves it there.
-    "studio": {"alias": "studio", "id": "76f395b8-7420-45e8-928e-c43b0dae0de0", "tailnet": False},
+    "studio": {"alias": "studio", "id": "76f395b8-7420-45e8-928e-c43b0dae0de0"},
 }
 
 # A Mac's server drives its iOS simulators and devices.
@@ -107,5 +106,5 @@ def t3code(host):
                 env = {"PATH": BIN + ":" + STORE + ":" + home + "/.bun/bin:/usr/bin:/bin", "SHELL": "/usr/bin/fish"},
                 systemd = {"RestartSec": 5, "WorkingDirectory": home, "unit": {"ConditionPathExists": STORE + "/t3"}},
             ),
-        ]) + ([serve("t3code-serve", 8773, "http://127.0.0.1:3773")] if SERVERS[host.name].get("tailnet", True) else [])
+        ]) + [serve("t3code-serve", 8773, "http://127.0.0.1:3773")]
     return out + agents(host.name)
