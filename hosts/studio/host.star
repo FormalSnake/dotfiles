@@ -33,7 +33,7 @@ SYSTEM = [
 CASKS = ["helium-browser"]
 
 PACKAGES = [pkg(n, source = brew(cask = True)) for n in CASKS] + [
-    pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "3761c931c7256e79ca5b2bc6c2d512255427dcd1")),
+    pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "3fd697df139f950c28ea4756295d8227afe1723d")),
 ]
 
 # kyandesutter's is 3773 (modules/t3code).

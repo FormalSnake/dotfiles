@@ -885,19 +885,6 @@ hash = "sha256-ouO1DkntZDmZm6PCUu0E+r2Y7k6dEuXl3/LmY3BWl1E="
 
 [[pkg]]
 name = "meshtop"
-source = "git:https://github.com/FormalSnake/meshtop@3761c931c7256e79ca5b2bc6c2d512255427dcd1"
-rev = "3761c931c7256e79ca5b2bc6c2d512255427dcd1"
-
-[pkg.aarch64-darwin]
-oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:3833c2a77dc44c62c73a9e481d6c2b4c334be021492bddd9ac9e6cb590c792e7"
-build = "43501ad1"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:465b982e2818ddfa0c91e0c3386ea2e53778a9e91080576ad5a681636e728f2f"
-build = "43501ad1"
-
-[[pkg]]
-name = "meshtop"
 source = "git:https://github.com/FormalSnake/meshtop@3fd697df139f950c28ea4756295d8227afe1723d"
 rev = "3fd697df139f950c28ea4756295d8227afe1723d"
 
