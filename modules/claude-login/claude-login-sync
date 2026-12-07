@@ -43,12 +43,13 @@ kc_write() {
   entry=$(jq -c --argjson current "$current" '$current + {claudeAiOauth}' <<<"$login")
   hex=$(printf %s "$entry" | xxd -p | tr -d '\n')
   line="add-generic-password -U -a \"$account\" -s \"$service\" -X \"$hex\""
-  # security -i cuts a line at 4096 bytes, and the argument form would show the token in ps.
-  if [ ${#line} -ge 4000 ]; then
-    log "$service: entry too large for security -i, left alone" >&2
-    return 1
+  # Over stdin, so the token stays out of ps. security -i cuts a line at 4096 bytes, and past
+  # that Claude Code itself writes the entry as an argument, so this does the same.
+  if [ ${#line} -lt 4000 ]; then
+    printf '%s\n' "$line" | security -i >/dev/null
+  else
+    security add-generic-password -U -a "$account" -s "$service" -X "$hex" >/dev/null
   fi
-  printf '%s\n' "$line" | security -i >/dev/null
 }
 
 mirror() {
