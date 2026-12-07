@@ -379,7 +379,10 @@ server where agents run (it is Kai's machine: nothing of his may break). g815
 is the compiler, tester and GPU host. mbp14 (I call it the macbook) is the
 laptop I sit at and my own Xcode host; long builds and agent runs go to the
 studio or the g815.
-`fspec apply` is allowed. Confirm first before network changes that can cut SSH.
+`fspec apply` is allowed. Run `fspec plan` and `fspec apply` as yourself, never
+under `sudo`: root is not a user of any host, so fspec gives it nothing in the
+user scope and plans every user file and service for removal (323 on the
+studio). Confirm first before network changes that can cut SSH.
 
 ### Subagent model routing
 
