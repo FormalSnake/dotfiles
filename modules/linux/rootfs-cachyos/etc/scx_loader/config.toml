@@ -1,2 +1,4 @@
-default_sched = "scx_bpfland"
-default_mode = "Auto"
+# bpfland ran Fortnite's game thread on the 275HX's E-cores 62% of the time; lavd in Gaming
+# mode keeps a latency-critical thread on the P-cores (2%) and still spills workers to E-cores.
+default_sched = "scx_lavd"
+default_mode = "Gaming"
