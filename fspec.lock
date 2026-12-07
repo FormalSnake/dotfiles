@@ -844,11 +844,11 @@ hash = "sha256-jt+479MXgIsnZfzR2VqTEHO5OUK9zJqGYNSAkGupzgQ="
 [[pkg]]
 name = "linux-cachyos-nvidia-open"
 source = "pacman:"
-version = "7.3.7-2"
+version = "7.3.8-1"
 
 [pkg.x86_64-linux]
-url = "file:///var/cache/pacman/pkg/linux-cachyos-nvidia-open-7.3.7-2-x86_64_v3.pkg.tar.zst"
-hash = "sha256-IOJfVOTTZIfACkTInCMdUBxmW7yk7ivczFFtPJOo7KY="
+url = "file:///var/cache/pacman/pkg/linux-cachyos-nvidia-open-7.3.8-1-x86_64_v3.pkg.tar.zst"
+hash = "sha256-NSX7SCMWlrwmv57zgFBr7rjs+1Eg6ld2gUY1Q0fFJq8="
 
 [[pkg]]
 name = "lsd"
