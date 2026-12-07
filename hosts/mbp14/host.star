@@ -23,6 +23,10 @@ CASKS = [
     "signal", "beeper", "alcove",
     # External monitor brightness and volume over DDC.
     "monitorcontrol",
+    # Superlogical's terminal multiplexer.
+    "rex-app",
+    # Tiling window manager. The bare "spaceman" cask is an unrelated Spaces menu-bar app.
+    "anomaly-spaceman",
 ]
 
 BREW = [pkg(n, source = brew()) for n in FORMULAE] + [pkg(n, source = brew(cask = True)) for n in CASKS]
