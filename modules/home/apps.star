@@ -46,7 +46,7 @@ FLATPAKS = [
 TOOLS = [
     # The first copy of the CanaryCode desktop app. ~/.local/bin/t3code-desktop runs it from a copy
     # in the home directory, where the app can update itself.
-    pkg("t3code-desktop", version = "0.1.1403", source = github("CanaryCoders/CanaryCode", asset = "CanaryCode-x86_64.AppImage")),
+    pkg("t3code-desktop", version = "0.1.1404", source = github("CanaryCoders/CanaryCode", asset = "CanaryCode-x86_64.AppImage")),
     # The distro's rustup starts with no default toolchain.
     file("~/.rustup/settings.toml", mode = "patch", owns = {"default_toolchain": "stable-x86_64-unknown-linux-gnu"}),
     # Its releases carry only darwin assets.
