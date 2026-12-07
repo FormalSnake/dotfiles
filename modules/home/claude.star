@@ -3,9 +3,9 @@ load("//modules/home/claude_settings.star", "SETTINGS")
 
 # What the second profile, ~/.claude-pulse, shares with the first; it signs in separately.
 ROLES = {
-    "g815": "the compiler, tester and GPU host. It runs a T3 Code server too, but the dev server where agents run is the studio",
-    "mbp14": "the laptop the user sits at, which the user calls the macbook: the user's own Mac and Xcode host. Its screen is the user's. Long builds and agent runs belong on the studio or the g815",
-    "studio": "the shared dev server where agents run, in the old macbook's place. It is Kai's Mac: leave /Users/kdesutter, /opt/homebrew and /usr/local/bin working as they are, and install only through the spec (its Homebrew is /opt/fspec-brew)",
+    "g815": "a dev client and, while it runs Linux, the fast builder, Linux tester and GPU host. It runs a T3 Code server too, but the dev server where agents, simulators and day-to-day dev work run is the studio",
+    "mbp14": "the laptop the user sits at, which the user calls the macbook: a dev client. Its screen is the user's. Agent runs, simulators and builds belong on the studio, or on the g815 for a fast build while it is up",
+    "studio": "the shared dev server: agents, simulators, builds and all other dev work run here. It is Kai's Mac: leave /Users/kdesutter, /opt/homebrew and /usr/local/bin working as they are, and install only through the spec (its Homebrew is /opt/fspec-brew)",
 }
 
 PULSE = ["CLAUDE.md", "AGENTS.md", "settings.json", "agents", "commands", "hooks", "rules", "skills", "plugins"]
