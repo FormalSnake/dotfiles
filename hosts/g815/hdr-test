@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""HDR test pattern for the desk QD-OLED, shown by mpv as PQ/BT.2020.
+
+hdr-test           fullscreen on the AOC: the output should flip to HDR10 (auto mode)
+hdr-test window    windowed: only this window goes HDR (needs the output's HDR on)
+hdr-test sdr       same pattern tagged sRGB, for comparison
+"""
+import os
+import subprocess
+import sys
+
+W, H = 2560, 1440
+OUTPUT = "HDMI-A-1"
+VERSION = 1
+CACHE = os.path.expanduser("~/.cache/hdr-test")
+FONT = "/usr/local/share/fonts/GeistMono/GeistMono-Regular.ttf"
+
+GREYS = [100, 203, 300, 400, 455, 500, 600, 800, 1000, 2000]
+BLACKS = [0, 0.005, 0.01, 0.05, 0.1, 0.25, 0.5, 1]
+# BT.709 primaries expressed in BT.2020 (ITU-R BT.2087 matrix rows, linear light).
+SRGB_IN_2020 = {
+    "sRGB red": (0.6274, 0.0691, 0.0164),
+    "sRGB green": (0.3293, 0.9195, 0.0880),
+    "sRGB blue": (0.0433, 0.0114, 0.8956),
+}
+COLORS = [
+    ("2020 red", (1, 0, 0)),
+    ("sRGB red", SRGB_IN_2020["sRGB red"]),
+    ("2020 green", (0, 1, 0)),
+    ("sRGB green", SRGB_IN_2020["sRGB green"]),
+    ("2020 blue", (0, 0, 1)),
+    ("sRGB blue", SRGB_IN_2020["sRGB blue"]),
+]
+COLOR_NITS = 203
+
+
+def pq(nits):
+    m1, m2 = 0.1593017578125, 78.84375
+    c1, c2, c3 = 0.8359375, 18.8515625, 18.6875
+    y = max(nits, 0) / 10000
+    return ((c1 + c2 * y**m1) / (1 + c3 * y**m1)) ** m2
+
+
+def px(rgb_nits):
+    return b"".join(round(pq(c) * 65535).to_bytes(2, "big") for c in rgb_nits)
+
+
+def patches(values, x0, x1, gap):
+    """Equal patches across [x0, x1); returns row bytes and each patch's centre x."""
+    n = len(values)
+    width = (x1 - x0 - gap * (n - 1)) // n
+    row = bytearray(px((0, 0, 0)) * W)
+    centres = []
+    for i, rgb in enumerate(values):
+        start = x0 + i * (width + gap)
+        row[start * 6 : (start + width) * 6] = px(rgb) * width
+        centres.append(start + width // 2)
+    return bytes(row), centres
+
+
+def build(path):
+    black = px((0, 0, 0)) * W
+    margin, gap = 80, 16
+    rows = []  # (y0, y1, row bytes)
+    labels = []  # (x centre, y, text)
+
+    grey_row, xs = patches([(n, n, n) for n in GREYS], margin, W - margin, gap)
+    rows.append((110, 470, grey_row))
+    labels += [(x, 490, f"{n}") for x, n in zip(xs, GREYS)]
+
+    top = pq(1000)
+    ramp = bytearray(black)
+    for x in range(margin, W - margin):
+        t = (x - margin) / (W - 2 * margin - 1) * top
+        v = round(t * 65535).to_bytes(2, "big") * 3
+        ramp[x * 6 : x * 6 + 6] = v
+    rows.append((600, 760, bytes(ramp)))
+
+    black_row, xs = patches([(n, n, n) for n in BLACKS], margin, W - margin, gap)
+    rows.append((890, 1070, black_row))
+    labels += [(x, 1090, f"{n}") for x, n in zip(xs, BLACKS)]
+
+    color_row, xs = patches(
+        [tuple(c * COLOR_NITS for c in rgb) for _, rgb in COLORS], margin, W - margin, gap
+    )
+    rows.append((1200, 1360, color_row))
+    labels += [(x, 1380, name) for x, (name, _) in zip(xs, COLORS)]
+
+    titles = [
+        (60, "Peak: patches above the panel peak (EDID 455) look the same as the last bright one"),
+        (560, "PQ ramp 0 to 1000 nits: smooth, no bands, no flat top before the right end"),
+        (850, "Near black (nits): 0 is off, each step after it a shade lighter"),
+        (1160, "Gamut at 203 nits: each 2020 primary deeper than the sRGB one beside it"),
+    ]
+
+    raw = path + ".ppm"
+    with open(raw, "wb") as f:
+        f.write(b"P6 %d %d 65535\n" % (W, H))
+        y = 0
+        for y0, y1, row in rows:
+            f.write(black * (y0 - y))
+            f.write(row * (y1 - y0))
+            y = y1
+        f.write(black * (H - y))
+
+    def text(x, y, s, size, centred):
+        s = s.replace(":", r"\:").replace("'", "")
+        xexpr = f"{x}-text_w/2" if centred else f"{x}"
+        # #828282 is PQ code 0.51, about 100 nits.
+        return f"drawtext=fontfile={FONT}:text='{s}':fontsize={size}:fontcolor=#828282:x={xexpr}:y={y}"
+
+    filters = [text(margin, y, s, 34, False) for y, s in titles]
+    filters += [text(x, y, s, 28, True) for x, y, s in labels]
+    subprocess.run(
+        ["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-vf", ",".join(filters),
+         "-pix_fmt", "rgb48be", path],
+        check=True,
+    )
+    os.remove(raw)
+
+
+def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else "full"
+    if mode not in ("full", "window", "sdr"):
+        sys.exit(__doc__)
+    os.makedirs(CACHE, exist_ok=True)
+    image = os.path.join(CACHE, f"pattern-v{VERSION}.png")
+    if not os.path.exists(image):
+        build(image)
+
+    tag = "gamma=srgb:primaries=bt.709" if mode == "sdr" else "gamma=pq:primaries=bt.2020"
+    cmd = [
+        "mpv", image, "--vo=gpu-next", "--target-colorspace-hint=yes",
+        # Clip, so the patches show where the panel itself tops out.
+        "--tone-mapping=clip", "--hdr-compute-peak=no",
+        f"--vf=format={tag}", "--image-display-duration=inf",
+        "--osc=no", "--osd-level=0", "--title=hdr-test",
+    ]
+    if mode != "window":
+        cmd += ["--fs", f"--fs-screen-name={OUTPUT}"]
+    os.execvp("mpv", cmd)
+
+
+if __name__ == "__main__":
+    main()

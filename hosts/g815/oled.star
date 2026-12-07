@@ -12,4 +12,6 @@ OLED = [
         restart = "on_failure",
         RestartSec = 5,
     ),
+    # Run by hand to check HDR on the monitor: PQ/BT.2020 patterns through mpv.
+    file("~/.local/bin/hdr-test", src = "hosts/g815/hdr-test", perms = "0755"),
 ]
