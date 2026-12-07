@@ -59,6 +59,47 @@ right = 12
 [labs]
 focus_follows_mouse = true
 
+# formalwm pins 4 (chat) and 8 (media) to the side display, the rest to the desk monitor.
+[[workspaces]]
+workspace = 1
+monitor = "main"
+
+[[workspaces]]
+workspace = 2
+monitor = "main"
+
+[[workspaces]]
+workspace = 3
+monitor = "main"
+
+[[workspaces]]
+workspace = 4
+monitor = "secondary"
+
+[[workspaces]]
+workspace = 5
+monitor = "main"
+
+[[workspaces]]
+workspace = 6
+monitor = "main"
+
+[[workspaces]]
+workspace = 7
+monitor = "main"
+
+[[workspaces]]
+workspace = 8
+monitor = "secondary"
+
+[[workspaces]]
+workspace = 9
+monitor = "main"
+
+[[workspaces]]
+workspace = 10
+monitor = "main"
+
 # formalwm's rules: each app opens on its workspace (1 web, 3 dev, 4 chat, 5 prod, 7 ai, 8 media).
 # Helium's picture in picture comes first, the first match wins.
 [[rules]]
