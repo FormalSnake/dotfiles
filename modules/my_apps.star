@@ -138,7 +138,7 @@ def my_apps(host):
     ] if linux else [
         pkg("kopuz", source = github("Kopuz-org/kopuz", asset = "Kopuz_*_aarch64.dmg"), apps = ["Kopuz.app"]),
     ]) + [
-        pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "3761c931c7256e79ca5b2bc6c2d512255427dcd1")),
+        pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "3fd697df139f950c28ea4756295d8227afe1723d")),
     ] + ([
         # Runs Mac apps; mac(...) packages install through it.
         pkg("atoll", version = "0.1.10", source = github("FormalStudio/atoll")),

@@ -897,6 +897,11 @@ oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:465b982e2818ddfa0c91e0c338
 build = "43501ad1"
 
 [[pkg]]
+name = "meshtop"
+source = "git:https://github.com/FormalSnake/meshtop@3fd697df139f950c28ea4756295d8227afe1723d"
+rev = "3fd697df139f950c28ea4756295d8227afe1723d"
+
+[[pkg]]
 name = "messages"
 source = "git:https://github.com/FormalStudio/messages@c51a96332f874a9665a8b81be81763ea70ff12b5"
 rev = "c51a96332f874a9665a8b81be81763ea70ff12b5"
