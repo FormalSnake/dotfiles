@@ -1,3 +1,0 @@
-#!/bin/sh
-# oled.star's idle power-off, for every output but the QD-OLED.
-/usr/bin/wlopm | /usr/bin/awk '$1 != "HDMI-A-1" { print $1 }' | /usr/bin/xargs -rn1 /usr/bin/wlopm --off
