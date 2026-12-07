@@ -48,6 +48,9 @@ defaults = false
 [settings]
 # formalwm tiles in columns.
 layout = "columns"
+# formalwm moves the pointer only when focus lands on another display, to the window's middle,
+# and never focuses a window on hover.
+mouse_follows_focus = "display"
 
 [settings.gaps]
 inner = 12
@@ -56,8 +59,6 @@ bottom = 12
 left = 12
 right = 12
 
-[labs]
-focus_follows_mouse = true
 
 # formalwm pins 4 (chat) and 8 (media) to the side display, the rest to the desk monitor.
 [[workspaces]]
