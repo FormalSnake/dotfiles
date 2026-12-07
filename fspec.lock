@@ -683,44 +683,6 @@ source = "brew:cask"
 version = "0.22.7.1"
 
 [[pkg]]
-name = "herdr"
-source = "brew"
-version = "0.9.5"
-
-[[pkg]]
-name = "herdr"
-source = "github:ogulcancelik/herdr"
-version = "0.9.3"
-
-[pkg.x86_64-linux]
-url = "https://github.com/herdrdev/herdr/releases/download/v0.9.3/herdr-linux-x86_64"
-hash = "sha256-GKjcZfHC+khYhDRDVt6hz9kRxvBs9G+njhk/QIf026c="
-
-[[pkg]]
-name = "herdr-app"
-source = "url:https://releases.herdr.dev/app/0.1.14/herdr-app-linux-x86_64.tar.gz"
-
-[pkg.any]
-url = "https://releases.herdr.dev/app/0.1.14/herdr-app-linux-x86_64.tar.gz"
-hash = "sha256-R1o4P49DnjGRqGY1tcEobOTf0tn83x58vf3Wxxdvj/M="
-
-[[pkg]]
-name = "herdr-core"
-source = "url:https://releases.herdr.dev/core/0.1.19/herdr-core-linux-x86_64.tar.gz"
-
-[pkg.any]
-url = "https://releases.herdr.dev/core/0.1.19/herdr-core-linux-x86_64.tar.gz"
-hash = "sha256-Stz7Qj1S8kxcxKHizS/K0fYtKLt3h2rEcsKQgqPqpCQ="
-
-[[pkg]]
-name = "herdr-core"
-source = "url:https://releases.herdr.dev/core/0.1.19/herdr-core-macos-aarch64.tar.gz"
-
-[pkg.any]
-url = "https://releases.herdr.dev/core/0.1.19/herdr-core-macos-aarch64.tar.gz"
-hash = "sha256-UzjZAK2tttJzucjpcCckfbMXnM/+3hCheTNY8W4I1oM="
-
-[[pkg]]
 name = "hexfiend"
 source = "mac:github:HexFiend/HexFiend"
 version = "2.18.1"
@@ -1198,6 +1160,15 @@ version = "0.9.5-5.1"
 [pkg.x86_64-linux]
 url = "file:///var/cache/pacman/pkg/sbsigntools-0.9.5-5.1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-+OFs4upsmXgAqR6LKZEf0i+bPBzq2RvQD+ZPZtIEVe8="
+
+[[pkg]]
+name = "serve-sim"
+source = "npm:serve-sim"
+version = "0.1.49"
+
+[pkg.any]
+url = "https://registry.npmjs.org/serve-sim/-/serve-sim-0.1.49.tgz"
+hash = "sha512-Q2SC29YDY30+qrfNA7Auv4etGqe++FYT3bionmpnKi3kd1xgisI/ohSyrrLqD9N5UsBMXjITcVecxMCQAV5sgg=="
 
 [[pkg]]
 name = "signal"

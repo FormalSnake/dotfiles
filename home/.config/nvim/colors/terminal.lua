@@ -1,7 +1,7 @@
 -- Colours are the terminal's own 16 ANSI slots, never hex. termguicolors stays
 -- off so the outermost terminal resolves every index against its palette:
 -- matugen on the g815 Ghostty, Flexoki on the mac, and that survives SSH,
--- mosh, tmux and herdr in between, where an OSC palette query or a truecolor
+-- mosh and tmux in between, where an OSC palette query or a truecolor
 -- value would not. Backgrounds stay NONE for transparency; selections use
 -- reverse video because slot 0 equals the background in both palettes.
 vim.cmd.highlight("clear")

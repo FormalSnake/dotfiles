@@ -399,11 +399,10 @@ map("n", "<leader>bd", function() Snacks.bufdelete() end, { desc = "Delete buffe
 map("n", "<leader>bo", function() Snacks.bufdelete.other() end, { desc = "Delete other buffers" })
 map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
 map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next buffer" })
--- Ctrl-h/j/k/l walk nvim splits and continue into the neighbouring tmux or
--- herdr pane at the edge. tmux.conf sends the keys back to nvim when it is
--- the foreground process; herdr has no such hook, so its own pane focus stays
--- on its prefix bindings.
-local function navigate(wincmd, tmux, herdr)
+-- Ctrl-h/j/k/l walk nvim splits and continue into the neighbouring tmux pane
+-- at the edge. tmux.conf sends the keys back to nvim when it is the foreground
+-- process.
+local function navigate(wincmd, tmux)
   return function()
     local win = vim.api.nvim_get_current_win()
     vim.cmd.wincmd(wincmd)
@@ -412,15 +411,13 @@ local function navigate(wincmd, tmux, herdr)
     end
     if vim.env.TMUX then
       vim.system({ "tmux", "select-pane", "-" .. tmux })
-    elseif vim.env.HERDR_ENV == "1" then
-      vim.system({ "herdr", "pane", "focus", "--direction", herdr, "--current" })
     end
   end
 end
-map("n", "<C-h>", navigate("h", "L", "left"), { desc = "Window left" })
-map("n", "<C-j>", navigate("j", "D", "down"), { desc = "Window down" })
-map("n", "<C-k>", navigate("k", "U", "up"), { desc = "Window up" })
-map("n", "<C-l>", navigate("l", "R", "right"), { desc = "Window right" })
+map("n", "<C-h>", navigate("h", "L"), { desc = "Window left" })
+map("n", "<C-j>", navigate("j", "D"), { desc = "Window down" })
+map("n", "<C-k>", navigate("k", "U"), { desc = "Window up" })
+map("n", "<C-l>", navigate("l", "R"), { desc = "Window right" })
 
 map("n", "<esc>", "<cmd>nohlsearch<cr><esc>")
 

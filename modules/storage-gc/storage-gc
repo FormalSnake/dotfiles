@@ -24,7 +24,7 @@
 # Plus staleness: nothing is removed unless its newest depth-1 entry is older
 # than --age days, so an in-flight build is never pulled out from under itself.
 #
-# Agent worktrees (.claude/worktrees, .herdr/worktrees, .claude-worktrees) are
+# Agent worktrees (.claude/worktrees, .claude-worktrees) are
 # only emptied of build output by default. --prune-worktrees also removes the
 # worktree itself when `git status` is clean and nothing in it was touched for
 # WORKTREE_PRUNE_AGE_DAYS; the branch stays. A dirty worktree is never touched.
@@ -58,7 +58,7 @@ INSTALL_AGE_DAYS="${INSTALL_AGE_DAYS:-180}"
 # Cargo output is the fast one to regrow and the fast one to rebuild: one debug
 # target/ of the Rust monorepo passes 50 GB in a week, so it goes sooner.
 TARGET_AGE_DAYS="${TARGET_AGE_DAYS:-7}"
-# Agent worktrees (Claude, Herdr) each carry a full copy of that target/ and
+# Agent worktrees each carry a full copy of that target/ and
 # are abandoned within days of being created. Sep 2026: seven of them filled
 # 90 GB between two weekly runs.
 WORKTREE_AGE_DAYS="${WORKTREE_AGE_DAYS:-3}"
@@ -106,18 +106,18 @@ if (( LOW_FREE )); then
   WORKTREE_CUT_H=$PRESSURE_HOURS
 fi
 
-# ~/Developer is the real project tree; the two worktree dirs are where Herdr
-# and Claude check out throwaway branches, and they accumulate their own
-# node_modules and target/ copies. Scanning them reclaims that without touching
-# the worktrees themselves, which may hold another agent's uncommitted work.
+# ~/Developer is the real project tree; the worktree dir is where Claude
+# checks out throwaway branches, and it accumulates its own node_modules and
+# target/ copies. Scanning it reclaims that without touching the worktrees
+# themselves, which may hold another agent's uncommitted work.
 if [[ -n "${ROOTS:-}" ]]; then
   read -r -a SCAN_ROOTS <<<"$ROOTS"
 else
   # ~/build is where agents point CARGO_TARGET_DIR and drop screenshot runs;
   # fspec's per-package build dirs hold a cargo target each.
-  SCAN_ROOTS=("$HOME/Developer" "$HOME/.herdr/worktrees" "$HOME/.claude-worktrees" "$HOME/build" "${XDG_CACHE_HOME:-$HOME/.cache}/fspec/build")
+  SCAN_ROOTS=("$HOME/Developer" "$HOME/.claude-worktrees" "$HOME/build" "${XDG_CACHE_HOME:-$HOME/.cache}/fspec/build")
 fi
-WORKTREE_PATH='/\.claude/worktrees/|/\.herdr/worktrees/|/\.claude-worktrees/'
+WORKTREE_PATH='/\.claude/worktrees/|/\.claude-worktrees/'
 
 # Regenerable regardless of git status. `target` additionally requires a sibling
 # Cargo.toml; `build` is deliberately absent because plenty of projects commit
@@ -359,7 +359,7 @@ if (( PRUNE_WORKTREES )); then
       freed_kb=$(( freed_kb + kb ))
       plan+=("$kb|stale-worktree|${wt/#$HOME/~}")
     done < <(
-      "$FIND" "$root" -mindepth 1 -maxdepth 6 -type d \( -path '*/.claude/worktrees/*' -o -path '*/.herdr/worktrees/*' -o -path '*/.claude-worktrees/*' \) -prune -print0 2>/dev/null
+      "$FIND" "$root" -mindepth 1 -maxdepth 6 -type d \( -path '*/.claude/worktrees/*' -o -path '*/.claude-worktrees/*' \) -prune -print0 2>/dev/null
     )
   done
 fi
