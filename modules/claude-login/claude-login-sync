@@ -1,0 +1,94 @@
+#!/bin/bash
+# Keeps this account's Claude logins the same on two Macs. The newer token wins.
+#   claude-login-sync mirror        the keychain here <-> files in ~/.local/state/claude-login-sync
+#   claude-login-sync peer <host>   the keychain here <-> those files on <host>, over ssh
+# A keychain is locked to an ssh session, so <host> runs `mirror` as an agent of its own.
+set -euo pipefail
+umask 077
+
+state="$HOME/.local/state/claude-login-sync"
+remote_state=".local/state/claude-login-sync"
+account=$(id -un)
+profiles=("$HOME/.claude" "$HOME/.claude-pulse")
+
+log() { echo "$(date '+%F %T') $*"; }
+
+name_of() { local n; n=$(basename "$1"); echo "${n#.}"; }
+
+# Claude Code names the entry after the config directory: none for ~/.claude, else the first
+# eight hex digits of the path's sha256.
+service_of() {
+  if [ "$1" = "$HOME/.claude" ]; then
+    echo "Claude Code-credentials"
+  else
+    echo "Claude Code-credentials-$(printf %s "$1" | shasum -a 256 | cut -c1-8)"
+  fi
+}
+
+expiry_of() {
+  local e
+  e=$(jq -r '.claudeAiOauth.expiresAt // 0 | floor' 2>/dev/null <<<"$1" || true)
+  echo "${e:-0}"
+}
+
+login_of() { jq -c '{claudeAiOauth}' <<<"$1"; }
+
+kc_read() { security find-generic-password -a "$account" -s "$1" -w 2>/dev/null || true; }
+
+# Replaces only claudeAiOauth, so the entry keeps this Mac's own MCP logins.
+kc_write() {
+  local service=$1 login=$2 current entry hex line
+  current=$(kc_read "$service")
+  jq -e . >/dev/null 2>&1 <<<"$current" || current='{}'
+  entry=$(jq -c --argjson current "$current" '$current + {claudeAiOauth}' <<<"$login")
+  hex=$(printf %s "$entry" | xxd -p | tr -d '\n')
+  line="add-generic-password -U -a \"$account\" -s \"$service\" -X \"$hex\""
+  # security -i cuts a line at 4096 bytes, and the argument form would show the token in ps.
+  if [ ${#line} -ge 4000 ]; then
+    log "$service: entry too large for security -i, left alone" >&2
+    return 1
+  fi
+  printf '%s\n' "$line" | security -i >/dev/null
+}
+
+mirror() {
+  mkdir -p "$state"
+  chmod 700 "$state"
+  local dir name service file kc saved
+  for dir in "${profiles[@]}"; do
+    name=$(name_of "$dir")
+    service=$(service_of "$dir")
+    file="$state/$name.json"
+    kc=$(kc_read "$service")
+    saved=$(cat "$file" 2>/dev/null || true)
+    if [ "$(expiry_of "$saved")" -gt "$(expiry_of "$kc")" ]; then
+      kc_write "$service" "$saved" && log "$name: keychain took the file's login"
+    elif [ "$(expiry_of "$kc")" -gt "$(expiry_of "$saved")" ]; then
+      login_of "$kc" >"$file.tmp" && mv "$file.tmp" "$file" && log "$name: file took the keychain's login"
+    fi
+  done
+}
+
+peer() {
+  local host=$1 dir name service kc theirs
+  local ssh=(ssh -o BatchMode=yes -o ConnectTimeout=10 "$host")
+  "${ssh[@]}" true 2>/dev/null || exit 0
+  for dir in "${profiles[@]}"; do
+    name=$(name_of "$dir")
+    service=$(service_of "$dir")
+    kc=$(kc_read "$service")
+    theirs=$("${ssh[@]}" "cat $remote_state/$name.json 2>/dev/null" || true)
+    if [ "$(expiry_of "$kc")" -gt "$(expiry_of "$theirs")" ]; then
+      login_of "$kc" | "${ssh[@]}" "umask 077; mkdir -p $remote_state && cat > $remote_state/$name.json.tmp && mv $remote_state/$name.json.tmp $remote_state/$name.json" &&
+        log "$name: sent this Mac's login to $host"
+    elif [ "$(expiry_of "$theirs")" -gt "$(expiry_of "$kc")" ]; then
+      kc_write "$service" "$theirs" && log "$name: took the login $host holds"
+    fi
+  done
+}
+
+case "${1:-}" in
+  mirror) mirror ;;
+  peer) peer "${2:?usage: claude-login-sync peer <host>}" ;;
+  *) echo "usage: claude-login-sync mirror | peer <host>" >&2; exit 2 ;;
+esac

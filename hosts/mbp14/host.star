@@ -1,4 +1,5 @@
 load("//modules/apps.star", "apps")
+load("//modules/claude-login/claude-login.star", "claude_login_peer")
 load("//modules/darwin/darwin.star", "darwin")
 load("//modules/darwin/defaults.star", "dock", "mac_defaults")
 load("//modules/fastfetch/fastfetch.star", "fastfetch")
@@ -57,5 +58,5 @@ mbp14 = host(
     platform = "aarch64-darwin",
     # The first account macOS setup creates.
     users = [user("kyandesutter", uid = 501, shell = "/opt/homebrew/bin/fish")],
-    modules = [fspec, tools, my_apps, apps, BREW, home(), fastfetch, darwin, SYSTEM, HELIUM_1PASSWORD, storage_gc(), wallpaper_sync],
+    modules = [fspec, tools, my_apps, apps, BREW, home(), fastfetch, darwin, SYSTEM, HELIUM_1PASSWORD, storage_gc(), wallpaper_sync, claude_login_peer],
 )

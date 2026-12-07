@@ -2,6 +2,7 @@ load("//lib/keys.star", "AUTHORIZED_KEYS")
 load("//lib/paths.star", "BREW_PREFIX", "STORE", "USER")
 load("//hosts/studio/services.star", "SERVICES")
 load("//modules/apps.star", "apps")
+load("//modules/claude-login/claude-login.star", "claude_login_mirror")
 load("//modules/darwin/darwin.star", "mac_secrets")
 load("//modules/fastfetch/fastfetch.star", "fastfetch")
 load("//modules/fspec.star", "fspec")
@@ -54,5 +55,5 @@ studio = host(
         user("brew", full_name = "Homebrew", admin = True),
         user("alejandro", full_name = "Alejandro", admin = False, modules = [member]),
     ],
-    modules = [fspec, SYSTEM, mac_secrets, tools, apps, PACKAGES, home(), fastfetch, SERVICES],
+    modules = [fspec, SYSTEM, mac_secrets, tools, apps, PACKAGES, home(), fastfetch, SERVICES, claude_login_mirror],
 )
