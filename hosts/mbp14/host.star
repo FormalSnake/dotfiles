@@ -6,6 +6,7 @@ load("//modules/fastfetch/fastfetch.star", "fastfetch")
 load("//modules/fspec.star", "fspec")
 load("//modules/home/home.star", "home")
 load("//modules/my_apps.star", "my_apps")
+load("//modules/spaceman/spaceman.star", "spaceman")
 load("//modules/storage-gc/storage-gc.star", "storage_gc")
 load("//modules/sync.star", "wallpaper_sync")
 load("//modules/tools.star", "tools")
@@ -25,8 +26,6 @@ CASKS = [
     "monitorcontrol",
     # Superlogical's terminal multiplexer.
     "rex-app",
-    # Tiling window manager. The bare "spaceman" cask is an unrelated Spaces menu-bar app.
-    "anomaly-spaceman",
 ]
 
 BREW = [pkg(n, source = brew()) for n in FORMULAE] + [pkg(n, source = brew(cask = True)) for n in CASKS]
@@ -62,5 +61,5 @@ mbp14 = host(
     platform = "aarch64-darwin",
     # The first account macOS setup creates.
     users = [user("kyandesutter", uid = 501, shell = "/opt/homebrew/bin/fish")],
-    modules = [fspec, tools, my_apps, apps, BREW, home(), fastfetch, darwin, SYSTEM, HELIUM_1PASSWORD, storage_gc(), wallpaper_sync, claude_login_peer],
+    modules = [fspec, tools, my_apps, apps, BREW, home(), fastfetch, darwin, SYSTEM, HELIUM_1PASSWORD, storage_gc(), wallpaper_sync, claude_login_peer, spaceman],
 )

@@ -1,0 +1,58 @@
+# The FormalShell binds (wm/example/settings.json) with Super on the hyper key, right Command,
+# which Karabiner turns into ctrl+alt+cmd (spaceman.star). Option stays free: on Spanish ISO it
+# types @ # [ ] { }.
+version = 1
+
+[shortcuts]
+defaults = false
+
+[shortcuts.bindings]
+"ctrl+alt+cmd+h" = "focus left"
+"ctrl+alt+cmd+j" = "focus down"
+"ctrl+alt+cmd+k" = "focus up"
+"ctrl+alt+cmd+l" = "focus right"
+"ctrl+alt+cmd+shift+h" = "move-direction left"
+"ctrl+alt+cmd+shift+j" = "move-direction down"
+"ctrl+alt+cmd+shift+k" = "move-direction up"
+"ctrl+alt+cmd+shift+l" = "move-direction right"
+"ctrl+alt+cmd+f" = "fullscreen"
+"ctrl+alt+cmd+m" = "fullscreen"
+"ctrl+alt+cmd+shift+f" = "fullscreen"
+"ctrl+alt+cmd+v" = "float"
+"ctrl+alt+cmd+r" = "layout"
+"ctrl+alt+cmd+c" = "balance"
+"ctrl+alt+cmd+-" = "resize shrink"
+"ctrl+alt+cmd++" = "resize grow"
+"ctrl+alt+cmd+tab" = "back-and-forth"
+"ctrl+alt+cmd+1" = "switch 1"
+"ctrl+alt+cmd+2" = "switch 2"
+"ctrl+alt+cmd+3" = "switch 3"
+"ctrl+alt+cmd+4" = "switch 4"
+"ctrl+alt+cmd+5" = "switch 5"
+"ctrl+alt+cmd+6" = "switch 6"
+"ctrl+alt+cmd+7" = "switch 7"
+"ctrl+alt+cmd+8" = "switch 8"
+"ctrl+alt+cmd+9" = "switch 9"
+"ctrl+alt+cmd+0" = "switch 10"
+"ctrl+alt+cmd+shift+1" = "move 1"
+"ctrl+alt+cmd+shift+2" = "move 2"
+"ctrl+alt+cmd+shift+3" = "move 3"
+"ctrl+alt+cmd+shift+4" = "move 4"
+"ctrl+alt+cmd+shift+5" = "move 5"
+"ctrl+alt+cmd+shift+6" = "move 6"
+"ctrl+alt+cmd+shift+7" = "move 7"
+"ctrl+alt+cmd+shift+8" = "move 8"
+"ctrl+alt+cmd+shift+9" = "move 9"
+"ctrl+alt+cmd+shift+0" = "move 10"
+
+[settings]
+
+[settings.gaps]
+inner = 12
+top = 12
+bottom = 12
+left = 12
+right = 12
+
+[labs]
+focus_follows_mouse = true
