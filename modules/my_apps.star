@@ -135,7 +135,9 @@ def my_apps(host):
             build = ["sh", "-c", KOPUZ_LINUX],
             share = {p: p for p in KOPUZ_SHARE},
         ),
-    ] if linux else []) + [
+    ] if linux else [
+        pkg("kopuz", source = github("Kopuz-org/kopuz", asset = "Kopuz_*_aarch64.dmg"), apps = ["Kopuz.app"]),
+    ]) + [
         pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "3761c931c7256e79ca5b2bc6c2d512255427dcd1")),
     ] + ([
         # Runs Mac apps; mac(...) packages install through it.
