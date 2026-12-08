@@ -50,7 +50,7 @@ DEFAULT = "studio"
 
 # The second Claude account as its own provider, so the model picker switches logins.
 def pulse_provider(home):
-    return {"driver": "claudeAgent", "displayName": "Claude Pulse", "enabled": True, "config": {"homePath": home + "/.claude-pulse"}}
+    return {"driver": "claudeAgent", "displayName": "Claude Pulse", "enabled": True, "usageAccess": "allowed", "config": {"homePath": home + "/.claude-pulse"}}
 
 def _environment(name, s):
     return {

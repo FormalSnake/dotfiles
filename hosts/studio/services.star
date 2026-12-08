@@ -20,10 +20,37 @@ ingress:
 TAILSCALE = HOME + "/.local/share/tailscale"
 TAILSCALED = "%s/bin/tailscaled --tun=userspace-networking --statedir=%s --socket=%s/tailscaled.sock --port=0 --socks5-server=127.0.0.1:1055" % (BREW, TAILSCALE, TAILSCALE)
 
+# KangaPlanner's test Postgres (scripts/with-test-db.sh), the server its .env names:
+# postgres://kanga:kanga@localhost:5442. Loopback only, and durability is off: it holds nothing
+# but test databases, which are rebuilt on every run. postgresql@17 is keg-only, so its commands
+# are linked by hand.
+PG = BREW + "/opt/postgresql@17/bin"
+PG_DATA = HOME + "/.local/share/kanga-test-postgres"
+PG_RUN = """#!/bin/sh
+set -e
+# Under launchd there is no locale, and the postmaster then refuses to start on macOS.
+export LC_ALL=en_US.UTF-8
+if [ ! -s "%s/PG_VERSION" ]; then
+  pw=$(mktemp)
+  printf 'kanga\\n' > "$pw"
+  %s/initdb -D "%s" -U kanga --pwfile="$pw" --auth-host=scram-sha-256 --auth-local=trust -E UTF8 --locale=en_US.UTF-8
+  rm -f "$pw"
+  echo "CREATE DATABASE kangaplanner;" | %s/postgres --single -D "%s" postgres
+fi
+exec %s/postgres -D "%s" -p 5442 -c listen_addresses=localhost -c max_connections=200 -c fsync=off -c synchronous_commit=off -c full_page_writes=off
+""" % (PG_DATA, PG, PG_DATA, PG, PG_DATA, PG, PG_DATA)
+
 def _agent(name, exec, throttle):
     return service(name, exec = exec, user = True, restart = "always", env = {"PATH": PATH}, launchd = logs(name, {"ThrottleInterval": throttle}))
 
 SERVICES = [
+    pkg("postgresql@17", source = brew()),
+] + [
+    file("~/.local/bin/" + b, mode = "link", target = PG + "/" + b)
+    for b in ["psql", "pg_dump", "pg_restore", "pg_isready"]
+] + [
+    file("~/.local/bin/kanga-test-postgres", content = PG_RUN, perms = "0755"),
+    _agent("kanga-test-postgres", HOME + "/.local/bin/kanga-test-postgres", 10),
     pkg("cloudflared", source = brew()),
     pkg("tailscale", source = brew()),
     _agent("tailscaled", TAILSCALED, 10),
