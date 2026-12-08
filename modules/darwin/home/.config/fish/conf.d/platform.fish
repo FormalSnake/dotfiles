@@ -11,7 +11,7 @@ status is-interactive; or exit
 $brew/bin/brew shellenv | source
 test -f ~/.orbstack/shell/init2.fish; and source ~/.orbstack/shell/init2.fish
 
-if test (defaults read -g AppleInterfaceStyle 2>/dev/null) = Dark
+if defaults read -g AppleInterfaceStyle 2>/dev/null | string match -q Dark
     fish_config theme choose "Flexoki Dark"
 else
     fish_config theme choose "Flexoki Light"
