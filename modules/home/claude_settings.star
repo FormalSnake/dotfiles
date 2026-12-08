@@ -201,6 +201,7 @@ SETTINGS = {
         "verbs": ["Gooning", "Jorking it"],
     },
     "switchModelsOnFlag": True,
+    "theme": "auto",
     "tui": "fullscreen",
     "statusLine": {
         "type": "command",

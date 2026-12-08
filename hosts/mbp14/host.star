@@ -28,7 +28,10 @@ CASKS = [
     "rex-app",
 ]
 
-BREW = [pkg(n, source = brew()) for n in FORMULAE] + [pkg(n, source = brew(cask = True)) for n in CASKS]
+BREW = [pkg(n, source = brew()) for n in FORMULAE] + [pkg(n, source = brew(cask = True)) for n in CASKS] + [
+    # Chromium browser with an Arc-style sidebar (ardia.dev).
+    pkg("ardia", source = brew(cask = True, tap = "ardia-browser/tap")),
+]
 
 # 1Password writes its native messaging manifest only into the browsers it knows, so its
 # extension in Helium finds no desktop app. Helium also has to be added under Settings > Browser
