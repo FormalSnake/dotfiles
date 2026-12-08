@@ -43,7 +43,7 @@ FORMALSHELL = pkg(
     "formalshell",
     source = git(
         "https://github.com/FormalStudio/FormalShell",
-        rev = "bc78c730341a2e8e302466237d9d24d0c0dc3d5d",
+        rev = "071fce37a8b9b18ecc47edee700e7f29afdc94cf",
         image = "docker.io/library/debian:bookworm",
     ),
     build = sh('WORK="$FSPEC_CACHE" bash "$FSPEC_SRC/dev/tarball.sh" "$FSPEC_OUT.tar" && tar -xzf "$FSPEC_OUT.tar"/formalshell-*-linux.tar.gz -C "$FSPEC_OUT" && rm -rf "$FSPEC_OUT.tar"'),
@@ -129,22 +129,7 @@ BIBATA = pkg(
     share = {"icons/Bibata-Modern-Classic": "Bibata-Modern-Classic"},
 )
 
-PADSCOPE_DEPS = {
-    "opensuse-tumbleweed": ["rustup", "gcc", "pkgconf", "git-core", "wayland-devel", "libxkbcommon-devel", "libglvnd-devel"],
-    "cachyos": ["rustup", "gcc", "pkgconf", "git", "wayland", "libxkbcommon", "libglvnd"],
-}
-
-# The DualSense and Xbox controller tester.
-def _padscope(host):
-    return pkg(
-        "padscope",
-        source = git("https://github.com/FormalSnake/padscope", rev = "3de68760108a868ea4284fda9ffdfc8378e84304", **built_in(host, PADSCOPE_DEPS)),
-        build = sh(_cargo("Cargo.toml", "padscope") + 'install -Dm644 "$FSPEC_SRC/assets/padscope.desktop" "$FSPEC_OUT/padscope.desktop"\n'),
-        share = {"applications/padscope.desktop": "padscope.desktop"},
-    )
-
 STORE = [
-    _padscope,
     # 0.10.0 is the first with the Stream Deck Mini Discord Edition; Tumbleweed has 0.9.8.
     pkg(
         "python-streamdeck",

@@ -6,6 +6,7 @@
     "layout": {
       "right": [
         "display",
+        "controller",
         "tailscale",
         "github",
         "usage",
