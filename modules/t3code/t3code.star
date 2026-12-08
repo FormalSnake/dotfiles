@@ -6,10 +6,18 @@ load("//modules/tailscale.star", "serve")
 # Linux its launcher gives it ~/.t3-desktop. A Mac starts it from the Dock with no environment, so
 # there it keeps ~/.t3, which is free on a Mac that runs no server. It reaches every server over
 # ssh. saved-environments.json is read once, while there is no connection-catalog.json, to migrate
-# into that encrypted catalog; ids are each server's ~/.t3/userdata/environment-id.
+# into that encrypted catalog, and the app never writes it: a desktop picks up a changed list once
+# its catalog is moved aside. Ids are each server's ~/.t3/userdata/environment-id.
 SERVERS = {
     "g815": {"alias": "g815", "id": "d0c1975c-343f-40d3-8370-2689724f8040"},
     "studio": {"alias": "studio", "id": "76f395b8-7420-45e8-928e-c43b0dae0de0"},
+}
+
+# A Mac desktop that runs no server is still reachable: over ssh the launcher reuses the backend
+# that owns its ~/.t3 as an external server. The id is seeded there so the other desktops' records
+# stay valid.
+DESKTOP_BACKENDS = {
+    "macbook": {"alias": "mbp14", "host": "mbp14", "id": "1347e1d0-70e8-4b39-8a6a-e7b0f7b14494"},
 }
 
 # A Mac's server drives its iOS simulators and devices.
@@ -63,8 +71,8 @@ def _environment(name, s):
         "desktopSsh": {"alias": s["alias"], "hostname": s["alias"], "username": None, "port": None},
     }
 
-# Every server prints its thread state for the Linux hosts' Stream Deck, DualSense lightbar and
-# FormalShell badges, which poll it over ssh.
+# Every server prints its thread state for the Linux hosts' Stream Deck and FormalShell
+# badges, which poll it over ssh.
 def agents(host):
     if host not in SERVERS:
         return []
@@ -79,18 +87,22 @@ def t3code(host):
     if mac and host.name not in SERVERS:
         # Installed once: the app updates itself from the fork's releases after that, and apply
         # only replaces the bundle when this version moves.
-        out.append(pkg("canarycode-desktop", version = "0.1.1502", source = github("CanaryCoders/CanaryCode", asset = "CanaryCode-*-arm64.dmg"), apps = ["CanaryCode (Beta).app"]))
+        out.append(pkg("canarycode-desktop", version = "0.1.1504", source = github("CanaryCoders/CanaryCode", asset = "CanaryCode-*-arm64.dmg"), apps = ["CanaryCode (Beta).app"]))
     if not mac or host.name not in SERVERS:
         desktop = "~/.t3/userdata/" if mac else "~/.t3-desktop/userdata/"
+        environments = dict(SERVERS, **{n: b for n, b in DESKTOP_BACKENDS.items() if b["host"] != host.name})
+        backend = [b for b in DESKTOP_BACKENDS.values() if b["host"] == host.name]
+        if backend:
+            out.append(file(desktop + "environment-id", mode = "seed", content = backend[0]["id"]))
         out += [
             file(desktop + "settings.json", mode = "patch", owns = pulse),
             file(desktop + "client-settings.json", mode = "patch", owns = {
                 "loadBalancingEnabled": True,
                 "loadBalancingWeights": {SERVERS[DEFAULT]["id"]: 100},
             }),
-            file(desktop + "saved-environments.json", mode = "seed", perms = "0600", content = {
+            file(desktop + "saved-environments.json", perms = "0600", content = {
                 "version": 1,
-                "records": [_environment(name, s) for name, s in SERVERS.items()],
+                "records": [_environment(name, s) for name, s in environments.items()],
             }),
         ]
     if host.name in SERVERS:

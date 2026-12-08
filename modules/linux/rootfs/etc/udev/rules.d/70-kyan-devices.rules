@@ -1,6 +1,8 @@
 # uinput for the session user; the session user writes the lightbar LEDs.
 KERNEL=="uinput", SUBSYSTEM=="misc", GROUP="uinput", MODE="0660", OPTIONS+="static_node=uinput"
 ACTION=="add", SUBSYSTEM=="leds", DRIVERS=="playstation", RUN+="/usr/local/libexec/dualsense-led-perms /sys%p"
+# steam-devices covers Sony hidraw but not an Xbox pad on Bluetooth, whose trigger motors padscope drives over hidraw.
+SUBSYSTEM=="hidraw", KERNELS=="0005:045E:*", TAG+="uaccess"
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0fd9", TAG+="uaccess"
 SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", TAG+="uaccess"
 # OpenMouse (WebHID) opens every hidraw node of the Logitech Lightspeed receiver, the mouse behind it included.

@@ -235,17 +235,6 @@ def usr_bin(command):
 # On CachyOS, what only the AUR packages for Arch.
 AUR = [
     pkg(
-        "dualsensectl",
-        source = git(
-            "https://github.com/nowrep/dualsensectl",
-            rev = "v0.7",
-            image = CACHYOS,
-            deps = ["meson", "ninja", "gcc", "pkgconf", "dbus", "hidapi", "systemd-libs"],
-        ),
-        build = sh('meson setup "$FSPEC_SRC/build" "$FSPEC_SRC" && ninja -C "$FSPEC_SRC/build" && install -Dm755 "$FSPEC_SRC/build/dualsensectl" "$FSPEC_OUT/bin/dualsensectl"'),
-    ),
-    usr_bin("dualsensectl"),
-    pkg(
         "wvkbd",
         source = git(
             "https://github.com/jjsullivan5196/wvkbd",

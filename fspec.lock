@@ -175,11 +175,11 @@ hash = "sha256-h4GUegLB9qeA9tkim7YIvKkavIpDWxMHtp+2mMxBaj8="
 [[pkg]]
 name = "canarycode-desktop"
 source = "github:CanaryCoders/CanaryCode"
-version = "0.1.1502"
+version = "0.1.1504"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1502/CanaryCode-0.1.1502-arm64.dmg"
-hash = "sha256-PC05kC8nfAmwQIcHpz8sZSRCpAIZJgHEQWIKWzkD6J0="
+url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1504/CanaryCode-0.1.1504-arm64.dmg"
+hash = "sha256-urzF5DpjpQFtyX9pIxVlSQ2KNYVs+eD2ETm6J/NdprE="
 
 [[pkg]]
 name = "chafa"
@@ -394,15 +394,6 @@ source = "url:https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.428/dotnet-sdk-
 [pkg.any]
 url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.428/dotnet-sdk-8.0.428-linux-x64.tar.gz"
 hash = "sha256-b4tk75ZEsRvKtnSOv+wIjSrkho3yYgS7I1TDraDwnL4="
-
-[[pkg]]
-name = "dualsensectl"
-source = "git:https://github.com/nowrep/dualsensectl@v0.7"
-rev = "ca4b302584c12c5bf995fa5cbce2bcacef763991"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/dualsensectl@sha256:0567c8bf10c94b2fec9c5681d12fbbf0b8c25d7d578ea549b5c02bd3ad20884e"
-build = "9cbe806b"
 
 [[pkg]]
 name = "efibootmgr"
@@ -1212,24 +1203,24 @@ hash = "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY="
 [[pkg]]
 name = "t3"
 source = "github:CanaryCoders/CanaryCode"
-version = "0.1.1502"
+version = "0.1.1504"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1502/t3-0.1.1502-darwin-arm64.tar.gz"
-hash = "sha256-+enp388jtvVBwN8LD5+gHkFJ6ouhpEomwdYY5j8xbsY="
+url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1504/t3-0.1.1504-darwin-arm64.tar.gz"
+hash = "sha256-KHp0K4C5C40Z0SoWdY/v9XwhaDFu4QchmDsHguVmMbY="
 
 [pkg.x86_64-linux]
-url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1502/t3-0.1.1502-linux-x64.tar.gz"
-hash = "sha256-GlsX5dN7JjE/CMxub9lMH5oIho2NHPc8Cih6KqRsOIw="
+url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1504/t3-0.1.1504-linux-x64.tar.gz"
+hash = "sha256-QWgQo313V2Pfin4zIMiaI9A61a0gTm+cmBu2g8WC2GE="
 
 [[pkg]]
 name = "t3code-desktop"
 source = "github:CanaryCoders/CanaryCode"
-version = "0.1.1502"
+version = "0.1.1504"
 
 [pkg.x86_64-linux]
-url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1502/CanaryCode-x86_64.AppImage"
-hash = "sha256-xHo/Aws6ug6TKmfGfPnPe2HAs//3ffufzzGV5POYG/Q="
+url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1504/CanaryCode-x86_64.AppImage"
+hash = "sha256-yECngC9ZJduu7EXePsTCG/SKfoYi4lvAQl2DsF23u2I="
 
 [[pkg]]
 name = "tailscale-app"

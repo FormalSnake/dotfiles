@@ -6,7 +6,6 @@
     "layout": {
       "right": [
         "display",
-        "dualsense",
         "tailscale",
         "github",
         "usage",

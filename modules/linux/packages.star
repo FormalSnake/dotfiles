@@ -17,7 +17,7 @@ DESKTOP = [
     "gnome-keyring-pam", "hyprland-guiutils", "apparmor-abstractions", "gvfs", "tumbler", "nautilus",
     "qt6ct", "qt5ct", "dconf", "gsettings-backend-dconf", "glib2-tools", "adwaita-fonts",
     "google-noto-sans-symbols2-fonts", "google-noto-coloremoji-fonts", "google-noto-sans-cjk-fonts",
-    "liberation-fonts", "easyeffects", "lsp-plugins", "pipewire-tools", "wvkbd", "dualsensectl", "flatpak", "xrandr",
+    "liberation-fonts", "easyeffects", "lsp-plugins", "pipewire-tools", "wvkbd", "flatpak", "xrandr",
     "at-spi2-core", "papers", "loupe", "gnome-text-editor", "celluloid", "udiskie",
     "kf6-kconfig", "qbittorrent", "socat",
 ]
@@ -89,7 +89,6 @@ CACHYOS_NAMES = {
     "cnf": None,
     "cups-filters-cups-browsed": "cups-browsed",
     "dbus-1-daemon": "dbus",
-    "dualsensectl": None,
     "ffmpeg-8": "ffmpeg",
     "fuse": "fuse2",
     "gamescope-session-steam": "gamescope-session-cachyos",

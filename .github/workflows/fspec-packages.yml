@@ -27,7 +27,6 @@ jobs:
           - { pkg: clipssh, platform: aarch64-darwin, runner: macos-26 }
           - { pkg: clipssh, platform: x86_64-linux, runner: ubuntu-24.04 }
           - { pkg: colloid-icon-theme, platform: x86_64-linux, runner: ubuntu-24.04 }
-          - { pkg: dualsensectl, platform: x86_64-linux, runner: ubuntu-24.04 }
           - { pkg: fast, platform: aarch64-darwin, runner: macos-26 }
           - { pkg: fast, platform: x86_64-linux, runner: ubuntu-24.04 }
           - { pkg: fetch, platform: aarch64-darwin, runner: macos-26 }

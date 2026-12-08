@@ -69,16 +69,6 @@ WantedBy=paths.target
         env = {"QT_LOGGING_RULES": "openpods.debug=false"},
         RestartSec = 5,
     ),
-    gui(
-        "dualsense-sync",
-        "/usr/bin/dualsensectl monitor add " + BIN + "/dualsense-settle",
-        "Paint the DualSense lightbar and player LEDs on hotplug",
-        restart = "always",
-        needs = "/usr/bin/dualsensectl",
-        RestartSec = 5,
-    ),
-    gui("dualsense-agents", BIN + "/dualsense-agents", "Mirror T3 Code agent state onto the DualSense lightbar", restart = "always", RestartSec = 30),
-    timer("dualsense-battery", exec = BIN + "/dualsense-sync", schedule = "*/2 * * * *", user = True),
     gui("streamdeck-keys", BIN + "/streamdeck-keys", "Stream Deck keys for T3 Code agents, system and Discord controls", restart = "always", RestartSec = 5),
     # An apply that swaps the script leaves the old one running, Phoenix bridge and all.
     oneshot(

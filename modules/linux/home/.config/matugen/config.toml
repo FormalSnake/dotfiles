@@ -31,14 +31,6 @@ magenta_alt = { color = "#A02F6F", blend = false }
 
 [templates]
 
-# DualSense lightbar. One-line accent payload, dualsense-sync reads it
-# back and also repaints the player LEDs. Full path: this hook runs inside the
-# shell's systemd user service, whose PATH may not include ~/.local/bin.
-[templates.dualsense]
-input_path = "~/.config/matugen/templates/dualsense.tmpl"
-output_path = "~/.cache/dank/dualsense-color"
-post_hook = "$HOME/.local/bin/dualsense-sync || true"
-
 # Ghostty, written into its themes dir; the config references it with
 # `theme = "Matugen"` (see mixins/cli/ghostty.nix). SIGUSR2 live-reloads it
 # without a restart. DMS's own builtin ghostty template writes a

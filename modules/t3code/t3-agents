@@ -11,7 +11,7 @@ means the state database could not be read.
 
 The T3 server has no unscoped thread list (`t3 thread list` takes one
 project), so this reads its sqlite projection read-only. Consumers run it
-over ssh: the Stream Deck, the DualSense lightbar and FormalShell's badges.
+over ssh: the Stream Deck and FormalShell's badges.
 """
 import json
 import os
