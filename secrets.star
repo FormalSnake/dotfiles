@@ -18,6 +18,7 @@ ENV = {
 
 # Read from their files only. anthropic stays out of the shell: Claude Code prefers an
 # ANTHROPIC_API_KEY over the claude.ai login and bills the API.
-FILES = ["anthropic", "lastfm-api-key", "cloudflared-t3", "poke-api-key", "router-admin", "login-password"]
+# canarycode-ios-signing is a base64 tar.gz of ~/.claude/secrets/canarycode-ios-signing.
+FILES = ["anthropic", "lastfm-api-key", "cloudflared-t3", "poke-api-key", "router-admin", "login-password", "canarycode-ios-signing"]
 
 secrets = {"secrets/%s.age" % n: [kyan] for n in list(ENV) + FILES}
