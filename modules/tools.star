@@ -1,4 +1,4 @@
-load("//lib/paths.star", "BREW_PREFIX")
+load("//lib/paths.star", "BREW_PREFIX", "STORE")
 load("//modules/linux/store.star", "sh", "usr_bin")
 
 # The tools every host has, each declared once. Where the platforms get one differently, on(linux,
@@ -209,5 +209,7 @@ def tools(host):
     upstream = ["bun"] if host.name in BREW_PREFIX else []
     if upstream:
         store.append(pkg("bun", version = "bun-v1.4.5", source = github("oven-sh/bun", asset = "bun-darwin-aarch64.zip"), bins = ["bun"]))
+        # The release holds bun alone; bunx is the same binary under another name.
+        store.append(file("~/.local/bin/bunx", mode = "link", target = STORE + "/bun"))
     system = [pkg(n, source = brew()) for n in cli("darwin") if n not in upstream] if mac else []
     return system + apps + linux_only + nvim + store
