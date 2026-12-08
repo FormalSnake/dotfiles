@@ -34,6 +34,12 @@ CASKS = ["helium-browser"]
 
 PACKAGES = [pkg(n, source = brew(cask = True)) for n in CASKS] + [
     pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "3fd697df139f950c28ea4756295d8227afe1723d")),
+    # The Postgres client only, for KangaPlanner's test databases. libpq is keg-only, so Homebrew
+    # links none of its commands.
+    pkg("libpq", source = brew()),
+] + [
+    file("~/.local/bin/" + b, mode = "link", target = BREW + "/opt/libpq/bin/" + b)
+    for b in ["psql", "pg_dump", "pg_restore", "pg_isready"]
 ]
 
 # kyandesutter's is 3773 (modules/t3code).
