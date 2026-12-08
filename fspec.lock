@@ -532,16 +532,8 @@ build = "2e25ac43"
 
 [[pkg]]
 name = "formalshell"
-source = "git:https://github.com/FormalStudio/FormalShell@149a85457fb52b038ea42827aab47c1707f95350"
-rev = "149a85457fb52b038ea42827aab47c1707f95350"
-
-[pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:540fb36ba0b15302585b58e063acf42842847b24eefb447350844e913632a1eb"
-build = "d3f6987e"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:45925f9856de9112fecddd7974700e598356e1979b9cf3ea7576a53fc83674ee"
-build = "d3f6987e"
+source = "git:https://github.com/FormalStudio/FormalShell@bc78c730341a2e8e302466237d9d24d0c0dc3d5d"
+rev = "bc78c730341a2e8e302466237d9d24d0c0dc3d5d"
 
 [[pkg]]
 name = "formalwm"
@@ -1070,6 +1062,11 @@ rev = "a03d36b3f308777730d7513bf41501432002d475"
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/padbridge@sha256:2b9f85e214cdb29eee8db84ea78480306c50d25df64fc658ac97e1c6f7543cc2"
 build = "00f40f6a"
+
+[[pkg]]
+name = "padscope"
+source = "git:https://github.com/FormalSnake/padscope@3de68760108a868ea4284fda9ffdfc8378e84304"
+rev = "3de68760108a868ea4284fda9ffdfc8378e84304"
 
 [[pkg]]
 name = "parsec"
