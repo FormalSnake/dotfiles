@@ -79,7 +79,7 @@ def t3code(host):
     if mac and host.name not in SERVERS:
         # Installed once: the app updates itself from the fork's releases after that, and apply
         # only replaces the bundle when this version moves.
-        out.append(pkg("canarycode-desktop", version = "0.1.1403", source = github("CanaryCoders/CanaryCode", asset = "CanaryCode-*-arm64.dmg"), apps = ["CanaryCode (Beta).app"]))
+        out.append(pkg("canarycode-desktop", version = "0.1.1502", source = github("CanaryCoders/CanaryCode", asset = "CanaryCode-*-arm64.dmg"), apps = ["CanaryCode (Beta).app"]))
     if not mac or host.name not in SERVERS:
         desktop = "~/.t3/userdata/" if mac else "~/.t3-desktop/userdata/"
         out += [

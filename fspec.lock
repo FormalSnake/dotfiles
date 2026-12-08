@@ -175,11 +175,11 @@ hash = "sha256-h4GUegLB9qeA9tkim7YIvKkavIpDWxMHtp+2mMxBaj8="
 [[pkg]]
 name = "canarycode-desktop"
 source = "github:CanaryCoders/CanaryCode"
-version = "0.1.1403"
+version = "0.1.1502"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1403/CanaryCode-0.1.1403-arm64.dmg"
-hash = "sha256-DHlrlN+SazK704E6Y2R0ecvG0R4ulHB5SXksbINUxY4="
+url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1502/CanaryCode-0.1.1502-arm64.dmg"
+hash = "sha256-PC05kC8nfAmwQIcHpz8sZSRCpAIZJgHEQWIKWzkD6J0="
 
 [[pkg]]
 name = "chafa"
@@ -1212,24 +1212,24 @@ hash = "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY="
 [[pkg]]
 name = "t3"
 source = "github:CanaryCoders/CanaryCode"
-version = "0.1.1404"
+version = "0.1.1502"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1404/t3-0.1.1404-darwin-arm64.tar.gz"
-hash = "sha256-yiTRIZCrkxIfC0EKWI8oOk6EYwO0q1yUbxfAg3WbwW0="
+url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1502/t3-0.1.1502-darwin-arm64.tar.gz"
+hash = "sha256-+enp388jtvVBwN8LD5+gHkFJ6ouhpEomwdYY5j8xbsY="
 
 [pkg.x86_64-linux]
-url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1404/t3-0.1.1404-linux-x64.tar.gz"
-hash = "sha256-qsGDaQxMJxDWI7pTqqB+vu0Xh6qbH362eYOySGmtTtk="
+url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1502/t3-0.1.1502-linux-x64.tar.gz"
+hash = "sha256-GlsX5dN7JjE/CMxub9lMH5oIho2NHPc8Cih6KqRsOIw="
 
 [[pkg]]
 name = "t3code-desktop"
 source = "github:CanaryCoders/CanaryCode"
-version = "0.1.1404"
+version = "0.1.1502"
 
 [pkg.x86_64-linux]
-url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1404/CanaryCode-x86_64.AppImage"
-hash = "sha256-bieuYOW+j+QPImJmt0vchjZm8fN4SQsSFNGBHI+zPKk="
+url = "https://github.com/CanaryCoders/CanaryCode/releases/download/v0.1.1502/CanaryCode-x86_64.AppImage"
+hash = "sha256-xHo/Aws6ug6TKmfGfPnPe2HAs//3ffufzzGV5POYG/Q="
 
 [[pkg]]
 name = "tailscale-app"
