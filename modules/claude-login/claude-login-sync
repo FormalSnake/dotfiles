@@ -1,19 +1,17 @@
 #!/bin/bash
 # Keeps this account's Claude logins the same on two Macs. The newer token wins.
-#   claude-login-sync mirror        the keychain here <-> files in ~/.local/state/claude-login-sync
+#   claude-login-sync mirror        the keychain here <-> each profile's .credentials.json
 #   claude-login-sync peer <host>   the keychain here <-> those files on <host>, over ssh
-# A keychain is locked to an ssh session, so <host> runs `mirror` as an agent of its own.
+# Claude Code falls back to <config dir>/.credentials.json when the keychain is locked, which on
+# <host> is every session but a GUI login: ssh, and the T3 daemon after a reboot. When there is a
+# GUI login, <host> runs `mirror` as an agent of its own so its keychain holds the same token.
 set -euo pipefail
 umask 077
 
-state="$HOME/.local/state/claude-login-sync"
-remote_state=".local/state/claude-login-sync"
 account=$(id -un)
 profiles=("$HOME/.claude" "$HOME/.claude-pulse")
 
 log() { echo "$(date '+%F %T') $*"; }
-
-name_of() { local n; n=$(basename "$1"); echo "${n#.}"; }
 
 # Claude Code names the entry after the config directory: none for ~/.claude, else the first
 # eight hex digits of the path's sha256.
@@ -31,16 +29,18 @@ expiry_of() {
   echo "${e:-0}"
 }
 
-login_of() { jq -c '{claudeAiOauth}' <<<"$1"; }
+# $1 with its claudeAiOauth replaced by $2's, so each side keeps its own MCP logins.
+merge() {
+  local current=$1
+  jq -e . >/dev/null 2>&1 <<<"$current" || current='{}'
+  jq -c --argjson current "$current" '$current + {claudeAiOauth}' <<<"$2"
+}
 
 kc_read() { security find-generic-password -a "$account" -s "$1" -w 2>/dev/null || true; }
 
-# Replaces only claudeAiOauth, so the entry keeps this Mac's own MCP logins.
 kc_write() {
-  local service=$1 login=$2 current entry hex line
-  current=$(kc_read "$service")
-  jq -e . >/dev/null 2>&1 <<<"$current" || current='{}'
-  entry=$(jq -c --argjson current "$current" '$current + {claudeAiOauth}' <<<"$login")
+  local service=$1 entry hex line
+  entry=$(merge "$(kc_read "$service")" "$2")
   hex=$(printf %s "$entry" | xxd -p | tr -d '\n')
   line="add-generic-password -U -a \"$account\" -s \"$service\" -X \"$hex\""
   # Over stdin, so the token stays out of ps. security -i cuts a line at 4096 bytes, and past
@@ -53,34 +53,34 @@ kc_write() {
 }
 
 mirror() {
-  mkdir -p "$state"
-  chmod 700 "$state"
   local dir name service file kc saved
   for dir in "${profiles[@]}"; do
-    name=$(name_of "$dir")
+    name=$(basename "$dir")
     service=$(service_of "$dir")
-    file="$state/$name.json"
+    file="$dir/.credentials.json"
     kc=$(kc_read "$service")
     saved=$(cat "$file" 2>/dev/null || true)
     if [ "$(expiry_of "$saved")" -gt "$(expiry_of "$kc")" ]; then
       kc_write "$service" "$saved" && log "$name: keychain took the file's login"
     elif [ "$(expiry_of "$kc")" -gt "$(expiry_of "$saved")" ]; then
-      login_of "$kc" >"$file.tmp" && mv "$file.tmp" "$file" && log "$name: file took the keychain's login"
+      mkdir -p "$dir"
+      merge "$saved" "$kc" >"$file.tmp" && mv "$file.tmp" "$file" && log "$name: file took the keychain's login"
     fi
   done
 }
 
 peer() {
-  local host=$1 dir name service kc theirs
+  local host=$1 dir name service file kc theirs
   local ssh=(ssh -o BatchMode=yes -o ConnectTimeout=10 "$host")
   "${ssh[@]}" true 2>/dev/null || exit 0
   for dir in "${profiles[@]}"; do
-    name=$(name_of "$dir")
+    name=$(basename "$dir")
     service=$(service_of "$dir")
+    file="$name/.credentials.json"
     kc=$(kc_read "$service")
-    theirs=$("${ssh[@]}" "cat $remote_state/$name.json 2>/dev/null" || true)
+    theirs=$("${ssh[@]}" "cat $file 2>/dev/null" || true)
     if [ "$(expiry_of "$kc")" -gt "$(expiry_of "$theirs")" ]; then
-      login_of "$kc" | "${ssh[@]}" "umask 077; mkdir -p $remote_state && cat > $remote_state/$name.json.tmp && mv $remote_state/$name.json.tmp $remote_state/$name.json" &&
+      merge "$theirs" "$kc" | "${ssh[@]}" "umask 077; mkdir -p $name && cat > $file.tmp && mv $file.tmp $file" &&
         log "$name: sent this Mac's login to $host"
     elif [ "$(expiry_of "$theirs")" -gt "$(expiry_of "$kc")" ]; then
       kc_write "$service" "$theirs" && log "$name: took the login $host holds"
