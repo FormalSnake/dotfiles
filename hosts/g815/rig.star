@@ -8,10 +8,11 @@ load("//modules/home/hidden_apps.star", "hide_app")
 # The uids are pinned for the slice drop-ins below; dev/remote.sh's FS_G815_SLOTS matches the count.
 RIG_USERS = ["fstest%d" % n for n in range(8)]
 RIG_UID = 1001
-# The mbp14 and g815 itself both start rig runs (dev/remote.sh).
+# The mbp14, the studio and g815 itself start rig runs (dev/remote.sh).
 RIG_KEYS = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJi88WllIdjMaW5UJYbT7+NRYzSCrnKKYjGR7wL4n4io mbp14",
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGxYo1mVlFzYfDSiHH4nWXYs+ZFz29vYlkRkWxQKxMFv kyandesutter@g815",
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILupZdA7hFVcnsZptZ3THG805U4+1xWwv8lnLcGt/oMA studio",
 ]
 
 # The rig's legs drive foot windows; the desktop terminal is Ghostty, so foot stays out of the launcher.
