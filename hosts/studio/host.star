@@ -37,6 +37,8 @@ PACKAGES = [pkg(n, source = brew(cask = True)) for n in CASKS] + [
     # gog, how agents send mail from Gmail. Its tokens sit in the file keyring, which needs
     # GOG_KEYRING_PASSWORD (~/.claude/secrets/gog-keyring-password), so it works without a login keychain.
     pkg("gogcli", source = brew()),
+    # The pod in /usr/local/bin is 1.11.3, too old for the Expo podspecs of the iOS dev client.
+    pkg("cocoapods", source = brew()),
 ]
 
 # kyandesutter's is 3773 (modules/t3code).
