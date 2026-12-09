@@ -167,10 +167,10 @@ clean:
 
 1. Read the status. Every path you did not create belongs to someone else
    until you have proof otherwise.
-2. Check who else is working there: `ListAgents`, `t3_thread_list`,
-   `t3_worktree_status`, then `pgrep -fl claude` and `git log -1 --format=%cd`
+2. Check who else is working there: `ListAgents`, `canarycode_thread_list`,
+   `canarycode_worktree_status`, then `pgrep -fl claude` and `git log -1 --format=%cd`
    against the mtime of the dirty files.
-3. Another agent is in the tree: message it (`t3_thread_send`) and, only if the
+3. Another agent is in the tree: message it (`canarycode_thread_send`) and, only if the
    two of you would collide, work in your own worktree (rules below). Its
    edits stay untouched, even the ones that look wrong or half-done.
 4. Nobody is in the tree and the dirty files block you: leave them and ask
@@ -234,7 +234,7 @@ Project design systems (tokens, density, motion language) beat any skill.
 
 ## Orchestration: T3 Code
 
-I work in T3 Code. When the `mcp__t3-code__*` tools are present, load the
+I work in T3 Code. When the `mcp__canarycode__*` tools are present, load the
 `t3code` skill before touching a device, a web page, a chart, delegation,
 worktrees, PRs or recurring work. Its Device panel and browser preview
 replace serve-sim and playwriter. Long builds and watchers run as
@@ -439,7 +439,7 @@ behind is a defect, the same as an uncommitted change. A worktree you did not
 make is someone's work in flight: leave it, per the uncommitted-work rule.
 
 Before making one because another agent is in the tree, message that agent
-(`ListAgents`, then `t3_thread_send`) and ask what it is
+(`ListAgents`, then `canarycode_thread_send`) and ask what it is
 touching and for how long. Often the answer makes the worktree unnecessary:
 it is about to commit, it is in other files, or the two of you can take
 turns. The same goes for a leftover worktree you find: ask the agent that
