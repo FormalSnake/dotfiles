@@ -16,6 +16,7 @@ load("//modules/linux/store.star", "BIBATA", "FORMALSHELL", "SHOJI")
 KEYS = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJi88WllIdjMaW5UJYbT7+NRYzSCrnKKYjGR7wL4n4io mbp14",
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGxYo1mVlFzYfDSiHH4nWXYs+ZFz29vYlkRkWxQKxMFv kyandesutter@g815",
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILupZdA7hFVcnsZptZ3THG805U4+1xWwv8lnLcGt/oMA studio",
 ]
 VM_USER = "kyan"
 # Made at boot, beside the config: SELinux keeps hostapd out of /var/lib.
@@ -179,6 +180,8 @@ def _services():
 def _fstestvm(h):
     return [FORMALSHELL, BIBATA] + SHOJI + ROOTFS + SHARED + _session(int(h.name.removeprefix("fstestvm"))) + _services() + [
         file("/etc/ssh/ssh_known_hosts", src = "modules/linux/rootfs/etc/ssh/ssh_known_hosts", perms = "0644"),
+        # The seed's keys reach a disk on its first boot only.
+        file("~/.ssh/authorized_keys", content = "\n".join(KEYS) + "\n", perms = "0600"),
         # Tumbleweed starts bluetoothd from bluetooth.target, which only an adapter brings up.
         file("/etc/systemd/system/multi-user.target.wants/bluetooth.service", mode = "link", target = "/usr/lib/systemd/system/bluetooth.service"),
         # The lingering manager runs the headless parent dev/smoke.sh nests in.
