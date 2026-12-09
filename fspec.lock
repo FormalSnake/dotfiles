@@ -160,17 +160,17 @@ url = "https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-
 hash = "sha256-tjan5+WkF/PzQlFnATuEipgpuWHyE3JgNlSlUjUk3/Q="
 
 [[pkg]]
-name = "canarycode"
+name = "canarycode-cli"
 source = "github:CanaryCoders/CanaryCodeCli"
-version = "0.6.5"
+version = "0.7.0"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.6.5/canarycode-darwin-arm64.tar.gz"
-hash = "sha256-fOOYExi37F2qsSEoxb9gWAEwDrsV+Gj9yZjHMLxvLDE="
+url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.7.0/canarycode-cli-darwin-arm64.tar.gz"
+hash = "sha256-bgOjMIDkwQX/ftqCF4vAWW+M5zcUp/+986rKl4/a7d0="
 
 [pkg.x86_64-linux]
-url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.6.5/canarycode-linux-x64.tar.gz"
-hash = "sha256-h4GUegLB9qeA9tkim7YIvKkavIpDWxMHtp+2mMxBaj8="
+url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.7.0/canarycode-cli-linux-x64.tar.gz"
+hash = "sha256-RvO3VB7ooGks3jOysRfM0kY4niZhwKvI6JkN4l8DER0="
 
 [[pkg]]
 name = "canarycode-desktop"

@@ -1,4 +1,4 @@
-load("//lib/paths.star", "BREW_PREFIX", "STORE")
+load("//lib/paths.star", "BREW_PREFIX", "STORE", "brew_of")
 load("//modules/linux/store.star", "sh", "usr_bin")
 
 # The tools every host has, each declared once. Where the platforms get one differently, on(linux,
@@ -172,8 +172,15 @@ def tools(host):
             source = url("https://registry.npmjs.org/@anthropic-ai/claude-code-%s/-/claude-code-%s-2.1.337.tgz" % (on("linux-x64", "darwin-arm64"), on("linux-x64", "darwin-arm64"))),
             mode = "pinned",
         ),
-        # A coding agent for the open-weight models behind CanaryLLM (CANARYLLM_API_KEY).
-        pkg("canarycode", version = "0.6.5", source = github("CanaryCoders/CanaryCodeCli", asset = on("canarycode-linux-x64.tar.gz", "canarycode-darwin-arm64.tar.gz")), keep_data = True),
+        # A coding agent for the open-weight models behind CanaryLLM (CANARYLLM_API_KEY). Its command
+        # is canarycode-cli: `canarycode` is the launcher the CanaryCode desktop app installs. Its
+        # data kept the old name.
+        pkg(
+            "canarycode-cli",
+            version = "0.7.0",
+            source = github("CanaryCoders/CanaryCodeCli", asset = on("canarycode-cli-linux-x64.tar.gz", "canarycode-cli-darwin-arm64.tar.gz")),
+            data = ["~/.config/canarycode", "~/.local/share/canarycode", "~/.local/state/canarycode", "~/.cache/canarycode"],
+        ),
         pkg("fut", version = "0.24", source = on(github("mikker/fut"), github("mikker/fut", asset = "fut-macos-arm64.tar.gz"))),
         pkg("fast", source = git("https://github.com/maaslalani/fast", rev = "26d8fc9c189ba748c68f8930af11dee5c2467f7e", **on({}, {"deps": ["go"]}))),
         pkg("fetch", source = git("https://github.com/areofyl/fetch", rev = "7b19d22c2d8e4b7b2295cc625c9fdf87adcabbcd")),
@@ -192,6 +199,11 @@ def tools(host):
             pkg("tmux-agent-sidebar", source = git("https://github.com/hiroppy/tmux-agent-sidebar", rev = "2cff1cb955363394f8dd9c52d040d027536cfbd8")),
         ),
     ]
+
+    # The pnpm a repo pins in packageManager. Tools that run the first pnpm on PATH (vite-plus's vp)
+    # would otherwise find the studio's /usr/local/bin/pnpm, which is its owner's and predates catalogs.
+    node = brew_of(host) + "/opt/node@24/bin" if mac else "/usr/bin"
+    store.append(file("~/.local/bin/pnpm", content = '#!/bin/sh\nexec %s/node %s/corepack pnpm "$@"\n' % (node, node), perms = "0755"))
 
     # A Mac runs the Tailscale app instead.
     linux_only = [] if mac else [

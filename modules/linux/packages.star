@@ -220,6 +220,8 @@ CACHYOS_PACKAGES = [
     # Makes PipeWire ALSA's default device. Without it `default` is card 0, the NVIDIA HDMI
     # output on g815, and an app that plays through ALSA (kopuz) finds no device.
     "pipewire-alsa",
+    # Arch ships corepack apart from nodejs; the pnpm shim in modules/tools.star runs it.
+    "corepack",
     # Defaults of a CachyOS install the spec does otherwise: firewalld, fspec generations and
     # explicit NVIDIA packages with prebuilt signed modules.
     "!ufw", "!earlyoom", "!cachy-update", "!cachyos-hello", "!snap-pac", "!chwd", "!nvidia-open-dkms", "!linux-cachyos-lts",

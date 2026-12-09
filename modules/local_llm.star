@@ -1,7 +1,7 @@
 load("//lib/paths.star", "LIBEXEC")
 load("//lib/units.star", "oneshot")
 
-# A local model for quick fixes in canarycode, which lists whatever Ollama on 127.0.0.1:11434 has.
+# A local model for quick fixes in canarycode-cli, which lists whatever Ollama on 127.0.0.1:11434 has.
 # qwen3.5:4b was the best of seven on the g815 (8 of 10 small fixes, about 20 s each) while staying
 # on the GPU beside the desktop. The 9B models spill half onto the CPU and stall the machine.
 MODEL = "qwen3.5:4b"
@@ -12,7 +12,7 @@ MODELFILE = "FROM %s\nPARAMETER num_ctx 16384\n" % MODEL
 
 # The ollama client panics without HOME, which a system unit does not set. The base tag is removed
 # after the create (quickfix keeps its layers): under its own name it runs at Ollama's 4k default
-# while canarycode reads 262k from it, so picking it there fails every prompt.
+# while canarycode-cli reads 262k from it, so picking it there fails every prompt.
 CREATE = """#!/bin/sh
 export HOME=/root
 stamp=/var/lib/fspec-ollama-quickfix
@@ -22,7 +22,7 @@ ollama pull %s && ollama create quickfix -f /etc/ollama/quickfix.Modelfile && ol
     cp /etc/ollama/quickfix.Modelfile "$stamp"
 """ % (MODEL, MODEL)
 
-# bare: without it canarycode sends CLAUDE.md, which is larger than the model's whole context.
+# bare: without it canarycode-cli sends CLAUDE.md, which is larger than the model's whole context.
 # Shell asks every time: sudo is passwordless here, and in testing the model edited the live /etc
 # when it was asked about a copy.
 AGENT = """---
