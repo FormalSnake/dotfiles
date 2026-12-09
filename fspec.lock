@@ -175,11 +175,11 @@ hash = "sha256-RvO3VB7ooGks3jOysRfM0kY4niZhwKvI6JkN4l8DER0="
 [[pkg]]
 name = "canarycode-desktop"
 source = "github:CanaryCoders/CanaryCode-internal"
-version = "0.1.1505"
+version = "0.1.1507"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1505/CanaryCode-0.1.1505-arm64.dmg"
-hash = "sha256-XdWxedrpgA9QGHneFaqb6c/WCrn157xS2x0RHOQ5s3k="
+url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1507/CanaryCode-0.1.1507-arm64.dmg"
+hash = "sha256-EvG4GvGa++VI4lj/NDt8spLdcJYuCX3JJcY/J+wTAzk="
 
 [[pkg]]
 name = "chafa"
@@ -1216,11 +1216,11 @@ hash = "sha256-XEKdgzxHVT1YhOHt8HGma889eIKCuFTuVQkjbwXym70="
 [[pkg]]
 name = "t3code-desktop"
 source = "github:CanaryCoders/CanaryCode-internal"
-version = "0.1.1505"
+version = "0.1.1507"
 
 [pkg.x86_64-linux]
-url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1505/CanaryCode-x86_64.AppImage"
-hash = "sha256-w2ex2RpygG6npJLhCCUxdzWLaP66ZMdS0h4wzDX1k9s="
+url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1507/CanaryCode-x86_64.AppImage"
+hash = "sha256-n1G4BknlML1NSB1k/82Ly4+7WSydi2dXLbgZLK1Q/RQ="
 
 [[pkg]]
 name = "tailscale-app"
