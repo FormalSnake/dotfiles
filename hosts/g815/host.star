@@ -110,6 +110,8 @@ g815 = host(
             "iommu.passthrough=0", "module.sig_enforce=1", "sysctl.kernel.kexec_load_disabled=1",
         ] + QUIET_ARGS,
     ),
+    # The CachyOS install named en_US.UTF-8 in locale.conf and generated nothing, so every program ran in C.
+    locale = "en_US.UTF-8",
     users = [user(USER, uid = 1000, shell = "fish", groups = GROUPS + ["gamemode", "libvirt"])] + rig_users(),
     modules = [
         # The 256 GB root counts as low under 45 GB.
