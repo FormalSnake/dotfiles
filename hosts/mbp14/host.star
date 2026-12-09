@@ -55,7 +55,8 @@ LINEARMOUSE = [file(
         "$schema": "https://app.linearmouse.org/schema/0.13.0",
         "schemes": [{"if": {"device": {"category": "mouse"}}, "scrolling": {"reverse": {"vertical": True}}}],
     },
-)]
+), # The app's own "Start at login" toggle registers no login item, so launchd starts it.
+service("linearmouse", exec = "/usr/bin/open -g -a LinearMouse", user = True)]
 
 SYSTEM = mac_defaults({
     "NSGlobalDomain": {"com.apple.swipescrolldirection": True},
