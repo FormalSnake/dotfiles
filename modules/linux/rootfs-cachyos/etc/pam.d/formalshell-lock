@@ -1,3 +1,9 @@
 #%PAM-1.0
+# The smoke rig's slot users (group fstest) type a wrong password on purpose
+# in several legs, and system-auth's pam_faillock then refused their real one
+# for ten minutes. They check pam_unix alone; everyone else goes through
+# system-auth as before.
+auth     [success=ignore default=1]  pam_succeed_if.so quiet user ingroup fstest
+auth     [success=done default=die]  pam_unix.so
 auth     include        system-auth
 account  include        system-auth
