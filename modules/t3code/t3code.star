@@ -89,6 +89,16 @@ def t3code(host):
         # only replaces the bundle when this version moves.
         out.append(pkg("canarycode-desktop", version = "0.1.1505", source = github("CanaryCoders/CanaryCode", asset = "CanaryCode-*-arm64.dmg"), apps = ["CanaryCode (Beta).app"]))
     if not mac or host.name not in SERVERS:
+        # CanaryCode's releases are private. The desktop app updates itself, and installs t3 on the
+        # hosts it reaches over SSH, from the tokened feed in this policy, which T3 Code reads from
+        # a fixed system path as whoever runs it.
+        out.append(secret(
+            "/Library/Application Support/T3Code/policy.json" if mac else "/etc/t3code/policy.json",
+            src = "secrets/canarycode-policy.age",
+            owner = "root:wheel" if mac else "root:root",
+            perms = "0644",
+            identities = ["~/.config/age/keys.txt"] if mac else ["/etc/ssh/ssh_host_ed25519_key", "~/.config/age/keys.txt"],
+        ))
         desktop = "~/.t3/userdata/" if mac else "~/.t3-desktop/userdata/"
         environments = dict(SERVERS, **{n: b for n, b in DESKTOP_BACKENDS.items() if b["host"] != host.name})
         backend = [b for b in DESKTOP_BACKENDS.values() if b["host"] == host.name]

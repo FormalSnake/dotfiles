@@ -21,4 +21,6 @@ ENV = {
 # canarycode-ios-signing is a base64 tar.gz of ~/.claude/secrets/canarycode-ios-signing.
 FILES = ["anthropic", "lastfm-api-key", "cloudflared-t3", "poke-api-key", "router-admin", "login-password", "canarycode-ios-signing"]
 
-secrets = {"secrets/%s.age" % n: [kyan] for n in list(ENV) + FILES}
+# canarycode-policy is T3 Code's managed policy file, a secret for the release token in its feed
+# URL (modules/t3code).
+secrets = {"secrets/%s.age" % n: [kyan] for n in list(ENV) + FILES + ["canarycode-policy"]}
