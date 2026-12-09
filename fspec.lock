@@ -797,11 +797,11 @@ source = "zypper:"
 [[pkg]]
 name = "linux-cachyos-eac-nvidia-open"
 source = "pacman:"
-version = "7.3.7-2"
+version = "7.3.8-1"
 
 [pkg.x86_64-linux]
-url = "https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-v3/linux-cachyos-eac-nvidia-open-7.3.7-2-x86_64.pkg.tar.zst"
-hash = "sha256-jt+479MXgIsnZfzR2VqTEHO5OUK9zJqGYNSAkGupzgQ="
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-v3/linux-cachyos-eac-nvidia-open-7.3.8-1-x86_64.pkg.tar.zst"
+hash = "sha256-PUww3xWHxe0Qf1hx/nEZ7ltwMeQMxHyHVbCFCY8lJxk="
 
 [[pkg]]
 name = "linux-cachyos-nvidia-open"
@@ -1015,11 +1015,11 @@ hash = "sha256-5zcyYG1WxBV65byQZJk2euJ1JoJaD3cmjKO0bErkFwk="
 [[pkg]]
 name = "ollama-cuda"
 source = "pacman:"
-version = "0.40.19-1.1"
+version = "0.40.21-1.1"
 
 [pkg.x86_64-linux]
-url = "file:///var/cache/pacman/pkg/ollama-cuda-0.40.19-1.1-x86_64_v3.pkg.tar.zst"
-hash = "sha256-NCTDipCgxDGhHHUojXARXNS/YJcVfA8me9++kIL72aE="
+url = "https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/ollama-cuda-0.40.21-1.1-x86_64_v3.pkg.tar.zst"
+hash = "sha256-HqXEHmLm0ibInrXNr3XHr5f3zqlHqSQS97QU+BZL9/s="
 
 [[pkg]]
 name = "opencore"
