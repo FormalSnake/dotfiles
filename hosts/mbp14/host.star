@@ -28,6 +28,8 @@ CASKS = [
     "rex-app",
     # macOS has one natural scrolling switch for every device; this reverses it for mice only.
     "linearmouse",
+    # Hides menu bar items behind a divider; the layout is set in its settings.
+    "thaw",
 ]
 
 BREW = [pkg(n, source = brew()) for n in FORMULAE] + [pkg(n, source = brew(cask = True)) for n in CASKS] + [
