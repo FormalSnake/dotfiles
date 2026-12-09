@@ -48,7 +48,9 @@ HELIUM_1PASSWORD = [file(
 )]
 
 SYSTEM = mac_defaults({
+    "NSGlobalDomain": {"com.apple.swipescrolldirection": False},
     "com.apple.dock": {
+        "orientation": "right",
         "persistent-apps": dock(
             "/Applications/Helium.app",
             "/Applications/Ghostty.app",
