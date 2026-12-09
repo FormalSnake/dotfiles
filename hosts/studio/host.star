@@ -42,10 +42,15 @@ PACKAGES = [pkg(n, source = brew(cask = True)) for n in CASKS] + [
 # kyandesutter's is 3773 (modules/t3code).
 T3_PORTS = {"alejandro": 3774}
 
+MEMBER_KEYS = {
+    "alejandro": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA84rbI1A77I3JAM4MWpka6CE2TexHGo7XwLEfpXn+qR ale@MacBook-Air-de-Alejandro.local\n",
+}
+
 def member(host):
     """What every account but the first gets: the tools on PATH, and its own `fspec app` list."""
     path = 'export PATH="$HOME/.local/bin:%s:%s/bin:%s/sbin:$PATH"\n' % (STORE, BREW, BREW)
-    return [file("~/.zprofile", content = path)] + apps(host) + mac_server(host, host.user.home, T3_PORTS[host.user.name], "/bin/zsh")
+    keys = file("~/.ssh/authorized_keys", content = MEMBER_KEYS[host.user.name], perms = "0600")
+    return [file("~/.zprofile", content = path), keys] + apps(host) + mac_server(host, host.user.home, T3_PORTS[host.user.name], "/bin/zsh")
 
 studio = host(
     name = "studio",
@@ -56,7 +61,8 @@ studio = host(
     users = [
         user("kyandesutter", uid = 502, shell = BREW + "/bin/fish"),
         user("brew", full_name = "Homebrew", admin = True),
-        user("alejandro", full_name = "Alejandro", admin = False, modules = [member]),
+        # Remote Login here admits admins only, and com.apple.access_ssh is how anyone else gets in.
+        user("alejandro", full_name = "Alejandro", admin = False, groups = ["com.apple.access_ssh"], modules = [member]),
     ],
     modules = [fspec, SYSTEM, mac_secrets, tools, apps, PACKAGES, home(), fastfetch, SERVICES, claude_login_mirror],
 )
