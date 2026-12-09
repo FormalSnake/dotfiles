@@ -39,6 +39,8 @@ PACKAGES = [pkg(n, source = brew(cask = True)) for n in CASKS] + [
     pkg("gogcli", source = brew()),
     # The pod in /usr/local/bin is 1.11.3, too old for the Expo podspecs of the iOS dev client.
     pkg("cocoapods", source = brew()),
+    # FormalShell's rig scripts time their ssh waits with `timeout`.
+    pkg("coreutils", source = brew()),
 ]
 
 # kyandesutter's is 3773 (modules/t3code).
