@@ -38,13 +38,13 @@ def pick_claude(host):
         ),
     ]
 
-def mac_server(host, home, port, shell):
+def mac_server(host, home, port, shell, lan = False):
     """A T3 Code server in one account's session. Each account on a shared Mac has its own port."""
     return [
         file("~/Developer/.keep", mode = "seed", content = ""),
         service(
             "t3code",
-            exec = "%s/t3 serve --host 127.0.0.1 --port %d %s/Developer" % (STORE, port, home),
+            exec = "%s/t3 serve %s --port %d %s/Developer" % (STORE, "--lan" if lan else "--host 127.0.0.1", port, home),
             user = True,
             restart = "always",
             env = {"PATH": path_of(home, brew_of(host)), "SHELL": shell},

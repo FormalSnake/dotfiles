@@ -44,6 +44,9 @@ PACKAGES = [pkg(n, source = brew(cask = True)) for n in CASKS] + [
 # kyandesutter's is 3773 (modules/t3code).
 T3_PORTS = {"alejandro": 3774}
 
+# Accounts whose server answers on the office LAN, for a laptop that connects without a tunnel.
+T3_LAN = ["alejandro"]
+
 MEMBER_KEYS = {
     "alejandro": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA84rbI1A77I3JAM4MWpka6CE2TexHGo7XwLEfpXn+qR ale@MacBook-Air-de-Alejandro.local\n",
 }
@@ -52,7 +55,7 @@ def member(host):
     """What every account but the first gets: the tools on PATH, and its own `fspec app` list."""
     path = 'export PATH="$HOME/.local/bin:%s:%s/bin:%s/sbin:$PATH"\n' % (STORE, BREW, BREW)
     keys = file("~/.ssh/authorized_keys", content = MEMBER_KEYS[host.user.name], perms = "0600")
-    return [file("~/.zprofile", content = path), keys] + apps(host) + mac_server(host, host.user.home, T3_PORTS[host.user.name], "/bin/zsh")
+    return [file("~/.zprofile", content = path), keys] + apps(host) + mac_server(host, host.user.home, T3_PORTS[host.user.name], "/bin/zsh", lan = host.user.name in T3_LAN)
 
 studio = host(
     name = "studio",
