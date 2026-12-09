@@ -558,7 +558,11 @@ source = "git:https://github.com/FormalStudio/formalspec@main"
 rev = "1a4be16b6def2716b1f01e667edcc0b1ab7793ee"
 
 [pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:1487b49f32e26894f3608bf642da36bb64c9053d2c0406d85e7dc3579aa14d07"
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:6daab0da5e89c3327c458e0747604909691a087995adfeba607f80d71fc9d888"
+build = "c90d7b61"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:5ba233ba58a2359393a5419ce0c88d5d5df869fa17d8de77f26900b238ca935a"
 build = "c90d7b61"
 
 [[pkg]]
