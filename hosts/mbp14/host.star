@@ -26,6 +26,8 @@ CASKS = [
     "monitorcontrol",
     # Superlogical's terminal multiplexer.
     "rex-app",
+    # macOS has one natural scrolling switch for every device; this reverses it for mice only.
+    "linearmouse",
 ]
 
 BREW = [pkg(n, source = brew()) for n in FORMULAE] + [pkg(n, source = brew(cask = True)) for n in CASKS] + [
@@ -47,8 +49,16 @@ HELIUM_1PASSWORD = [file(
     },
 )]
 
+LINEARMOUSE = [file(
+    "~/Library/Application Support/linearmouse/linearmouse.json",
+    content = {
+        "$schema": "https://app.linearmouse.org/schema/0.13.0",
+        "schemes": [{"if": {"device": {"category": "mouse"}}, "scrolling": {"reverse": {"vertical": True}}}],
+    },
+)]
+
 SYSTEM = mac_defaults({
-    "NSGlobalDomain": {"com.apple.swipescrolldirection": False},
+    "NSGlobalDomain": {"com.apple.swipescrolldirection": True},
     "com.apple.dock": {
         "orientation": "right",
         "persistent-apps": dock(
@@ -66,5 +76,5 @@ mbp14 = host(
     platform = "aarch64-darwin",
     # The first account macOS setup creates.
     users = [user("kyandesutter", uid = 501, shell = "/opt/homebrew/bin/fish")],
-    modules = [fspec, tools, my_apps, apps, BREW, home(), fastfetch, darwin, SYSTEM, HELIUM_1PASSWORD, storage_gc(), wallpaper_sync, claude_login_peer, spaceman],
+    modules = [fspec, tools, my_apps, apps, BREW, home(), fastfetch, darwin, SYSTEM, HELIUM_1PASSWORD, LINEARMOUSE, storage_gc(), wallpaper_sync, claude_login_peer, spaceman],
 )
