@@ -1203,15 +1203,15 @@ hash = "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY="
 [[pkg]]
 name = "t3"
 source = "github:CanaryCoders/CanaryCode-internal"
-version = "0.1.1505"
+version = "0.1.1507"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1505/t3-0.1.1505-darwin-arm64.tar.gz"
-hash = "sha256-mfop53JY3XRofuXrroHSsXD8wSLZrfV5I/ox6ToGdj4="
+url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1507/t3-0.1.1507-darwin-arm64.tar.gz"
+hash = "sha256-BwFvgXKqy4Nt1wwIgo+1H749pGSBn3iMsEIEi6nw7K8="
 
 [pkg.x86_64-linux]
-url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1505/t3-0.1.1505-linux-x64.tar.gz"
-hash = "sha256-XEKdgzxHVT1YhOHt8HGma889eIKCuFTuVQkjbwXym70="
+url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1507/t3-0.1.1507-linux-x64.tar.gz"
+hash = "sha256-ucQMc7yrIhuKZfKsJQLqrEGQUOOC/N9dLftbG50x30M="
 
 [[pkg]]
 name = "t3code-desktop"
