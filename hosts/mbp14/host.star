@@ -22,8 +22,8 @@ CASKS = [
     "moonlight",
     # Discord is Sunbird's Discord Phoenix (modules/home/sunbird.star).
     "signal", "beeper", "alcove",
-    # External monitor brightness and volume over DDC.
-    "monitorcontrol",
+    # Renders the 1x ASUS at HiDPI so Liquid Glass edges are not aliased; also does DDC brightness.
+    "betterdisplay",
     # Superlogical's terminal multiplexer.
     "rex-app",
     # macOS has one natural scrolling switch for every device; this reverses it for mice only.
