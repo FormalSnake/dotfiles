@@ -496,7 +496,7 @@ oci = "ghcr.io/formalsnake/fspec-cache/formalmusic@sha256:e78bccc98fd72b3e991384
 build = "f57a8fb2"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalmusic@sha256:4b5202c5b28d88c8c8e1c643f330675961e8f965078de8c21344aeb76611edb5"
+oci = "ghcr.io/formalsnake/fspec-cache/formalmusic@sha256:cbc55ee70eec36413960f5e7c1cedd414e2fb5786257e821c8c2307de2c20eff"
 build = "7f98f44b"
 
 [[pkg]]
@@ -1433,7 +1433,7 @@ source = "git:https://github.com/jjsullivan5196/wvkbd@v0.21"
 rev = "f7e9ea3a7565decd0d120861c1cb36a7b6836244"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/wvkbd@sha256:94ace6954fe6eaba5b50f8e09101e5aa0a380bac95df967b03220453a8bfc58c"
+oci = "ghcr.io/formalsnake/fspec-cache/wvkbd@sha256:4f10742129ed1dcb0e2bf243cb1f8c17f7408cd6211295da2880edf92e6cd766"
 build = "1cccb180"
 
 [[pkg]]
