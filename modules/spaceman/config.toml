@@ -46,8 +46,6 @@ defaults = false
 "ctrl+alt+cmd+shift+0" = "move 10"
 
 [settings]
-# formalwm tiles in columns.
-layout = "columns"
 # formalwm moves the pointer only when focus lands on another display, to the window's middle,
 # and never focuses a window on hover.
 mouse_follows_focus = "display"

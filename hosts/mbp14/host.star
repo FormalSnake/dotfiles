@@ -54,8 +54,19 @@ HELIUM_1PASSWORD = [file(
 LINEARMOUSE = [file(
     "~/Library/Application Support/linearmouse/linearmouse.json",
     content = {
-        "$schema": "https://app.linearmouse.org/schema/0.13.0",
-        "schemes": [{"if": {"device": {"category": "mouse"}}, "scrolling": {"reverse": {"vertical": True}}}],
+        "$schema": "https://schema.linearmouse.app/0.13.0",
+        "schemes": [
+            {"if": {"device": {"category": "mouse"}}, "scrolling": {"reverse": {"vertical": True}}},
+            {
+                "if": {"device": {"category": "mouse", "productID": "0xb034", "serialNumber": "B6C45BBB", "vendorID": "0x46d"}},
+                "buttons": {
+                    "autoScroll": {"enabled": True, "mode": "toggle", "trigger": {"button": 2}},
+                    "universalBackForward": True,
+                },
+                "logitech": {"highResolutionWheel": True},
+                "pointer": {"disableAcceleration": False},
+            },
+        ],
     },
 )]
 
@@ -66,6 +77,7 @@ SYSTEM = mac_defaults({
         "persistent-apps": dock(
             "/Applications/Helium.app",
             "/Applications/Ghostty.app",
+            "/Applications/Rex.app",
             "/Applications/CanaryCode (Beta).app",
             "/System/Applications/Calendar.app",
             "/System/Applications/Messages.app",
