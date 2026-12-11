@@ -11,7 +11,13 @@ load("//modules/tailscale.star", "serve")
 SERVERS = {
     "g815": {"alias": "g815", "id": "d0c1975c-343f-40d3-8370-2689724f8040"},
     "studio": {"alias": "studio", "id": "76f395b8-7420-45e8-928e-c43b0dae0de0"},
+    # 3773 there is kdesutter's own server. No tailscale on it, so no serve handler, and nobody
+    # sits at it, so no desktop app.
+    "skaibox": {"alias": "skaibox", "id": "e43c2bc5-8735-4fe3-b3d4-4e88b2844d33", "port": 3775, "serve": False, "headless": True},
 }
+
+def _port(s):
+    return s.get("port", 3773)
 
 # A Mac desktop that runs no server is still reachable: over ssh the launcher reuses the backend
 # that owns its ~/.t3 as an external server. The id is seeded there so the other desktops' records
@@ -64,8 +70,8 @@ def _environment(name, s):
     return {
         "environmentId": s["id"],
         "label": name,
-        "httpBaseUrl": "http://127.0.0.1:3773",
-        "wsBaseUrl": "ws://127.0.0.1:3773",
+        "httpBaseUrl": "http://127.0.0.1:%d" % _port(s),
+        "wsBaseUrl": "ws://127.0.0.1:%d" % _port(s),
         "createdAt": "2026-10-25T00:00:00.000Z",
         "lastConnectedAt": None,
         "desktopSsh": {"alias": s["alias"], "hostname": s["alias"], "username": None, "port": None},
@@ -88,7 +94,7 @@ def t3code(host):
         # Installed once: the app updates itself from the fork's releases after that, and apply
         # only replaces the bundle when this version moves.
         out.append(pkg("canarycode-desktop", version = "0.1.1507", source = github("CanaryCoders/CanaryCode-internal", asset = "CanaryCode-*-arm64.dmg"), apps = ["CanaryCode (Beta).app"]))
-    if not mac or host.name not in SERVERS:
+    if not SERVERS.get(host.name, {}).get("headless") and (not mac or host.name not in SERVERS):
         # CanaryCode's releases are private. The desktop app updates itself, and installs t3 on the
         # hosts it reaches over SSH, from the tokened feed in this policy, which T3 Code reads from
         # a fixed system path as whoever runs it.
@@ -116,12 +122,13 @@ def t3code(host):
             }),
         ]
     if host.name in SERVERS:
-        exec = STORE + "/t3 serve --host 127.0.0.1 --port 3773 " + home + "/Developer"
+        server = SERVERS[host.name]
+        exec = "%s/t3 serve --host 127.0.0.1 --port %d %s/Developer" % (STORE, _port(server), home)
         out += [
             file("~/.t3/userdata/settings.json", mode = "patch", owns = dict(pulse, **DEVICES) if mac else pulse),
-        ] + (mac_server(host, home, 3773, brew_of(host) + "/bin/fish") + [
-            file("~/.t3/userdata/environment-id", mode = "seed", content = SERVERS[host.name]["id"]),
-        ] + pick_claude(host) if mac else [
+            file("~/.t3/userdata/environment-id", mode = "seed", content = server["id"]),
+        ] + (mac_server(host, home, _port(server), brew_of(host) + "/bin/fish") + pick_claude(host) if mac else [
+            file("~/Developer/.keep", mode = "seed", content = ""),
             service(
                 "t3code",
                 exec = exec,
@@ -132,5 +139,5 @@ def t3code(host):
                 env = {"PATH": BIN + ":" + STORE + ":" + home + "/.bun/bin:/usr/bin:/bin", "SHELL": "/usr/bin/fish"},
                 systemd = {"RestartSec": 5, "WorkingDirectory": home, "unit": {"ConditionPathExists": STORE + "/t3"}},
             ),
-        ]) + [serve("t3code-serve", 8773, "http://127.0.0.1:3773")]
+        ]) + ([serve("t3code-serve", 8773, "http://127.0.0.1:%d" % _port(server))] if server.get("serve", True) else [])
     return out + agents(host.name)

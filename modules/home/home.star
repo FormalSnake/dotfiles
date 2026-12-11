@@ -14,14 +14,17 @@ DARWIN_PATHS = {
     ".config/lazydocker/config.yml": "Library/Application Support/jesseduffield/lazydocker/config.yml",
 }
 
-def home(linked = []):
+def home(linked = [], desktop = True):
     """Every host's home: home/, the platform's layer, then hosts/<name>/home/.
 
     `linked` names repo paths that link into the checkout instead, so an edit lands in the repo.
+    A Linux host nobody sits at passes `desktop = False` and gets neither the session's files nor
+    its apps.
     """
     def module(host):
         linux = host.platform.is_linux
-        roots = ["home/", "modules/linux/home/" if linux else "modules/darwin/home/", "hosts/%s/home/" % host.name]
+        layer = ("modules/linux/home/" if linux else "modules/darwin/home/") if desktop else None
+        roots = [r for r in ["home/", layer, "hosts/%s/home/" % host.name] if r]
         dests = {src: _dest(roots, src) for src in linked}
         files = tree(roots, dest = "~/", skip = dests.values(), rename = {} if linux else DARWIN_PATHS)
         files += [file("~/" + d, src = src, mode = "link") for src, d in dests.items()]
@@ -30,7 +33,7 @@ def home(linked = []):
             # gh by its full path: git runs a helper without the shell's PATH.
             gh = '\thelper = ""\n\thelper = "%s/bin/gh auth git-credential"\n' % brew_of(host)
             files.append(file("~/.config/git/gh", content = "".join(['[credential "https://%s"]\n%s' % (h, gh) for h in ["gist.github.com", "github.com"]])))
-        if linux:
+        if linux and desktop:
             files += SERVICES + HIDDEN_APPS + FLATPAKS + DISCORD + SUNBIRD + TOOLS
         return files
     return module

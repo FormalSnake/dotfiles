@@ -89,6 +89,16 @@ hash = "sha256-+SIas/IyVLpZmwvSCxBIsmvjFiPrNrumr+uEV3d07vc="
 
 [[pkg]]
 name = "bat"
+source = "aqua:sharkdp/bat"
+version = "0.27.0"
+
+[pkg.x86_64-linux]
+url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-unknown-linux-musl.tar.gz"
+hash = "sha256-NQskQIfFVdMW+Cw8LuReMnO02sJTCJC+iSRS64qj0iw="
+bins = ["bat-v0.27.0-x86_64-unknown-linux-musl/bat"]
+
+[[pkg]]
+name = "bat"
 source = "brew"
 version = "0.27.0"
 
@@ -140,6 +150,10 @@ version = "bun-v1.4.5"
 [pkg.aarch64-darwin]
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip"
 hash = "sha256-tda8LhPK8U5XyJZh6J79Bz/xYWW0G/5DiCYWQQYJzRA="
+
+[pkg.x86_64-linux]
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip"
+hash = "sha256-lFWbO1KJlaSUUvnyQEzsdPLv19BuCgAKjNIUsCw2Zus="
 
 [[pkg]]
 name = "cachyos-eac-signing-key"
@@ -277,6 +291,16 @@ version = "1.60.1 (92169)+92169"
 [pkg.any]
 url = "https://releases.diabrowser.com/release/Dia-1.60.1-92169.zip"
 hash = "sha256-fBhUGfDX4V0JmGMq5IK0onq9ohNQ2QHoZ+GXGwhegAw="
+
+[[pkg]]
+name = "direnv"
+source = "aqua:direnv/direnv"
+version = "2.38.2"
+
+[pkg.x86_64-linux]
+url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.linux-amd64"
+hash = "sha256-FIggoYeTDTbKaiBFBOXNsw2Dls0al+ZMOz8Q15PBEkc="
+bins = ["direnv"]
 
 [[pkg]]
 name = "direnv"
@@ -718,6 +742,15 @@ version = "1.8.2"
 
 [[pkg]]
 name = "just"
+source = "aqua:casey/just"
+version = "1.59.0"
+
+[pkg.x86_64-linux]
+url = "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz"
+hash = "sha256-QJBEYXtvBlF8EDXlXKOMjIVv+LZQ5BvCqh74LVkDoj4="
+
+[[pkg]]
+name = "just"
 source = "brew"
 version = "1.59.0"
 
@@ -808,6 +841,16 @@ version = "7.3.8-1"
 [pkg.x86_64-linux]
 url = "file:///var/cache/pacman/pkg/linux-cachyos-nvidia-open-7.3.8-1-x86_64_v3.pkg.tar.zst"
 hash = "sha256-NSX7SCMWlrwmv57zgFBr7rjs+1Eg6ld2gUY1Q0fFJq8="
+
+[[pkg]]
+name = "lsd"
+source = "aqua:lsd-rs/lsd"
+version = "1.2.0"
+
+[pkg.x86_64-linux]
+url = "https://github.com/lsd-rs/lsd/releases/download/v1.2.0/lsd-v1.2.0-x86_64-unknown-linux-musl.tar.gz"
+hash = "sha256-d4SdoSEDNlNCWFUaWBQBuhmua417ZqKh/v8UitQeOBQ="
+bins = ["lsd-v1.2.0-x86_64-unknown-linux-musl/lsd"]
 
 [[pkg]]
 name = "lsd"

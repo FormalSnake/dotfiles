@@ -119,6 +119,31 @@ CACHYOS_VENDOR = {
     "oras": [pkg("oras", version = "1.4.0", source = github("oras-project/oras", asset = "oras_*_linux_amd64.tar.gz"))],
 }
 
+def agent_clis(host):
+    """The agent CLIs, the same pins on every host that runs agents."""
+    def on(linux, darwin):
+        return darwin if host.platform.is_darwin else linux
+
+    return [
+        # CanaryCode, our fork of T3 Code. The server tarball and its binary are still named t3.
+        pkg("t3", version = "0.1.1507", source = github("CanaryCoders/CanaryCode-internal", asset = on("t3-*-linux-x64.tar.gz", "t3-*-darwin-arm64.tar.gz"))),
+        # The platform tarball holds the real binary; the main package's bin is a postinstall stub.
+        pkg(
+            "claude",
+            source = url("https://registry.npmjs.org/@anthropic-ai/claude-code-%s/-/claude-code-%s-2.1.337.tgz" % (on("linux-x64", "darwin-arm64"), on("linux-x64", "darwin-arm64"))),
+            mode = "pinned",
+        ),
+        # A coding agent for the open-weight models behind CanaryLLM (CANARYLLM_API_KEY). Its command
+        # is canarycode-cli: `canarycode` is the launcher the CanaryCode desktop app installs. Its
+        # data kept the old name.
+        pkg(
+            "canarycode-cli",
+            version = "0.7.0",
+            source = github("CanaryCoders/CanaryCodeCli", asset = on("canarycode-cli-linux-x64.tar.gz", "canarycode-cli-darwin-arm64.tar.gz")),
+            data = ["~/.config/canarycode", "~/.local/share/canarycode", "~/.local/state/canarycode", "~/.cache/canarycode"],
+        ),
+    ]
+
 def tools(host):
     mac = host.platform.is_darwin
     cachyos = host.distro == "cachyos"
@@ -163,24 +188,7 @@ def tools(host):
         pkg("docker-compose-langserver", version = "0.2.0", source = npm("@microsoft/compose-language-service")),
     ]
 
-    store = [
-        # CanaryCode, our fork of T3 Code. The server tarball and its binary are still named t3.
-        pkg("t3", version = "0.1.1507", source = github("CanaryCoders/CanaryCode-internal", asset = on("t3-*-linux-x64.tar.gz", "t3-*-darwin-arm64.tar.gz"))),
-        # The platform tarball holds the real binary; the main package's bin is a postinstall stub.
-        pkg(
-            "claude",
-            source = url("https://registry.npmjs.org/@anthropic-ai/claude-code-%s/-/claude-code-%s-2.1.337.tgz" % (on("linux-x64", "darwin-arm64"), on("linux-x64", "darwin-arm64"))),
-            mode = "pinned",
-        ),
-        # A coding agent for the open-weight models behind CanaryLLM (CANARYLLM_API_KEY). Its command
-        # is canarycode-cli: `canarycode` is the launcher the CanaryCode desktop app installs. Its
-        # data kept the old name.
-        pkg(
-            "canarycode-cli",
-            version = "0.7.0",
-            source = github("CanaryCoders/CanaryCodeCli", asset = on("canarycode-cli-linux-x64.tar.gz", "canarycode-cli-darwin-arm64.tar.gz")),
-            data = ["~/.config/canarycode", "~/.local/share/canarycode", "~/.local/state/canarycode", "~/.cache/canarycode"],
-        ),
+    store = agent_clis(host) + [
         pkg("fut", version = "0.24", source = on(github("mikker/fut"), github("mikker/fut", asset = "fut-macos-arm64.tar.gz"))),
         pkg("fast", source = git("https://github.com/maaslalani/fast", rev = "26d8fc9c189ba748c68f8930af11dee5c2467f7e", **on({}, {"deps": ["go"]}))),
         pkg("fetch", source = git("https://github.com/areofyl/fetch", rev = "7b19d22c2d8e4b7b2295cc625c9fdf87adcabbcd")),

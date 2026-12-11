@@ -1,0 +1,87 @@
+load("//lib/keys.star", "AUTHORIZED_KEYS")
+load("//lib/paths.star", "STORE")
+load("//modules/apps.star", "apps")
+load("//modules/fspec.star", "fspec")
+load("//modules/home/home.star", "home")
+load("//modules/tools.star", "agent_clis")
+
+# The shared Ubuntu server in the office, where everyone develops and runs their agents, each in
+# an account of their own. It was kdesutter's before it was shared and still runs his agents,
+# containers and Caddy, so the spec only adds to it: `ubuntu()` names no base packages, which
+# leaves apt alone, and what the spec installs sits in /opt/fspec. kdesutter is declared as the
+# account already is and has no modules, so nothing lands in his home.
+
+# Applies go through sudo without a password, and nothing else does.
+SUDOERS = """kyandesutter ALL=(root) NOPASSWD:SETENV: /usr/local/bin/fspec
+# What a controller runs to put a newer engine in place before an apply. Ubuntu's sudo is
+# sudo-rs, which refuses a wildcard in a command's arguments, so install takes any.
+kyandesutter ALL=(root) NOPASSWD: /usr/bin/mkdir -p /usr/local/bin, /usr/bin/install
+"""
+
+# Each account's T3 Code server. 3773 is kdesutter's own, started by hand; kyandesutter's is in
+# modules/t3code.
+T3_PORTS = {"alejandro": 3774}
+
+MEMBER_KEYS = {
+    "alejandro": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA84rbI1A77I3JAM4MWpka6CE2TexHGo7XwLEfpXn+qR ale@MacBook-Air-de-Alejandro.local\n",
+}
+
+# Accounts whose user services run with nobody logged in.
+LINGER = ["kyandesutter", "alejandro"]
+
+SYSTEM = [
+    file("/etc/sudoers.d/10-fspec", content = SUDOERS, perms = "0440"),
+    file("~/.ssh/authorized_keys", content = AUTHORIZED_KEYS, perms = "0600"),
+] + [file("/var/lib/systemd/linger/" + u, content = "") for u in LINGER]
+
+# From upstream releases into the store, never apt: a package the spec added to apt and later
+# dropped would be removed under the other accounts.
+PACKAGES = [
+    pkg("bun", version = "bun-v1.4.5", source = github("oven-sh/bun", asset = "bun-linux-x64.zip"), bins = ["bun"]),
+    # The store pulls CI builds with it.
+    pkg("oras", version = "1.4.0", source = github("oras-project/oras", asset = "oras_*_linux_amd64.tar.gz")),
+    pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "3fd697df139f950c28ea4756295d8227afe1723d")),
+    pkg("bat", source = aqua("sharkdp/bat")),
+    pkg("lsd", source = aqua("lsd-rs/lsd")),
+    pkg("direnv", source = aqua("direnv/direnv")),
+    pkg("just", source = aqua("casey/just")),
+    pkg("uv", version = "0.13.6", source = aqua("astral-sh/uv")),
+    # The release holds bun alone; bunx is the same binary under another name.
+    file("~/.local/bin/bunx", mode = "link", target = STORE + "/bun"),
+]
+
+def member(host):
+    """What every account but the first gets: the tools on PATH, its keys, its own `fspec app`
+    list and a T3 Code server on its own port."""
+    home = host.user.home
+    # bash reads this instead of ~/.profile once it exists.
+    profile = '[ -f ~/.profile ] && . ~/.profile\nexport PATH="$HOME/.local/bin:%s:$PATH"\n' % STORE
+    return [
+        file("~/.bash_profile", content = profile),
+        file("~/.ssh/authorized_keys", content = MEMBER_KEYS[host.user.name], perms = "0600"),
+        file("~/Developer/.keep", mode = "seed", content = ""),
+        service(
+            "t3code",
+            exec = "%s/t3 serve --lan --port %d %s/Developer" % (STORE, T3_PORTS[host.user.name], home),
+            user = True,
+            restart = "always",
+            after = ["network"],
+            description = "T3 Code server",
+            env = {"PATH": "%s/.local/bin:%s:/usr/local/bin:/usr/bin:/bin" % (home, STORE), "SHELL": "/usr/bin/bash"},
+            systemd = {"RestartSec": 5, "WorkingDirectory": home},
+        ),
+    ] + apps(host)
+
+skaibox = host(
+    name = "skaibox",
+    platform = "x86_64-linux",
+    system = ubuntu(),
+    ssh = "skaibox",
+    users = [
+        # First, so the host's own home files are his.
+        user("kyandesutter", uid = 1001, shell = "fish", groups = ["sudo"]),
+        user("kdesutter", uid = 1000, shell = "fish", groups = ["sudo", "docker"]),
+        user("alejandro", full_name = "Alejandro", shell = "bash", modules = [member]),
+    ],
+    modules = [fspec, SYSTEM, PACKAGES, agent_clis, apps, home(desktop = False)],
+)
