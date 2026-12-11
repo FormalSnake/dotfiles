@@ -1,0 +1,41 @@
+[Unit]
+Description=Caddy TLS front for swarmd
+Documentation=https://caddyserver.com/docs/
+After=network-online.target
+Wants=network-online.target
+# Keep retrying: the LAN address comes from DHCP and can be late at boot.
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+User=caddy
+Group=caddy
+# Read by systemd as root; the file is root:root 600. That keeps the caddy
+# user and containers out, not kdesutter, who has passwordless sudo.
+EnvironmentFile=/etc/caddy/cloudflare.env
+Environment=HOME=/var/lib/caddy
+# No --environ: it would print the DNS token into the journal.
+ExecStart=/usr/local/bin/caddy run --config /etc/caddy/Caddyfile
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=5s
+LimitNOFILE=1048576
+
+StateDirectory=caddy
+StateDirectoryMode=0700
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictNamespaces=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,5 +1,6 @@
 load("//lib/keys.star", "AUTHORIZED_KEYS")
 load("//lib/paths.star", "STORE")
+load("//lib/tree.star", "tree")
 load("//modules/apps.star", "apps")
 load("//modules/fspec.star", "fspec")
 load("//modules/home/home.star", "home")
@@ -44,6 +45,11 @@ SYSTEM = [
     file("/etc/sudoers.d/10-fspec", content = SUDOERS, perms = "0440"),
     file("~/.ssh/authorized_keys", content = AUTHORIZED_KEYS, perms = "0600"),
 ] + [file("/var/lib/systemd/linger/" + u, content = "") for u in LINGER]
+
+# What kdesutter set up by hand before the spec, taken over byte for byte: each file here was
+# copied from the machine and planned as newly managed with nothing else changing. A change to
+# one is a change to his server, so it is his to make or to agree to.
+ADOPTED = tree(["hosts/skaibox/rootfs/"])
 
 # From upstream releases into the store, never apt: a package the spec added to apt and later
 # dropped would be removed under the other accounts. oras is the exception: the store pulls CI
@@ -106,5 +112,5 @@ skaibox = host(
         user("kdesutter", uid = 1000, shell = "fish", groups = ["sudo", "docker"]),
         user("alejandro", full_name = "Alejandro", shell = "bash", modules = [member]),
     ],
-    modules = [fspec, SYSTEM, PACKAGES, AGENT_CONFIG, agent_clis, apps, home(desktop = False)],
+    modules = [fspec, SYSTEM, ADOPTED, PACKAGES, AGENT_CONFIG, agent_clis, apps, home(desktop = False)],
 )
