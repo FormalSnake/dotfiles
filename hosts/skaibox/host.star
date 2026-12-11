@@ -7,8 +7,8 @@ load("//modules/tools.star", "agent_clis")
 
 # The shared Ubuntu server in the office, where everyone develops and runs their agents, each in
 # an account of their own. It was kdesutter's before it was shared and still runs his agents,
-# containers and Caddy, so the spec only adds to it: `ubuntu()` names no base packages, which
-# leaves apt alone, and what the spec installs sits in /opt/fspec. kdesutter is declared as the
+# containers and Caddy, so the spec only adds to it: `ubuntu()` names one base package nobody
+# else has, and the rest of what the spec installs sits in /opt/fspec. kdesutter is declared as the
 # account already is and has no modules, so nothing lands in his home.
 
 # Applies go through sudo without a password, and nothing else does.
@@ -35,11 +35,10 @@ SYSTEM = [
 ] + [file("/var/lib/systemd/linger/" + u, content = "") for u in LINGER]
 
 # From upstream releases into the store, never apt: a package the spec added to apt and later
-# dropped would be removed under the other accounts.
+# dropped would be removed under the other accounts. oras is the exception: the store pulls CI
+# builds with it, so it has to be there before the store holds anything.
 PACKAGES = [
     pkg("bun", version = "bun-v1.4.5", source = github("oven-sh/bun", asset = "bun-linux-x64.zip"), bins = ["bun"]),
-    # The store pulls CI builds with it.
-    pkg("oras", version = "1.4.0", source = github("oras-project/oras", asset = "oras_*_linux_amd64.tar.gz")),
     pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "3fd697df139f950c28ea4756295d8227afe1723d")),
     pkg("bat", source = aqua("sharkdp/bat")),
     pkg("lsd", source = aqua("lsd-rs/lsd")),
@@ -75,7 +74,7 @@ def member(host):
 skaibox = host(
     name = "skaibox",
     platform = "x86_64-linux",
-    system = ubuntu(),
+    system = ubuntu(packages = ["oras"]),
     ssh = "skaibox",
     users = [
         # First, so the host's own home files are his.
