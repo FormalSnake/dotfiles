@@ -34,7 +34,7 @@ SYSTEM = [
 CASKS = ["helium-browser"]
 
 PACKAGES = [pkg(n, source = brew(cask = True)) for n in CASKS] + [
-    pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "3fd697df139f950c28ea4756295d8227afe1723d")),
+    pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "c5f17db6ea3daa5609c9155e2ee3ce071108a16d")),
     # gog, how agents send mail from Gmail. Its tokens sit in the file keyring, which needs
     # GOG_KEYRING_PASSWORD (~/.claude/secrets/gog-keyring-password), so it works without a login keychain.
     pkg("gogcli", source = brew()),
