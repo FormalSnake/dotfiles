@@ -11,7 +11,8 @@ load("//modules/storage-gc/storage-gc.star", "storage_gc")
 load("//modules/sync.star", "wallpaper_sync")
 load("//modules/tools.star", "tools")
 
-# The laptop Kyan sits at, a dev client. Agent runs, simulators and builds go to the studio.
+# The laptop Kyan sits at, a dev client. Agent runs and builds go to the skaibox, simulators and
+# macOS app work to the studio.
 
 FORMULAE = ["coreutils", "mas"]
 

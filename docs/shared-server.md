@@ -1,3 +1,50 @@
+# Shared dev servers
+
+Two machines are shared. The skaibox (Ubuntu, `hosts/skaibox`) is the dev server: everyone
+develops and runs their agents there, each in an account of their own. The studio
+(`hosts/studio`) is for macOS desktop apps and iOS simulators only. The notes on macOS further
+down were written for the old macbook and hold for the studio.
+
+## The skaibox
+
+It was Kai's server before it was shared, and his agents, containers and Caddy run on it. The
+spec only adds to it:
+
+- `system = ubuntu(packages = ["oras"])`: apt gets one package nobody else has. Everything else
+  the spec installs is a store package in `/opt/fspec`. A name added to `packages` and dropped
+  later is removed from apt, under whoever came to rely on it, so nothing else goes there.
+- Owners (`kyandesutter`, `kdesutter`) are in the `sudo` group. Applies run through
+  `/etc/sudoers.d/10-fspec`, which lets `kyandesutter` run fspec as root without a password and
+  nothing else. `hosts/skaibox/bootstrap.sh` put it there once.
+- The host's own home files belong to `kyandesutter`, the first user. Everyone else gets what
+  their `modules` return, and only when they run `fspec apply --scope user` themselves.
+- T3 Code servers: 3773 is Kai's, 3774 Alejandro's, 3775 Kyan's.
+
+### Add a person
+
+1. Add `user("<name>", modules = [member])`, their key in `MEMBER_KEYS`, a port in `T3_PORTS` and
+   their name in `LINGER`, then `fspec apply --host skaibox`.
+2. On the skaibox, once: `sudo sh hosts/skaibox/member.sh <name>` from a checkout of this repo.
+
+### Kai's account
+
+`kdesutter` is declared as the account already is (uid, shell, groups) and has no modules, so a
+plan shows nothing for it and an apply writes nothing to `/home/kdesutter`. What he set up by
+hand keeps running as it is. It moves into the spec one piece at a time, each only after a plan
+that shows no change to what is running:
+
+1. A config file (`/etc/caddy/Caddyfile`, `/etc/sudoers.d/kdesutter`, a dotfile): declare it with
+   `src` pointing at a copy taken from the machine, then `fspec plan --host skaibox`. The plan
+   must list it as newly managed and nothing else; the apply then writes the bytes that are
+   already there.
+2. A service he starts by hand (his T3 server, a collector): declare it as `service(..., user =
+   True)` in a `kai` module with the command line `ps` shows, stop the hand-started one, then he
+   runs `fspec apply --scope user`. Rolling back is starting it by hand again.
+3. A tool in `/usr/local/bin` or from apt stays where it is. A store package of the same name
+   only shadows it on PATH for accounts that put `/opt/fspec/current/bin` first.
+
+Nothing in this list has a deadline: an account with no modules is a supported end state.
+
 # The macbook as a shared dev server
 
 Notes from 2026-12-01, before the macbook (M1 Pro, 10 cores, 32 GB) is reinstalled as a server

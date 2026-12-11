@@ -11,12 +11,17 @@ command = "/opt/fspec/current/bin/meshtop"
 name = "mbp14"
 role = "client"
 
+[[hosts]]
+command = "/opt/fspec/current/bin/meshtop"
+name = "skaibox"
+role = "server"
+
 # The Mac keeps its owner's name, so match it as local by hostname.
 [[hosts]]
 command = "/opt/fspec/current/bin/meshtop"
 hostname = "sKaiMac-Studio-9"
 name = "studio"
-role = "server"
+role = "apple"
 
 [ports]
 1234 = "bluebubbles"
