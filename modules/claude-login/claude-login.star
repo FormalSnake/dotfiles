@@ -1,11 +1,12 @@
 load("//lib/launchd.star", "logs", "path_of")
 load("//lib/paths.star", "brew_of", "home_of")
 
-# One Claude login for the mbp14 and the studio: sign in on the mbp14, in its own browser, and
-# the studio follows. Both ways, the newer token winning, because a refresh on either Mac
-# replaces the token the other one holds. The studio's keychain is locked without a GUI login,
-# so the mbp14 writes each profile's .credentials.json there, which Claude Code falls back to.
-PEER = "studio"
+# One Claude login for the mbp14 and the servers: sign in on the mbp14, in its own browser, and
+# the others follow. Both ways, the newer token winning, because a refresh on any host replaces
+# the token the others hold. The studio's keychain is locked without a GUI login, so the mbp14
+# writes each profile's .credentials.json there, which Claude Code falls back to. The skaibox
+# has no keychain and reads only the file.
+PEERS = ["studio", "skaibox"]
 PROFILES = [".claude", ".claude-pulse"]
 
 def _sync(host, args, launchd):
@@ -28,4 +29,4 @@ def claude_login_mirror(host):
 
 def claude_login_peer(host):
     """The Mac someone signs in on."""
-    return _sync(host, "peer " + PEER, {"StartInterval": 120})
+    return _sync(host, "peer " + " ".join(PEERS), {"StartInterval": 120})

@@ -1,10 +1,11 @@
 #!/bin/bash
-# Keeps this account's Claude logins the same on two Macs. The newer token wins.
-#   claude-login-sync mirror        the keychain here <-> each profile's .credentials.json
-#   claude-login-sync peer <host>   the keychain here <-> those files on <host>, over ssh
+# Keeps this account's Claude logins the same on every host. The newer token wins.
+#   claude-login-sync mirror           the keychain here <-> each profile's .credentials.json
+#   claude-login-sync peer <host>...   the keychain here <-> those files on each <host>, over ssh
 # Claude Code falls back to <config dir>/.credentials.json when the keychain is locked, which on
 # <host> is every session but a GUI login: ssh, and the T3 daemon after a reboot. When there is a
 # GUI login, <host> runs `mirror` as an agent of its own so its keychain holds the same token.
+# A Linux <host> has no keychain and reads the file always.
 set -euo pipefail
 umask 077
 
@@ -72,7 +73,7 @@ mirror() {
 peer() {
   local host=$1 dir name service file kc theirs
   local ssh=(ssh -o BatchMode=yes -o ConnectTimeout=10 "$host")
-  "${ssh[@]}" true 2>/dev/null || exit 0
+  "${ssh[@]}" true 2>/dev/null || return 0
   for dir in "${profiles[@]}"; do
     name=$(basename "$dir")
     service=$(service_of "$dir")
@@ -90,6 +91,10 @@ peer() {
 
 case "${1:-}" in
   mirror) mirror ;;
-  peer) peer "${2:?usage: claude-login-sync peer <host>}" ;;
-  *) echo "usage: claude-login-sync mirror | peer <host>" >&2; exit 2 ;;
+  peer)
+    shift
+    [ $# -gt 0 ] || { echo "usage: claude-login-sync peer <host>..." >&2; exit 2; }
+    for host; do peer "$host"; done
+    ;;
+  *) echo "usage: claude-login-sync mirror | peer <host>..." >&2; exit 2 ;;
 esac
