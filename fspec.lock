@@ -578,6 +578,10 @@ name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
 rev = "e6a1f8e52fa96138415eb4d1d14867d23ff79a9f"
 
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:8ef1f16f1990df608dc46e74d633c7036c12bb7af8b7019569f1fb1d6e8c5239"
+build = "c73aadf1"
+
 [[pkg]]
 name = "fut"
 source = "github:mikker/fut"
