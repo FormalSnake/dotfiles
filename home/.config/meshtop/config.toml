@@ -23,6 +23,18 @@ hostname = "sKaiMac-Studio-9"
 name = "studio"
 role = "apple"
 
+# Production servers, not fspec hosts: hosts/servers/meshtop.sh installs the binary.
+[[hosts]]
+command = "/home/kdesutter/.local/bin/meshtop"
+hostname = "canaryhost-1"
+name = "superintelligence"
+role = "prod"
+
+[[hosts]]
+command = "/home/kdesutter/.local/bin/meshtop"
+name = "vm-canarycoders"
+role = "prod"
+
 [ports]
 1234 = "bluebubbles"
 
