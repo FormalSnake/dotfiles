@@ -112,6 +112,8 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "$TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
+          # Installing fspec takes minutes; a push in that time would get the commit below rejected.
+          git pull --ff-only origin main
           # A failed build leaves its tag missing and the command failing; the digests that did
           # resolve are still saved.
           fspec --spec spec.star update --cache || true
