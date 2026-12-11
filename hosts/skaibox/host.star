@@ -41,7 +41,17 @@ STORE_PATH = """case ":$PATH:" in
 esac
 """ % (STORE, STORE)
 
+# The OOM killer took chrony on 2026-11-23 and nothing started it again, so the clock ran
+# unsynced. The same guard the ssh and user@ drop-ins on this machine carry, plus a restart.
+CHRONY = """[Service]
+OOMScoreAdjust=-900
+Restart=on-failure
+RestartSec=10
+"""
+
 SYSTEM = [
+    file("/etc/systemd/system/chrony.service.d/oom.conf", content = CHRONY),
+    service("chrony"),
     file("/etc/profile.d/fspec-store.sh", content = STORE_PATH),
     file("/etc/sudoers.d/10-fspec", content = SUDOERS, perms = "0440"),
     file("~/.ssh/authorized_keys", content = AUTHORIZED_KEYS, perms = "0600"),
