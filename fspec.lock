@@ -928,6 +928,10 @@ name = "meshtop"
 source = "git:https://github.com/FormalSnake/meshtop@c5f17db6ea3daa5609c9155e2ee3ce071108a16d"
 rev = "c5f17db6ea3daa5609c9155e2ee3ce071108a16d"
 
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:58a08216e29e3973656ddc345a95ecefe4532e733be85a1ed15944e29206cd12"
+build = "07c6bd39"
+
 [[pkg]]
 name = "messages"
 source = "git:https://github.com/FormalStudio/messages@c51a96332f874a9665a8b81be81763ea70ff12b5"
