@@ -928,6 +928,10 @@ name = "meshtop"
 source = "git:https://github.com/FormalSnake/meshtop@771a69e622272c4cda5934d02c18379f278b4acf"
 rev = "771a69e622272c4cda5934d02c18379f278b4acf"
 
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:978d340e6eeeb4f48f1068a723e0031318b1bd786dab8c561610b427c7225ea4"
+build = "569d70bf"
+
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:269c6f8137602e02fc47ecd526a1c71885d28ba2d5dfd3aaeda1dfa41be044fc"
 build = "569d70bf"
