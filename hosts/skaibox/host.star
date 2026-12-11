@@ -1,6 +1,7 @@
 load("//lib/keys.star", "AUTHORIZED_KEYS")
 load("//lib/paths.star", "STORE")
 load("//lib/tree.star", "tree")
+load("//modules/agent_config.star", "agent_config")
 load("//modules/apps.star", "apps")
 load("//modules/fspec.star", "fspec")
 load("//modules/home/home.star", "home")
@@ -66,19 +67,6 @@ PACKAGES = [
     file("~/.local/bin/bunx", mode = "link", target = STORE + "/bun"),
 ]
 
-# Skills and the shared memory view, from the agent-config registry. meshtop skips a skills
-# directory that does not exist.
-AGENT_CONFIG_DIR = "$HOME/Developer/ecosystem/agent-config"
-AGENT_CONFIG = [
-    file("~/.claude/skills/.keep", mode = "seed", content = ""),
-    timer(
-        "agent-config",
-        exec = "/usr/bin/sh -c 'export PATH=%s:/usr/bin:/bin; test -d %s/.git || git clone -q https://github.com/FormalSnake/agent-config %s; exec meshtop skills update'" % (STORE, AGENT_CONFIG_DIR, AGENT_CONFIG_DIR),
-        schedule = "17 * * * *",
-        user = True,
-    ),
-]
-
 def member(host):
     """What every account but the first gets: the tools on PATH, its keys, its own `fspec app`
     list and a T3 Code server on its own port."""
@@ -112,5 +100,5 @@ skaibox = host(
         user("kdesutter", uid = 1000, shell = "fish", groups = ["sudo", "docker"]),
         user("alejandro", full_name = "Alejandro", shell = "bash", modules = [member]),
     ],
-    modules = [fspec, SYSTEM, ADOPTED, PACKAGES, AGENT_CONFIG, agent_clis, apps, home(desktop = False)],
+    modules = [fspec, SYSTEM, ADOPTED, PACKAGES, agent_config, agent_clis, apps, home(desktop = False)],
 )

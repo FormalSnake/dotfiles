@@ -1,6 +1,7 @@
 load("//lib/keys.star", "AUTHORIZED_KEYS")
 load("//lib/paths.star", "BREW_PREFIX", "STORE", "USER")
 load("//hosts/studio/services.star", "SERVICES")
+load("//modules/agent_config.star", "agent_config")
 load("//modules/apps.star", "apps")
 load("//modules/claude-login/claude-login.star", "claude_login_mirror")
 load("//modules/darwin/darwin.star", "mac_secrets")
@@ -72,5 +73,5 @@ studio = host(
         # Remote Login here admits admins only, and com.apple.access_ssh is how anyone else gets in.
         user("alejandro", full_name = "Alejandro", admin = False, groups = ["com.apple.access_ssh"], modules = [member]),
     ],
-    modules = [fspec, SYSTEM, mac_secrets, spotlight, tools, apps, PACKAGES, home(), fastfetch, SERVICES, claude_login_mirror],
+    modules = [fspec, SYSTEM, mac_secrets, spotlight, tools, apps, PACKAGES, home(), fastfetch, SERVICES, claude_login_mirror, agent_config],
 )
