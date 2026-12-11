@@ -12,7 +12,9 @@ load("//modules/tools.star", "agent_clis")
 # account already is and has no modules, so nothing lands in his home.
 
 # Applies go through sudo without a password, and nothing else does.
-SUDOERS = """kyandesutter ALL=(root) NOPASSWD:SETENV: /usr/local/bin/fspec
+SUDOERS = """# On Linux fspec hands the system scope to its own resolved path, which is in the store once
+# /usr/local/bin/fspec is a link into it.
+kyandesutter ALL=(root) NOPASSWD:SETENV: /usr/local/bin/fspec, /opt/fspec/store/*/bin/fspec
 # What a controller runs to put a newer engine in place before an apply. Ubuntu's sudo is
 # sudo-rs, which refuses a wildcard in a command's arguments, so install takes any.
 kyandesutter ALL=(root) NOPASSWD: /usr/bin/mkdir -p /usr/local/bin, /usr/bin/install
