@@ -60,9 +60,10 @@ def mac_server(host, home, port, shell, lan = False):
 
 # Where a desktop app starts new threads: the app spreads them over its environments by these
 # weights, and one weight sends them all to that server.
-# Still the studio: a desktop only sends threads to a server in its catalog, and the skaibox is
-# added there by hand. With an unknown id here the threads land on the desktop's own backend.
-DEFAULT = "studio"
+# A desktop only sends threads to a server in its catalog, and a new server is added there by
+# hand (Settings, SSH environment). With an id the catalog lacks, threads land on the desktop's
+# own backend.
+DEFAULT = "skaibox"
 
 # The second Claude account as its own provider, so the model picker switches logins.
 def pulse_provider(home):
