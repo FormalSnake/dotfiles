@@ -1,6 +1,7 @@
 load("//lib/keys.star", "AUTHORIZED_KEYS")
 load("//lib/paths.star", "USER")
 load("//lib/tree.star", "tree")
+load("//modules/darwin/spotlight.star", "spotlight")
 load("//modules/secrets.star", "secrets")
 
 def mac_secrets(host):
@@ -25,4 +26,4 @@ def darwin(host):
         # Tailscale's CLI must run from inside the bundle: a symlink dies on an unknown bundle
         # identifier.
         file("~/.local/bin/tailscale", content = "#!/bin/sh\nexec /Applications/Tailscale.app/Contents/MacOS/Tailscale \"$@\"\n", perms = "0755"),
-    ] + mac_secrets(host)
+    ] + mac_secrets(host) + spotlight(host)
