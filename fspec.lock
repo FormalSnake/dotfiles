@@ -285,6 +285,11 @@ version = "2.38.2"
 
 [[pkg]]
 name = "discord"
+source = "brew:cask"
+version = "0.0.427"
+
+[[pkg]]
+name = "discord"
 source = "url:https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.168/full.distro"
 patches = "sha256-h5kLBXOpZFR852BGy6PYPXtdONO5P/i/RwMqZ6JkVT0="
 
@@ -355,14 +360,6 @@ source = "url:https://development.dl2.discordapp.net/distro/phoenix/development/
 [pkg.any]
 url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro"
 hash = "sha256-HBLOjhvHxbapC8wt4s+F9R3gOUfHZTjxF+Q3zo+lI9c="
-
-[[pkg]]
-name = "discord-phoenix"
-source = "url:https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.1/full.distro"
-
-[pkg.any]
-url = "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.1/full.distro"
-hash = "sha256-nu2rxJWc9BzCgVJLWpBsUr7pM9IVmzINWgzXo4WRqYI="
 
 [[pkg]]
 name = "docker-compose-langserver"

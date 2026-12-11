@@ -151,7 +151,7 @@ workspace = 4
 windows = "all"
 
 [[rules]]
-bundle_id = "com.discord.DesktopGpui"
+bundle_id = "com.hnc.Discord"
 action = "route"
 workspace = 9
 windows = "all"

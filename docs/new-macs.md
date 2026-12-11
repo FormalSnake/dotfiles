@@ -73,8 +73,6 @@ comes back through Messages in iCloud, turned on for the old macbook on 2026-12-
 8. agent-desktop over ssh runs under `/usr/libexec/sshd-keygen-wrapper`: add it to Accessibility
    and to Screen & System Audio Recording in Privacy & Security. Screenshots need the same
    `launchctl asuser` wrapper as `mas`.
-9. Discord is Sunbird (`modules/home/sunbird.star`). The apply installs Discord Phoenix and runs
-   Sunbird's installer once; open Sunbird, not Discord Phoenix, and sign in.
 8. Run `ssh -T git@github.com` once to accept GitHub's host key, then `meshtop skills update`.
    Until the key is known the registry in `~/Developer/ecosystem/agent-config` cannot pull over
    a non-interactive ssh, and `~/.claude/skills` and the memory view stay empty. Push any

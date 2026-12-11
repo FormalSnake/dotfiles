@@ -20,8 +20,7 @@ CASKS = [
     "helium-browser", "tailscale-app",
     # Remote desktop into a Sunshine host.
     "moonlight",
-    # Discord is Sunbird's Discord Phoenix (modules/home/sunbird.star).
-    "signal", "beeper", "alcove",
+    "discord", "signal", "beeper", "alcove",
     # Renders the 1x ASUS at HiDPI so Liquid Glass edges are not aliased; also does DDC brightness.
     "betterdisplay",
     # Superlogical's terminal multiplexer.
