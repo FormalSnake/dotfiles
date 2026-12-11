@@ -31,7 +31,16 @@ MEMBER_KEYS = {
 # Accounts whose user services run with nobody logged in.
 LINGER = ["kyandesutter", "alejandro"]
 
+# bash and sh logins of every account. Last on PATH, so a tool someone installed themselves under
+# the same name still wins. fish gets the store from each account's own config.
+STORE_PATH = """case ":$PATH:" in
+    *:%s:*) ;;
+    *) PATH=$PATH:%s ;;
+esac
+""" % (STORE, STORE)
+
 SYSTEM = [
+    file("/etc/profile.d/fspec-store.sh", content = STORE_PATH),
     file("/etc/sudoers.d/10-fspec", content = SUDOERS, perms = "0440"),
     file("~/.ssh/authorized_keys", content = AUTHORIZED_KEYS, perms = "0600"),
 ] + [file("/var/lib/systemd/linger/" + u, content = "") for u in LINGER]
