@@ -12,8 +12,8 @@ SERVERS = {
     "g815": {"alias": "g815", "id": "d0c1975c-343f-40d3-8370-2689724f8040"},
     "studio": {"alias": "studio", "id": "76f395b8-7420-45e8-928e-c43b0dae0de0"},
     # 3773 there is kdesutter's own server. No tailscale on it, so no serve handler, and nobody
-    # sits at it, so no desktop app.
-    "skaibox": {"alias": "skaibox", "id": "e43c2bc5-8735-4fe3-b3d4-4e88b2844d33", "port": 3775, "serve": False, "headless": True},
+    # sits at it, so no desktop app. It answers on the office LAN so the iPhone app can pair.
+    "skaibox": {"alias": "skaibox", "id": "e43c2bc5-8735-4fe3-b3d4-4e88b2844d33", "port": 3775, "serve": False, "headless": True, "lan": True},
 }
 
 def _port(s):
@@ -126,7 +126,7 @@ def t3code(host):
         ]
     if host.name in SERVERS:
         server = SERVERS[host.name]
-        exec = "%s/t3 serve --host 127.0.0.1 --port %d %s/Developer" % (STORE, _port(server), home)
+        exec = "%s/t3 serve %s --port %d %s/Developer" % (STORE, "--lan" if server.get("lan") else "--host 127.0.0.1", _port(server), home)
         out += [
             file("~/.t3/userdata/settings.json", mode = "patch", owns = dict(pulse, **DEVICES) if mac else pulse),
             file("~/.t3/userdata/environment-id", mode = "seed", content = server["id"]),
