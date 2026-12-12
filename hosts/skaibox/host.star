@@ -5,6 +5,8 @@ load("//modules/agent_config.star", "agent_config")
 load("//modules/apps.star", "apps")
 load("//modules/fspec.star", "fspec")
 load("//modules/home/home.star", "home")
+load("//modules/linux/secrets.star", "LINUX_IDENTITIES", "LINUX_SECRETS", "linux_secrets")
+load("//modules/secrets.star", "canarycode_key")
 load("//modules/tools.star", "agent_clis")
 
 # The shared Ubuntu server in the office, where everyone develops and runs their agents, each in
@@ -77,12 +79,18 @@ PACKAGES = [
     file("~/.local/bin/bunx", mode = "link", target = STORE + "/bun"),
 ]
 
+# The one secret the T3 Code servers here need: CanaryCode's CanaryLLM key, for kyandesutter's
+# through the fish export and for each member's through its bash profile.
+SECRETS = linux_secrets(only = ["canarycode-canaryllm"])
+CANARYCODE_KEYS = {u: canarycode_key(LINUX_SECRETS, u, u, LINUX_IDENTITIES) for u in T3_PORTS}
+
 def member(host):
     """What every account but the first gets: the tools on PATH, its keys, its own `fspec app`
     list and a T3 Code server on its own port."""
     home = host.user.home
     # bash reads this instead of ~/.profile once it exists.
     profile = '[ -f ~/.profile ] && . ~/.profile\nexport PATH="$HOME/.local/bin:%s:$PATH"\n' % STORE
+    profile += CANARYCODE_KEYS[host.user.name].export
     return [
         file("~/.bash_profile", content = profile),
         file("~/.ssh/authorized_keys", content = MEMBER_KEYS[host.user.name], perms = "0600"),
@@ -110,5 +118,5 @@ skaibox = host(
         user("kdesutter", uid = 1000, shell = "fish", groups = ["sudo", "docker"]),
         user("alejandro", full_name = "Alejandro", shell = "bash", modules = [member]),
     ],
-    modules = [fspec, SYSTEM, ADOPTED, PACKAGES, agent_config, agent_clis, apps, home(desktop = False)],
+    modules = [fspec, SYSTEM, ADOPTED, PACKAGES, SECRETS, [k.secret for k in CANARYCODE_KEYS.values()], agent_config, agent_clis, apps, home(desktop = False)],
 )

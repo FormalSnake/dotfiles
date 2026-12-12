@@ -3,12 +3,18 @@
 
 kyan = "age1fg5dvcv49wmf6dz4zdan6yyvqfc6wangmlc0ff3rfwwuphy2fsfsk3hufv"
 
+# The skaibox has no age key of Kyan's, so the secrets it needs are also encrypted to its host key.
+skaibox = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPvwMl+zLj63192BBfbUKWL/lyzFkP+RiAitt/Pf5zKl"
+
 # Exported by fish under these names (modules/secrets.star writes the conf.d file).
 ENV = {
     "openai": "OPENAI_API_KEY",
     "gemini": "GEMINI_API_KEY",
     "deepseek": "DEEPSEEK_API_KEY",
     "canaryllm": "CANARYLLM_API_KEY",
+    # CanaryCode's own CanaryLLM key, limited at the gateway to the providers it may run. Only
+    # CanaryCode reads it; everything else keeps CANARYLLM_API_KEY.
+    "canarycode-canaryllm": "CANARYCODE_CANARYLLM_API_KEY",
     "nucleo-license": "NUCLEO_LICENSE_KEY",
     "npm-github-token": "NPM_GITHUB_TOKEN",
     "npm-registry-token": "NPM_REGISTRY_TOKEN",
@@ -24,3 +30,4 @@ FILES = ["anthropic", "lastfm-api-key", "cloudflared-t3", "poke-api-key", "route
 # canarycode-policy is T3 Code's managed policy file, a secret for the release token in its feed
 # URL (modules/t3code).
 secrets = {"secrets/%s.age" % n: [kyan] for n in list(ENV) + FILES + ["canarycode-policy"]}
+secrets["secrets/canarycode-canaryllm.age"] = [kyan, skaibox]
