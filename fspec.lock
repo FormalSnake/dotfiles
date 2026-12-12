@@ -176,15 +176,15 @@ hash = "sha256-tjan5+WkF/PzQlFnATuEipgpuWHyE3JgNlSlUjUk3/Q="
 [[pkg]]
 name = "canarycode-cli"
 source = "github:CanaryCoders/CanaryCodeCli"
-version = "0.7.0"
+version = "0.7.1"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.7.0/canarycode-cli-darwin-arm64.tar.gz"
-hash = "sha256-bgOjMIDkwQX/ftqCF4vAWW+M5zcUp/+986rKl4/a7d0="
+url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.7.1/canarycode-cli-darwin-arm64.tar.gz"
+hash = "sha256-i96iswnuBUyF9AnKYgmEBRA5NMD9hoUNHH+rigdhbrc="
 
 [pkg.x86_64-linux]
-url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.7.0/canarycode-cli-linux-x64.tar.gz"
-hash = "sha256-RvO3VB7ooGks3jOysRfM0kY4niZhwKvI6JkN4l8DER0="
+url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.7.1/canarycode-cli-linux-x64.tar.gz"
+hash = "sha256-rwZr5kUzt9ZOibA92FmgcITKqsmFQ2b9+5GUf4kLBCE="
 
 [[pkg]]
 name = "canarycode-desktop"

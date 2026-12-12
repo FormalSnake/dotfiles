@@ -138,7 +138,7 @@ def agent_clis(host):
         # data kept the old name.
         pkg(
             "canarycode-cli",
-            version = "0.7.0",
+            version = "0.7.1",
             source = github("CanaryCoders/CanaryCodeCli", asset = on("canarycode-cli-linux-x64.tar.gz", "canarycode-cli-darwin-arm64.tar.gz")),
             data = ["~/.config/canarycode", "~/.local/share/canarycode", "~/.local/state/canarycode", "~/.cache/canarycode"],
         ),
