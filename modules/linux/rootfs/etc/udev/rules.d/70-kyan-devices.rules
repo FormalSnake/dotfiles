@@ -11,3 +11,5 @@ SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c54d", TAG+="ua
 ACTION=="add", SUBSYSTEM=="backlight", RUN+="/usr/bin/chgrp video /sys%p/brightness", RUN+="/usr/bin/chmod g+w /sys%p/brightness"
 # The GM-WX--STRMR webcam comes up with its anti-flicker filter on 60 Hz; mains here is 50 Hz (menu value 1).
 ACTION=="add", SUBSYSTEM=="video4linux", ATTRS{idVendor}=="2b1c", ATTRS{idProduct}=="668a", ATTR{index}=="0", RUN+="/usr/bin/v4l2-ctl -d $devnode -c power_line_frequency=1"
+# The same webcam's autofocus hangs at times; keep it from suspending. uvcvideo turns power/control back to auto when it binds, so the delay is what has to change.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2b1c", ATTR{idProduct}=="668a", ATTR{power/autosuspend_delay_ms}="-1"

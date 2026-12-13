@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Fix webcam
+Comment=Restart the webcam when its autofocus hangs
+Exec=/usr/local/libexec/fix-webcam
+Icon=camera-web
+Categories=Utility;

@@ -1,0 +1,23 @@
+#!/bin/bash
+set -o errexit
+set -o nounset
+set -o pipefail
+
+# Re-enumerate the GM-WX--STRMR webcam: its autofocus hangs until the device is reset.
+
+dev=
+for d in /sys/bus/usb/devices/*; do
+  if [ "$(cat "$d/idVendor" "$d/idProduct" 2>/dev/null | paste -sd:)" = 2b1c:668a ]; then
+    dev=$d
+  fi
+done
+if [ -z "$dev" ]; then
+  notify-send -i camera-web "Webcam not found" "Plug it in and try again."
+  exit 1
+fi
+
+echo 0 | sudo -n tee "$dev/authorized" >/dev/null
+sleep 4
+echo 1 | sudo -n tee "$dev/authorized" >/dev/null
+
+notify-send -i camera-web "Webcam restarted"
