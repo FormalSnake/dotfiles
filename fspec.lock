@@ -1264,11 +1264,6 @@ hash = "sha256-oeeGXwTKXzdEMAxglsLGOtQ9dLmSmN41PR3X15WYxno="
 
 [[pkg]]
 name = "tailscale"
-source = "brew"
-version = "1.106.5"
-
-[[pkg]]
-name = "tailscale"
 source = "url:https://pkgs.tailscale.com/stable/tailscale_1.106.5_amd64.tgz"
 
 [pkg.any]
