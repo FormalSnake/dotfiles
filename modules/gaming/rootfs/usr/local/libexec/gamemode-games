@@ -1,0 +1,26 @@
+#!/bin/sh
+# Holds GameMode on while a game runs. FormalPacer's layer keeps one page per presenting game in
+# /dev/shm, formalpacer-<uid>-<pid>-<stamp>, which is the list of them: Steam's launch option
+# reaches one game at a time and Epic's launcher has none.
+# This shell is the client, not the game: gamemoded reads /proc/<pid>/exe to register one, and an
+# anti-cheat game (Fortnite) denies that. It lets go of this pid by itself when the script exits.
+prefix=/dev/shm/formalpacer-$(id -u)-
+on=
+while :; do
+	pages=
+	game=
+	for page in "$prefix"*; do
+		[ -e "$page" ] || continue
+		pages=1
+		pid=${page#"$prefix"}
+		[ -d "/proc/${pid%%-*}" ] && game=1
+	done
+	# -r toggles.
+	if [ "$game" != "$on" ] && gamemoded -r$$ >/dev/null; then
+		on=$game
+	fi
+	# A page outlives a game that crashed until FormalPacer sweeps it, and the path unit would
+	# start this again at once for as long as one is there.
+	[ -n "$pages" ] || exit 0
+	sleep 5
+done

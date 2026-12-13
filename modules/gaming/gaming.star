@@ -110,6 +110,7 @@ def gaming():
     return [lambda host: tree(["modules/gaming/rootfs/"], skip = ["etc/tmpfiles.d/90-mglru.conf"] if host.distro == "cachyos" else [])] + [
         lambda host: JUPITER_OFF if host.distro == "cachyos" else [],
         file("/etc/environment.d/80-gaming.conf", content = _ENV),
+        service("gamemode-games.path", user = True),
         # Games run in Steam's runtime container, which has its own /etc but sees the home.
         file("~/.config/MangoHud/MangoHud.conf", content = _MANGOHUD),
         lambda host: pkg(

@@ -1,0 +1,8 @@
+[Unit]
+Description=A game is presenting frames (FormalPacer has a page for it)
+
+[Path]
+PathExistsGlob=/dev/shm/formalpacer-%U-*
+
+[Install]
+WantedBy=default.target

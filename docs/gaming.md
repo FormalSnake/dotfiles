@@ -40,8 +40,11 @@ the KDE Frameworks libraries it requires.
 Steam has no global launch options, so set them for each game (Properties, Launch options):
 
 ```
-gamemoderun mangohud %command%
+mangohud %command%
 ```
+
+GameMode needs no launch option: `gamemode-games.path` holds it on while any game FormalPacer's
+layer is in runs, Epic's included.
 
 Add these only when a game needs them:
 

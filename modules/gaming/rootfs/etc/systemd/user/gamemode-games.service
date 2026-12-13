@@ -1,0 +1,5 @@
+[Unit]
+Description=Turn GameMode on for every running game
+
+[Service]
+ExecStart=/usr/local/libexec/gamemode-games
