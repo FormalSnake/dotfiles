@@ -5,6 +5,7 @@ load("//modules/agent_config.star", "agent_config")
 load("//modules/apps.star", "apps")
 load("//modules/fspec.star", "fspec")
 load("//modules/home/home.star", "home")
+load("//modules/linux/store.star", "sh")
 load("//modules/linux/secrets.star", "LINUX_IDENTITIES", "LINUX_SECRETS", "linux_secrets")
 load("//modules/secrets.star", "canarycode_key")
 load("//modules/tools.star", "agent_clis")
@@ -31,6 +32,12 @@ T3_PORTS = {"alejandro": 3774}
 MEMBER_KEYS = {
     "alejandro": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA84rbI1A77I3JAM4MWpka6CE2TexHGo7XwLEfpXn+qR ale@MacBook-Air-de-Alejandro.local\n",
 }
+
+# Kyan's own tailscaled, in userspace mode: no tun, routes or DNS change for the other accounts or
+# kdesutter's WireGuard link. Tailnet peers reach this account's services through it, which is how
+# CanaryCode links refuse plain http but take a Tailscale address.
+TAILSCALE = "/home/kyandesutter/.local/share/tailscale"
+TAILSCALED = "%s/tailscaled --tun=userspace-networking --statedir=%s --socket=%s/tailscaled.sock --port=0 --socks5-server=127.0.0.1:1055" % (STORE, TAILSCALE, TAILSCALE)
 
 # Accounts whose user services run with nobody logged in.
 LINGER = ["kyandesutter", "alejandro"]
@@ -75,6 +82,15 @@ PACKAGES = [
     pkg("direnv", source = aqua("direnv/direnv")),
     pkg("just", source = aqua("casey/just")),
     pkg("uv", version = "0.13.6", source = aqua("astral-sh/uv")),
+    pkg(
+        "tailscale",
+        version = "1.106.5",
+        source = url("https://pkgs.tailscale.com/stable/tailscale_1.106.5_amd64.tgz"),
+        build = sh('cp -a "$FSPEC_SRC"/*/tailscale "$FSPEC_SRC"/*/tailscaled "$FSPEC_OUT/"'),
+        bins = ["tailscale", "tailscaled"],
+    ),
+    service("tailscaled", exec = TAILSCALED, user = True, restart = "always", after = ["network"], description = "Tailscale, userspace"),
+    file("~/.local/bin/tailscale", content = '#!/bin/sh\nexec %s/tailscale --socket=%s/tailscaled.sock "$@"\n' % (STORE, TAILSCALE), perms = "0755"),
     # The release holds bun alone; bunx is the same binary under another name.
     file("~/.local/bin/bunx", mode = "link", target = STORE + "/bun"),
 ]
