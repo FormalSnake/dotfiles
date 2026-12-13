@@ -56,7 +56,7 @@ _MANGOHUD = "\n".join([
     "",
 ])
 
-FORMALPACER_REV = "f1eb173e7d4a5f03528e9f7c024243d79f95aa58"
+FORMALPACER_REV = "65deb288b2a0b9a5c2e0ab7fab0c9699f1022886"
 
 # The layer manifests name the libraries through current/pkgs, which survives a rev bump, so a
 # game started after an update loads the new layer. A source build never updates itself, unlike

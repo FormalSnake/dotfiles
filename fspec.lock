@@ -544,12 +544,8 @@ build = "67889dec"
 
 [[pkg]]
 name = "formalpacer"
-source = "git:https://github.com/FormalStudio/FormalPacer@f1eb173e7d4a5f03528e9f7c024243d79f95aa58"
-rev = "f1eb173e7d4a5f03528e9f7c024243d79f95aa58"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalpacer@sha256:4c823eb8d6466532744b3e77de6b096e100ef7951313b1506731f5de972fdf8f"
-build = "2e25ac43"
+source = "git:https://github.com/FormalStudio/FormalPacer@65deb288b2a0b9a5c2e0ab7fab0c9699f1022886"
+rev = "65deb288b2a0b9a5c2e0ab7fab0c9699f1022886"
 
 [[pkg]]
 name = "formalshell"
@@ -1264,16 +1260,16 @@ hash = "sha256-oeeGXwTKXzdEMAxglsLGOtQ9dLmSmN41PR3X15WYxno="
 
 [[pkg]]
 name = "tailscale"
+source = "brew"
+version = "1.106.4"
+
+[[pkg]]
+name = "tailscale"
 source = "url:https://pkgs.tailscale.com/stable/tailscale_1.106.5_amd64.tgz"
 
 [pkg.any]
 url = "https://pkgs.tailscale.com/stable/tailscale_1.106.5_amd64.tgz"
 hash = "sha256-Jg2sX0lLfKxfFa/PUiMSleIl19QgDTzuWvi6U7xsz2A="
-
-[[pkg]]
-name = "tailscale"
-source = "brew"
-version = "1.106.4"
 
 [[pkg]]
 name = "tailscale-app"
