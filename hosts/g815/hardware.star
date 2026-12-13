@@ -118,4 +118,15 @@ NETWORK = [
     timer("wifi-reconnect", exec = LIBEXEC + "/wifi-reconnect", schedule = "*/2 * * * *"),
 ]
 
-HARDWARE = NVIDIA + ASUS + NETWORK
+WEBCAM = [
+    service(
+        "webcam-refresh",
+        exec = LIBEXEC + "/webcam-refresh",
+        user = True,
+        restart = "always",
+        description = "Restart the webcam after each use, so its autofocus does not stay hung",
+        systemd = {"RestartSec": 3, "install": {"WantedBy": "default.target"}},
+    ),
+]
+
+HARDWARE = NVIDIA + ASUS + NETWORK + WEBCAM

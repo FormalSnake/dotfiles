@@ -1,0 +1,40 @@
+#!/bin/bash
+set -o errexit
+set -o nounset
+set -o pipefail
+
+# Restart the webcam after each use, so its autofocus starts every session fresh.
+# A restart ends any running video, so it waits until nothing has streamed for 10 s.
+
+# An interface that streams video or audio sits on a non-zero alternate setting.
+streaming() {
+  local d i vendor product alt
+  for d in /sys/bus/usb/devices/*; do
+    [ -r "$d/idVendor" ] && read -r vendor <"$d/idVendor" || continue
+    read -r product <"$d/idProduct" || continue
+    [ "$vendor:$product" = 2b1c:668a ] || continue
+    for i in "$d":*; do
+      [ -r "$i/bAlternateSetting" ] && read -r alt <"$i/bAlternateSetting" || continue
+      if [ "$alt" != 0 ]; then return 0; fi
+    done
+  done
+  return 1
+}
+
+used=0
+idle=0
+while true; do
+  if streaming; then
+    used=1
+    idle=0
+  elif [ "$used" = 1 ]; then
+    idle=$((idle + 1))
+    if [ "$idle" -ge 5 ]; then
+      echo "webcam released, restarting it"
+      /usr/local/libexec/fix-webcam || true
+      used=0
+      idle=0
+    fi
+  fi
+  sleep 2
+done

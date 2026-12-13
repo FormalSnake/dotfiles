@@ -19,5 +19,3 @@ fi
 echo 0 | sudo -n tee "$dev/authorized" >/dev/null
 sleep 4
 echo 1 | sudo -n tee "$dev/authorized" >/dev/null
-
-notify-send -i camera-web "Webcam restarted"
