@@ -11,9 +11,10 @@ load("//modules/tailscale.star", "serve")
 SERVERS = {
     "g815": {"alias": "g815", "id": "d0c1975c-343f-40d3-8370-2689724f8040"},
     "studio": {"alias": "studio", "id": "76f395b8-7420-45e8-928e-c43b0dae0de0"},
-    # 3773 there is kdesutter's own server. No tailscale on it, so no serve handler, and nobody
-    # sits at it, so no desktop app. It answers on the office LAN so the iPhone app can pair.
-    "skaibox": {"alias": "skaibox", "id": "e43c2bc5-8735-4fe3-b3d4-4e88b2844d33", "port": 3775, "serve": False, "headless": True, "lan": True},
+    # 3773 there is kdesutter's own server. Its tailscale is Kyan's userspace one, reached through
+    # the wrapper in ~/.local/bin. Nobody sits at it, so no desktop app. It answers on the office
+    # LAN so the iPhone app can pair.
+    "skaibox": {"alias": "skaibox", "id": "e43c2bc5-8735-4fe3-b3d4-4e88b2844d33", "port": 3775, "tailscale": BIN + "/tailscale", "headless": True, "lan": True},
 }
 
 def _port(s):
@@ -142,5 +143,5 @@ def t3code(host):
                 env = {"PATH": BIN + ":" + STORE + ":" + home + "/.bun/bin:/usr/bin:/bin", "SHELL": "/usr/bin/fish"},
                 systemd = {"RestartSec": 5, "WorkingDirectory": home, "unit": {"ConditionPathExists": STORE + "/t3"}},
             ),
-        ]) + ([serve("t3code-serve", 8773, "http://127.0.0.1:%d" % _port(server))] if server.get("serve", True) else [])
+        ]) + ([serve("t3code-serve", 8773, "http://127.0.0.1:%d" % _port(server), **({"cli": server["tailscale"]} if "tailscale" in server else {}))] if server.get("serve", True) else [])
     return out + agents(host.name)
