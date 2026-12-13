@@ -1268,6 +1268,14 @@ source = "brew"
 version = "1.106.5"
 
 [[pkg]]
+name = "tailscale"
+source = "url:https://pkgs.tailscale.com/stable/tailscale_1.106.5_amd64.tgz"
+
+[pkg.any]
+url = "https://pkgs.tailscale.com/stable/tailscale_1.106.5_amd64.tgz"
+hash = "sha256-Jg2sX0lLfKxfFa/PUiMSleIl19QgDTzuWvi6U7xsz2A="
+
+[[pkg]]
 name = "tailscale-app"
 source = "brew:cask"
 version = "1.106.4"

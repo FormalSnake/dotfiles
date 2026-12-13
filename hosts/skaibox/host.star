@@ -84,7 +84,6 @@ PACKAGES = [
     pkg("uv", version = "0.13.6", source = aqua("astral-sh/uv")),
     pkg(
         "tailscale",
-        version = "1.106.5",
         source = url("https://pkgs.tailscale.com/stable/tailscale_1.106.5_amd64.tgz"),
         build = sh('cp -a "$FSPEC_SRC"/*/tailscale "$FSPEC_SRC"/*/tailscaled "$FSPEC_OUT/"'),
         bins = ["tailscale", "tailscaled"],
