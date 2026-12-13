@@ -547,6 +547,10 @@ name = "formalpacer"
 source = "git:https://github.com/FormalStudio/FormalPacer@65deb288b2a0b9a5c2e0ab7fab0c9699f1022886"
 rev = "65deb288b2a0b9a5c2e0ab7fab0c9699f1022886"
 
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalpacer@sha256:1eeadfe6b441235b39c3d2b5b428111a8e41c69e625a485f7aa61a59903c8d19"
+build = "3fba6f75"
+
 [[pkg]]
 name = "formalshell"
 source = "git:https://github.com/FormalStudio/FormalShell@41f67e46d66df1ac3e046dd1be32becb6ebd4694"
