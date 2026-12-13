@@ -126,7 +126,7 @@ def agent_clis(host):
 
     return [
         # CanaryCode, our fork of T3 Code. The server tarball and its binary are still named t3.
-        pkg("t3", version = "0.1.1517", source = github("CanaryCoders/CanaryCode-internal", asset = on("t3-*-linux-x64.tar.gz", "t3-*-darwin-arm64.tar.gz"))),
+        pkg("t3", version = "0.1.1518", source = github("CanaryCoders/CanaryCode-internal", asset = on("t3-*-linux-x64.tar.gz", "t3-*-darwin-arm64.tar.gz"))),
         # The platform tarball holds the real binary; the main package's bin is a postinstall stub.
         pkg(
             "claude",
