@@ -6,6 +6,8 @@ KEYS = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIzOtD8dGRhHAsYHY8Mb8/sI9Oaf1k8/0iw/GGXaooFP kyandesutter@desktop-vjmk52d",
     # Agents on the studio apply to the other hosts from here.
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILupZdA7hFVcnsZptZ3THG805U4+1xWwv8lnLcGt/oMA kyandesutter@studio",
+    # The skaibox reaches g815 and the studio with it; it has no forwarded agent.
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDcqDwVlaHGGUQm1k1BJee8/ppVRqB3aoCOmL2cSFaxw kyandesutter@skaibox",
 ]
 
 AUTHORIZED_KEYS = "\n".join(KEYS) + "\n"
