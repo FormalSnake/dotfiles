@@ -1263,6 +1263,11 @@ url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.
 hash = "sha256-oeeGXwTKXzdEMAxglsLGOtQ9dLmSmN41PR3X15WYxno="
 
 [[pkg]]
+name = "tailscale"
+source = "brew"
+version = "1.106.5"
+
+[[pkg]]
 name = "tailscale-app"
 source = "brew:cask"
 version = "1.106.4"
