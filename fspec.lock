@@ -548,7 +548,7 @@ source = "git:https://github.com/FormalStudio/FormalPacer@65deb288b2a0b9a5c2e0ab
 rev = "65deb288b2a0b9a5c2e0ab7fab0c9699f1022886"
 
 [pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/formalpacer@sha256:1eeadfe6b441235b39c3d2b5b428111a8e41c69e625a485f7aa61a59903c8d19"
+oci = "ghcr.io/formalsnake/fspec-cache/formalpacer@sha256:00ff6abc54bb6acc3cc5f48cca7ce0d08187361dbacf44c8cf7e08992e53c5ef"
 build = "3fba6f75"
 
 [[pkg]]
