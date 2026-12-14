@@ -1212,6 +1212,15 @@ version = "8.37.0"
 commit = "d469e1ccbfbb932bd86557de80273d08fb9ff1211ba164d2f1564779bfddaec9"
 
 [[pkg]]
+name = "slirp4netns"
+source = "github:rootless-containers/slirp4netns"
+version = "1.3.8"
+
+[pkg.x86_64-linux]
+url = "https://github.com/rootless-containers/slirp4netns/releases/download/v1.3.8/slirp4netns-x86_64"
+hash = "sha256-zrG+Y2IjB40/e6xZrGXcMWtNiwQpG6J4FVPFK4GZMJo="
+
+[[pkg]]
 name = "sober"
 source = "flatpak:org.vinegarhq.Sober"
 version = "1.8.0"
@@ -1365,6 +1374,14 @@ version = "5.9.3"
 [pkg.any]
 url = "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz"
 hash = "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="
+
+[[pkg]]
+name = "uidmap"
+source = "url:https://launchpad.net/ubuntu/+archive/primary/+files/uidmap_4.17.4-2ubuntu3.1_amd64.deb"
+
+[pkg.any]
+url = "https://launchpad.net/ubuntu/+archive/primary/+files/uidmap_4.17.4-2ubuntu3.1_amd64.deb"
+hash = "sha256-rPJEi9hUPUsfwn7/XkV3qKMiDrwZCnusfK2IiQMdKjo="
 
 [[pkg]]
 name = "uv"

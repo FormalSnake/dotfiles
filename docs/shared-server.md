@@ -20,6 +20,13 @@ spec only adds to it:
   their `modules` return, and only when they run `fspec apply --scope user` themselves.
 - CanaryCode servers: 3773 is Kai's, 3775 Kyan's, and each member's is the `port` in
   `members.star`.
+- Docker: Kai's root daemon (`docker.service`, `/var/run/docker.sock`, group `docker`) is his.
+  Every account the spec manages runs a rootless daemon of its own instead
+  (`modules/linux/docker.star`): user unit `fspec-docker`, data in `~/.local/share/docker`, and
+  `DOCKER_HOST` pointing at `$XDG_RUNTIME_DIR/docker.sock` in the login profile and the user
+  manager, so the CanaryCode server's agents use it too. The spec adds the setuid
+  `newuidmap`/`newgidmap` and `slirp4netns` to the store; `dockerd-rootless.sh` and rootlesskit
+  are Kai's apt Docker's.
 
 ### Add a person
 
@@ -42,7 +49,8 @@ bash on Linux and zsh on macOS.
 A member gets, in their own account on each host: a login profile with the store, `~/.local/bin`
 (and on the studio `/opt/fspec-brew`) on PATH and the CanaryLLM key CanaryCode reads; their
 CanaryCode server on their port, lingering on the skaibox and with Device support on in the
-studio; `claude`, `canarycode-cli`, `agent-desktop`, `serve-sim` and the rest from the store;
+studio; on the skaibox, a rootless Docker daemon of their own; `claude`, `canarycode-cli`,
+`agent-desktop`, `serve-sim` and the rest from the store;
 meshtop with a registry of the two shared hosts (`~/.config/meshtop/registry`, their own skills
 go in its `skills/`); the team rules for agents (`~/.claude/rules/team.md`, a starting
 `~/.codex/AGENTS.md`) and CanaryCoders' skills plugin; ssh aliases `skaibox` and `studio` with
@@ -102,6 +110,25 @@ that shows no change to what is running:
    only shadows it on PATH for accounts that put `/opt/fspec/current/bin` first.
 
 Nothing in this list has a deadline: an account with no modules is a supported end state.
+
+#### Rootless Docker for Kai
+
+The store has what a rootless daemon needs, so Kai can move to one whenever he wants, as
+himself, without the spec:
+
+1. `PATH=$PATH:/opt/fspec/current/bin dockerd-rootless-setuptool.sh install --force`. `--force`
+   because his root daemon stays reachable; the store on PATH is how the tool and the unit it
+   writes (`~/.config/systemd/user/docker.service`) find `newuidmap` and `slirp4netns`.
+2. `docker context use rootless`, which the tool created. `docker context use default` goes back
+   to the root daemon; both keep running side by side, and his account already lingers, so the
+   rootless one runs with him logged out.
+
+What changes for him: his containers and volumes are in the root daemon and stay there; a
+rootless daemon starts empty, so he re-creates them (`docker compose up` in their project, or
+`docker save`/`docker load` for an image). A container in it cannot publish a port under 1024
+(Caddy on 80 and 443 keeps running from the root daemon or the host), and its processes run as
+`kdesutter` and his `/etc/subuid` range (100000 on), so a bind mount of a root-owned path is not
+writable. He stays in group `docker`, and `docker.service` and `/etc/docker` are untouched.
 
 # The macbook as a shared dev server
 

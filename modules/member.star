@@ -3,6 +3,7 @@ load("//members.star", "MEMBERS")
 load("//modules/apps.star", "apps")
 load("//modules/home/claude.star", "ROLES")
 load("//modules/home/claude_settings.star", "SETTINGS")
+load("//modules/linux/docker.star", "docker_env", "rootless_docker")
 load("//modules/linux/secrets.star", "LINUX_IDENTITIES", "LINUX_SECRETS")
 load("//modules/secrets.star", "canarycode_key")
 load("//modules/t3code/t3code.star", "DEVICES", "mac_server")
@@ -25,7 +26,9 @@ the machines were Kai's first. Nothing of his, or of anyone else's, may break.
   `apt`, `snap`, `sudo`, or a write to /usr/local/bin. On the studio never `brew install`:
   /opt/homebrew is Kai's, and the spec's Homebrew is /opt/fspec-brew. Ask a spec owner for a
   package.
-- Leave /home/kdesutter and /Users/kdesutter, Docker, Caddy, sshd and the network alone.
+- Leave /home/kdesutter and /Users/kdesutter, Kai's root Docker daemon, Caddy, sshd and the network alone.
+- On the skaibox `docker` reaches your own rootless daemon (user unit `fspec-docker`), never
+  Kai's: containers run as you, a published port must be above 1024 and is shared like any other.
 - Ports are shared by everyone. Check `ss -tln` (skaibox) or `lsof -iTCP -sTCP:LISTEN` (studio)
   before binding one. Never take 80, 443, 3773, 3775 or another person's CanaryCode port.
 - Build output goes in the repo's own git-ignored `target/` or in ~/build. Containers run with
@@ -141,10 +144,10 @@ def _profile(host, fish, key):
     mac = host.platform.is_darwin
     path = ["$HOME/.local/bin", STORE] + ([brew_of(host) + "/bin", brew_of(host) + "/sbin"] if mac else [])
     if fish:
-        return file("~/.config/fish/conf.d/fspec-member.fish", content = "fish_add_path --global --path --move %s\n" % " ".join(path) + key.fish)
+        return file("~/.config/fish/conf.d/fspec-member.fish", content = "fish_add_path --global --path --move %s\n" % " ".join(path) + key.fish + docker_env(host, True))
     # bash reads ~/.bash_profile instead of ~/.profile once it exists.
     rc = "" if mac else "[ -f ~/.profile ] && . ~/.profile\n"
-    return file("~/.zprofile" if mac else "~/.bash_profile", content = rc + 'export PATH="%s:$PATH"\n' % ":".join(path) + key.export)
+    return file("~/.zprofile" if mac else "~/.bash_profile", content = rc + 'export PATH="%s:$PATH"\n' % ":".join(path) + key.export + docker_env(host, False))
 
 def _server(host, port, shell):
     home = host.user.home
@@ -202,4 +205,4 @@ def member(host):
     return [
         _profile(host, fish, _key(host, host.user.name)),
         file("~/.ssh/authorized_keys", content = "\n".join(m["keys"]) + "\n", perms = "0600"),
-    ] + _server(host, m["port"], shell) + apps(host) + _team(host)
+    ] + _server(host, m["port"], shell) + rootless_docker(host) + apps(host) + _team(host)

@@ -5,6 +5,7 @@ load("//modules/agent_config.star", "agent_config")
 load("//modules/apps.star", "apps")
 load("//modules/fspec.star", "fspec")
 load("//modules/home/home.star", "home")
+load("//modules/linux/docker.star", "docker")
 load("//modules/linux/store.star", "sh")
 load("//modules/linux/secrets.star", "linux_secrets")
 load("//modules/member.star", "member_users", "members")
@@ -105,5 +106,5 @@ skaibox = host(
         user("kyandesutter", uid = 1001, shell = "fish", groups = ["sudo"]),
         user("kdesutter", uid = 1000, shell = "fish", groups = ["sudo", "docker"]),
     ] + member_users("skaibox", "x86_64-linux"),
-    modules = [fspec, SYSTEM, ADOPTED, PACKAGES, SECRETS, members, agent_config, agent_clis, apps, home(desktop = False)],
+    modules = [fspec, SYSTEM, ADOPTED, PACKAGES, docker, SECRETS, members, agent_config, agent_clis, apps, home(desktop = False)],
 )
