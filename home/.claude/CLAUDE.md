@@ -422,6 +422,7 @@ where the pieces do not depend on each other.
 | Trivial lookups | `haiku` |
 | The cases listed under model routing below | `fable` |
 | Visual and UI design, audio, image and video assets, game development | Codex, newest Astra, `delegate_task` |
+| Operating a desktop or a browser (`agent-desktop`, preview tools) | Claude: `opus`, or `fable` for a long multi-app flow |
 | Review of the finished change | the other model family, `better-call-sol` |
 
 ### Subagent model routing
