@@ -162,10 +162,11 @@ deletes through a home its former owner can still write. To clear a file in it, 
 `sudo -u ana rm /home/ana/.ssh/authorized_keys`, or delete the account below. fspec never deletes
 an account, and cannot take a person out of a group, so an owner with a password then runs:
 
-- On the skaibox: `sudo loginctl terminate-user ana` (their running services and sessions),
-  `sudo pkill -KILL -u ana` (what cron started for them runs in `cron.service`, outside their
-  session), `sudo usermod -e 1 ana`, which expires the account so cron's and every other PAM account check
-  refuses it, and `sudo passwd -l ana` if they had a password.
+- On the skaibox, in this order: `sudo usermod -e 1 ana`, which expires the account so cron's and
+  every other PAM account check refuses it and nothing new can start for them, then `sudo
+  loginctl terminate-user ana` (their running services and sessions), then `sudo pkill -KILL -u
+  ana` (what cron started for them runs in `cron.service`, outside their session), and `sudo
+  passwd -l ana` if they had a password.
 - On the studio: `sudo dseditgroup -o edit -d ana -t user com.apple.access_ssh` and `sudo passwd
   ana` to a password nobody knows. The apply has already taken their Remote Management access.
 - Deleting the account and its home, if nothing in it is wanted: `sudo userdel -r ana` on the
