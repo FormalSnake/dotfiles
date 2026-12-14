@@ -3,6 +3,7 @@ load("//lib/paths.star", "STORE")
 load("//lib/tree.star", "tree")
 load("//modules/agent_config.star", "agent_config")
 load("//modules/apps.star", "apps")
+load("//modules/claude-login/claude-login.star", "claude_login_files")
 load("//modules/fspec.star", "fspec")
 load("//modules/home/home.star", "home")
 load("//modules/linux/docker.star", "docker")
@@ -32,13 +33,14 @@ kyandesutter ALL=(root) NOPASSWD: /usr/bin/mkdir -p /usr/local/bin, /usr/bin/ins
 TAILSCALE = "/home/kyandesutter/.local/share/tailscale"
 TAILSCALED = "%s/tailscaled --tun=userspace-networking --statedir=%s --socket=%s/tailscaled.sock --port=0 --socks5-server=127.0.0.1:1055" % (STORE, TAILSCALE, TAILSCALE)
 
-# bash and sh logins of every account. Last on PATH, so a tool someone installed themselves under
-# the same name still wins. fish gets the store from each account's own config.
+# bash, sh and fish logins of every account, kdesutter's included. Last on PATH, so a tool someone
+# installed themselves under the same name still wins.
 STORE_PATH = """case ":$PATH:" in
     *:%s:*) ;;
     *) PATH=$PATH:%s ;;
 esac
 """ % (STORE, STORE)
+STORE_PATH_FISH = "status is-login; and fish_add_path --global --append --path %s\n" % STORE
 
 # The OOM killer took chrony on 2026-11-23 and nothing started it again, so the clock ran
 # unsynced. The same guard the ssh and user@ drop-ins on this machine carry, plus a restart.
@@ -73,6 +75,7 @@ SYSTEM = [
     file("/etc/systemd/system/user-.slice.d/50-memory.conf", content = PER_USER_MEMORY),
     service("chrony"),
     file("/etc/profile.d/fspec-store.sh", content = STORE_PATH),
+    file("/etc/fish/conf.d/fspec-store.fish", content = STORE_PATH_FISH),
     file("/etc/sudoers.d/10-fspec", content = SUDOERS, perms = "0440"),
     file("~/.ssh/authorized_keys", content = AUTHORIZED_KEYS, perms = "0600"),
     # kyandesutter's user services run with nobody logged in; members' in modules/member.star.
@@ -123,5 +126,5 @@ skaibox = host(
         user("kyandesutter", uid = 1001, shell = "fish", groups = ["sudo"]),
         user("kdesutter", uid = 1000, shell = "fish", groups = ["sudo", "docker"]),
     ] + member_users("skaibox", "x86_64-linux"),
-    modules = [fspec, SYSTEM, ADOPTED, PACKAGES, docker, SECRETS, members, agent_config, agent_clis, apps, home(desktop = False)],
+    modules = [fspec, SYSTEM, ADOPTED, PACKAGES, docker, claude_login_files, SECRETS, members, agent_config, agent_clis, apps, home(desktop = False)],
 )

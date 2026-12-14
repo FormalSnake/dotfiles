@@ -10,10 +10,16 @@ HOSTS = ["skaibox"]
 
 # rootlesskit maps the account's /etc/subuid and /etc/subgid ranges through these, which have to
 # be setuid root. Ubuntu's own build, the same shadow as the installed passwd, taken from the .deb
-# without apt. The build runs as root, so the store copies are root's.
+# without apt. The build runs as root, so the store copies are root's. apt never updates them: an
+# owner bumps the url to the new uidmap_*.deb when an Ubuntu security notice for shadow lands, which
+# is when `apt-cache policy uidmap` offers a newer candidate than this pin. Building the new pin
+# takes the setuid bit off every older copy still in the store for a rollback.
 UIDMAP_BUILD = """set -e
 dpkg-deb -x "$FSPEC_SRC"/uidmap_*.deb "$FSPEC_SRC/deb"
 install -m 4755 "$FSPEC_SRC/deb/usr/bin/newuidmap" "$FSPEC_SRC/deb/usr/bin/newgidmap" "$FSPEC_OUT/"
+for old in /opt/fspec/store/*-uidmap-*/newuidmap /opt/fspec/store/*-uidmap-*/newgidmap; do
+    case "$old" in "$FSPEC_OUT"/*) ;; *) if [ -f "$old" ]; then chmod u-s,g-s "$old"; fi ;; esac
+done
 """
 
 HELPERS = [

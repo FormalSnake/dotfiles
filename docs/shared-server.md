@@ -26,7 +26,22 @@ spec only adds to it:
   `DOCKER_HOST` pointing at `$XDG_RUNTIME_DIR/docker.sock` in the login profile and the user
   manager, so the CanaryCode server's agents use it too. The spec adds the setuid
   `newuidmap`/`newgidmap` and `slirp4netns` to the store; `dockerd-rootless.sh` and rootlesskit
-  are Kai's apt Docker's.
+  are Kai's apt Docker's. A non-login `ssh skaibox <command>` reads no profile, so a command run
+  that way that needs Docker sets `DOCKER_HOST` itself or runs under `bash -lc`.
+- The setuid `newuidmap`/`newgidmap` are pinned, and apt never updates them. When an Ubuntu
+  security notice for shadow lands (`apt-cache policy uidmap` offers a newer candidate than the
+  pin in `modules/linux/docker.star`), an owner moves the url to the new `uidmap_*.deb`, runs
+  `fspec update uidmap`, commits and applies. Building the new pin takes the setuid bit off the
+  older copies the store keeps for a rollback, so a rollback past it leaves rootless Docker
+  without working helpers until the next apply.
+- Logins: Kyan's Claude and Codex logins are one login on the mbp14, the studio and the skaibox
+  (`modules/claude-login`). Each host syncs the others the moment a login file changes, newer
+  wins. Both rotate refresh tokens, so two hosts refreshing within the same few seconds can
+  still spend one token twice, and Codex then answers "your refresh token was already used".
+  The fix is one `codex login` (or `claude` and `/login`) on any one host; the sync carries it to
+  the others. On a Mac, Codex must keep its login in `~/.codex/auth.json`: the spec pins
+  `cli_auth_credentials_store = "file"`, and a login made before that sits in the keychain until
+  one `codex login` there writes the file. The sync log says so when it finds one.
 
 ### Add a person
 

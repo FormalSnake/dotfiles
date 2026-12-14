@@ -1,16 +1,19 @@
 load("//lib/launchd.star", "logs", "path_of")
 load("//lib/paths.star", "brew_of", "home_of")
 
-# One Claude login for the mbp14 and the servers: sign in on the mbp14, in its own browser, and
-# the others follow. Both ways, the newer token winning, because a refresh on any host replaces
-# the token the others hold. The studio's keychain is locked without a GUI login, so the mbp14
-# writes each profile's .credentials.json there, which Claude Code falls back to. The skaibox
-# has no keychain and reads only the file.
-# The Codex login rides along: ~/.codex/auth.json, the same on every host.
+# One Claude and Codex login for the mbp14 and the servers: sign in on any of them and the others
+# follow. Both ways, the newer login winning, because a refresh on any host replaces the token the
+# others hold. The studio's keychain is locked without a GUI login, so its .credentials.json files
+# are what Claude Code falls back to there; the skaibox has no keychain and reads only the files.
+# Codex keeps ~/.codex/auth.json on every host. The two servers sync each other directly the
+# moment a login file changes, so a refresh on one reaches the other with no laptop awake.
 PEERS = ["studio", "skaibox"]
-PROFILES = [".claude", ".claude-pulse"]
+FILES = [".claude/.credentials.json", ".claude-pulse/.credentials.json", ".codex/auth.json"]
 
-def _sync(host, args, launchd):
+def _watched(host):
+    return ["%s/%s" % (home_of(host), f) for f in FILES]
+
+def _sync(host, args, launchd = {}, systemd = {}):
     home = home_of(host)
     return [
         file("~/.local/bin/claude-login-sync", src = "modules/claude-login/claude-login-sync", perms = "0755"),
@@ -21,15 +24,50 @@ def _sync(host, args, launchd):
             exec = "%s/.local/bin/claude-login-sync %s" % (home, args),
             user = True,
             env = {"PATH": path_of(home, brew_of(host))},
-            launchd = logs("claude-login-sync", launchd, home),
+            launchd = logs("claude-login-sync", launchd, home) if host.platform.is_darwin else {},
+            systemd = systemd,
         ),
     ]
 
 def claude_login_mirror(host):
-    """The far side: its keychain and the files, kept the same while it has a GUI login."""
-    watched = ["%s/%s/.credentials.json" % (home_of(host), p) for p in PROFILES]
-    return _sync(host, "mirror", {"StartInterval": 300, "WatchPaths": watched})
+    """The studio: its keychain and the files, kept the same while it has a GUI login, and the files
+    with the skaibox's."""
+    return _sync(host, "mirror skaibox", launchd = {"StartInterval": 60, "WatchPaths": _watched(host)})
 
 def claude_login_peer(host):
     """The Mac someone signs in on."""
-    return _sync(host, "peer " + " ".join(PEERS), {"StartInterval": 120})
+    return _sync(host, "peer " + " ".join(PEERS), launchd = {"StartInterval": 120, "WatchPaths": _watched(host)})
+
+# The skaibox's run starts when a login file changes, and every minute for what the studio
+# changed while this host could not see it.
+PATH_UNIT = """[Unit]
+Description=claude-login-sync when a login file changes
+
+[Path]
+%s
+Unit=fspec-claude-login-sync.service
+
+[Install]
+WantedBy=default.target
+""" % "\n".join(["PathChanged=%h/" + f for f in FILES])
+
+TIMER_UNIT = """[Unit]
+Description=claude-login-sync every minute
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=1min
+Unit=fspec-claude-login-sync.service
+
+[Install]
+WantedBy=timers.target
+"""
+
+def claude_login_files(host):
+    """The skaibox: its files with the studio's."""
+    return _sync(host, "files studio", systemd = {"Type": "oneshot"}) + [
+        file("~/.config/systemd/user/claude-login-sync.path", content = PATH_UNIT),
+        file("~/.config/systemd/user/claude-login-sync.timer", content = TIMER_UNIT),
+        service("claude-login-sync.path", user = True),
+        service("claude-login-sync.timer", user = True),
+    ]
