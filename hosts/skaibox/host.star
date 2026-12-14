@@ -63,21 +63,28 @@ ALL_USERS_CPU = "[Slice]\nCPUQuota=%d%%\n" % ((THREADS - 2) * 100)
 # slice. Placed in user.slice it shares the accounts' 14 threads and memory budget, weighted as one
 # more account. `at` is not installed, `systemd-run --user` lands in the account's own slice, and
 # a system `systemd-run` asks polkit for an admin. systemd moves a unit to another slice only when
-# it starts again, so cron keeps a quota of its own for as long as it still runs in system.slice;
-# inside user.slice that quota changes nothing.
-CRON_SLICE = "[Service]\nSlice=user.slice\nCPUQuota=%d%%\n" % ((THREADS - 2) * 100)
+# it starts again.
+CRON_SLICE = "[Service]\nSlice=user.slice\nMemoryLow=512M\n"
 
-# Soft thresholds, not limits: past one the kernel reclaims that slice's memory first and slows
-# it, and kills nothing. 75% of the 61 GB, about 46 GB, for all accounts and cron together, so the
-# last 15 GB stays for the system and Kai's containers; and the same for one account alone.
-MEMORY = "[Slice]\nMemoryHigh=75%\n"
+# Soft thresholds, not limits: past one the kernel reclaims that slice's memory and slows its
+# allocations, and kills nothing. 75% of the 61 GB, about 46 GB, for all accounts and cron
+# together, so the last 15 GB stays for the system and Kai's containers. One account alone stops
+# at 50%, about 31 GB, well before the whole slice, which would slow everyone in it.
+ALL_USERS_MEMORY = "[Slice]\nMemoryHigh=75%\n"
+PER_USER_MEMORY = "[Slice]\nMemoryHigh=50%\n"
+
+# What reclaim for user.slice's threshold leaves alone: Kai's account (about 17 GB in use) and
+# cron (MemoryLow above). The machine's own reclaim is not bound by it, since user.slice itself
+# has no protection.
+KAI_MEMORY = "[Slice]\nMemoryLow=16G\n"
 
 SYSTEM = [
     file("/etc/systemd/system/chrony.service.d/oom.conf", content = CHRONY),
     file("/etc/systemd/system/user.slice.d/50-cpu.conf", content = ALL_USERS_CPU),
-    file("/etc/systemd/system/user.slice.d/50-memory.conf", content = MEMORY),
+    file("/etc/systemd/system/user.slice.d/50-memory.conf", content = ALL_USERS_MEMORY),
     file("/etc/systemd/system/cron.service.d/50-user-slice.conf", content = CRON_SLICE),
-    file("/etc/systemd/system/user-.slice.d/50-memory.conf", content = MEMORY),
+    file("/etc/systemd/system/user-.slice.d/50-memory.conf", content = PER_USER_MEMORY),
+    file("/etc/systemd/system/user-1000.slice.d/60-memory-low.conf", content = KAI_MEMORY),
     service("chrony"),
     file("/etc/profile.d/fspec-store.sh", content = STORE_PATH),
     file("/etc/fish/conf.d/fspec-store.fish", content = STORE_PATH_FISH),

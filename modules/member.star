@@ -117,6 +117,14 @@ def _on(name):
 def _fish(name):
     return MEMBERS[name].get("shell") == "fish"
 
+NAME_FIRST = "abcdefghijklmnopqrstuvwxyz_"
+NAME_REST = NAME_FIRST + "0123456789-"
+
+# sshd reads DenyUsers entries as patterns: a `*`, `?` or `@` in a name would deny the owners.
+def _name(n):
+    if not n or n[0] not in NAME_FIRST or [c for c in n.elems() if c not in NAME_REST]:
+        fail("members.star: %r is not an account name (^[a-z_][a-z0-9_-]*$)" % n)
+
 def _hosts(n, hosts):
     for h in hosts:
         if h not in HOSTS_OF_MEMBERS:
@@ -127,6 +135,7 @@ def _hosts(n, hosts):
 def _check():
     taken = {p: "reserved" for p in RESERVED}
     for n, m in MEMBERS.items():
+        _name(n)
         if n in TAKEN_NAMES or n in FORMER:
             fail("members.star: the name %s is taken" % n)
         _hosts(n, m["hosts"])
@@ -135,6 +144,7 @@ def _check():
                 fail("members.star: %s's port %d (or its tunnel's, %d higher) is taken or out of range" % (n, m["port"], TUNNEL_OFFSET))
             taken[p] = n
     for n, hosts in FORMER.items():
+        _name(n)
         if n in TAKEN_NAMES:
             fail("members.star: %s is an owner's account, never a former member" % n)
         _hosts(n, hosts)
@@ -156,8 +166,21 @@ def member_users(name, platform):
         ]
     return [user(n, full_name = MEMBERS[n]["full_name"], shell = "fish" if _fish(n) else "bash", modules = [member]) for n in _on(name)]
 
+SSHD_FORMER = "/etc/ssh/sshd_config.d/20-former-members.conf"
+
 # sshd re-reads its config only on a reload; ssh.service's own ExecReload runs `sshd -t` first,
-# so a broken file leaves the running daemon as it was. macOS starts sshd per connection.
+# so a broken file leaves the running daemon as it was. Installed whether or not anyone is
+# denied, so the drop-in going away with the last former member reloads sshd too. A plain unit
+# file rather than a service, so an apply never reloads sshd by itself. macOS starts sshd per
+# connection.
+SSHD_RELOAD = """[Unit]
+Description=Reload sshd
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl reload ssh.service
+"""
+
 SSHD_RELOAD_PATH = """[Unit]
 Description=Reload sshd when the former members' denial changes
 
@@ -167,26 +190,36 @@ Unit=fspec-sshd-reload.service
 
 [Install]
 WantedBy=paths.target
-"""
+""" % SSHD_FORMER
 
-SSHD_FORMER = "/etc/ssh/sshd_config.d/20-former-members.conf"
+def _sshd_reload(host):
+    if not host.platform.is_linux:
+        return []
+    return [
+        file("/etc/systemd/system/fspec-sshd-reload.service", content = SSHD_RELOAD),
+        file("/etc/systemd/system/fspec-sshd-reload.path", content = SSHD_RELOAD_PATH),
+        service("fspec-sshd-reload.path"),
+    ]
+
+# Root-owned and written only through crontab(1), so removing one never follows a path its former
+# owner made. cron ignores sshd and lingering.
+def _crontab(host, n):
+    return ("/usr/lib/cron/tabs/" if host.platform.is_darwin else "/var/spool/cron/crontabs/") + n
 
 def _revoke(host, names):
     """sshd turns the former members away, whatever their homes hold: a root-owned rule, so the
-    apply never reads or deletes through a home its owner can still write."""
+    apply never reads or deletes through a home its owner can still write. Their crontabs go."""
     out = [file(SSHD_FORMER, content = "# fspec, members.star FORMER: these accounts no longer log in.\nDenyUsers %s\n" % " ".join(names))]
-    if host.platform.is_linux:
-        out += [
-            service("sshd-reload", exec = "/usr/bin/systemctl reload ssh.service", description = "Reload sshd", systemd = {"Type": "oneshot"}),
-            file("/etc/systemd/system/fspec-sshd-reload.path", content = SSHD_RELOAD_PATH % SSHD_FORMER),
-            service("fspec-sshd-reload.path"),
-        ]
+    for n in names:
+        out.append(file(_crontab(host, n), mode = "absent"))
+        if host.platform.is_linux:
+            out.append(file("/var/lib/systemd/linger/" + n, mode = "absent"))
     return out
 
 def members(host):
     """The system side of the members on this host: the CanaryLLM key each server reads and, on
     Linux, lingering, so their services run with nobody logged in. A former member is denied by
-    sshd and loses lingering; the account and its home stay."""
+    sshd and loses lingering and crontab; the account and its home stay."""
     out = []
     for n in _on(host.name):
         out.append(_key(host, n).secret)
@@ -195,10 +228,7 @@ def members(host):
     former = sorted([n for n, hosts in FORMER.items() if host.name in hosts])
     if former:
         out += _revoke(host, former)
-    for n in former:
-        if host.platform.is_linux:
-            out.append(file("/var/lib/systemd/linger/" + n, mode = "absent"))
-    return out
+    return out + _sshd_reload(host)
 
 def _profile(host, fish, key):
     mac = host.platform.is_darwin

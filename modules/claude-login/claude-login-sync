@@ -90,7 +90,7 @@ one_object='length == 1 and (.[0] | type) == "object"'
 key_of() {
   local out s f
   if [ "$1" = codex ]; then
-    out=$(jq -r -s '
+    out=$(printf '%s' "$2" | jq -r -s '
       def str(p): (p | type) == "string" and p != "";
       def jwt: type == "string" and (split(".") as $p | ($p | length) >= 3 and ($p[0:3] | all(. != ""))
         and ($p[1] | test("^[A-Za-z0-9_-]+$"))
@@ -110,7 +110,7 @@ key_of() {
       | if . == "none" then "1 -" elif . == "unsupported" then "-1 -"
         else tostring | capture("^(?<b>[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2})(\\.(?<f>[0-9]{1,9}))?(Z|\\+00:00)$")
           | "\(.b + "Z" | fromdateiso8601) \(.f // "")-" end
-    ' 2>/dev/null <<<"$2") || out=
+    ' 2>/dev/null) || out=
     [ -n "$out" ] || { echo 0; return; }
     if [ "$out" = "-1 -" ]; then echo -1; return; fi
     s=${out%% *}
@@ -120,18 +120,18 @@ key_of() {
     f="${f}000000000"
     echo $((s * 1000000000 + 10#${f:0:9}))
   else
-    out=$(jq -r -s '
+    out=$(printf '%s' "$2" | jq -r -s '
       def str(p): (p | type) == "string" and p != "";
       if '"$one_object"' then .[0].claudeAiOauth else empty end
       | select(type == "object" and str(.accessToken) and str(.refreshToken) and (.expiresAt | type) == "number")
       | .expiresAt | floor
-    ' 2>/dev/null <<<"$2") || out=
+    ' 2>/dev/null) || out=
     echo "${out:-0}"
   fi
 }
 
 cred_of() {
-  if [ "$1" = codex ]; then jq -cS -s '.[0]' 2>/dev/null <<<"$2"; else jq -cS -s '.[0].claudeAiOauth' 2>/dev/null <<<"$2"; fi
+  if [ "$1" = codex ]; then printf '%s' "$2" | jq -cS -s '.[0]' 2>/dev/null; else printf '%s' "$2" | jq -cS -s '.[0].claudeAiOauth' 2>/dev/null; fi
 }
 
 # Which of two copies wins: a, b, same, none, unsupported when either holds a login of a mode
@@ -155,7 +155,7 @@ decide() {
 # stdin: other accounts can read process arguments.
 merge() {
   local current=$1
-  jq -e -s "$one_object" >/dev/null 2>&1 <<<"$current" || current='{}'
+  printf '%s' "$current" | jq -e -s "$one_object" >/dev/null 2>&1 || current='{}'
   printf '%s\n%s\n' "$current" "$2" | jq -c -s '.[0] + {claudeAiOauth: .[1].claudeAiOauth}'
 }
 
@@ -186,13 +186,18 @@ put() {
     locks=("$dir/.claude-login-sync.lock")
   fi
   tmp=$(mktemp "$dir/.$name.XXXXXX") || return 1
+  # The temp file holds the token: a put cut off by a signal takes it with it.
+  trap 'rm -f "$tmp"' EXIT
+  trap 'rm -f "$tmp"; exit 130' INT
+  trap 'rm -f "$tmp"; exit 143' TERM HUP
   if ! cat >"$tmp" || ! jq -e -s "$one_object" <"$tmp" >/dev/null 2>&1; then
-    rm -f "$tmp"
     echo "put $1: not one JSON document" >&2
-    return 1
+    rc=1
+  else
+    locked "$lock_secs" "${locks[@]}" -- "$self" _commit "$path" "$tmp" "$expected" || rc=$?
   fi
-  locked "$lock_secs" "${locks[@]}" -- "$self" _commit "$path" "$tmp" "$expected" || rc=$?
-  [ "$rc" -eq 0 ] || rm -f "$tmp"
+  rm -f "$tmp"
+  trap - EXIT INT TERM HUP
   return "$rc"
 }
 

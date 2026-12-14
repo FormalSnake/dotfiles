@@ -58,10 +58,12 @@ spec only adds to it:
 - Load: all accounts together get 14 of the 16 threads (`user.slice`), split evenly among the
   busy ones; the last two stay for sshd, Caddy and Kai's containers. cron's jobs run in
   `cron.service`, which the spec places in `user.slice`, so they count against the same 14 as one
-  more account once cron next starts. Memory has two soft thresholds, each 75% of the 61 GB
-  (about 46 GB): one for all accounts and cron together, one for each account. Past one the
-  kernel reclaims that memory first and slows the work; it kills nothing, so the 15 GB for the
-  system is a target the kernel works toward, not a guarantee.
+  more account. Memory has soft thresholds: 75% of the 61 GB (about 46 GB) for all accounts and
+  cron together, and 50% (about 31 GB) for each account, so one busy account slows itself before
+  the whole slice. Reclaim for the slice's threshold leaves Kai's first 16 GB and cron's first
+  512 MB alone. Past a threshold the kernel reclaims that memory first and slows the work; it
+  kills nothing, so the 15 GB for the system is a target the kernel works toward, not a
+  guarantee.
 
 ### Add a person
 
@@ -153,14 +155,16 @@ Move their entry from `MEMBERS` to `FORMER` in `members.star`, with the hosts th
 (`"ana": ["skaibox", "studio"]`), then `fspec apply --host skaibox` and `fspec apply --host
 studio`. sshd then turns them away on both (`DenyUsers` in
 `/etc/ssh/sshd_config.d/20-former-members.conf`, which the skaibox reloads sshd for), their
-lingering on the skaibox goes, and their modules stop being applied. Evaluation refuses an
-owner's name or an unknown host in `FORMER`. Their `~/.ssh/authorized_keys` stays: root never
+crontab goes, their lingering on the skaibox goes, and their modules stop being applied.
+Evaluation refuses an owner's or a member's name, anything but `^[a-z_][a-z0-9_-]*$` (sshd
+would read `*` or `@` as a pattern), and an unknown host in `FORMER`. Their `~/.ssh/authorized_keys` stays: root never
 deletes through a home its former owner can still write. To clear a file in it, do it as them,
 `sudo -u ana rm /home/ana/.ssh/authorized_keys`, or delete the account below. fspec never deletes
 an account, and cannot take a person out of a group, so an owner with a password then runs:
 
-- On the skaibox: `sudo loginctl terminate-user ana` (their running services and sessions), and
-  `sudo passwd -l ana` if they had a password.
+- On the skaibox: `sudo loginctl terminate-user ana` (their running services and sessions),
+  `sudo usermod -e 1 ana`, which expires the account so cron's and every other PAM account check
+  refuses it, and `sudo passwd -l ana` if they had a password.
 - On the studio: `sudo dseditgroup -o edit -d ana -t user com.apple.access_ssh`, `sudo passwd ana`
   to a password nobody knows, and
   `sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -configure -access -off -users ana`.

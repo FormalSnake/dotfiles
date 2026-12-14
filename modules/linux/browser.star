@@ -1,8 +1,11 @@
 # CanaryCode's headless browser runs Chrome's sandbox in a user namespace, which Ubuntu 23.10+ lets
 # only a binary an AppArmor profile names make. This is what `t3 browser setup` writes as root
 # (apps/server/src/preview/PreviewBrowserHost.ts in CanaryCode), for every account here, since sudo
-# on these hosts runs fspec alone. The profile grants userns to that one path, as Ubuntu's own
-# /etc/apparmor.d/chrome does for Chrome.
+# on these hosts runs fspec alone. The profile grants userns to that one binary, as Ubuntu's own
+# /etc/apparmor.d/chrome does for Chrome. Its path differs on purpose from the `/**/` that setup
+# writes: only the base dirs CanaryCode installs it under in a home, ~/.canarycode-app (and its
+# dev/), ~/.t3 before the move, and a worktree's .canarycode or .t3. Setup reloads a profile it
+# finds as it is, so it never puts its own text back.
 HOSTS = ["skaibox"]
 
 PROFILE = "/etc/apparmor.d/t3-chrome-headless-shell"
@@ -11,7 +14,7 @@ PROFILE_TEXT = """# Owned by fspec (modules/linux/browser.star): lets CanaryCode
 abi <abi/4.0>,
 include <tunables/global>
 
-profile t3-chrome-headless-shell /**/tools/chrome-headless-shell/*/*/chrome-headless-shell flags=(unconfined) {
+profile t3-chrome-headless-shell /home/*/{.canarycode-app,.canarycode-app/dev,.t3,**/.canarycode,**/.t3}/tools/chrome-headless-shell/*/*/chrome-headless-shell flags=(unconfined) {
   userns,
 
   include if exists <local/t3-chrome-headless-shell>
