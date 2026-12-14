@@ -489,7 +489,8 @@ if command -v rustup >/dev/null 2>&1 && [[ -d $HOME/.rustup/toolchains ]]; then
       sed -nE 's/^[[:space:]]*channel[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p; /^[A-Za-z0-9.-]+$/p' "$f" | head -1
     done | sort -u | tr '\n' ' '
   ) "
-  default=$(rustup default 2>/dev/null | awk '{print $1}')
+  # rustup exits non-zero when the account has no default toolchain (root on the rig).
+  default=$(rustup default 2>/dev/null | awk '{print $1}') || default=
   for tc in "$HOME"/.rustup/toolchains/*/; do
     tc=${tc%/}; name=$(basename "$tc")
     [[ $name == "$default" || $name == stable-* ]] && continue
