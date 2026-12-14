@@ -58,15 +58,13 @@ Restart=on-failure
 RestartSec=10
 """
 
-# 16 threads, shared. No account takes more than half of them, and all accounts together leave
-# two for sshd, Caddy and the containers, which run outside user.slice. Equal weights already
-# share a busy machine fairly; only a quota keeps it from being pinned.
-USER_CPU = "[Slice]\nCPUQuota=800%\n"
+# 16 threads, shared. All accounts together leave two for sshd, Caddy and the containers, which
+# run outside user.slice. There is no cap per account: user slices carry equal weights, so the
+# kernel splits the fourteen among the accounts that are busy, and one working alone gets them all.
 ALL_USERS_CPU = "[Slice]\nCPUQuota=1400%\n"
 
 SYSTEM = [
     file("/etc/systemd/system/chrony.service.d/oom.conf", content = CHRONY),
-    file("/etc/systemd/system/user-.slice.d/50-cpu.conf", content = USER_CPU),
     file("/etc/systemd/system/user.slice.d/50-cpu.conf", content = ALL_USERS_CPU),
     service("chrony"),
     file("/etc/profile.d/fspec-store.sh", content = STORE_PATH),
