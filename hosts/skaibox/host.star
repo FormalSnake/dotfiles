@@ -105,7 +105,7 @@ ADOPTED = tree(["hosts/skaibox/rootfs/"])
 # builds with it, so it has to be there before the store holds anything.
 PACKAGES = [
     pkg("bun", version = "bun-v1.4.5", source = github("oven-sh/bun", asset = "bun-linux-x64.zip"), bins = ["bun"]),
-    pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "771a69e622272c4cda5934d02c18379f278b4acf")),
+    pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "305f1127e6f71b622c8f233d8849bf00c9fdaf88")),
     pkg("bat", source = aqua("sharkdp/bat")),
     pkg("lsd", source = aqua("lsd-rs/lsd")),
     pkg("direnv", source = aqua("direnv/direnv")),
