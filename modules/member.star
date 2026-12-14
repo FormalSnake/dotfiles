@@ -204,7 +204,7 @@ def _sshd_reload(host):
 # Root-owned and written only through crontab(1), so removing one never follows a path its former
 # owner made. cron ignores sshd and lingering.
 def _crontab(host, n):
-    return ("/usr/lib/cron/tabs/" if host.platform.is_darwin else "/var/spool/cron/crontabs/") + n
+    return ("/private/var/at/tabs/" if host.platform.is_darwin else "/var/spool/cron/crontabs/") + n
 
 def _revoke(host, names):
     """sshd turns the former members away, whatever their homes hold: a root-owned rule, so the

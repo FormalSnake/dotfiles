@@ -75,8 +75,9 @@ PER_USER_MEMORY = "[Slice]\nMemoryHigh=50%\n"
 
 # What reclaim for user.slice's threshold leaves alone: Kai's account (about 17 GB in use) and
 # cron (MemoryLow above). The machine's own reclaim is not bound by it, since user.slice itself
-# has no protection.
-KAI_MEMORY = "[Slice]\nMemoryLow=16G\n"
+# has no protection. Kai keeps the 75% he had before the per-account 50% (his peak is 61 GB):
+# nothing of his gets slower for these limits.
+KAI_MEMORY = "[Slice]\nMemoryHigh=75%\nMemoryLow=16G\n"
 
 SYSTEM = [
     file("/etc/systemd/system/chrony.service.d/oom.conf", content = CHRONY),

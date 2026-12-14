@@ -44,8 +44,8 @@ comes back through Messages in iCloud, turned on for the old macbook on 2026-12-
   before the first apply.
 - Running there: T3 Code (3773, Alejandro's on 3774 once he logs in), the `t3.formalsnake.dev`
   and `mesh.formalsnake.dev` tunnel, meshtop web, `t3-pick-claude`, `poke-me`.
-- Still to do there: steps 4 (the backup, which needs the SSD plugged in) and 7. Both new accounts need Screen
-  Sharing access (`docs/shared-server.md`, "What the tests turned up").
+- Still to do there: steps 4 (the backup, which needs the SSD plugged in) and 7. Screen Sharing access for both
+  accounts comes from the spec's `fspec-ard-access`.
 - The multi-user engine features (`users`, per-user `modules`, `brew_user`) were tested on the
   old macbook with throwaway accounts on 2026-12-01. No real second person has used them.
 

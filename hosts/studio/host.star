@@ -5,6 +5,7 @@ load("//modules/agent_config.star", "agent_config")
 load("//modules/apps.star", "apps")
 load("//modules/claude-login/claude-login.star", "claude_login_mirror")
 load("//modules/darwin/darwin.star", "mac_secrets")
+load("//modules/darwin/remote_management.star", "remote_management")
 load("//modules/darwin/spotlight.star", "spotlight")
 load("//modules/fastfetch/fastfetch.star", "fastfetch")
 load("//modules/fspec.star", "fspec")
@@ -55,5 +56,5 @@ studio = host(
         user("kyandesutter", uid = 502, shell = BREW + "/bin/fish"),
         user("brew", full_name = "Homebrew", admin = True),
     ] + member_users("studio", "aarch64-darwin"),
-    modules = [fspec, SYSTEM, mac_secrets, members, spotlight, tools, apps, PACKAGES, home(), fastfetch, SERVICES, claude_login_mirror, agent_config],
+    modules = [fspec, SYSTEM, mac_secrets, members, remote_management, spotlight, tools, apps, PACKAGES, home(), fastfetch, SERVICES, claude_login_mirror, agent_config],
 )

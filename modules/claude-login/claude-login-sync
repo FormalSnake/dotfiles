@@ -201,8 +201,11 @@ put() {
   return "$rc"
 }
 
+# Under the file's locks. A temp file older than a minute is from a put that was killed
+# (SIGKILL, the OOM killer) before it could clean up, and holds a token.
 _commit() {
   local now cur
+  find "$(dirname "$1")" -maxdepth 1 -name ".$(basename "$1").??????" -mmin +1 -exec rm -f {} + 2>/dev/null
   if [ -f "$1" ]; then
     cur=$(cat "$1") || return 1
     now=$(printf '%s' "$cur" | sha)

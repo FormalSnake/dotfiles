@@ -1,0 +1,22 @@
+#!/bin/sh
+# ard-access <name>... [-- <former name>...]
+# Gives each named account full Remote Management access, which is who Screen Sharing lets in,
+# and takes it from the former ones. A Mac where Remote Management is off is left as it is.
+set -u
+kickstart=/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart
+# naprivs of `-privs -all`.
+all=-1073741569
+[ "$(cat "/Library/Application Support/Apple/Remote Desktop/RemoteManagement.launchd" 2>/dev/null)" = enabled ] || exit 0
+on=1
+for n in "$@"; do
+  if [ "$n" = -- ]; then on=0; continue; fi
+  id -u "$n" >/dev/null 2>&1 || continue
+  privs=$(dscl . -read "/Users/$n" naprivs 2>/dev/null | awk '{print $2}')
+  if [ "$on" = 1 ] && [ "$privs" != "$all" ]; then
+    echo "$(date '+%F %T') $n: Remote Management access on"
+    "$kickstart" -configure -access -on -users "$n" -privs -all >/dev/null
+  elif [ "$on" = 0 ] && [ -n "$privs" ] && [ "$privs" != 0 ]; then
+    echo "$(date '+%F %T') $n: Remote Management access off"
+    "$kickstart" -configure -access -off -users "$n" >/dev/null
+  fi
+done

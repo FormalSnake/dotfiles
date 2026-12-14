@@ -103,10 +103,10 @@ An owner adds them:
    people's modules on Linux, and their ssh key is in them.
 3. `fspec apply --host studio`. It creates the account and applies their modules. Then, once, on
    the studio as an admin with a password (sudo there is passwordless for fspec only):
-   `sudo passwd ana`; `sudo chmod 700 /Users/ana`, since macOS makes a home `drwxr-x---` for
-   group `staff`, which every account is in, and fspec states no directory's mode; and for Screen
-   Sharing
-   `sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -configure -access -on -users ana -privs -all`.
+   `sudo passwd ana`; and `sudo chmod 700 /Users/ana`, since macOS makes a home `drwxr-x---` for
+   group `staff`, which every account is in, and fspec states no directory's mode. Screen Sharing
+   access is the spec's: `fspec-ard-access` gives every person's account on a Mac Remote
+   Management access (`modules/darwin/remote_management.star`).
 
 They do, once:
 
@@ -163,11 +163,11 @@ deletes through a home its former owner can still write. To clear a file in it, 
 an account, and cannot take a person out of a group, so an owner with a password then runs:
 
 - On the skaibox: `sudo loginctl terminate-user ana` (their running services and sessions),
-  `sudo usermod -e 1 ana`, which expires the account so cron's and every other PAM account check
+  `sudo pkill -KILL -u ana` (what cron started for them runs in `cron.service`, outside their
+  session), `sudo usermod -e 1 ana`, which expires the account so cron's and every other PAM account check
   refuses it, and `sudo passwd -l ana` if they had a password.
-- On the studio: `sudo dseditgroup -o edit -d ana -t user com.apple.access_ssh`, `sudo passwd ana`
-  to a password nobody knows, and
-  `sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -configure -access -off -users ana`.
+- On the studio: `sudo dseditgroup -o edit -d ana -t user com.apple.access_ssh` and `sudo passwd
+  ana` to a password nobody knows. The apply has already taken their Remote Management access.
 - Deleting the account and its home, if nothing in it is wanted: `sudo userdel -r ana` on the
   skaibox, `sudo sysadminctl -deleteUser ana` on the studio while they are logged out. Their
   `FORMER` entry can go then.
@@ -336,9 +336,9 @@ macbook = host(
 
 ## What the tests turned up, to do when the server is set up
 
-- Screen Sharing here is Remote Management, which lists who may connect. Each new person needs
-  `sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -configure -access -on -users <name> -privs -all`
-  once, or their password is refused.
+- Screen Sharing here is Remote Management, which lists who may connect: an account not on the
+  list has its correct password refused. The spec keeps that list (`fspec-ard-access`) on every
+  Mac where Remote Management is on; switching it on stays a choice made in System Settings.
 - A person's first login shows Apple's setup screens (Accessibility, Apple Account, Siri). launchd
   holds their agents back until those are clicked through.
 - The reaper belongs in each person's modules (`modules/reaper` reads `host.user`), not only in a
