@@ -65,7 +65,9 @@ An owner adds them:
    people's modules on Linux, and their ssh key is in them.
 3. `fspec apply --host studio`. It creates the account and applies their modules. Then, once, on
    the studio as an admin with a password (sudo there is passwordless for fspec only):
-   `sudo passwd ana`, and for Screen Sharing
+   `sudo passwd ana`; `sudo chmod 700 /Users/ana`, since macOS makes a home `drwxr-x---` for
+   group `staff`, which every account is in, and fspec states no directory's mode; and for Screen
+   Sharing
    `sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -configure -access -on -users ana -privs -all`.
 
 They do, once:
@@ -77,7 +79,9 @@ They do, once:
    server is `http://192.168.86.5:<port>`; on the phone, scan the QR code.
 3. For the studio: `ssh-keygen -t ed25519` on the skaibox, and send the `.pub` line to an owner,
    who adds it to their `keys` and applies again. Then `ssh studio` works from the skaibox, and
-   so does `meshtop hosts status`.
+   so does `meshtop hosts status`. The aliases are in `~/.ssh/fspec_hosts`, which the spec writes
+   into `~/.ssh/config` only when there is none: someone with a config of their own adds
+   `Include ~/.ssh/fspec_hosts` as its first line.
 4. Screen Sharing to `192.168.86.6`, signing in as themselves, and click through macOS's setup
    screens: launchd holds their CanaryCode server back until then. Open Xcode once, accept what
    it asks, and install a simulator runtime from Xcode, Settings, Components if the one needed
@@ -85,12 +89,31 @@ They do, once:
    studio they sign in once more.
 5. Link their two servers, so agents on the skaibox can work on the studio: `t3 pair --label
    skaibox` on the studio prints a pairing code, then on the skaibox
-   `t3 environment link http://192.168.86.6:<port> --pairing-code <code> --access full-access`.
-   Threads that need a simulator or a Mac app go there.
+   `t3 environment link http://127.0.0.1:<port + 10000> --pairing-code <code> --access full-access`
+   (`13774` for port 3774). CanaryCode links over plain http only on loopback or a tailnet, so
+   the spec runs an ssh tunnel to their studio server there (user unit `fspec-studio-t3`, which
+   retries until the key from step 3 is in). Threads that need a simulator or a Mac app go there.
 
 Later changes to their setup land with the owners' applies on the studio. On the skaibox they
 run `fspec apply --scope user --local --host skaibox` themselves from a clone of
 `https://github.com/FormalSnake/dotfiles`.
+
+### Remove a person
+
+Move their entry from `MEMBERS` to `FORMER` in `members.star`, with the hosts they were on
+(`"ana": ["skaibox", "studio"]`), then `fspec apply --host skaibox` and `fspec apply --host
+studio`. That removes their ssh key on both and their lingering on the skaibox, and their
+modules stop being applied. fspec never deletes an account, and cannot take a person out of a
+group, so an owner with a password then runs:
+
+- On the skaibox: `sudo loginctl terminate-user ana` (their running services and sessions), and
+  `sudo passwd -l ana` if they had a password.
+- On the studio: `sudo dseditgroup -o edit -d ana -t user com.apple.access_ssh`, `sudo passwd ana`
+  to a password nobody knows, and
+  `sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -configure -access -off -users ana`.
+- Deleting the account and its home, if nothing in it is wanted: `sudo userdel -r ana` on the
+  skaibox, `sudo sysadminctl -deleteUser ana` on the studio while they are logged out. Their
+  `FORMER` entry can go then.
 
 ### Kai's account
 

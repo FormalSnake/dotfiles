@@ -15,3 +15,7 @@ MEMBERS = {
         "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA84rbI1A77I3JAM4MWpka6CE2TexHGo7XwLEfpXn+qR ale@MacBook-Air-de-Alejandro.local"],
     },
 }
+
+# People who had an entry above, with the hosts they were on. Moving an entry here revokes their
+# ssh key and lingering; docs/shared-server.md, "Remove a person", has the rest.
+FORMER = {}

@@ -631,6 +631,16 @@ hash = "sha256-Q+89c8rd3qW+dG4gyfJ/uqWc6xBriyb3JFui3i5GsfY="
 
 [[pkg]]
 name = "gh"
+source = "aqua:cli/cli"
+version = "2.107.0"
+
+[pkg.x86_64-linux]
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
+hash = "sha256-P/V+4dMjz4zLg2+PpOWblJCuwOv1lkeOkPLd15a7snA="
+bins = ["gh_2.107.0_linux_amd64/bin/gh"]
+
+[[pkg]]
+name = "gh"
 source = "brew"
 version = "2.106.1"
 

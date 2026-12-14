@@ -48,14 +48,29 @@ Restart=on-failure
 RestartSec=10
 """
 
-# 16 threads, shared. All accounts together leave two for sshd, Caddy and the containers, which
-# run outside user.slice. There is no cap per account: user slices carry equal weights, so the
-# kernel splits the fourteen among the accounts that are busy, and one working alone gets them all.
-ALL_USERS_CPU = "[Slice]\nCPUQuota=1400%\n"
+# The machine's hardware threads, which the CPU rules below follow.
+THREADS = 16
+
+# All accounts together leave two threads for sshd, Caddy and the containers, which run outside
+# user.slice. There is no cap per account: user slices carry equal weights, so the kernel splits
+# the rest among the accounts that are busy, and one working alone gets them all.
+ALL_USERS_CPU = "[Slice]\nCPUQuota=%d%%\n" % ((THREADS - 2) * 100)
+
+# cron's PAM session has no pam_systemd, so jobs run in cron.service, outside user.slice. They get
+# the same share as the accounts. `at` is not installed, `systemd-run --user` lands in the
+# account's own slice, and a system `systemd-run` asks polkit for an admin.
+CRON_CPU = "[Service]\nCPUQuota=%d%%\n" % ((THREADS - 2) * 100)
+
+# A soft cap per account: past it the kernel reclaims that account's memory first and slows it,
+# and kills nothing. 75% of the 61 GB lets one account alone use about 46 GB while the last
+# 15 GB stays for the system, Kai's containers and the other accounts.
+PER_USER_MEMORY = "[Slice]\nMemoryHigh=75%\n"
 
 SYSTEM = [
     file("/etc/systemd/system/chrony.service.d/oom.conf", content = CHRONY),
     file("/etc/systemd/system/user.slice.d/50-cpu.conf", content = ALL_USERS_CPU),
+    file("/etc/systemd/system/cron.service.d/50-cpu.conf", content = CRON_CPU),
+    file("/etc/systemd/system/user-.slice.d/50-memory.conf", content = PER_USER_MEMORY),
     service("chrony"),
     file("/etc/profile.d/fspec-store.sh", content = STORE_PATH),
     file("/etc/sudoers.d/10-fspec", content = SUDOERS, perms = "0440"),
@@ -80,6 +95,8 @@ PACKAGES = [
     pkg("direnv", source = aqua("direnv/direnv")),
     pkg("just", source = aqua("casey/just")),
     pkg("uv", version = "0.13.6", source = aqua("astral-sh/uv")),
+    # /usr/bin/gh is Kai's apt package; members' git takes GitHub logins from this one.
+    pkg("gh", version = "v2.107.0", source = aqua("cli/cli"), bins = ["gh"]),
     pkg(
         "tailscale",
         source = url("https://pkgs.tailscale.com/stable/tailscale_1.106.5_amd64.tgz"),
