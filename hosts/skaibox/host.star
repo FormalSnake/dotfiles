@@ -6,8 +6,8 @@ load("//modules/apps.star", "apps")
 load("//modules/fspec.star", "fspec")
 load("//modules/home/home.star", "home")
 load("//modules/linux/store.star", "sh")
-load("//modules/linux/secrets.star", "LINUX_IDENTITIES", "LINUX_SECRETS", "linux_secrets")
-load("//modules/secrets.star", "canarycode_key")
+load("//modules/linux/secrets.star", "linux_secrets")
+load("//modules/member.star", "member_users", "members")
 load("//modules/tools.star", "agent_clis")
 
 # The shared Ubuntu server in the office, where everyone develops and runs their agents, each in
@@ -25,22 +25,11 @@ kyandesutter ALL=(root) NOPASSWD:SETENV: /usr/local/bin/fspec, /opt/fspec/store/
 kyandesutter ALL=(root) NOPASSWD: /usr/bin/mkdir -p /usr/local/bin, /usr/bin/install
 """
 
-# Each account's T3 Code server. 3773 is kdesutter's own, started by hand; kyandesutter's is in
-# modules/t3code.
-T3_PORTS = {"alejandro": 3774}
-
-MEMBER_KEYS = {
-    "alejandro": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA84rbI1A77I3JAM4MWpka6CE2TexHGo7XwLEfpXn+qR ale@MacBook-Air-de-Alejandro.local\n",
-}
-
 # Kyan's own tailscaled, in userspace mode: no tun, routes or DNS change for the other accounts or
 # kdesutter's WireGuard link. Tailnet peers reach this account's services through it, which is how
 # CanaryCode links refuse plain http but take a Tailscale address.
 TAILSCALE = "/home/kyandesutter/.local/share/tailscale"
 TAILSCALED = "%s/tailscaled --tun=userspace-networking --statedir=%s --socket=%s/tailscaled.sock --port=0 --socks5-server=127.0.0.1:1055" % (STORE, TAILSCALE, TAILSCALE)
-
-# Accounts whose user services run with nobody logged in.
-LINGER = ["kyandesutter", "alejandro"]
 
 # bash and sh logins of every account. Last on PATH, so a tool someone installed themselves under
 # the same name still wins. fish gets the store from each account's own config.
@@ -70,7 +59,9 @@ SYSTEM = [
     file("/etc/profile.d/fspec-store.sh", content = STORE_PATH),
     file("/etc/sudoers.d/10-fspec", content = SUDOERS, perms = "0440"),
     file("~/.ssh/authorized_keys", content = AUTHORIZED_KEYS, perms = "0600"),
-] + [file("/var/lib/systemd/linger/" + u, content = "") for u in LINGER]
+    # kyandesutter's user services run with nobody logged in; members' in modules/member.star.
+    file("/var/lib/systemd/linger/kyandesutter", content = ""),
+]
 
 # What kdesutter set up by hand before the spec, taken over byte for byte: each file here was
 # copied from the machine and planned as newly managed with nothing else changing. A change to
@@ -100,33 +91,9 @@ PACKAGES = [
     file("~/.local/bin/bunx", mode = "link", target = STORE + "/bun"),
 ]
 
-# The one secret the T3 Code servers here need: CanaryCode's CanaryLLM key, for kyandesutter's
-# through the fish export and for each member's through its bash profile.
+# CanaryCode's CanaryLLM key, for kyandesutter's server through the fish export. Members' are in
+# modules/member.star.
 SECRETS = linux_secrets(only = ["canarycode-canaryllm"])
-CANARYCODE_KEYS = {u: canarycode_key(LINUX_SECRETS, u, u, LINUX_IDENTITIES) for u in T3_PORTS}
-
-def member(host):
-    """What every account but the first gets: the tools on PATH, its keys, its own `fspec app`
-    list and a T3 Code server on its own port."""
-    home = host.user.home
-    # bash reads this instead of ~/.profile once it exists.
-    profile = '[ -f ~/.profile ] && . ~/.profile\nexport PATH="$HOME/.local/bin:%s:$PATH"\n' % STORE
-    profile += CANARYCODE_KEYS[host.user.name].export
-    return [
-        file("~/.bash_profile", content = profile),
-        file("~/.ssh/authorized_keys", content = MEMBER_KEYS[host.user.name], perms = "0600"),
-        file("~/Developer/.keep", mode = "seed", content = ""),
-        service(
-            "t3code",
-            exec = "%s/t3 serve --lan --port %d %s/Developer" % (STORE, T3_PORTS[host.user.name], home),
-            user = True,
-            restart = "always",
-            after = ["network"],
-            description = "T3 Code server",
-            env = {"PATH": "%s/.local/bin:%s:/usr/local/bin:/usr/bin:/bin" % (home, STORE), "SHELL": "/usr/bin/bash"},
-            systemd = {"RestartSec": 5, "WorkingDirectory": home},
-        ),
-    ] + apps(host)
 
 skaibox = host(
     name = "skaibox",
@@ -137,7 +104,6 @@ skaibox = host(
         # First, so the host's own home files are his.
         user("kyandesutter", uid = 1001, shell = "fish", groups = ["sudo"]),
         user("kdesutter", uid = 1000, shell = "fish", groups = ["sudo", "docker"]),
-        user("alejandro", full_name = "Alejandro", shell = "bash", modules = [member]),
-    ],
-    modules = [fspec, SYSTEM, ADOPTED, PACKAGES, SECRETS, [k.secret for k in CANARYCODE_KEYS.values()], agent_config, agent_clis, apps, home(desktop = False)],
+    ] + member_users("skaibox", "x86_64-linux"),
+    modules = [fspec, SYSTEM, ADOPTED, PACKAGES, SECRETS, members, agent_config, agent_clis, apps, home(desktop = False)],
 )

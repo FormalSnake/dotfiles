@@ -18,13 +18,71 @@ spec only adds to it:
   nothing else. `hosts/skaibox/bootstrap.sh` put it there once.
 - The host's own home files belong to `kyandesutter`, the first user. Everyone else gets what
   their `modules` return, and only when they run `fspec apply --scope user` themselves.
-- T3 Code servers: 3773 is Kai's, 3774 Alejandro's, 3775 Kyan's.
+- CanaryCode servers: 3773 is Kai's, 3775 Kyan's, and each member's is the `port` in
+  `members.star`.
 
 ### Add a person
 
-1. Add `user("<name>", modules = [member])`, their key in `MEMBER_KEYS`, a port in `T3_PORTS` and
-   their name in `LINGER`, then `fspec apply --host skaibox`.
-2. On the skaibox, once: `sudo sh hosts/skaibox/member.sh <name>` from a checkout of this repo.
+Everyone but the owners is a member: one entry in `members.star` gives them an account on each
+host they are on, and `modules/member.star` is what every member gets there. Placeholder `ana`:
+
+```starlark
+    "ana": {
+        "full_name": "Ana Ruiz",
+        "hosts": ["skaibox", "studio"],
+        "port": 3776,
+        "keys": ["ssh-ed25519 AAAA... ana@laptop"],
+    },
+```
+
+`port` is their CanaryCode server's on every host: the next free one, never 3773 or 3775, never
+changed once given. Evaluation fails on a taken one. Add `"shell": "fish"` for fish instead of
+bash on Linux and zsh on macOS.
+
+A member gets, in their own account on each host: a login profile with the store, `~/.local/bin`
+(and on the studio `/opt/fspec-brew`) on PATH and the CanaryLLM key CanaryCode reads; their
+CanaryCode server on their port, lingering on the skaibox and with Device support on in the
+studio; `claude`, `canarycode-cli`, `agent-desktop`, `serve-sim` and the rest from the store;
+meshtop with a registry of the two shared hosts (`~/.config/meshtop/registry`, their own skills
+go in its `skills/`); the team rules for agents (`~/.claude/rules/team.md`, a starting
+`~/.codex/AGENTS.md`) and CanaryCoders' skills plugin; ssh aliases `skaibox` and `studio` with
+their host keys; a git config that takes GitHub logins from `gh` and sets no identity; and
+`~/Developer`. Files a person is expected to change are written once and then left to them.
+
+An owner adds them:
+
+1. The entry above, committed and pushed.
+2. `fspec apply --host skaibox`. It creates the account. Then, once, on the skaibox from a
+   checkout of this repo: `sudo sh hosts/skaibox/member.sh ana`. Root does not apply other
+   people's modules on Linux, and their ssh key is in them.
+3. `fspec apply --host studio`. It creates the account and applies their modules. Then, once, on
+   the studio as an admin with a password (sudo there is passwordless for fspec only):
+   `sudo passwd ana`, and for Screen Sharing
+   `sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -configure -access -on -users ana -privs -all`.
+
+They do, once:
+
+1. `ssh ana@192.168.86.5` from their laptop on the office LAN. `claude` and sign in to their own
+   Claude account, then `gh auth login` (CanaryCoders' skills plugin and https git use it), then
+   set their own `git config --global user.name` and `user.email`.
+2. On the skaibox: `t3 pair --label laptop`, and open the link it prints from the laptop. The
+   server is `http://192.168.86.5:<port>`; on the phone, scan the QR code.
+3. For the studio: `ssh-keygen -t ed25519` on the skaibox, and send the `.pub` line to an owner,
+   who adds it to their `keys` and applies again. Then `ssh studio` works from the skaibox, and
+   so does `meshtop hosts status`.
+4. Screen Sharing to `192.168.86.6`, signing in as themselves, and click through macOS's setup
+   screens: launchd holds their CanaryCode server back until then. Open Xcode once, accept what
+   it asks, and install a simulator runtime from Xcode, Settings, Components if the one needed
+   is missing. Their studio server runs while that session is logged in; after a reboot of the
+   studio they sign in once more.
+5. Link their two servers, so agents on the skaibox can work on the studio: `t3 pair --label
+   skaibox` on the studio prints a pairing code, then on the skaibox
+   `t3 environment link http://192.168.86.6:<port> --pairing-code <code> --access full-access`.
+   Threads that need a simulator or a Mac app go there.
+
+Later changes to their setup land with the owners' applies on the studio. On the skaibox they
+run `fspec apply --scope user --local --host skaibox` themselves from a clone of
+`https://github.com/FormalSnake/dotfiles`.
 
 ### Kai's account
 

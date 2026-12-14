@@ -16,11 +16,12 @@ def secrets(dir, owner, identities, host = None, only = None):
     return out
 
 def canarycode_key(dir, account, group, identities):
-    """CanaryCode's CanaryLLM key for another account's server, and the sh line that exports it from
-    that account's login profile, where the server looks for it."""
+    """CanaryCode's CanaryLLM key for another account's server, and the sh (or fish) line that
+    exports it from that account's login profile, where the server looks for it."""
     path = "%s/canarycode-canaryllm-%s" % (dir, account)
     var = ENV["canarycode-canaryllm"]
     return struct(
         secret = secret(path, src = "secrets/canarycode-canaryllm.age", owner = account + ":" + group, identities = identities),
         export = '[ -r %s ] && export %s="$(cat %s)"\n' % (path, var, path),
+        fish = "test -r %s; and set -gx %s (cat %s)\n" % (path, var, path),
     )

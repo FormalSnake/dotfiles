@@ -22,6 +22,7 @@ fspec eval --host mbp14       # the host as the spec declares it, as JSON
 ```
 spec.star              the host list
 secrets.star           who each secret is encrypted to, and what fish exports
+members.star           the coworkers on the shared hosts, one entry each
 home/                  the home every host shares, at its path under ~
 hosts/<host>/
   host.star            the host: system, users, modules
@@ -43,6 +44,7 @@ modules/
   tools.star           the tools every host has, each sourced per platform
   my_apps.star         the apps I make (Messages, FormalMusic, Kopuz, meshtop), one version for all
   tailscale.star       serve(): keeps a tailscale serve handler up
+  member.star          what every coworker in members.star gets on the skaibox and the studio
   fspec.star           /etc/fspec/host, so a machine knows which host it is
   secrets.star         decrypts secrets.star and writes fish's exports
   sync.star            the wallpaper folder `fspec sync` keeps between the g815 and the mbp14
