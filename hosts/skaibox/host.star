@@ -6,6 +6,7 @@ load("//modules/apps.star", "apps")
 load("//modules/claude-login/claude-login.star", "claude_login_files")
 load("//modules/fspec.star", "fspec")
 load("//modules/home/home.star", "home")
+load("//modules/linux/browser.star", "browser_sandbox")
 load("//modules/linux/docker.star", "docker")
 load("//modules/linux/store.star", "sh")
 load("//modules/linux/secrets.star", "linux_secrets")
@@ -126,5 +127,5 @@ skaibox = host(
         user("kyandesutter", uid = 1001, shell = "fish", groups = ["sudo"]),
         user("kdesutter", uid = 1000, shell = "fish", groups = ["sudo", "docker"]),
     ] + member_users("skaibox", "x86_64-linux"),
-    modules = [fspec, SYSTEM, ADOPTED, PACKAGES, docker, claude_login_files, SECRETS, members, agent_config, agent_clis, apps, home(desktop = False)],
+    modules = [fspec, SYSTEM, ADOPTED, PACKAGES, docker, browser_sandbox, claude_login_files, SECRETS, members, agent_config, agent_clis, apps, home(desktop = False)],
 )
