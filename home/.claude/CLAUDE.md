@@ -248,10 +248,13 @@ Roles, by account (provider instance in brackets):
 * Main Claude (`claudeAgent`, the 20x plan) implements and orchestrates, on
   Fable 5.2.
 * Codex (`codex`, a 20x-equivalent plan, GPT-6.3 Astra) implements too, and
-  owns new visual direction and anything with sound: it takes audio input,
-  Claude does not. From a Claude thread hand that work over with
-  `delegate_task` (newest Astra, `reasoningEffort: "high"`). A small UI edit
-  inside a Claude task stays where it is.
+  owns four kinds of work outright: visual and UI design (direction, screens,
+  polish, motion), audio and sound (it takes audio input, Claude does not),
+  image and video assets, and game development (No Claims and any other
+  game: gameplay, feel, art, sound). From a Claude thread hand all of it over
+  with `delegate_task` (newest Astra, `reasoningEffort: "high"`), passing the
+  design skills the work needs by name, and review what comes back. Only a
+  one-line UI fix inside a Claude task stays where it is.
 * Claude Pulse (`claude-pulse`, the 10x plan, half the room) reviews Codex's
   work and takes over when main Claude is rate limited. Keep long
   implementation runs off it.
