@@ -11,6 +11,7 @@ load("//modules/fastfetch/fastfetch.star", "fastfetch")
 load("//modules/fspec.star", "fspec")
 load("//modules/home/home.star", "home")
 load("//modules/member.star", "member_users", "members")
+load("//modules/my_apps.star", "meshtop")
 load("//modules/tools.star", "tools")
 
 # The Mac Studio in the office, a dev server several people share, each in an account and a
@@ -36,7 +37,8 @@ SYSTEM = [
 CASKS = ["helium-browser"]
 
 PACKAGES = [pkg(n, source = brew(cask = True)) for n in CASKS] + [
-    pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "305f1127e6f71b622c8f233d8849bf00c9fdaf88")),
+    # /Applications is shared here, so the helper app stays in the package.
+    meshtop(mac = True),
     # gog, how agents send mail from Gmail. Its tokens sit in the file keyring, which needs
     # GOG_KEYRING_PASSWORD (~/.claude/secrets/gog-keyring-password), so it works without a login keychain.
     pkg("gogcli", source = brew()),

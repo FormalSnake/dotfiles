@@ -11,6 +11,7 @@ load("//modules/linux/docker.star", "docker")
 load("//modules/linux/store.star", "sh")
 load("//modules/linux/secrets.star", "linux_secrets")
 load("//modules/member.star", "member_users", "members")
+load("//modules/my_apps.star", "meshtop")
 load("//modules/tools.star", "agent_clis")
 
 # The shared Ubuntu server in the office, where everyone develops and runs their agents, each in
@@ -105,7 +106,7 @@ ADOPTED = tree(["hosts/skaibox/rootfs/"])
 # builds with it, so it has to be there before the store holds anything.
 PACKAGES = [
     pkg("bun", version = "bun-v1.4.5", source = github("oven-sh/bun", asset = "bun-linux-x64.zip"), bins = ["bun"]),
-    pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "305f1127e6f71b622c8f233d8849bf00c9fdaf88")),
+    meshtop(),
     pkg("bat", source = aqua("sharkdp/bat")),
     pkg("lsd", source = aqua("lsd-rs/lsd")),
     pkg("direnv", source = aqua("direnv/direnv")),

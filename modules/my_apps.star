@@ -124,6 +124,28 @@ def _nd_app(host, name, app):
         apps = [title + ".app"],
     )
 
+def meshtop(mac = False, apps = None):
+    """meshtop. A Mac build adds Meshtop Desktop.app, the helper behind `meshtop desktop stream`.
+
+    `apps` copies the helper into /Applications; without it meshtop finds it next to its own bin.
+    """
+    source = git("https://github.com/FormalSnake/meshtop", rev = "e2d448ea8f394da8bb84d6f47a8e5212bcbb570b")
+    if not mac:
+        return pkg("meshtop", source = source)
+    return pkg(
+        "meshtop",
+        source = source,
+        build = _sh(
+            "cargo build --release --locked --package meshtop",
+            "mkdir -p \"$FSPEC_OUT/bin\"",
+            "cp target/release/meshtop \"$FSPEC_OUT/bin/meshtop\"",
+            # Signed with the certificate in ~/.claude/secrets/canarycode-signing: macOS keeps the
+            # app's Screen Recording switch by signature, and an unsigned build turns it off.
+            "sh desktop-helper/build.sh \"$FSPEC_OUT\"",
+        ),
+        **({"apps": apps} if apps else {})
+    )
+
 def my_apps(host):
     linux = host.platform.is_linux
     return [_nd_app(host, name, app) for name, app in APPS.items() if linux or not app.get("linux_only")] + ([
@@ -138,7 +160,7 @@ def my_apps(host):
     ] if linux else [
         pkg("kopuz", source = github("Kopuz-org/kopuz", asset = "Kopuz_*_aarch64.dmg"), apps = ["Kopuz.app"]),
     ]) + [
-        pkg("meshtop", source = git("https://github.com/FormalSnake/meshtop", rev = "305f1127e6f71b622c8f233d8849bf00c9fdaf88")),
+        meshtop(mac = not linux, apps = ["Meshtop Desktop.app"]),
     ] + ([
         # Runs Mac apps; mac(...) packages install through it.
         pkg("atoll", version = "0.1.10", source = github("FormalStudio/atoll")),
