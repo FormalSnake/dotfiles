@@ -52,7 +52,7 @@ const settings = JSON.parse(readFileSync(SETTINGS, "utf8"));
 const current = settings.defaultModelSelection;
 // A default set to another provider by hand is left alone.
 if (current && !ACCOUNTS.some((a) => a.instanceId === current.instanceId)) process.exit(0);
-const model = current?.model ?? "claude-opus-5-5";
+const model = current?.model ?? "claude-fable-5-2";
 const usage = await Promise.all(ACCOUNTS.map((a) => usedPercent(a.configDir)));
 console.log(new Date().toISOString(), ACCOUNTS.map((a, i) => `${a.instanceId}=${usage[i] ?? "?"}`).join(" "));
 

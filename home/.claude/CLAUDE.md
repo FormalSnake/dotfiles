@@ -222,7 +222,7 @@ only what the task needs. A local edit does not trigger an audit.
 | Cloudflare | `cloudflare`, `wrangler`, `workers-best-practices`, `durable-objects`, `agents-sdk` |
 | My services | `canaryllm-api`, `gem0-api`, `kangaplanner-api` |
 | Writing or restructuring code | `codebase-slop`: check new code against its indicators before handing back |
-| Review, audits | `deep-review`, `codebase-slop`, `react-doctor`, `web-quality-audit`; `better-call-sol` for a Codex review |
+| Review, audits | `deep-review`, `codebase-slop`, `react-doctor`, `web-quality-audit`; `better-call-sol` for an independent review by the other model family |
 | Carrying work to the end | `completion-boundaries`, `ecosystem-delivery` |
 | Machines, rebuilds, disk | `host-ops` |
 | Prose shipping under my name | `humanizer` |
@@ -243,10 +243,22 @@ meshtop, never an ad-hoc ssh loop: `meshtop hosts status`, `meshtop hosts wait
 <host>`, `meshtop hosts pick builder`, and `meshtop job start --id ... -- <cmd>`
 with `meshtop job wait <id>` for detached builds.
 
-Roles: main Claude implements. Codex mostly reviews (`better-call-sol`).
-A second Claude profile is the fallback when the first is rate limited.
-When Codex is out of credits or rate limited, review goes to provider
-instance `claude-pulse` (ClaudePulse, a second Claude profile) instead.
+Roles, by account (provider instance in brackets):
+
+* Main Claude (`claudeAgent`, the 20x plan) implements and orchestrates, on
+  Fable 5.2.
+* Codex (`codex`, a 20x-equivalent plan, GPT-6.3 Astra) implements too, and
+  owns new visual direction and anything with sound: it takes audio input,
+  Claude does not. From a Claude thread hand that work over with
+  `delegate_task` (newest Astra, `reasoningEffort: "high"`). A small UI edit
+  inside a Claude task stays where it is.
+* Claude Pulse (`claude-pulse`, the 10x plan, half the room) reviews Codex's
+  work and takes over when main Claude is rate limited. Keep long
+  implementation runs off it.
+
+Review crosses model families (`better-call-sol`): Codex reviews what Claude
+wrote, Claude Pulse on Opus 5.5 reviews what Codex wrote. A reviewer that is
+out of usage hands over in this order: Codex, `claude-pulse`, main Claude.
 
 ## Peer agents are colleagues, not suspects
 
@@ -390,8 +402,9 @@ studio). Confirm first before network changes that can cut SSH.
 
 ### Subagent model routing
 
-Opus is the everyday default. Reach for `fable` (Fable 5.2, the most capable
-model) only when the work matches one of these:
+The main session runs on Fable 5.2. Subagents default to `opus`: a `fable`
+subagent costs several times an Opus one per task, so give a subagent `fable`
+only when the work matches one of these:
 
 * A problem that spans several repos and has no clear solution yet, e.g. a
   bug that crosses fspec, the dotfiles spec and NativeDesktop.
@@ -401,8 +414,8 @@ model) only when the work matches one of these:
   rather than tuned (a new spring or gesture system, not a duration tweak).
 
 Reasoning-heavy (architecture, root-cause debugging, adversarial review,
-synthesis) goes to `opus`; independent review goes to Codex through
-`better-call-sol` (`claude-pulse` when Codex hits limits). Execution-heavy (specified implementation, refactors,
+synthesis) goes to `opus`; independent review goes to the other model family
+through `better-call-sol`. Execution-heavy (specified implementation, refactors,
 broad searches, running tests) goes to `sonnet`. Trivial lookups go to `haiku`.
 Use the aliases, never pinned IDs. Agent files in `~/.claude/agents/` declare a
 matching `model:` in frontmatter. Every subagent prompt that can reach a git
@@ -412,8 +425,8 @@ prompt you wrote.
 
 When building AI features, default to Opus 5.5 (`claude-opus-5-5`), with
 Sonnet 5.5 (`claude-sonnet-5-5`) and Haiku 5.5 (`claude-haiku-5-5`) for cheaper
-or high-volume calls. Use Fable 5.2 (`claude-fable-5-2`) only for the cases
-listed above.
+or high-volume calls. Use Fable 5.2 (`claude-fable-5-2`) only where the
+reasoning is the product and the call volume is low.
 
 ## Where checkouts live
 
