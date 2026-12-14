@@ -235,6 +235,21 @@ source = "brew"
 version = "2026.12.0"
 
 [[pkg]]
+name = "codex"
+source = "aqua:openai/codex"
+version = "0.177.4"
+
+[pkg.aarch64-darwin]
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-apple-darwin.tar.gz"
+hash = "sha256-O96HlpJKJrp6QkrKdsc5Y0utSVUX1gW3EtvwocVlwyw="
+bins = ["bin/codex"]
+
+[pkg.x86_64-linux]
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz"
+hash = "sha256-VyPFHHFTLtSxT4QqE3ixZi7IkxZGE/Y5qmGmvbEySOk="
+bins = ["bin/codex"]
+
+[[pkg]]
 name = "colloid-icon-theme"
 source = "git:https://github.com/vinceliuice/Colloid-icon-theme@e3a8f89fac888af715233f8f8ef0a5b1e350f0dd"
 rev = "e3a8f89fac888af715233f8f8ef0a5b1e350f0dd"

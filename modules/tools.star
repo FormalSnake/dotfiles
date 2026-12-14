@@ -142,6 +142,8 @@ def agent_clis(host):
             source = github("CanaryCoders/CanaryCodeCli", asset = on("canarycode-cli-linux-x64.tar.gz", "canarycode-cli-darwin-arm64.tar.gz")),
             data = ["~/.config/canarycode", "~/.local/share/canarycode", "~/.local/state/canarycode", "~/.cache/canarycode"],
         ),
+        # CanaryCode's Codex provider refuses a codex older than 0.159.0.
+        pkg("codex", version = "v0.177.4", source = aqua("openai/codex")),
     ]
 
 def tools(host):
