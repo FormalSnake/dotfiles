@@ -403,6 +403,27 @@ under `sudo`: root is not a user of any host, so fspec gives it nothing in the
 user scope and plans every user file and service for removal (323 on the
 studio). Confirm first before network changes that can cut SSH.
 
+### Orchestrate by default
+
+The main session is the orchestrator. It plans, hands the work to subagents,
+reads what comes back, verifies it and commits. Start it on Fable 5.2 on the
+main Claude account. The session never changes model on its own: every
+subagent runs on the model you name when you start it, so name one every time.
+
+Do the work yourself only when the task is small: one or two files, a fix
+whose cause is already known, a lookup, or anything where the brief would be
+longer than the edit. Everything else is split and delegated, in parallel
+where the pieces do not depend on each other.
+
+| Work | Goes to |
+| --- | --- |
+| Specified implementation, refactors, test runs, broad searches | `sonnet` |
+| Architecture, root-cause debugging, synthesis | `opus` |
+| Trivial lookups | `haiku` |
+| The cases listed under model routing below | `fable` |
+| Visual and UI design, audio, image and video assets, game development | Codex, newest Astra, `delegate_task` |
+| Review of the finished change | the other model family, `better-call-sol` |
+
 ### Subagent model routing
 
 The main session runs on Fable 5.2. Subagents default to `opus`: a `fable`
