@@ -39,6 +39,8 @@ HOST_PACKAGES = [
     "ntfsprogs",
     # oled.star's screen-off.
     "wlopm",
+    # xvfb-run, for CanaryCode's desktop launch check when the g815 gates a commit.
+    "xvfb-run",
 ]
 
 # The CachyOS-signed EAC kernel boots by default. linux-cachyos, signed with sbctl's key, is the

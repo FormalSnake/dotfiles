@@ -204,6 +204,7 @@ CACHYOS_NAMES = {
     "wvkbd": None,
     "xrandr": "xorg-xrandr",
     "xrdb": "xorg-xrdb",
+    "xvfb-run": "xorg-server-xvfb",
     "xwayland": "xorg-xwayland",
     "xxd": "tinyxxd",
 }
