@@ -27,13 +27,17 @@ spec only adds to it:
   manager, so the CanaryCode server's agents use it too. The spec adds the setuid
   `newuidmap`/`newgidmap` and `slirp4netns` to the store; `dockerd-rootless.sh` and rootlesskit
   are Kai's apt Docker's. A non-login `ssh skaibox <command>` reads no profile, so a command run
-  that way that needs Docker sets `DOCKER_HOST` itself or runs under `bash -lc`.
+  that way that needs Docker sets `DOCKER_HOST` itself, which works from bash and fish alike:
+  `ssh skaibox 'env DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock docker ps'`. An account
+  whose login shell is bash can run it under `bash -lc` instead.
 - The setuid `newuidmap`/`newgidmap` are pinned, and apt never updates them. When an Ubuntu
   security notice for shadow lands (`apt-cache policy uidmap` offers a newer candidate than the
   pin in `modules/linux/docker.star`), an owner moves the url to the new `uidmap_*.deb`, runs
-  `fspec update uidmap`, commits and applies. Building the new pin takes the setuid bit off the
-  older copies the store keeps for a rollback, so a rollback past it leaves rootless Docker
-  without working helpers until the next apply.
+  `fspec update uidmap`, commits and applies. Only the pair the live generation runs is setuid:
+  `fspec-uidmap-setuid.path` watches `/opt/fspec`, and each time `current` moves (an apply, a
+  `fspec rollback`) it takes the bit off every other uidmap copy the store keeps and gives it to
+  the live pair. A rollback to an older pin restores that pin's bit the same way; nothing is
+  stripped while a build runs, so a failed apply leaves the old pair as it was.
 - Logins: Kyan's Claude and Codex logins are one login on the mbp14, the studio and the skaibox
   (`modules/claude-login`). Each host syncs the others the moment a login file changes, newer
   wins. Both rotate refresh tokens, so two hosts refreshing within the same few seconds can
@@ -41,7 +45,23 @@ spec only adds to it:
   The fix is one `codex login` (or `claude` and `/login`) on any one host; the sync carries it to
   the others. On a Mac, Codex must keep its login in `~/.codex/auth.json`: the spec pins
   `cli_auth_credentials_store = "file"`, and a login made before that sits in the keychain until
-  one `codex login` there writes the file. The sync log says so when it finds one.
+  one `codex login` there writes the file. The sync log says so when it finds one, before it
+  syncs anything. Two different logins stamped within 30 s of each other cannot be ordered by
+  the hosts' clocks: the sync leaves both, finishes the other files and peers, and ends the run
+  failed. A Codex login of a mode it does not sync (agent identity, access token, Bedrock) is
+  left alone and fails the run the same way. On the skaibox that shows in `systemctl --user
+  status fspec-claude-login-sync` and `journalctl --user -u fspec-claude-login-sync`; on a Mac in
+  `~/Library/Logs/claude-login-sync.log`. Once 30 s have passed, one `codex login` (or `/login`)
+  on one host stamps a login newer than both, and the next run carries it everywhere. Both
+  servers also poll, for a change a watch misses (a file replaced through a symlink, a write while
+  the job was not loaded): every 60 s on the studio, every minute on the skaibox.
+- Load: all accounts together get 14 of the 16 threads (`user.slice`), split evenly among the
+  busy ones; the last two stay for sshd, Caddy and Kai's containers. cron's jobs run in
+  `cron.service`, which the spec places in `user.slice`, so they count against the same 14 as one
+  more account once cron next starts. Memory has two soft thresholds, each 75% of the 61 GB
+  (about 46 GB): one for all accounts and cron together, one for each account. Past one the
+  kernel reclaims that memory first and slows the work; it kills nothing, so the 15 GB for the
+  system is a target the kernel works toward, not a guarantee.
 
 ### Add a person
 
@@ -58,7 +78,8 @@ host they are on, and `modules/member.star` is what every member gets there. Pla
 ```
 
 `port` is their CanaryCode server's on every host: the next free one, never 3773 or 3775, never
-changed once given. Evaluation fails on a taken one. Add `"shell": "fish"` for fish instead of
+changed once given. On the skaibox `port + 10000` is taken too, for the tunnel to their studio
+server. Evaluation fails when either lands on a port already given out. Add `"shell": "fish"` for fish instead of
 bash on Linux and zsh on macOS.
 
 A member gets, in their own account on each host: a login profile with the store, `~/.local/bin`
@@ -92,8 +113,9 @@ They do, once:
    set their own `git config --global user.name` and `user.email`.
 2. On the skaibox: `t3 pair --label laptop`, and open the link it prints from the laptop. The
    server is `http://192.168.86.5:<port>`; on the phone, scan the QR code.
-3. For the studio: `ssh-keygen -t ed25519` on the skaibox, and send the `.pub` line to an owner,
-   who adds it to their `keys` and applies again. Then `ssh studio` works from the skaibox, and
+3. For the studio: `ssh-keygen -t ed25519 -N ""` on the skaibox, and send the `.pub` line to an
+   owner, who adds it to their `keys` and applies again. No passphrase: the tunnel in step 5 is a
+   user service with no agent and no terminal to ask for one. Then `ssh studio` works from the skaibox, and
    so does `meshtop hosts status`. The aliases are in `~/.ssh/fspec_hosts`, which the spec writes
    into `~/.ssh/config` only when there is none: someone with a config of their own adds
    `Include ~/.ssh/fspec_hosts` as its first line.
@@ -107,7 +129,19 @@ They do, once:
    `t3 environment link http://127.0.0.1:<port + 10000> --pairing-code <code> --access full-access`
    (`13774` for port 3774). CanaryCode links over plain http only on loopback or a tailnet, so
    the spec runs an ssh tunnel to their studio server there (user unit `fspec-studio-t3`, which
-   retries until the key from step 3 is in). Threads that need a simulator or a Mac app go there.
+   retries every 30 s until the key from step 3 is in). Before pairing, check the tunnel is up:
+   `ss -tln | grep 13774` prints a line. Threads that need a simulator or a Mac app go there.
+
+The git config is written only when they have none. A member whose account had one before keeps
+it, and takes GitHub logins from the store's gh, other settings untouched, with this in bash:
+
+```bash
+for h in https://github.com https://gist.github.com; do
+  git config --global --unset-all "credential.$h.helper"
+  git config --global --add "credential.$h.helper" ''
+  git config --global --add "credential.$h.helper" '!/opt/fspec/current/bin/gh auth git-credential'
+done
+```
 
 Later changes to their setup land with the owners' applies on the studio. On the skaibox they
 run `fspec apply --scope user --local --host skaibox` themselves from a clone of
@@ -117,9 +151,13 @@ run `fspec apply --scope user --local --host skaibox` themselves from a clone of
 
 Move their entry from `MEMBERS` to `FORMER` in `members.star`, with the hosts they were on
 (`"ana": ["skaibox", "studio"]`), then `fspec apply --host skaibox` and `fspec apply --host
-studio`. That removes their ssh key on both and their lingering on the skaibox, and their
-modules stop being applied. fspec never deletes an account, and cannot take a person out of a
-group, so an owner with a password then runs:
+studio`. sshd then turns them away on both (`DenyUsers` in
+`/etc/ssh/sshd_config.d/20-former-members.conf`, which the skaibox reloads sshd for), their
+lingering on the skaibox goes, and their modules stop being applied. Evaluation refuses an
+owner's name or an unknown host in `FORMER`. Their `~/.ssh/authorized_keys` stays: root never
+deletes through a home its former owner can still write. To clear a file in it, do it as them,
+`sudo -u ana rm /home/ana/.ssh/authorized_keys`, or delete the account below. fspec never deletes
+an account, and cannot take a person out of a group, so an owner with a password then runs:
 
 - On the skaibox: `sudo loginctl terminate-user ana` (their running services and sessions), and
   `sudo passwd -l ana` if they had a password.

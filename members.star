@@ -16,6 +16,6 @@ MEMBERS = {
     },
 }
 
-# People who had an entry above, with the hosts they were on. Moving an entry here revokes their
-# ssh key and lingering; docs/shared-server.md, "Remove a person", has the rest.
+# People who had an entry above, with the hosts they were on. Moving an entry here has sshd deny
+# them and drops their lingering; docs/shared-server.md, "Remove a person", has the rest.
 FORMER = {}

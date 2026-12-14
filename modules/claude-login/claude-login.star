@@ -57,6 +57,7 @@ Description=claude-login-sync every minute
 [Timer]
 OnBootSec=1min
 OnUnitInactiveSec=1min
+AccuracySec=1s
 Unit=fspec-claude-login-sync.service
 
 [Install]

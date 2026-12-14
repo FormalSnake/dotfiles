@@ -12,15 +12,47 @@ HOSTS = ["skaibox"]
 # be setuid root. Ubuntu's own build, the same shadow as the installed passwd, taken from the .deb
 # without apt. The build runs as root, so the store copies are root's. apt never updates them: an
 # owner bumps the url to the new uidmap_*.deb when an Ubuntu security notice for shadow lands, which
-# is when `apt-cache policy uidmap` offers a newer candidate than this pin. Building the new pin
-# takes the setuid bit off every older copy still in the store for a rollback.
+# is when `apt-cache policy uidmap` offers a newer candidate than this pin.
 UIDMAP_BUILD = """set -e
 dpkg-deb -x "$FSPEC_SRC"/uidmap_*.deb "$FSPEC_SRC/deb"
 install -m 4755 "$FSPEC_SRC/deb/usr/bin/newuidmap" "$FSPEC_SRC/deb/usr/bin/newgidmap" "$FSPEC_OUT/"
-for old in /opt/fspec/store/*-uidmap-*/newuidmap /opt/fspec/store/*-uidmap-*/newgidmap; do
-    case "$old" in "$FSPEC_OUT"/*) ;; *) if [ -f "$old" ]; then chmod u-s,g-s "$old"; fi ;; esac
-done
 """
+
+# Only the pair the live generation runs stays setuid: every other uidmap copy still in the store
+# for a rollback loses the bit once `current` points elsewhere, so after an apply has switched
+# generations, never in a build whose output may yet be rolled back. A rollback to an older pin
+# makes it current, and the same run gives its copies the bit back. -L so the two links in
+# current/bin compare as the files they point at.
+SETUID_STRIP = " ".join([
+    "/usr/bin/find -L /opt/fspec/store -mindepth 2 -maxdepth 2 -path '*-uidmap-*' -name 'new?idmap' -perm -4000",
+    "! -samefile /opt/fspec/current/bin/newuidmap ! -samefile /opt/fspec/current/bin/newgidmap",
+    "-exec /bin/chmod u-s,g-s {} +",
+])
+SETUID_CURRENT = "/bin/chmod 4755 /opt/fspec/current/bin/newuidmap /opt/fspec/current/bin/newgidmap"
+
+# /opt/fspec, not the `current` link in it: a path unit watches what a link points at, and a new
+# generation is a rename over the link.
+SETUID_PATH = """[Unit]
+Description=Keep only the live uidmap helpers setuid when the fspec generation changes
+
+[Path]
+PathChanged=/opt/fspec
+Unit=fspec-uidmap-setuid.service
+
+[Install]
+WantedBy=paths.target
+"""
+
+UIDMAP_SETUID = [
+    service(
+        "uidmap-setuid",
+        exec = SETUID_STRIP,
+        description = "Keep only the live uidmap helpers setuid",
+        systemd = {"Type": "oneshot", "ExecStartPost": SETUID_CURRENT},
+    ),
+    file("/etc/systemd/system/fspec-uidmap-setuid.path", content = SETUID_PATH),
+    service("fspec-uidmap-setuid.path"),
+]
 
 HELPERS = [
     pkg(
@@ -79,4 +111,4 @@ def docker(host):
     """The host's part: the helpers for every account, and the first user's daemon (fish)."""
     if host.name not in HOSTS:
         return []
-    return HELPERS + rootless_docker(host) + [file("~/.config/fish/conf.d/fspec-docker.fish", content = FISH)]
+    return HELPERS + UIDMAP_SETUID + rootless_docker(host) + [file("~/.config/fish/conf.d/fspec-docker.fish", content = FISH)]
