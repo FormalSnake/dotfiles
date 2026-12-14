@@ -1,11 +1,13 @@
 #!/bin/bash
-# Keeps this account's Claude logins the same on every host. The newer token wins.
+# Keeps this account's Claude and Codex logins the same on every host. The newer token wins.
 #   claude-login-sync mirror           the keychain here <-> each profile's .credentials.json
 #   claude-login-sync peer <host>...   the keychain here <-> those files on each <host>, over ssh
 # Claude Code falls back to <config dir>/.credentials.json when the keychain is locked, which on
 # <host> is every session but a GUI login: ssh, and the T3 daemon after a reboot. When there is a
 # GUI login, <host> runs `mirror` as an agent of its own so its keychain holds the same token.
 # A Linux <host> has no keychain and reads the file always.
+# Codex keeps its login in ~/.codex/auth.json on every host, so `peer` carries that file as it is
+# and `mirror` has nothing to do for it.
 set -euo pipefail
 umask 077
 
@@ -35,6 +37,15 @@ merge() {
   local current=$1
   jq -e . >/dev/null 2>&1 <<<"$current" || current='{}'
   jq -c --argjson current "$current" '$current + {claudeAiOauth}' <<<"$2"
+}
+
+# Codex stamps last_refresh (RFC 3339, UTC) at each login and refresh. Its refresh tokens rotate,
+# so the copy with the later stamp is the one that still works. A login without the stamp (an API
+# key) counts as 1, so it still beats no file at all.
+refreshed_at() {
+  local t
+  t=$(jq -r 'if .last_refresh then .last_refresh | sub("\\.[0-9]+"; "") | sub("\\+00:00$"; "Z") | fromdateiso8601 else 1 end' 2>/dev/null <<<"$1" || true)
+  echo "${t:-0}"
 }
 
 kc_read() { security find-generic-password -a "$account" -s "$1" -w 2>/dev/null || true; }
@@ -71,7 +82,7 @@ mirror() {
 }
 
 peer() {
-  local host=$1 dir name service file kc theirs
+  local host=$1 dir name service file kc theirs mine
   local ssh=(ssh -o BatchMode=yes -o ConnectTimeout=10 "$host")
   "${ssh[@]}" true 2>/dev/null || return 0
   for dir in "${profiles[@]}"; do
@@ -87,6 +98,16 @@ peer() {
       kc_write "$service" "$theirs" && log "$name: took the login $host holds"
     fi
   done
+  file=.codex/auth.json
+  mine=$(cat "$HOME/$file" 2>/dev/null || true)
+  theirs=$("${ssh[@]}" "cat $file 2>/dev/null" || true)
+  if [ "$(refreshed_at "$mine")" -gt "$(refreshed_at "$theirs")" ]; then
+    printf '%s\n' "$mine" | "${ssh[@]}" "umask 077; mkdir -p .codex && cat > $file.tmp && mv $file.tmp $file" &&
+      log "codex: sent this Mac's login to $host"
+  elif [ "$(refreshed_at "$theirs")" -gt "$(refreshed_at "$mine")" ]; then
+    mkdir -p "$HOME/.codex"
+    printf '%s\n' "$theirs" >"$HOME/$file.tmp" && mv "$HOME/$file.tmp" "$HOME/$file" && log "codex: took the login $host holds"
+  fi
 }
 
 case "${1:-}" in

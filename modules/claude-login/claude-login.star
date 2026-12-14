@@ -6,6 +6,7 @@ load("//lib/paths.star", "brew_of", "home_of")
 # the token the others hold. The studio's keychain is locked without a GUI login, so the mbp14
 # writes each profile's .credentials.json there, which Claude Code falls back to. The skaibox
 # has no keychain and reads only the file.
+# The Codex login rides along: ~/.codex/auth.json, the same on every host.
 PEERS = ["studio", "skaibox"]
 PROFILES = [".claude", ".claude-pulse"]
 
@@ -13,6 +14,8 @@ def _sync(host, args, launchd):
     home = home_of(host)
     return [
         file("~/.local/bin/claude-login-sync", src = "modules/claude-login/claude-login-sync", perms = "0755"),
+        # Codex's default, pinned: in the keychain the login would be out of the script's reach.
+        file("~/.codex/config.toml", mode = "patch", owns = {"cli_auth_credentials_store": "file"}),
         service(
             "claude-login-sync",
             exec = "%s/.local/bin/claude-login-sync %s" % (home, args),
