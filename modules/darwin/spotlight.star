@@ -31,7 +31,7 @@ HOME = [
     ".pnpm-state",
     ".rustup",
     ".swiftpm",
-    ".t3",
+    ".canarycode-app",
     ".yarn",
     "Library/Caches",
     "Library/Developer",

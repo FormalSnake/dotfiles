@@ -26,3 +26,10 @@ If you find a duplicate or an ungated platform leak, fold it into the shared mod
 - Few comments, short files, data over code.
 - Never commit a secret in plaintext. Secrets are age files in `secrets/`. See README.md.
 - `fspec eval --host <name>` dumps what a host gets. Use it to check that a gate holds.
+
+## Leave the host in sync
+
+After changing a host's spec, apply it and verify that `fspec plan --host <name>` shows
+zero additions, changes and removals. Resolve pre-existing items too. Apply intended
+changes or remove obsolete declarations. Preserve other people's work. If a blocker
+prevents convergence, report the exact remaining items and why.

@@ -19,7 +19,7 @@ FORMULAE = ["coreutils", "mas"]
 
 CASKS = [
     "ghostty", "font-geist", "font-geist-mono", "font-geist-serif", "font-sf-pro",
-    "helium-browser", "tailscale-app",
+    "helium-browser", "tailscale-app", "chatgpt",
     # Remote desktop into a Sunshine host.
     "moonlight",
     "discord", "signal", "beeper", "alcove",
