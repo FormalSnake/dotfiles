@@ -129,7 +129,7 @@ def meshtop(mac = False, apps = None):
 
     `apps` copies the helper into /Applications; without it meshtop finds it next to its own bin.
     """
-    source = git("https://github.com/FormalSnake/meshtop", rev = "e2d448ea8f394da8bb84d6f47a8e5212bcbb570b")
+    source = git("https://github.com/FormalSnake/meshtop", rev = "5a94c33d2122058d02c425a0e3f4f8ed279c25c8")
     if not mac:
         return pkg("meshtop", source = source)
     return pkg(
@@ -142,6 +142,7 @@ def meshtop(mac = False, apps = None):
             # Signed with the certificate in ~/.claude/secrets/canarycode-signing: macOS keeps the
             # app's Screen Recording switch by signature, and an unsigned build turns it off.
             "sh desktop-helper/build.sh \"$FSPEC_OUT\"",
+            'codesign -d --verbose=4 "$FSPEC_OUT/Meshtop Desktop.app" 2>&1 | grep -qx "Authority=CanaryCode Self-Signed" || { echo "Meshtop Desktop requires a signing certificate" >&2; exit 1; }',
         ),
         **({"apps": apps} if apps else {})
     )
