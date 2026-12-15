@@ -101,6 +101,18 @@ SYSTEM = [
 # one is a change to his server, so it is his to make or to agree to.
 ADOPTED = tree(["hosts/skaibox/rootfs/"])
 
+# The Node CanaryCode pins in engines, for kyandesutter's shells and git hooks only. Members put
+# the store's bin before /usr/bin, so `node`, `npm` and the rest stay out of it: the tree moves
+# below the package root and only `node26` is linked.
+NODE_DIST = "node-v26.14.0-linux-x64"
+NODE_BIN = "/opt/fspec/current/pkgs/node/%s/bin" % NODE_DIST
+NODE = pkg(
+    "node",
+    source = url("https://nodejs.org/dist/v26.14.0/%s.tar.xz" % NODE_DIST),
+    build = sh('mkdir "$FSPEC_OUT/bin" && cp -a "$FSPEC_SRC/%s" "$FSPEC_OUT/" && ln -s ../%s/bin/node "$FSPEC_OUT/bin/node26"' % (NODE_DIST, NODE_DIST)),
+    bins = ["node26"],
+)
+
 # From upstream releases into the store, never apt: a package the spec added to apt and later
 # dropped would be removed under the other accounts. oras is the exception: the store pulls CI
 # builds with it, so it has to be there before the store holds anything.
@@ -124,6 +136,10 @@ PACKAGES = [
     file("~/.local/bin/tailscale", content = '#!/bin/sh\nexec %s/tailscale --socket=%s/tailscaled.sock "$@"\n' % (STORE, TAILSCALE), perms = "0755"),
     # The release holds bun alone; bunx is the same binary under another name.
     file("~/.local/bin/bunx", mode = "link", target = STORE + "/bun"),
+    NODE,
+    file("~/.config/fish/conf.d/node.fish", content = "fish_add_path --path %s\n" % NODE_BIN),
+    # Sourced by vite-plus's git hook runner (.vite-hooks/_/h), which reads no shell profile.
+    file("~/.config/vite-plus/hooks-init.sh", content = 'export PATH="%s:$PATH"\n' % NODE_BIN),
 ]
 
 # CanaryCode's CanaryLLM key, for kyandesutter's server through the fish export. Members' are in

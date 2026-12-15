@@ -1035,6 +1035,14 @@ url = "https://github.com/NixOS/nixfmt/releases/download/v1.5.0/nixfmt"
 hash = "sha256-qgKSR6uJyJfi85SEY5Z1U/kC+G6G40AvooyynEpE90U="
 
 [[pkg]]
+name = "node"
+source = "url:https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.xz"
+
+[pkg.any]
+url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.xz"
+hash = "sha256-nXHcF44V61kkfnrPyGOxrVAdDI/v++yB/3ddQ8+w6PE="
+
+[[pkg]]
 name = "node@24"
 source = "brew"
 version = "24.23.0"
