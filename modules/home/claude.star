@@ -16,6 +16,8 @@ def claude(host):
     return [
         file("~/.claude/settings.json", content = dict(SETTINGS, env = {"SHELL": shell}), format = "json"),
         file("~/.claude/rules/host.md", content = _host_rule(host)),
+        file("~/.codex/AGENTS.md", mode = "seed", src = "home/.claude/rules/language.md"),
+        file("~/.pi/agent/AGENTS.md", mode = "link", target = "~/.claude/rules/language.md"),
         file("~/.pi/agent/CLAUDE.md", mode = "link", target = "~/.claude/CLAUDE.md"),
         # Seeded with only the trust flag, since patch keys split on dots and the path has one.
         file(
