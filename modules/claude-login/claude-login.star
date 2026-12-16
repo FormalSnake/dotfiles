@@ -7,11 +7,18 @@ load("//lib/paths.star", "brew_of", "home_of")
 # are what Claude Code falls back to there; the skaibox has no keychain and reads only the files.
 # Codex keeps ~/.codex/auth.json on every host. The two servers sync each other directly the
 # moment a login file changes, so a refresh on one reaches the other with no laptop awake.
+# The servers also share wrangler's logins, one file per auth profile: default is the CanaryCoders
+# account, kangacoders the KangaCoders one.
 PEERS = ["studio", "skaibox"]
 FILES = [".claude/.credentials.json", ".claude-pulse/.credentials.json", ".codex/auth.json"]
+WRANGLER_PROFILES = ["default", "kangacoders"]
 
-def _watched(host):
-    return ["%s/%s" % (home_of(host), f) for f in FILES]
+def _wrangler(dir):
+    return ["%s/%s.toml" % (dir, p) for p in WRANGLER_PROFILES]
+
+def _watched(host, wrangler = False):
+    files = FILES + (_wrangler("Library/Preferences/.wrangler/config") if wrangler else [])
+    return ["%s/%s" % (home_of(host), f) for f in files]
 
 def _sync(host, args, launchd = {}, systemd = {}):
     home = home_of(host)
@@ -32,7 +39,7 @@ def _sync(host, args, launchd = {}, systemd = {}):
 def claude_login_mirror(host):
     """The studio: its keychain and the files, kept the same while it has a GUI login, and the files
     with the skaibox's."""
-    return _sync(host, "mirror skaibox", launchd = {"StartInterval": 60, "WatchPaths": _watched(host)})
+    return _sync(host, "mirror skaibox", launchd = {"StartInterval": 60, "WatchPaths": _watched(host, wrangler = True)})
 
 def claude_login_peer(host):
     """The Mac someone signs in on."""
@@ -49,7 +56,7 @@ Unit=fspec-claude-login-sync.service
 
 [Install]
 WantedBy=default.target
-""" % "\n".join(["PathChanged=%h/" + f for f in FILES])
+""" % "\n".join(["PathChanged=%h/" + f for f in FILES + _wrangler(".config/.wrangler/config")])
 
 TIMER_UNIT = """[Unit]
 Description=claude-login-sync every minute

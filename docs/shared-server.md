@@ -54,7 +54,10 @@ spec only adds to it:
   `~/Library/Logs/claude-login-sync.log`. Once 30 s have passed, one `codex login` (or `/login`)
   on one host stamps a login newer than both, and the next run carries it everywhere. Both
   servers also poll, for a change a watch misses (a file replaced through a symlink, a write while
-  the job was not loaded): every 60 s on the studio, every minute on the skaibox.
+  the job was not loaded): every 60 s on the studio, every minute on the skaibox. The two servers
+  share wrangler's logins the same way, one file per auth profile: `default` is the CanaryCoders
+  account and `kangacoders` the KangaCoders one (`wrangler auth activate kangacoders <dir>` binds
+  a KangaCoders repo). The mbp14 is left out of that part.
 - Load: all accounts together get 14 of the 16 threads (`user.slice`), split evenly among the
   busy ones; the last two stay for sshd, Caddy and Kai's containers. cron's jobs run in
   `cron.service`, which the spec places in `user.slice`, so they count against the same 14 as one
