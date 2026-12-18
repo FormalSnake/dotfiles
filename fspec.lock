@@ -267,6 +267,14 @@ version = "2.9.2 Public Release"
 commit = "c19a56c28ddd2bc74dbe8f6af317df407079e8ff840aa2e2f63a9476484d49c9"
 
 [[pkg]]
+name = "corepack"
+source = "url:https://registry.npmjs.org/corepack/-/corepack-0.37.0.tgz"
+
+[pkg.any]
+url = "https://registry.npmjs.org/corepack/-/corepack-0.37.0.tgz"
+hash = "sha256-bW2RXy/3kdJRJIADuoOYQnNb5SWt7CePcFh1XFH172A="
+
+[[pkg]]
 name = "coreutils"
 source = "brew"
 version = "9.12"

@@ -113,6 +113,14 @@ NODE = pkg(
     bins = ["node26"],
 )
 
+COREPACK_DIR = "/opt/fspec/current/pkgs/corepack"
+COREPACK = pkg(
+    "corepack",
+    source = url("https://registry.npmjs.org/corepack/-/corepack-0.37.0.tgz"),
+    build = sh('cp -a "$FSPEC_SRC"/package/. "$FSPEC_OUT/"'),
+    bins = [],
+)
+
 # From upstream releases into the store, never apt: a package the spec added to apt and later
 # dropped would be removed under the other accounts. oras is the exception: the store pulls CI
 # builds with it, so it has to be there before the store holds anything.
@@ -141,8 +149,9 @@ PACKAGES = [
     # The pnpm CanaryCode pins in packageManager. Node 26 ships no corepack and the system's is too
     # old for pnpm 12, and vite-plus's vp runs the first pnpm on PATH.
     pkg("pnpm", version = "v12.26.0", source = github("pnpm/pnpm", asset = "pnpm-linux-x64.tar.gz"), bins = ["pnpm"]),
-    # Node 26 ships no corepack, so the yarn a repo pins in packageManager comes from the system's.
-    file("~/.local/bin/yarn", content = '#!/bin/sh\nexec %s/node /usr/bin/corepack yarn "$@"\n' % NODE_BIN, perms = "0755"),
+    # Node 26 ships no corepack, so the yarn a repo pins in packageManager comes from this one.
+    COREPACK,
+    file("~/.local/bin/yarn", content = '#!/bin/sh\nexec %s/node %s/dist/corepack.js yarn "$@"\n' % (NODE_BIN, COREPACK_DIR), perms = "0755"),
     # Sourced by vite-plus's git hook runner (.vite-hooks/_/h), which reads no shell profile.
     file("~/.config/vite-plus/hooks-init.sh", content = 'export PATH="%s:$PATH"\n' % NODE_BIN),
 ]
