@@ -118,7 +118,8 @@ COREPACK = pkg(
     "corepack",
     source = url("https://registry.npmjs.org/corepack/-/corepack-0.37.0.tgz"),
     build = sh('cp -a "$FSPEC_SRC"/package/. "$FSPEC_OUT/"'),
-    bins = [],
+    # An empty bins links every executable, corepack's npm, npx and pnpm shims included.
+    bins = ["corepack.js"],
 )
 
 # From upstream releases into the store, never apt: a package the spec added to apt and later
