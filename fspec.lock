@@ -1158,6 +1158,15 @@ url = "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-
 hash = "sha256-gihdRb2cpFCsRTEyjUW7JfGmBjzpqO8+gMp2V46khX4="
 
 [[pkg]]
+name = "pnpm"
+source = "github:pnpm/pnpm"
+version = "12.26.0"
+
+[pkg.x86_64-linux]
+url = "https://github.com/pnpm/pnpm/releases/download/v12.26.0/pnpm-linux-x64.tar.gz"
+hash = "sha256-GydBLJ2GdjtXIqblY8NPiU6d3PqPYT2HeKR2YztORAI="
+
+[[pkg]]
 name = "proton-ge"
 source = "github:GloriousEggroll/proton-ge-custom"
 version = "GE-Proton11-7"

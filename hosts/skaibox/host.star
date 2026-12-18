@@ -138,6 +138,9 @@ PACKAGES = [
     file("~/.local/bin/bunx", mode = "link", target = STORE + "/bun"),
     NODE,
     file("~/.config/fish/conf.d/node.fish", content = "fish_add_path --path %s\n" % NODE_BIN),
+    # The pnpm CanaryCode pins in packageManager. Node 26 ships no corepack and the system's is too
+    # old for pnpm 12, and vite-plus's vp runs the first pnpm on PATH.
+    pkg("pnpm", version = "v12.26.0", source = github("pnpm/pnpm", asset = "pnpm-linux-x64.tar.gz"), bins = ["pnpm"]),
     # Node 26 ships no corepack, so the yarn a repo pins in packageManager comes from the system's.
     file("~/.local/bin/yarn", content = '#!/bin/sh\nexec %s/node /usr/bin/corepack yarn "$@"\n' % NODE_BIN, perms = "0755"),
     # Sourced by vite-plus's git hook runner (.vite-hooks/_/h), which reads no shell profile.
