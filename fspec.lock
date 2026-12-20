@@ -189,11 +189,11 @@ hash = "sha256-rwZr5kUzt9ZOibA92FmgcITKqsmFQ2b9+5GUf4kLBCE="
 [[pkg]]
 name = "canarycode-desktop"
 source = "github:CanaryCoders/CanaryCode-internal"
-version = "0.1.1538"
+version = "0.1.1539"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1538/CanaryCode-0.1.1538-arm64.dmg"
-hash = "sha256-bCX7uxEIb5hAvoSyTs4O59l7IdZrSUneWEWXQzxfsys="
+url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1539/CanaryCode-0.1.1539-arm64.dmg"
+hash = "sha256-/wGX1mT1tAJHiRQqnXNHtSM2qiYqM/dU4IwDamVkyeY="
 
 [[pkg]]
 name = "chafa"
@@ -1298,24 +1298,24 @@ hash = "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY="
 [[pkg]]
 name = "t3"
 source = "github:CanaryCoders/CanaryCode-internal"
-version = "0.1.1538"
+version = "0.1.1539"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1538/t3-0.1.1538-darwin-arm64.tar.gz"
-hash = "sha256-K1Zfh74+YbFmo7eL2xMchDsQTjw5uTpaYQM3vjKt0EE="
+url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1539/t3-0.1.1539-darwin-arm64.tar.gz"
+hash = "sha256-rTu5J6Z0XQKk9KXdSYmo112qilE0T+XEH6jjMuePXnQ="
 
 [pkg.x86_64-linux]
-url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1538/t3-0.1.1538-linux-x64.tar.gz"
-hash = "sha256-DxRCznHMWF4yezK33ee9yVdeZtuO0KkK4e946IKJeos="
+url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1539/t3-0.1.1539-linux-x64.tar.gz"
+hash = "sha256-2DEBpeFZY/wXaanDYco6TzcytZksGsD9mG6hHOxaSm8="
 
 [[pkg]]
 name = "t3code-desktop"
 source = "github:CanaryCoders/CanaryCode-internal"
-version = "0.1.1538"
+version = "0.1.1539"
 
 [pkg.x86_64-linux]
-url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1538/CanaryCode-x86_64.AppImage"
-hash = "sha256-CEgByzhqrUbiqO4D6BneK7rEFs8cTaY/siPie5bqc7c="
+url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1539/CanaryCode-x86_64.AppImage"
+hash = "sha256-i4gs2hD4+U6bq7gcS0sFT/FKnF/20XFpiKIb3U8eK34="
 
 [[pkg]]
 name = "tailscale"
