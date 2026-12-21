@@ -32,3 +32,4 @@ FILES = ["anthropic", "lastfm-api-key", "cloudflared-t3", "poke-api-key", "route
 secrets = {"secrets/%s.age" % n: [kyan] for n in list(ENV) + FILES + ["canarycode-policy"]}
 secrets["secrets/canarycode-canaryllm.age"] = [kyan, skaibox]
 secrets["secrets/kangaplanner-api-token.age"] = [kyan, skaibox]
+secrets["secrets/poke-api-key.age"] = [kyan, skaibox]

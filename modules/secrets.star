@@ -1,7 +1,7 @@
 load("//secrets.star", "ENV", "FILES")
 
 # Hosts a secret is limited to; the rest go everywhere.
-ONLY = {"cloudflared-t3": ["studio"], "poke-api-key": ["studio"]}
+ONLY = {"cloudflared-t3": ["studio"], "poke-api-key": ["studio", "skaibox"]}
 
 def secrets(dir, owner, identities, host = None, only = None):
     """Every secret in secrets.star that `host` gets decrypted into `dir` (or those in `only`), and

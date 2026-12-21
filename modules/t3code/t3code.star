@@ -142,5 +142,8 @@ def t3code(host):
                 env = {"PATH": BIN + ":" + STORE + ":" + home + "/.bun/bin:/usr/bin:/bin", "SHELL": "/usr/bin/fish"},
                 systemd = {"RestartSec": 5, "WorkingDirectory": home, "unit": {"ConditionPathExists": STORE + "/t3"}},
             ),
-        ] + (pick_claude(host) if host.name == DEFAULT else [])) + ([serve("t3code-serve", 8773, "http://127.0.0.1:%d" % _port(server), **({"cli": server["tailscale"]} if "tailscale" in server else {}))] if server.get("serve", True) else [])
+        ] + (pick_claude(host) + [
+            # Threads text the user through Poke when background work lands.
+            file("~/.local/bin/poke-me", src = "modules/t3code/poke-me", perms = "0755"),
+        ] if host.name == DEFAULT else [])) + ([serve("t3code-serve", 8773, "http://127.0.0.1:%d" % _port(server), **({"cli": server["tailscale"]} if "tailscale" in server else {}))] if server.get("serve", True) else [])
     return out + agents(host.name)
