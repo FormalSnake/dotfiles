@@ -1,0 +1,9 @@
+#!/bin/sh
+volume="/Volumes/Aurora Arch Linux ARM"
+# Changing the startup disk needs the volume owner's password as well as root.
+sudo -n bless --mount "$volume" --setBoot --user "$(id -un)" --stdinpass < /var/run/fspec/secrets/login-password
+if [ "$(sudo -n bless --getBoot)" != "$(df "$volume" | awk 'NR == 2 { print $1 }')" ]; then
+	osascript -e 'display alert "Could not select Linux as the startup disk" message "Shut down, then hold the power button to choose it."'
+	exit 1
+fi
+[ "$1" = --select-only ] || sudo -n shutdown -r now

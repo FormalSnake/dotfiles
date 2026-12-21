@@ -1,3 +1,4 @@
+load("//lib/tree.star", "tree")
 load("//modules/apps.star", "apps")
 load("//modules/claude-login/claude-login.star", "claude_login_peer")
 load("//modules/darwin/darwin.star", "darwin")
@@ -86,10 +87,14 @@ SYSTEM = mac_defaults({
     },
 })
 
+REBOOT_TO_LINUX = tree(["hosts/mbp14/rootfs/"], perms = {
+    "/Applications/Reboot to Linux.app/Contents/MacOS/reboot-to-linux": "0755",
+})
+
 mbp14 = host(
     name = "mbp14",
     platform = "aarch64-darwin",
     # The first account macOS setup creates.
     users = [user("kyandesutter", uid = 501, shell = "/opt/homebrew/bin/fish")],
-    modules = [fspec, tools, my_apps, apps, BREW, home(), fastfetch, darwin, remote_management, SYSTEM, HELIUM_1PASSWORD, LINEARMOUSE, storage_gc(), wallpaper_sync, claude_login_peer, spaceman],
+    modules = [fspec, tools, my_apps, apps, BREW, home(), fastfetch, darwin, remote_management, SYSTEM, HELIUM_1PASSWORD, LINEARMOUSE, storage_gc(), wallpaper_sync, claude_login_peer, spaceman, REBOOT_TO_LINUX],
 )
