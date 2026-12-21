@@ -10,7 +10,9 @@ load("//modules/tailscale.star", "serve")
 # its catalog is moved aside. Ids are each server's ~/.t3/userdata/environment-id.
 SERVERS = {
     "g815": {"alias": "g815", "id": "d0c1975c-343f-40d3-8370-2689724f8040"},
-    "studio": {"alias": "studio", "id": "76f395b8-7420-45e8-928e-c43b0dae0de0"},
+    # Threads run on the skaibox. The studio's server is there for the skaibox to link to, for the
+    # simulators, the browser and macOS builds, so no desktop lists it as an environment.
+    "studio": {"alias": "studio", "id": "76f395b8-7420-45e8-928e-c43b0dae0de0", "environment": False},
     # 3773 there is kdesutter's own server. Its tailscale is Kyan's userspace one, reached through
     # the wrapper in ~/.local/bin. Nobody sits at it, so no desktop app. It answers on the office
     # LAN so the iPhone app can pair.
@@ -20,9 +22,8 @@ SERVERS = {
 def _port(s):
     return s.get("port", 3773)
 
-# A Mac desktop that runs no server is still reachable: over ssh the launcher reuses the backend
-# that owns its ~/.t3 as an external server. The id is seeded there so the other desktops' records
-# stay valid.
+# The backend a Mac desktop that runs no server starts for itself. Its id is seeded so it stays
+# the same across reinstalls. A client only: no other desktop lists it as an environment.
 DESKTOP_BACKENDS = {
     "macbook": {"alias": "mbp14", "host": "mbp14", "id": "1347e1d0-70e8-4b39-8a6a-e7b0f7b14494"},
 }
@@ -34,8 +35,11 @@ DEVICES = {"enableDeviceSupport": True, "deviceOnboardingCompleted": True, "enab
 # t3-pick-claude owns defaultModelSelection and fallbackModelSelection on the server it runs on.
 def pick_claude(host):
     home = home_of(host)
+    script = file("~/.local/bin/t3-pick-claude.ts", src = "modules/t3code/t3-pick-claude.ts", perms = "0755")
+    if host.platform.is_linux:
+        return [script, timer("t3-pick-claude", exec = "%s/bun %s/.local/bin/t3-pick-claude.ts" % (STORE, home), schedule = "*/10 * * * *", user = True, env = {"PATH": STORE + ":/usr/bin:/bin"})]
     return [
-        file("~/.local/bin/t3-pick-claude.ts", src = "modules/t3code/t3-pick-claude.ts", perms = "0755"),
+        script,
         service(
             "t3-pick-claude",
             exec = "%s %s/.local/bin/t3-pick-claude.ts" % (bun_of(host), home),
@@ -44,6 +48,9 @@ def pick_claude(host):
             launchd = logs("t3-pick-claude", {"StartInterval": 600}, home),
         ),
     ]
+
+# The studio as the skaibox server's device host: its simulators and its browser, over ssh.
+STUDIO_DEVICES = {"deviceHosts": [{"kind": "ssh", "id": "6fe696fa-4eba-43e1-bda5-8c54bfa5166c", "label": "skaistudio", "target": "studio"}]}
 
 def mac_server(host, home, port, shell, lan = False):
     """A T3 Code server in one account's session. Each account on a shared Mac has its own port."""
@@ -110,7 +117,7 @@ def t3code(host):
             identities = ["~/.config/age/keys.txt"] if mac else ["/etc/ssh/ssh_host_ed25519_key", "~/.config/age/keys.txt"],
         ))
         desktop = "~/.t3/userdata/" if mac else "~/.t3-desktop/userdata/"
-        environments = dict(SERVERS, **{n: b for n, b in DESKTOP_BACKENDS.items() if b["host"] != host.name})
+        environments = {n: s for n, s in SERVERS.items() if s.get("environment", True)}
         backend = [b for b in DESKTOP_BACKENDS.values() if b["host"] == host.name]
         if backend:
             out.append(file(desktop + "environment-id", mode = "seed", content = backend[0]["id"]))
@@ -129,7 +136,7 @@ def t3code(host):
         server = SERVERS[host.name]
         exec = "%s/t3 serve %s --port %d %s/Developer" % (STORE, "--lan" if server.get("lan") else "--host 127.0.0.1", _port(server), home)
         out += [
-            file("~/.t3/userdata/settings.json", mode = "patch", owns = dict(pulse, **DEVICES) if mac else pulse),
+            file("~/.t3/userdata/settings.json", mode = "patch", owns = dict(pulse, **DEVICES) if mac else dict(pulse, **(STUDIO_DEVICES if host.name == DEFAULT else {}))),
             file("~/.t3/userdata/environment-id", mode = "seed", content = server["id"]),
         ] + (mac_server(host, home, _port(server), brew_of(host) + "/bin/fish") + pick_claude(host) if mac else [
             file("~/Developer/.keep", mode = "seed", content = ""),
@@ -143,5 +150,5 @@ def t3code(host):
                 env = {"PATH": BIN + ":" + STORE + ":" + home + "/.bun/bin:/usr/bin:/bin", "SHELL": "/usr/bin/fish"},
                 systemd = {"RestartSec": 5, "WorkingDirectory": home, "unit": {"ConditionPathExists": STORE + "/t3"}},
             ),
-        ]) + ([serve("t3code-serve", 8773, "http://127.0.0.1:%d" % _port(server), **({"cli": server["tailscale"]} if "tailscale" in server else {}))] if server.get("serve", True) else [])
+        ] + (pick_claude(host) if host.name == DEFAULT else [])) + ([serve("t3code-serve", 8773, "http://127.0.0.1:%d" % _port(server), **({"cli": server["tailscale"]} if "tailscale" in server else {}))] if server.get("serve", True) else [])
     return out + agents(host.name)
