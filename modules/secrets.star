@@ -1,12 +1,12 @@
 load("//secrets.star", "ENV", "FILES")
 
-# Hosts a secret is limited to; the rest go everywhere.
-ONLY = {"cloudflared-t3": ["studio"], "poke-api-key": ["studio", "skaibox"]}
+# Hosts a secret is limited to unless a host names it in `only`; the rest go everywhere.
+ONLY = {"cloudflared-t3": ["studio"], "poke-api-key": ["studio"]}
 
 def secrets(dir, owner, identities, host = None, only = None):
     """Every secret in secrets.star that `host` gets decrypted into `dir` (or those in `only`), and
     a fish conf.d file exporting ENV."""
-    names = [n for n in list(ENV) + FILES if host in ONLY.get(n, [host]) and n in (only or [n])]
+    names = [n for n in list(ENV) + FILES if (n in only if only else host in ONLY.get(n, [host]))]
     out = [
         secret(dir + "/" + n, src = "secrets/%s.age" % n, owner = owner, identities = identities)
         for n in names
