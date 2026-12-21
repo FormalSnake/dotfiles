@@ -1586,13 +1586,13 @@ source = "brew"
 version = "0.11.0"
 
 [zypper.fstestvm0]
-snapshot = "20261212"
+snapshot = "20261219"
 
 [zypper.fstestvm1]
-snapshot = "20261212"
+snapshot = "20261219"
 
 [zypper.fstestvm2]
-snapshot = "20261212"
+snapshot = "20261219"
 
 [zypper.fstestvm3]
-snapshot = "20261212"
+snapshot = "20261219"
