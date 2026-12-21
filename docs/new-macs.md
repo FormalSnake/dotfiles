@@ -105,7 +105,8 @@ Order matters: the host in the spec first, then accounts, then data, then servic
      the host; restore them from `4508626e` and list them in `secrets.star` again.
    - `meshtop-web` and the tailscale serve ports carry the old machine's tailnet name
      (`macbook-pro-2`). Change them to the Studio's.
-   - T3 Code: one server per account, each on its own port and tailscale serve port.
+   - T3 Code: one server per account, each on its own port. Kyan's has no tailscale serve port:
+     it answers on loopback for the skaibox's link.
 6. Give the Studio its role in the agents' instructions (`ROLES` in `modules/home/claude.star`,
    `home/.claude/CLAUDE.md`), in meshtop and in the `host-ops` skill once it has its name.
 7. Rebuild what the backup left out: Xcode and simulator runtimes, the Android SDK, the
@@ -116,5 +117,5 @@ Order matters: the host in the spec first, then accounts, then data, then servic
 
 - `fspec plan` is empty on both Macs.
 - `meshtop hosts status` shows both, and `meshtop who` on the Studio lists every account.
-- A T3 Code thread started from the mbp14 runs on the Studio, and an old thread from the backup
-  opens there.
+- A T3 Code thread started from the mbp14 runs on the skaibox and can open a simulator on the
+  Studio, and an old thread from the backup opens on the Studio's server.

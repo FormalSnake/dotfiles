@@ -1,5 +1,6 @@
 load("//lib/launchd.star", "HOME", "logs", "path_of")
 load("//lib/paths.star", "BREW_PREFIX", "STORE")
+load("//modules/t3code/t3code.star", "POKE_ME")
 
 BREW = BREW_PREFIX["studio"]
 PATH = path_of(HOME, BREW)
@@ -70,4 +71,5 @@ SERVICES = [
     # so its Access app (email login on the whole host) has to exist before the DNS route does.
     file("~/.cloudflared/t3.yml", content = T3_TUNNEL),
     _agent("cloudflared-t3", BREW + "/bin/cloudflared tunnel --no-autoupdate --config " + HOME + "/.cloudflared/t3.yml run", 10),
+    POKE_ME,
 ]

@@ -41,6 +41,9 @@ def pick_claude(host):
         timer("t3-pick-claude", exec = "%s/bun %s/.local/bin/t3-pick-claude.ts" % (STORE, home), schedule = "*/10 * * * *", user = True, env = {"PATH": STORE + ":/usr/bin:/bin"}),
     ]
 
+# Threads text the user through Poke when background work lands. Needs the poke-api-key secret.
+POKE_ME = file("~/.local/bin/poke-me", src = "modules/t3code/poke-me", perms = "0755")
+
 # The studio as the skaibox server's device host: its simulators and its browser, over ssh.
 STUDIO_DEVICES = {"deviceHosts": [{"kind": "ssh", "id": "6fe696fa-4eba-43e1-bda5-8c54bfa5166c", "label": "skaistudio", "target": "studio"}]}
 
@@ -128,7 +131,7 @@ def t3code(host):
         server = SERVERS[host.name]
         exec = "%s/t3 serve %s --port %d %s/Developer" % (STORE, "--lan" if server.get("lan") else "--host 127.0.0.1", _port(server), home)
         out += [
-            file("~/.t3/userdata/settings.json", mode = "patch", owns = dict(pulse, **DEVICES) if mac else dict(pulse, **(STUDIO_DEVICES if host.name == DEFAULT else {}))),
+            file("~/.t3/userdata/settings.json", mode = "patch", owns = dict(pulse, **DEVICES) if mac else dict(pulse, **(dict(DEVICES, **STUDIO_DEVICES) if host.name == DEFAULT else {}))),
             file("~/.t3/userdata/environment-id", mode = "seed", content = server["id"]),
         ] + (mac_server(host, home, _port(server), brew_of(host) + "/bin/fish") if mac else [
             file("~/Developer/.keep", mode = "seed", content = ""),
@@ -142,8 +145,5 @@ def t3code(host):
                 env = {"PATH": BIN + ":" + STORE + ":" + home + "/.bun/bin:/usr/bin:/bin", "SHELL": "/usr/bin/fish"},
                 systemd = {"RestartSec": 5, "WorkingDirectory": home, "unit": {"ConditionPathExists": STORE + "/t3"}},
             ),
-        ] + (pick_claude(host) + [
-            # Threads text the user through Poke when background work lands.
-            file("~/.local/bin/poke-me", src = "modules/t3code/poke-me", perms = "0755"),
-        ] if host.name == DEFAULT else [])) + ([serve("t3code-serve", 8773, "http://127.0.0.1:%d" % _port(server), **({"cli": server["tailscale"]} if "tailscale" in server else {}))] if server.get("serve", True) else [])
+        ] + (pick_claude(host) + [POKE_ME] if host.name == DEFAULT else [])) + ([serve("t3code-serve", 8773, "http://127.0.0.1:%d" % _port(server), **({"cli": server["tailscale"]} if "tailscale" in server else {}))] if server.get("serve", True) else [])
     return out + agents(host.name)
