@@ -143,6 +143,17 @@ PACKAGES = [
     ),
     service("tailscaled", exec = TAILSCALED, user = True, restart = "always", after = ["network"], description = "Tailscale, userspace"),
     file("~/.local/bin/tailscale", content = '#!/bin/sh\nexec %s/tailscale --socket=%s/tailscaled.sock "$@"\n' % (STORE, TAILSCALE), perms = "0755"),
+    # The studio's server (3773) is linked here as http://127.0.0.1:13773: CanaryCode links to plain
+    # http only on loopback or a tailnet, and the tailnet is behind the SOCKS5 proxy.
+    service(
+        "studio-t3",
+        exec = "/usr/bin/ssh -NT -o BatchMode=yes -o IdentityAgent=none -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L 127.0.0.1:13773:127.0.0.1:3773 studio",
+        user = True,
+        restart = "always",
+        after = ["network"],
+        description = "Tunnel to the CanaryCode server on the studio",
+        systemd = {"RestartSec": 30},
+    ),
     # The release holds bun alone; bunx is the same binary under another name.
     file("~/.local/bin/bunx", mode = "link", target = STORE + "/bun"),
     NODE,
