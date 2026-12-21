@@ -30,8 +30,11 @@ kyandesutter ALL=(root) NOPASSWD: /bin/mkdir -p /usr/local/bin, /usr/bin/install
 SYSTEM = [
     file("/etc/sudoers.d/10-fspec", content = SUDOERS, perms = "0440"),
     file("~/.ssh/authorized_keys", content = AUTHORIZED_KEYS, perms = "0600"),
-    # A sleeping display locks the console session, and a locked session hides the permission
-    # prompts and System Settings panes that agents and Screen Sharing visitors need to reach.
+    # The idle screen saver starts after 20 minutes unless its per-host idleTime says otherwise,
+    # and its lock shield covers the console session, hiding the permission prompts and System
+    # Settings panes that agents and Screen Sharing visitors need to reach. The display stays
+    # awake too.
+    defaults("com.apple.screensaver", "idleTime", 0, current_host = True),
     setting("pmset", "displaysleep", 0),
 ]
 
