@@ -19,7 +19,8 @@ spec only adds to it:
 - The host's own home files belong to `kyandesutter`, the first user. Everyone else gets what
   their `modules` return, and only when they run `fspec apply --scope user` themselves.
 - CanaryCode servers: 3773 is Kai's, 3775 Kyan's, and each member's is the `port` in
-  `members.star`.
+  `members.star`. Kyan's threads all run here. His studio server stays up on loopback as this
+  server's device host, and `t3.formalsnake.dev` (Poke) reaches 3775 through the studio's tunnel.
 - Docker: Kai's root daemon (`docker.service`, `/var/run/docker.sock`, group `docker`) is his.
   Every account the spec manages runs a rootless daemon of its own instead
   (`modules/linux/docker.star`): user unit `fspec-docker`, data in `~/.local/share/docker`, and

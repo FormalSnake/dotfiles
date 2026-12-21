@@ -42,8 +42,10 @@ comes back through Messages in iCloud, turned on for the old macbook on 2026-12-
   tailscale (`ssh studio` goes over the office LAN or through the g815). Accounts: `kyandesutter`,
   the hidden `brew`, and `alejandro`. `hosts/studio/bootstrap.sh` is the one root step that came
   before the first apply.
-- Running there: T3 Code (3773, Alejandro's on 3774 once he logs in), the `t3.formalsnake.dev`
-  and `mesh.formalsnake.dev` tunnel, meshtop web, `t3-pick-claude`, `poke-me`.
+- Running there: T3 Code (3773, loopback only, linked from the skaibox for simulators, the
+  browser and macOS builds; Alejandro's on 3774 once he logs in), the `t3.formalsnake.dev` and
+  `mesh.formalsnake.dev` tunnel (`t3` forwards to the skaibox's server), meshtop web, `poke-me`.
+  Threads do not run there: no desktop lists it as an environment.
 - Still to do there: steps 4 (the backup, which needs the SSD plugged in) and 7. Screen Sharing access for both
   accounts comes from the spec's `fspec-ard-access`.
 - The multi-user engine features (`users`, per-user `modules`, `brew_user`) were tested on the

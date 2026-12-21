@@ -9,7 +9,7 @@ T3_TUNNEL = """tunnel: %s
 credentials-file: /var/run/fspec/secrets/cloudflared-t3
 ingress:
   - hostname: t3.formalsnake.dev
-    service: http://127.0.0.1:3773
+    service: http://127.0.0.1:13775
   - hostname: mesh.formalsnake.dev
     service: http://127.0.0.1:7314
   - service: http_status:404
@@ -57,13 +57,15 @@ SERVICES = [
     file("~/.local/bin/tailscale", content = '#!/bin/sh\nexec %s/bin/tailscale --socket=%s/tailscaled.sock "$@"\n' % (BREW, TAILSCALE), perms = "0755"),
     # CanaryCode links to plain http only on loopback or a tailnet, and this server has no route to
     # the skaibox's: the tailnet is behind the SOCKS5 proxy and launchd agents get no LAN access.
-    # The skaibox's server (3775) is linked here as http://127.0.0.1:13775.
+    # The skaibox's server (3775) is linked here as http://127.0.0.1:13775, and t3.formalsnake.dev
+    # reaches it through the same forward.
     _agent("skaibox-t3", "/usr/bin/ssh -NT -o BatchMode=yes -o IdentityAgent=none -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L 127.0.0.1:13775:127.0.0.1:3775 skaibox", 30),
     _agent("meshtop-web", STORE + "/meshtop serve --listen 127.0.0.1:7314 --allow-host mesh.formalsnake.dev", 30),
-    # t3.formalsnake.dev, so Poke can reach T3's MCP server. Cloudflare Access apps (made by hand,
-    # CanaryCoders account) let /mcp, /oauth/mcp and /.well-known through, since T3's OAuth guards
-    # them, and put an email login in front of the rest. Approving a client needs the web app on
-    # this origin: /connect-agent, after pairing with `t3 pair`.
+    # t3.formalsnake.dev, so Poke can reach the MCP server of the skaibox, where threads run.
+    # Cloudflare Access apps (made by hand, CanaryCoders account) let /mcp, /oauth/mcp and
+    # /.well-known through, since T3's OAuth guards them, and put an email login in front of the
+    # rest. Approving a client needs the web app on this origin: /connect-agent, after pairing
+    # with `t3 pair` on the skaibox.
     # mesh.formalsnake.dev rides the same tunnel. meshtop drops its token for an --allow-host name,
     # so its Access app (email login on the whole host) has to exist before the DNS route does.
     file("~/.cloudflared/t3.yml", content = T3_TUNNEL),

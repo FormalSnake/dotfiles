@@ -1,5 +1,5 @@
 load("//lib/launchd.star", "logs", "path_of")
-load("//lib/paths.star", "BIN", "STORE", "brew_of", "bun_of", "home_of")
+load("//lib/paths.star", "BIN", "STORE", "brew_of", "home_of")
 load("//modules/tailscale.star", "serve")
 
 # The desktop app always starts its own backend and refuses a data directory a server owns, so on
@@ -11,8 +11,9 @@ load("//modules/tailscale.star", "serve")
 SERVERS = {
     "g815": {"alias": "g815", "id": "d0c1975c-343f-40d3-8370-2689724f8040"},
     # Threads run on the skaibox. The studio's server is there for the skaibox to link to, for the
-    # simulators, the browser and macOS builds, so no desktop lists it as an environment.
-    "studio": {"alias": "studio", "id": "76f395b8-7420-45e8-928e-c43b0dae0de0", "environment": False},
+    # simulators, the browser and macOS builds: no desktop lists it as an environment and it has
+    # no tailnet port, so it answers on loopback only.
+    "studio": {"alias": "studio", "id": "76f395b8-7420-45e8-928e-c43b0dae0de0", "environment": False, "serve": False},
     # 3773 there is kdesutter's own server. Its tailscale is Kyan's userspace one, reached through
     # the wrapper in ~/.local/bin. Nobody sits at it, so no desktop app. It answers on the office
     # LAN so the iPhone app can pair.
@@ -35,18 +36,9 @@ DEVICES = {"enableDeviceSupport": True, "deviceOnboardingCompleted": True, "enab
 # t3-pick-claude owns defaultModelSelection and fallbackModelSelection on the server it runs on.
 def pick_claude(host):
     home = home_of(host)
-    script = file("~/.local/bin/t3-pick-claude.ts", src = "modules/t3code/t3-pick-claude.ts", perms = "0755")
-    if host.platform.is_linux:
-        return [script, timer("t3-pick-claude", exec = "%s/bun %s/.local/bin/t3-pick-claude.ts" % (STORE, home), schedule = "*/10 * * * *", user = True, env = {"PATH": STORE + ":/usr/bin:/bin"})]
     return [
-        script,
-        service(
-            "t3-pick-claude",
-            exec = "%s %s/.local/bin/t3-pick-claude.ts" % (bun_of(host), home),
-            user = True,
-            env = {"PATH": path_of(home, brew_of(host))},
-            launchd = logs("t3-pick-claude", {"StartInterval": 600}, home),
-        ),
+        file("~/.local/bin/t3-pick-claude.ts", src = "modules/t3code/t3-pick-claude.ts", perms = "0755"),
+        timer("t3-pick-claude", exec = "%s/bun %s/.local/bin/t3-pick-claude.ts" % (STORE, home), schedule = "*/10 * * * *", user = True, env = {"PATH": STORE + ":/usr/bin:/bin"}),
     ]
 
 # The studio as the skaibox server's device host: its simulators and its browser, over ssh.
@@ -138,7 +130,7 @@ def t3code(host):
         out += [
             file("~/.t3/userdata/settings.json", mode = "patch", owns = dict(pulse, **DEVICES) if mac else dict(pulse, **(STUDIO_DEVICES if host.name == DEFAULT else {}))),
             file("~/.t3/userdata/environment-id", mode = "seed", content = server["id"]),
-        ] + (mac_server(host, home, _port(server), brew_of(host) + "/bin/fish") + pick_claude(host) if mac else [
+        ] + (mac_server(host, home, _port(server), brew_of(host) + "/bin/fish") if mac else [
             file("~/Developer/.keep", mode = "seed", content = ""),
             service(
                 "t3code",
