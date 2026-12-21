@@ -1,0 +1,27 @@
+#!/usr/bin/python3
+# macOS charges TCC to the responsible process, which for a T3 agent is the ad-hoc signed t3
+# server whose grant every update drops. Spawning the native binary with responsibility
+# disclaimed makes it answer for itself, so its Accessibility grant holds until agent-desktop
+# changes version.
+import ctypes, os, sys
+bindir = os.path.dirname(os.path.realpath("/opt/fspec/current/bin/agent-desktop"))
+exe = os.path.join(bindir, "agent-desktop-darwin-arm64")
+env = dict(os.environ)
+env.setdefault("AGENT_DESKTOP_MACOS_HELPER_PATH", os.path.join(bindir, "agent-desktop-macos-helper-darwin-arm64"))
+libc = ctypes.CDLL(None, use_errno=True)
+attr = ctypes.c_void_p()
+libc.posix_spawnattr_init(ctypes.byref(attr))
+libc.responsibility_spawnattrs_setdisclaim(ctypes.byref(attr), 1)
+argv = (ctypes.c_char_p * (len(sys.argv) + 1))(exe.encode(), *[a.encode() for a in sys.argv[1:]], None)
+envp = (ctypes.c_char_p * (len(env) + 1))(*[f"{k}={v}".encode() for k, v in env.items()], None)
+pid = ctypes.c_int()
+rc = libc.posix_spawn(ctypes.byref(pid), exe.encode(), None, ctypes.byref(attr), argv, envp)
+if rc:
+    sys.exit(f"agent-desktop: posix_spawn {exe}: {os.strerror(rc)}")
+while True:
+    try:
+        _, status = os.waitpid(pid.value, 0)
+        break
+    except InterruptedError:
+        continue
+sys.exit(os.waitstatus_to_exitcode(status) if os.WIFEXITED(status) else 128 + os.WTERMSIG(status))
