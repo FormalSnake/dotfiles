@@ -599,7 +599,7 @@ build = "f167eebb"
 [[pkg]]
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
-rev = "01669c8451eaab089e5b8993cf500e193d79057b"
+rev = "83aa6cea013698b05e6449d8e822aac968e3900a"
 
 [[pkg]]
 name = "fut"
