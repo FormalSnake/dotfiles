@@ -44,6 +44,34 @@ install -Dm644 squashfs-root/usr/share/icons/hicolor/440x440/apps/kopuz.png "$FS
 """
 KOPUZ_SHARE = ["applications/kopuz.desktop", "icons/hicolor/440x440/apps/kopuz.png"]
 
+# kopuz releases no arm64 Linux build, and Flathub's 1.3.0 aborts on Asahi's 16K pages: its
+# jemalloc is sized for the 4K builder. master sizes it for 64K (Kopuz-org/kopuz#1280), so until a
+# release carries that, the mbp14's Linux builds this commit, the way kopuz's AUR package does.
+KOPUZ_REV = "9f5d3f0bea4735d50aa26ce34e2f5650ec9c4828"
+KOPUZ_ID = "moe.kopuz.kopuz"
+KOPUZ_SOURCE_SHARE = ["applications/%s.desktop" % KOPUZ_ID, "icons/hicolor/scalable/apps/%s.svg" % KOPUZ_ID]
+
+def _kopuz_from_source(host):
+    return pkg(
+        "kopuz",
+        source = git(
+            "https://github.com/Kopuz-org/kopuz",
+            rev = KOPUZ_REV,
+            image = IMAGES[host.distro],
+            deps = ["rustup", "cmake", "clang", "libopus-dev", "libxcb1-dev"] + ND_DEPS[host.distro],
+        ),
+        build = _sh(
+            "bash scripts/pin-frontend.sh apps/kopuz",
+            'export SQLX_OFFLINE=true KOPUZ_FLAVOR=stable CARGO_TARGET_DIR="$FSPEC_SRC/target"',
+            "cargo build --locked --release -p kopuz-kopuzd -p kopuz-ctl",
+            "cargo build --locked --release --manifest-path apps/kopuz/Cargo.toml -p kopuz",
+            'install -Dm755 -t "$FSPEC_OUT/bin" target/release/kopuz target/release/kopuzd target/release/kopuzctl',
+            'install -Dm644 data/%s.desktop "$FSPEC_OUT/%s"' % (KOPUZ_ID, KOPUZ_SOURCE_SHARE[0]),
+            'install -Dm644 apps/kopuz/assets/logo.svg "$FSPEC_OUT/%s"' % KOPUZ_SOURCE_SHARE[1],
+        ),
+        share = {p: p for p in KOPUZ_SOURCE_SHARE},
+    )
+
 def _sh(*steps):
     return ["sh", "-c", " && ".join(["set -e", 'cd "$FSPEC_SRC"'] + list(steps))]
 
@@ -163,10 +191,9 @@ def messages_server(host):
 def my_apps(host):
     linux = host.platform.is_linux
     if linux and host.platform.arch == "aarch64":
-        # The mbp14's other system. FormalMusic and Formal Notes are being discontinued, and kopuz's
-        # own Linux release is x86 only, unlike its Flathub build.
+        # The mbp14's other system. FormalMusic and Formal Notes are being discontinued.
         return [_nd_app(host, name, APPS[name]) for name in ["messages", "trove"]] + [
-            pkg("kopuz", source = flatpak("moe.kopuz.kopuz")),
+            _kopuz_from_source(host),
             meshtop(),
             messages_server(host),
         ]
