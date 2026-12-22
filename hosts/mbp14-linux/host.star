@@ -13,6 +13,7 @@ load("//modules/linux/packages.star", "for_distro")
 load("//modules/linux/secrets.star", "linux_secrets")
 load("//modules/linux/store.star", "FONTS")
 load("//modules/my_apps.star", "my_apps")
+load("//modules/sync.star", "wallpaper_sync")
 load("//modules/tools.star", "cli", "tools")
 
 # The mbp14 booted into Aurora Silicon on Arch Linux ARM: a dev client with GNOME, like its macOS
@@ -66,5 +67,5 @@ mbp14_linux = host(
     locale = "en_US.UTF-8",
     timezone = "Atlantic/Canary",
     users = [user("kyandesutter", uid = 1000, shell = "fish", groups = ["wheel", "docker"])],
-    modules = [fspec, SYSTEM, linux_secrets(), tools, my_apps, apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL, FLEXOKI, FLATPAKS, TOOLS, ENTRIES],
+    modules = [fspec, SYSTEM, linux_secrets(), tools, my_apps, apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL, FLEXOKI, FLATPAKS, TOOLS, ENTRIES, wallpaper_sync],
 )
