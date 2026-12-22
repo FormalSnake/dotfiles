@@ -1,4 +1,5 @@
 load("//lib/launchd.star", "BIN", "logs")
+load("//modules/tailscale.star", "serve")
 
 # The iMessage bridge the Messages app talks to on every other host (FormalStudio/messages). It reads
 # this account's ~/Library/Messages, so Messages has to be signed in here, and BlueBubbles needs Full
@@ -31,3 +32,7 @@ BLUEBUBBLES = [
         launchd = logs("bluebubbles", {"ThrottleInterval": 30, "ProcessType": "Interactive"}),
     ),
 ]
+
+# The same server over HTTPS with the tailnet's certificate, for a client whose way to the tailnet is
+# a proxy other accounts could stand in for (the skaibox's messages-mcp-run).
+BLUEBUBBLES_HTTPS = serve("bluebubbles-serve", 1235, "http://127.0.0.1:1234")

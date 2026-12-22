@@ -1,7 +1,8 @@
 #!/bin/sh
-# Starts Messages' MCP server for an agent. The password comes from the spec's secret, and the Mac
-# is reached over the tailnet, which here is tailscaled's SOCKS proxy.
+# Starts Messages' MCP server for an agent. The password comes from the spec's secret. The Mac is
+# reached through tailscaled's SOCKS proxy, a loopback port any account here could bind, so the
+# address is the HTTPS one: the tailnet certificate is what proves the far end.
 set -eu
 MESSAGES_SERVER_PASSWORD=$(cat /run/fspec/secrets/bluebubbles)
-export MESSAGES_SERVER_PASSWORD ALL_PROXY=socks5h://127.0.0.1:1055
+export MESSAGES_SERVER_PASSWORD MESSAGES_SERVER_URL=https://studio.tailb24294.ts.net:1235 ALL_PROXY=socks5h://127.0.0.1:1055
 exec /opt/fspec/current/bin/messages-mcp "$@"

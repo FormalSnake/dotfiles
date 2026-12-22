@@ -182,9 +182,9 @@ def meshtop(mac = False, apps = None):
         **({"apps": apps} if apps else {})
     )
 
-def messages_mcp(host):
-    """Messages' read-only MCP server, for the agents on a host with no Messages app: the binary, the
-    server's address and messages-mcp-run, which hands it the BlueBubbles password."""
+def messages_mcp():
+    """Messages' read-only MCP server, for the agents on a host with no Messages app: the binary
+    and messages-mcp-run, which hands it the server's address and the BlueBubbles password."""
     return [
         pkg(
             "messages-mcp",
@@ -197,7 +197,6 @@ def messages_mcp(host):
             ),
         ),
         file("~/.local/bin/messages-mcp-run", src = "modules/t3code/messages-mcp-run", perms = "0755"),
-        messages_server(host),
     ]
 
 def messages_server(host):

@@ -208,5 +208,5 @@ skaibox = host(
         user("kyandesutter", uid = 1001, shell = "fish", groups = ["sudo"]),
         user("kdesutter", uid = 1000, shell = "fish", groups = ["sudo", "docker"]),
     ] + member_users("skaibox", "x86_64-linux"),
-    modules = [fspec, SYSTEM, ENROLL, ADOPTED, PACKAGES, messages_mcp, docker, browser_sandbox, claude_login_files, SECRETS, members, agent_config, agent_clis, apps, home(desktop = False)],
+    modules = [fspec, SYSTEM, ENROLL, ADOPTED, PACKAGES, messages_mcp(), docker, browser_sandbox, claude_login_files, SECRETS, members, agent_config, agent_clis, apps, home(desktop = False)],
 )
