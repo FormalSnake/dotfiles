@@ -95,18 +95,15 @@ export default class EmojiPaste extends Extension {
     }
 
     _paste(target, text) {
-        St.Clipboard.get_default().get_text(St.ClipboardType.CLIPBOARD, (_clipboard, copied) => {
-            // Something else may have been copied since, and the focus may have moved on.
-            if (!this._keyboard || copied !== text || global.display.focus_window !== target)
-                return;
-            const keys = [Clutter.KEY_Control_L];
-            if (TERMINALS.test(target.get_wm_class() ?? ''))
-                keys.push(Clutter.KEY_Shift_L);
-            keys.push(Clutter.KEY_v);
-            for (const key of keys)
-                this._keyboard.notify_keyval(Clutter.get_current_event_time(), key, Clutter.KeyState.PRESSED);
-            for (const key of keys.reverse())
-                this._keyboard.notify_keyval(Clutter.get_current_event_time(), key, Clutter.KeyState.RELEASED);
-        });
+        // Smile's own copy is gone once it has closed, so the emoji is put on the clipboard here.
+        St.Clipboard.get_default().set_text(St.ClipboardType.CLIPBOARD, text);
+        const keys = [Clutter.KEY_Control_L];
+        if (TERMINALS.test(target.get_wm_class() ?? ''))
+            keys.push(Clutter.KEY_Shift_L);
+        keys.push(Clutter.KEY_v);
+        for (const key of keys)
+            this._keyboard.notify_keyval(Clutter.get_current_event_time(), key, Clutter.KeyState.PRESSED);
+        for (const key of keys.reverse())
+            this._keyboard.notify_keyval(Clutter.get_current_event_time(), key, Clutter.KeyState.RELEASED);
     }
 }
