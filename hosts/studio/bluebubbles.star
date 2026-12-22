@@ -28,6 +28,6 @@ BLUEBUBBLES = [
         user = True,
         restart = "always",
         env = {"PATH": "/usr/bin:/bin:/usr/sbin:/sbin"},
-        launchd = logs("bluebubbles", {"ThrottleInterval": 30}),
+        launchd = logs("bluebubbles", {"ThrottleInterval": 30, "ProcessType": "Interactive"}),
     ),
 ]
