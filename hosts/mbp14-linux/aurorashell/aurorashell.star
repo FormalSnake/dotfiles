@@ -14,12 +14,22 @@ STYLE = " ".join([
     "stylesheet-dark.css",
 ])
 
+# The dock's edge barrier. The class field declared for its position is initialised after _init and
+# wipes it, so a dock on the right got the bottom's barrier, which held the pointer between the two
+# displays. The right's own barrier faces outwards, where it never feels a push.
+BARRIER = " ".join([
+    "sed -i",
+    "-e '/^    _position;$/d'",
+    "-e 's/x\\([12]\\): right,/x\\1: right - 1,/; s/BarrierDirection\\.POSITIVE_X/BarrierDirection.NEGATIVE_X/'",
+    "dock/hotArea.js",
+])
+
 # Its modules and the clipboard history's key are set in flexoki/files/dconf.ini.
 AURORA_SHELL = [
     pkg(
         "aurora-shell",
         source = url("https://github.com/luminusOS/aurora-shell/releases/download/v%s/aurora-shell%%40luminusos.github.io.shell-extension.zip" % VERSION),
-        build = ["sh", "-c", 'cp -r "$FSPEC_SRC/." "$FSPEC_OUT/" && cd "$FSPEC_OUT" && glib-compile-schemas schemas && ' + STYLE],
+        build = ["sh", "-c", 'cp -r "$FSPEC_SRC/." "$FSPEC_OUT/" && cd "$FSPEC_OUT" && glib-compile-schemas schemas && ' + STYLE + " && " + BARRIER],
         share = {"gnome-shell/extensions/" + UUID: "."},
     ),
     # It and AppIndicator serve the tray on one bus name, so AppIndicator lets go of it first. The
