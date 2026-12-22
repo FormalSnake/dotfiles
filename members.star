@@ -18,7 +18,7 @@ MEMBERS = {
         "full_name": "Nico Reynen",
         "hosts": ["skaibox", "studio"],
         "port": 3776,
-        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOwOSP1Y+15m+oBpGjsd/SKQCBvoiL+AYxQtcvftlmlk nreynen@Nicos-MacBook-Pro.local"],
+        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOwOSP1Y+15m+oBpGjsd/SKQCBvoiL+AYxQtcvftlmlk nreynen@Nicos-MacBook-Pro.local", "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBlCqOU5lRQ3xieJw81kzmSeXr2n5+lp9E3sqOUdwtgw nreynen@skaibox"],
     },
 }
 
