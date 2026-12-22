@@ -147,7 +147,17 @@ provision() {
   fi
   if [ -e "$state/adding/$account" ]; then
     log "$account: applying the skaibox"
-    fspec apply --host skaibox --rev HEAD >>"$state/apply.log" 2>&1 || { log "$account: the skaibox apply failed, see $state/apply.log"; return 1; }
+    if ! fspec apply --host skaibox --rev HEAD >>"$state/apply.log" 2>&1; then
+      # Someone's package bump can be ahead of its digest in the lock: CI records digests only
+      # once every platform has built, and without one the skaibox would compile the package,
+      # which it has no toolchain for. Recording what CI has built so far gets past that.
+      fspec --spec "$spec/spec.star" update --cache >>"$state/apply.log" 2>&1 || true
+      if [ -n "$(git status --porcelain fspec.lock)" ]; then
+        git commit -q --only -m "chore: record the cache digests" -- fspec.lock
+        git push -q || { sync && git push -q; }
+      fi
+      fspec apply --host skaibox --rev HEAD >>"$state/apply.log" 2>&1 || { log "$account: the skaibox apply failed, see $state/apply.log"; return 1; }
+    fi
     own=$(sudo /usr/local/libexec/member-add "$account" 2>>"$state/apply.log") || { log "$account: member-add failed on the skaibox, see $state/apply.log"; return 1; }
     python3 "$here/members-edit" valid "$account" "$name" "$own" || { log "$account: member-add printed no usable key"; return 1; }
     # The account's own key, so its services on the skaibox reach the studio as the same person.
