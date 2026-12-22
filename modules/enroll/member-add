@@ -50,10 +50,10 @@ if [ -n "$mac" ]; then
 fi
 
 owner=${SUDO_USER:?run with sudo}
-# The owner's checkout as committed; the account cannot read the owner's home.
+# enroll-members' clone as committed; the account cannot read the owner's home.
 d=$(mktemp -d /tmp/fspec-member.XXXXXX)
 trap 'rm -rf "$d"' EXIT
-sudo -u "$owner" git -C "/home/$owner/.config/formalspec" archive HEAD | tar -x -C "$d"
+sudo -u "$owner" git -C "/home/$owner/.local/state/enroll-members/spec" archive HEAD | tar -x -C "$d"
 chmod -R a+rX "$d"
 # Its user services run with nobody logged in, from now and not only from the next boot.
 loginctl enable-linger "$u"

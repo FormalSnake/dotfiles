@@ -103,8 +103,8 @@ A coworker who runs CanaryCode's invite installer on their laptop (`tokens.sh in
 CanaryCode-internal, `infra/releases`) is added with no owner at the keyboard: the installer sends
 their account name and ssh key, and `enroll-members` (`modules/enroll`, kyandesutter's timer on
 the skaibox) does the steps below within a minute or two, starting from the next free port. It
-commits only `members.star` and applies what is committed, so other work in this checkout stays
-out; it waits while `members.star` itself is edited. Their skaibox server then answers at
+works in a clone of its own, `~/.local/state/enroll-members/spec`, so uncommitted or unpushed
+work in `~/.config/formalspec` neither stalls an enrollment nor ships with one. Their skaibox server then answers at
 `t3-<name>.formalsnake.dev` (the `skai-members` Cloudflare tunnel in `hosts/skaibox/host.star`,
 no Access app in front: CanaryCode's pairing is the login) and the installer gets a one-hour
 pairing link for it. It logs to the `fspec-enroll-members` unit's journal
