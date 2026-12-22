@@ -3,10 +3,10 @@
 SETTINGS = {
     "$schema": "https://json.schemastore.org/claude-code-settings.json",
     "agentPushNotifEnabled": True,
-    "alwaysThinkingEnabled": True,
+    "attribution": {"commit": "", "pr": "", "sessionUrl": False},
     "autoCompactWindow": 400000,
+    "autoMemoryEnabled": False,
     "awaySummaryEnabled": False,
-    "effortLevel": "high",
     "enabledPlugins": {
         "accessibility-expert@claude-code-marketplace": False,
         "ai-engineer@claude-code-marketplace": False,

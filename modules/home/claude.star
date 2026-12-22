@@ -10,7 +10,7 @@ ROLES = {
     "skaibox": "the shared Ubuntu dev server: agents, builds and all dev work that needs no Mac run here, each person in an account of their own. It was Kai's server first and still runs his agents, containers and Caddy: leave /home/kdesutter, his root Docker daemon, Caddy and apt as they are (`docker` here reaches your own rootless daemon), and install only through the spec, into /opt/fspec and never with apt. sudo is passwordless for fspec only",
 }
 
-PULSE = ["CLAUDE.md", "AGENTS.md", "settings.json", "agents", "commands", "hooks", "rules", "skills", "plugins"]
+PULSE = ["CLAUDE.md", "settings.json", "hooks", "rules", "skills", "plugins"]
 
 def claude(host):
     shell = "/bin/zsh" if host.platform.is_darwin else "/usr/bin/bash"
