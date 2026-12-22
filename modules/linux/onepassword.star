@@ -1,9 +1,10 @@
-load("//lib/paths.star", "STORE")
+load("//lib/paths.star", "LIBEXEC", "STORE")
 load("//lib/units.star", "gui")
 load("//modules/linux/store.star", "sh", "usr_bin")
 
 # 1Password from the vendor's tarball, for Arch, with what its after-install.sh does as root. The app
-# answers its browser helper and `op` only when they run with these groups, which nobody joins.
+# answers its browser helper and `op` only when they run with these groups, which nobody joins. The
+# ids are set because 1Password wants them over 1000 and systemd-sysusers would pick lower ones.
 GROUPS = """g onepassword 31001
 g onepassword-cli 31002
 """
@@ -12,14 +13,20 @@ BUILD = """set -e
 cp -a "$FSPEC_SRC"/*/. "$FSPEC_OUT/"
 cd "$FSPEC_OUT"
 sed -i "s|^Exec=/opt/1Password/1password|Exec=/usr/bin/1password|" resources/com.onepassword.OnePassword.desktop
-chown root:root chrome-sandbox
-chmod 4755 chrome-sandbox
-chown root:31001 1Password-BrowserSupport
-chmod 2755 1Password-BrowserSupport
 """
 
-CLI_BUILD = """set -e
-install -o root -g 31002 -m 2755 "$FSPEC_SRC/op" "$FSPEC_OUT/op"
+SETUP = LIBEXEC + "/onepassword-setup"
+
+# /opt/fspec, not the `current` link in it: a new generation is a rename over the link.
+SETUP_PATH = """[Unit]
+Description=Give a new generation's 1Password its groups
+
+[Path]
+PathChanged=/opt/fspec
+Unit=fspec-onepassword-setup.service
+
+[Install]
+WantedBy=paths.target
 """
 
 EXTENSION = "chrome-extension://aeblfdkhhhdcdjpifhhbdiojplfjncoa/"
@@ -28,12 +35,15 @@ def onepassword(host):
     arch, short = ("aarch64", "arm64") if host.platform.arch == "aarch64" else ("x86_64", "x64")
     return [
         file("/etc/sysusers.d/onepassword.conf", content = GROUPS),
+        file(SETUP, src = "modules/linux/onepassword-setup", perms = "0755"),
         service(
-            "onepassword-groups",
-            exec = "/usr/bin/systemd-sysusers /etc/sysusers.d/onepassword.conf",
-            description = "Create 1Password's groups",
-            systemd = {"Type": "oneshot", "RemainAfterExit": True},
+            "onepassword-setup",
+            exec = SETUP,
+            description = "Give 1Password's helpers their groups",
+            systemd = {"Type": "oneshot"},
         ),
+        file("/etc/systemd/system/fspec-onepassword-setup.path", content = SETUP_PATH),
+        service("fspec-onepassword-setup.path"),
         pkg(
             "1password",
             source = url("https://downloads.1password.com/linux/tar/stable/%s/1password-8.12.48.%s.tar.gz" % (arch, short)),
@@ -64,7 +74,6 @@ def onepassword_cli(host):
     return [pkg(
         "1password-cli",
         source = url("https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_linux_%s_v2.42.0.zip" % deb),
-        build = sh(CLI_BUILD),
         bins = ["op"],
     )]
 

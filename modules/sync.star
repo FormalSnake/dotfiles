@@ -32,10 +32,7 @@ def wallpaper_sync(host):
                 description = "Keep the wallpaper folder in step with the other machines",
                 systemd = {
                     "RestartSec": 60,
-                    "ExecStartPre": [
-                        "/usr/bin/sh -c 'test -e %s || git clone https://github.com/FormalSnake/dotfiles.git %s'" % (spec, checkout),
-                        "-/usr/bin/git -C %s pull --ff-only" % checkout,
-                    ],
+                    "ExecStartPre": "/usr/bin/sh -c 'test -e %s || git clone https://github.com/FormalSnake/dotfiles.git %s'" % (spec, checkout),
                 },
             ),
         ]
