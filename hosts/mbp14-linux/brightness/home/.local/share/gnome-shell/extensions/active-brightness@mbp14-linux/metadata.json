@@ -1,0 +1,7 @@
+{
+  "uuid": "active-brightness@mbp14-linux",
+  "name": "Active Brightness",
+  "description": "Gives external displays a backlight over DDC, so the brightness keys work on the display in use",
+  "shell-version": ["51"],
+  "session-modes": ["user", "unlock-dialog"]
+}
