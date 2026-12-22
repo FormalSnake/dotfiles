@@ -1,0 +1,103 @@
+#!/bin/sh
+# Turns the enrollments CanaryCode's invite installer leaves in the release Worker's KV
+# (CanaryCode-internal, infra/releases) into members: an entry in members.star, committed and
+# pushed, both hosts applied, and member-add on each. Run every minute by kyandesutter's timer on
+# the skaibox. An enrollment it cannot take is marked refused with the reason, which the
+# installer prints; one that fails half way stays pending and is tried again.
+set -eu
+
+spec=${FSPEC_SPEC_DIR:-$HOME/.config/formalspec}
+state=$HOME/.local/state/enroll-members
+namespace=e235546e4e104b3f971a11c7cf2dd2be
+kv() { npx --yes wrangler@4.172.1 kv "$@" --namespace-id "$namespace" --remote; }
+log() { echo "$(date -u +%FT%TZ) $*"; }
+
+mkdir -p "$state/adding"
+exec 9>"$state/lock"
+flock -n 9 || exit 0
+
+# One read a minute; the list below only when an enrollment came in or one is still open.
+rev=$(kv key get members-rev --text 2>/dev/null) || exit 0
+printf '%s' "$rev" | grep -Eqx '[0-9TZ:.-]+' || exit 0
+[ "$rev" != "$(cat "$state/rev" 2>/dev/null || true)" ] || exit 0
+
+mark() { # <account> <state> <note> <request json>
+  kv key put "member:$1" "$4" --metadata "$(jq -cn --arg s "$2" --arg n "$3" '{state:$s,note:$n}')" >/dev/null
+  log "$1: $2 $3"
+}
+
+evaluated() { fspec --spec "$spec/spec.star" eval --host skaibox; }
+
+commit() { # <message>
+  git add members.star
+  git commit -q -m "$1"
+  git push -q
+}
+
+# 0 when the enrollment is settled (ready or refused), 1 to try it again next minute.
+provision() {
+  account=$1
+  request=$(kv key get "member:$account" --text)
+  key=$(printf '%s' "$request" | jq -r .key)
+  name=$(printf '%s' "$request" | jq -r .fullName)
+  # The Worker checks these too; this runs as an owner, so it does not take the Worker's word.
+  if ! printf '%s' "$account" | grep -Eqx '[a-z_][a-z0-9_-]{0,30}' ||
+    ! printf '%s' "$key" | grep -Eqx 'ssh-ed25519 [A-Za-z0-9+/=]{60,100}( [A-Za-z0-9@._-]{1,64})?' ||
+    ! printf '%s' "$request" | jq -e '.fullName | test("^[\\p{L}\\p{N} .\u0027-]{1,64}$")' >/dev/null; then
+    mark "$account" refused "The request is not well formed." "$request"
+    return 0
+  fi
+
+  cd "$spec"
+  if [ -n "$(git status --porcelain)" ] || [ "$(git branch --show-current)" != main ] || ! git pull -q --ff-only; then
+    log "$account: waiting, $spec has uncommitted work or is off main"
+    return 1
+  fi
+
+  owner=$(python3 "$here/members-edit" owner "$key")
+  if [ -n "$owner" ] && [ "$owner" != "$account" ]; then
+    mark "$account" refused "This ssh key already belongs to the account $owner. Run the installer again with CANARYCODE_ACCOUNT=$owner." "$request"
+    return 0
+  fi
+  if [ -z "$owner" ]; then
+    if id "$account" >/dev/null 2>&1 || grep -q "^    \"$account\": " members.star; then
+      mark "$account" refused "The account name $account is taken. Run the installer again with CANARYCODE_ACCOUNT=<another name>." "$request"
+      return 0
+    fi
+    python3 "$here/members-edit" add "$account" "$name" "$key"
+    if ! evaluated | jq -e --arg a "$account" 'any(.users[]; .name == $a)' >/dev/null; then
+      git show HEAD:members.star > members.star
+      mark "$account" refused "The spec does not take the account name $account. Run the installer again with CANARYCODE_ACCOUNT=<another name>." "$request"
+      return 0
+    fi
+    : > "$state/adding/$account"
+    commit "feat(members): add $account"
+  fi
+  port=$(evaluated | jq -r --arg a "$account" '[.. | strings | select(test("t3 serve --lan --port [0-9]+ /home/" + $a + "/"))][0] | capture("--port (?<p>[0-9]+)").p')
+  # Someone who was a member before they ran the installer: nothing to create.
+  if [ ! -e "$state/adding/$account" ]; then
+    mark "$account" ready "$port" "$request"
+    return 0
+  fi
+
+  log "$account: applying the skaibox"
+  fspec apply --host skaibox >>"$state/apply.log" 2>&1 || { log "$account: the skaibox apply failed, see $state/apply.log"; return 1; }
+  own=$(sudo /usr/local/libexec/member-add "$account" 2>>"$state/apply.log") || { log "$account: member-add failed on the skaibox, see $state/apply.log"; return 1; }
+  # The account's own key, so its services on the skaibox reach the studio as the same person.
+  if [ -z "$(python3 "$here/members-edit" owner "$own")" ]; then
+    python3 "$here/members-edit" key "$account" "$own"
+    commit "feat(members): $account's skaibox key"
+  fi
+  log "$account: applying the studio"
+  fspec apply --host studio >>"$state/apply.log" 2>&1 || { log "$account: the studio apply failed, see $state/apply.log"; return 1; }
+  ssh -o BatchMode=yes studio sudo /usr/local/libexec/member-add "$account" >>"$state/apply.log" 2>&1 || { log "$account: member-add failed on the studio, see $state/apply.log"; return 1; }
+  rm -f "$state/adding/$account"
+  mark "$account" ready "$port" "$request"
+}
+
+here=$(dirname "$(readlink -f "$0")")
+left=0
+for pending in $(kv key list --prefix member: | jq -r '.[] | select(.metadata.state == "pending") | .name | sub("^member:"; "")'); do
+  provision "$pending" || left=$((left + 1))
+done
+[ "$left" -gt 0 ] || printf '%s' "$rev" > "$state/rev"

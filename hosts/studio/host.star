@@ -26,6 +26,8 @@ BREW = BREW_PREFIX["studio"]
 SUDOERS = """kyandesutter ALL=(root) NOPASSWD:SETENV: /usr/local/bin/fspec
 # What a controller runs to put a newer engine in place before an apply.
 kyandesutter ALL=(root) NOPASSWD: /bin/mkdir -p /usr/local/bin, /usr/bin/install -m 0755 * /usr/local/bin/fspec
+# The root half of adding a member (modules/enroll).
+kyandesutter ALL=(root) NOPASSWD: /usr/local/libexec/member-add
 """
 
 SYSTEM = [

@@ -1,4 +1,4 @@
-load("//lib/paths.star", "BREW_PREFIX", "STORE", "brew_of")
+load("//lib/paths.star", "BREW_PREFIX", "LIBEXEC", "STORE", "brew_of")
 load("//members.star", "FORMER", "MEMBERS")
 load("//modules/apps.star", "apps")
 load("//modules/home/claude.star", "ROLES")
@@ -17,6 +17,17 @@ load("//modules/t3code/t3code.star", "DEVICES", "mac_server")
 RESERVED = [3773, 3775]
 
 HOSTS_OF_MEMBERS = ["skaibox", "studio"]
+
+# The studio as each member's device host on the skaibox: its simulators and its browser, over
+# ssh as themselves, with the key member-add makes for the account.
+STUDIO_DEVICES = {"deviceHosts": [{"kind": "ssh", "id": "6fe696fa-4eba-43e1-bda5-8c54bfa5166c", "label": "skaistudio", "target": "studio"}]}
+
+# What a new thread starts on: CanaryCode's own CLI, which is off unless enabled, then Claude.
+PROVIDERS = {
+    "providerInstances.canarycode": {"driver": "canarycode", "enabled": True},
+    "defaultModelSelection": {"instanceId": "canarycode", "model": "default"},
+    "fallbackModelSelection": {"instanceId": "claudeAgent", "model": "claude-opus-5-6"},
+}
 
 # Names a member cannot take: the owners and the studio's Homebrew account.
 TAKEN_NAMES = ["kdesutter", "kyandesutter", "brew", "root"]
@@ -220,7 +231,18 @@ def members(host):
     """The system side of the members on this host: the CanaryLLM key each server reads and, on
     Linux, lingering, so their services run with nobody logged in. A former member is denied by
     sshd and loses lingering and crontab; the account and its home stay."""
-    out = []
+    mac = host.platform.is_darwin
+    out = [
+        file("/etc/fspec-members", content = "".join([n + "\n" for n in _on(host.name)])),
+        file(LIBEXEC + "/member-add", src = "modules/enroll/member-add", perms = "0755"),
+        secret(
+            ("/var/run/fspec/secrets" if mac else LINUX_SECRETS) + "/member-password",
+            src = "secrets/member-password.age",
+            owner = "root:wheel" if mac else "root:root",
+            perms = "0400",
+            identities = ["~/.config/age/keys.txt"] if mac else LINUX_IDENTITIES,
+        ),
+    ]
     for n in _on(host.name):
         out.append(_key(host, n).secret)
         if host.platform.is_linux:
@@ -261,6 +283,7 @@ def _server(host, port, shell):
         ]
     return [
         file("~/Developer/.keep", mode = "seed", content = ""),
+        file("~/.canarycode-app/userdata/settings.json", mode = "patch", on_conflict = "theirs", owns = DEVICES | STUDIO_DEVICES | PROVIDERS),
         service(
             "t3code",
             exec = "%s/t3 serve --lan --port %d %s/Developer" % (STORE, port, home),

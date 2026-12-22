@@ -1,0 +1,53 @@
+#!/bin/sh
+# The root half of adding a member, after the apply that created the account:
+# `sudo /usr/local/libexec/member-add <name>`. Safe to run again.
+#   Linux  the account's first user-scope apply (root does not apply other people's modules, and
+#          their ssh key is in them), then a key of its own for the studio, printed on stdout
+#   macOS  a home only its owner reads: macOS makes it group-readable for staff, which every
+#          account is in, and fspec states no directory's mode
+# Both give the account the team's starting password, once.
+set -eu
+u=${1:?usage: member-add <name>}
+# Only the members the spec lists, so this never reaches an owner's account or root.
+grep -qxF "$u" /etc/fspec-members || { echo "member-add: $u is not in members.star" >&2; exit 1; }
+id "$u" >/dev/null
+
+mac=
+[ "$(uname -s)" = Darwin ] && mac=1
+done_dir=/var/lib/fspec-member-password
+secrets=/run/fspec/secrets
+[ -n "$mac" ] && done_dir=/var/db/fspec-member-password secrets=/var/run/fspec/secrets
+if [ ! -e "$done_dir/$u" ]; then
+  password=$(cat "$secrets/member-password")
+  if [ -n "$mac" ]; then
+    dscl . -passwd "/Users/$u" "$password"
+  else
+    printf '%s:%s\n' "$u" "$password" | chpasswd
+  fi
+  mkdir -p "$done_dir"
+  : > "$done_dir/$u"
+fi
+
+if [ -n "$mac" ]; then
+  chmod 700 "/Users/$u"
+  exit 0
+fi
+
+owner=${SUDO_USER:?run with sudo}
+# The spec the owner's last apply shipped; the account cannot read the owner's home.
+src=$(ls -dt "/home/$owner/.cache/fspec/spec"/*/ | head -1)
+d=$(mktemp -d /tmp/fspec-member.XXXXXX)
+trap 'rm -rf "$d"' EXIT
+cp -a "$src". "$d"/
+chmod -R a+rX "$d"
+# Its user services run with nobody logged in, from now and not only from the next boot.
+loginctl enable-linger "$u"
+cd /tmp
+as_member() {
+  sudo -u "$u" -H env PATH=/usr/local/bin:/usr/bin:/bin XDG_RUNTIME_DIR="/run/user/$(id -u "$u")" "$@"
+}
+as_member /usr/local/bin/fspec --spec "$d/spec.star" apply --scope user --local --host skaibox >&2
+home=$(getent passwd "$u" | cut -d: -f6)
+# No passphrase: the device host and the tunnel to the studio are services with no agent.
+[ -e "$home/.ssh/id_ed25519" ] || as_member ssh-keygen -q -t ed25519 -N "" -C "$u@skaibox" -f "$home/.ssh/id_ed25519" >&2
+cat "$home/.ssh/id_ed25519.pub"

@@ -27,6 +27,8 @@ kyandesutter ALL=(root) NOPASSWD:SETENV: /usr/local/bin/fspec, /opt/fspec/store/
 # What a controller runs to put a newer engine in place before an apply. Ubuntu's sudo is
 # sudo-rs, which refuses a wildcard in a command's arguments, so install takes any.
 kyandesutter ALL=(root) NOPASSWD: /usr/bin/mkdir -p /usr/local/bin, /usr/bin/install
+# The root half of adding a member (modules/enroll).
+kyandesutter ALL=(root) NOPASSWD: /usr/local/libexec/member-add
 """
 
 # Kyan's own tailscaled, in userspace mode: no tun, routes or DNS change for the other accounts or
@@ -91,6 +93,10 @@ SYSTEM = [
     file("/etc/profile.d/fspec-store.sh", content = STORE_PATH),
     file("/etc/fish/conf.d/fspec-store.fish", content = STORE_PATH_FISH),
     file("/etc/sudoers.d/10-fspec", content = SUDOERS, perms = "0440"),
+    # CanaryCode's invite installer enrolls a coworker; this makes them a member (modules/enroll).
+    file("~/.local/bin/enroll-members", src = "modules/enroll/enroll-members", perms = "0755"),
+    file("~/.local/bin/members-edit", src = "modules/enroll/members-edit", perms = "0755"),
+    timer("enroll-members", exec = "/home/kyandesutter/.local/bin/enroll-members", schedule = "* * * * *", user = True, env = {"PATH": "/opt/fspec/current/bin:/usr/local/bin:/usr/bin:/bin"}),
     file("~/.ssh/authorized_keys", content = AUTHORIZED_KEYS, perms = "0600"),
     # kyandesutter's user services run with nobody logged in; members' in modules/member.star.
     file("/var/lib/systemd/linger/kyandesutter", content = ""),

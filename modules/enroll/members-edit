@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Reads and edits members.star in the current directory, for enroll-members.
+  owner <ssh key>                       print the member whose keys hold it, if any
+  add <account> <full name> <ssh key>   append an entry on the next free port
+  key <account> <ssh key>               add a key to an entry
+"""
+import re
+import sys
+
+PATH = "members.star"
+ENTRY = re.compile(r'^    "([a-z_][a-z0-9_-]*)": \{$')
+END = "\n}\n\n# People who had an entry above"
+
+
+def blob(key):
+    return key.split()[1]
+
+
+def main():
+    command, *args = sys.argv[1:]
+    text = open(PATH).read()
+    body = text.partition(END)[0]
+    if command == "owner":
+        entry = None
+        for line in body.splitlines():
+            match = ENTRY.match(line)
+            if match:
+                entry = match.group(1)
+            if entry and blob(args[0]) in line:
+                print(entry)
+                return
+    elif command == "add":
+        account, name, key = args
+        # 3775 is the last port taken outside MEMBERS (modules/member.star, RESERVED).
+        port = max([int(p) for p in re.findall(r'"port": (\d+)', body)] + [3775]) + 1
+        entry = '    "%s": {\n        "full_name": "%s",\n        "hosts": ["skaibox", "studio"],\n        "port": %d,\n        "keys": ["%s"],\n    },' % (account, name, port, key)
+        head, sep, tail = text.partition(END)
+        if not sep:
+            sys.exit("members.star: MEMBERS no longer ends where members-edit expects")
+        open(PATH, "w").write(head + "\n" + entry + sep + tail)
+    elif command == "key":
+        account, key = args
+        pattern = re.compile(r'(    "%s": \{\n(?:(?!    \},).*\n)*?        "keys": \[.*)\],\n' % re.escape(account))
+        new, count = pattern.subn(lambda m: '%s, "%s"],\n' % (m.group(1), key.strip()), text, count=1)
+        if count != 1:
+            sys.exit("members.star: no keys line for %s" % account)
+        open(PATH, "w").write(new)
+    else:
+        sys.exit(__doc__)
+
+
+main()

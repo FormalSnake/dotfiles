@@ -99,18 +99,31 @@ go in its `skills/`); the team rules for agents (`~/.claude/rules/team.md`, a st
 their host keys; a git config that takes GitHub logins from `gh` and sets no identity; and
 `~/Developer`. Files a person is expected to change are written once and then left to them.
 
-An owner adds them:
+A coworker who runs CanaryCode's invite installer on their laptop (`tokens.sh invite` in
+CanaryCode-internal, `infra/releases`) is added with no owner at the keyboard: the installer sends
+their account name and ssh key, and `enroll-members` (`modules/enroll`, kyandesutter's timer on
+the skaibox) does the steps below within a minute or two, starting from the next free port. It
+waits while this checkout has uncommitted work, and logs to the `fspec-enroll-members` unit's journal
+and `~/.local/state/enroll-members/apply.log`.
+
+An owner adds them by hand:
 
 1. The entry above, committed and pushed.
-2. `fspec apply --host skaibox`. It creates the account. Then, once, on the skaibox from a
-   checkout of this repo: `sudo sh hosts/skaibox/member.sh ana`. Root does not apply other
-   people's modules on Linux, and their ssh key is in them.
-3. `fspec apply --host studio`. It creates the account and applies their modules. Then, once, on
-   the studio as an admin with a password (sudo there is passwordless for fspec only):
-   `sudo passwd ana`; and `sudo chmod 700 /Users/ana`, since macOS makes a home `drwxr-x---` for
-   group `staff`, which every account is in, and fspec states no directory's mode. Screen Sharing
-   access is the spec's: `fspec-ard-access` gives every person's account on a Mac Remote
-   Management access (`modules/darwin/remote_management.star`).
+2. `fspec apply --host skaibox`. It creates the account. Then, on the skaibox:
+   `sudo /usr/local/libexec/member-add ana`. It runs their first user-scope apply (root does not
+   apply other people's modules on Linux, and their ssh key is in them), gives the account the
+   team's starting password (the `member-password` secret; they change it with `passwd`) and
+   makes it an ssh key of its own, which it prints. Add that line to their `keys`, commit and
+   push: it is how their skaibox account reaches the studio.
+3. `fspec apply --host studio`. It creates the account and applies their modules. Then
+   `ssh studio sudo /usr/local/libexec/member-add ana`: the same starting password, and a home
+   only they read, since macOS makes it `drwxr-x---` for group `staff`, which every account is
+   in, and fspec states no directory's mode. Screen Sharing access is the spec's:
+   `fspec-ard-access` gives every person's account on a Mac Remote Management access
+   (`modules/darwin/remote_management.star`).
+
+Their skaibox server starts with the studio as its device host (simulators and the browser, over
+ssh as themselves) and with CanaryCode's own CLI, then Claude, as what a new thread runs on.
 
 They do, once:
 
@@ -119,10 +132,8 @@ They do, once:
    set their own `git config --global user.name` and `user.email`.
 2. On the skaibox: `t3 pair --label laptop`, and open the link it prints from the laptop. The
    server is `http://192.168.86.5:<port>`; on the phone, scan the QR code.
-3. For the studio: `ssh-keygen -t ed25519 -N ""` on the skaibox, and send the `.pub` line to an
-   owner, who adds it to their `keys` and applies again. No passphrase: the tunnel in step 5 is a
-   user service with no agent and no terminal to ask for one. Then `ssh studio` works from the skaibox, and
-   so does `meshtop hosts status`. The aliases are in `~/.ssh/fspec_hosts`, which the spec writes
+3. `ssh studio` works from the skaibox with the key `member-add` made, and so does
+   `meshtop hosts status`. The aliases are in `~/.ssh/fspec_hosts`, which the spec writes
    into `~/.ssh/config` only when there is none: someone with a config of their own adds
    `Include ~/.ssh/fspec_hosts` as its first line.
 4. Screen Sharing to `192.168.86.6`, signing in as themselves, and click through macOS's setup

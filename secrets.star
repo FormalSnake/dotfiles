@@ -39,3 +39,5 @@ secrets["secrets/bluebubbles.age"] = [kyan]
 secrets["secrets/canarycode-canaryllm.age"] = [kyan, skaibox, mbp14_linux]
 secrets["secrets/kangaplanner-api-token.age"] = [kyan, skaibox, mbp14_linux]
 secrets["secrets/poke-api-key.age"] = [kyan, skaibox]
+# The password a member's account starts with on the shared hosts (modules/enroll). Root reads it.
+secrets["secrets/member-password.age"] = [kyan, skaibox]
