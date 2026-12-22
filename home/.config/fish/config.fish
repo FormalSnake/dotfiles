@@ -54,6 +54,16 @@ status is-interactive; and begin
 
     fzf --fish | source
 
+    # A full-screen program that is interrupted can leave mouse reporting on, and every mouse
+    # move then types escape codes into the next command.
+    function __mouse_reporting_off --on-event fish_prompt
+        printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
+    end
+
+    # Over ssh a login page belongs in the browser at the other end: print its URL instead of
+    # opening a text browser here.
+    set -q SSH_CONNECTION; and set -gx BROWSER echo
+
     # Disable greeting
     set -g fish_greeting ""
 
