@@ -1104,6 +1104,14 @@ name = "meshtop"
 source = "git:https://github.com/FormalSnake/meshtop@e982e19db4d4079185d539c707e856e2b977a3fc"
 rev = "e982e19db4d4079185d539c707e856e2b977a3fc"
 
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:cc638f980b36e3f48a0fc096275d96087331e780f0ff8932fd42e3f083ec8a1c"
+build = "4fbe3f2d"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:4afb8bca44e90c1e8211bd1ad0e99a860ad6d2b0a175a9920cca2f08c45702e3"
+build = "4fbe3f2d"
+
 [[pkg]]
 name = "messages"
 source = "git:https://github.com/FormalStudio/messages@c51a96332f874a9665a8b81be81763ea70ff12b5"
