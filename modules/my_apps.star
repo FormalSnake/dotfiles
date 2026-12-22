@@ -189,7 +189,7 @@ def messages_mcp():
         pkg(
             "messages-mcp",
             source = git("https://github.com/FormalStudio/messages", rev = APPS["messages"]["rev"], image = "docker.io/library/debian:trixie",
-                         deps = ["rustup", "gcc", "pkgconf", "git", "curl", "ca-certificates", "libasound2-dev"]),
+                         deps = ["rustup", "gcc", "libc6-dev", "pkgconf", "git", "curl", "ca-certificates", "libasound2-dev"]),
             build = _sh(
                 "rustup -q default stable",
                 "cargo build --release --locked --package messages-mcp",
