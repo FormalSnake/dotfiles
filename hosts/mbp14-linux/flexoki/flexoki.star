@@ -15,6 +15,7 @@ FLEXOKI = tree(["hosts/mbp14-linux/flexoki/home/"], dest = "~/") + [
         src = "modules/linux/home/.local/share/discord-phoenix/sunbird/plugins/matugen-theme.js",
     ),
     file("~/.config/fspec/dconf.ini", src = "hosts/mbp14-linux/flexoki/files/dconf.ini"),
+    file("~/.config/environment.d/10-cursor.conf", src = "hosts/mbp14-linux/flexoki/files/cursor.conf"),
     file("~/.local/bin/flexoki-shell", src = "hosts/mbp14-linux/flexoki/files/flexoki-shell", perms = "0755"),
     oneshot(
         "flexoki-settings",
