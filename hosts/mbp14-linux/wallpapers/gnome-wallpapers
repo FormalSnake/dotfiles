@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""List ~/Pictures/Wallpapers in GNOME Settings, which shows only what an XML file names."""
+
+import os
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+FOLDER = Path.home() / "Pictures/Wallpapers"
+LIST = Path.home() / ".local/share/gnome-background-properties/wallpapers.xml"
+IMAGES = {".jpg", ".jpeg", ".png", ".webp", ".jxl"}
+
+# The hidden folders hold FormalShell's depth maps, one per wallpaper.
+images = sorted(
+    p
+    for p in FOLDER.rglob("*")
+    if p.suffix.lower() in IMAGES and not any(part.startswith(".") for part in p.relative_to(FOLDER).parts)
+)
+entries = "".join(
+    f"""  <wallpaper deleted="false">
+    <name>{escape(p.stem)}</name>
+    <filename>{escape(str(p))}</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#100f0f</pcolor>
+    <scolor>#100f0f</scolor>
+  </wallpaper>
+"""
+    for p in images
+)
+LIST.parent.mkdir(parents=True, exist_ok=True)
+new = LIST.with_suffix(".new")
+new.write_text(
+    f"""<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+{entries}</wallpapers>
+"""
+)
+os.replace(new, LIST)
+print(f"{len(images)} wallpapers listed")
