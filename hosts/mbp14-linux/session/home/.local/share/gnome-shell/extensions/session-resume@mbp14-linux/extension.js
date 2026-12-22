@@ -46,7 +46,7 @@ function autostartCommands() {
             seen.add(entry.get_name());
             // A hidden entry does not load, and one for another desktop does not start here.
             const info = GioUnix.DesktopAppInfo.new_from_filename(dir.get_child(entry.get_name()).get_path());
-            if (info?.get_show_in(null) && command(info))
+            if (info && !info.get_is_hidden() && info.get_show_in(null) && command(info))
                 commands.add(command(info));
         }
     }
@@ -63,7 +63,7 @@ export default class SessionResume extends Extension {
             .map(rule => ({appId: pattern(rule.appId), title: pattern(rule.title), workspace: rule.workspace - 1}));
         this._pending = new Map();
         this._placed = new WeakSet();
-        this._restored = new WeakSet();
+        this._restored = new Set();
         this._frozen = false;
         // The shell enables extensions again at every unlock; only its own start is a login.
         this._restoring = Main.layoutManager._startingUp;
@@ -225,6 +225,7 @@ export default class SessionResume extends Extension {
             if (app?.state !== Shell.AppState.STOPPED)
                 continue;
             this._pending.set(id, workspace);
+            this._restored.add(id);
             // The session starts this one itself; a second launch would be a second instance.
             if (autostarted.has(command(app.get_app_info())))
                 continue;
@@ -239,6 +240,7 @@ export default class SessionResume extends Extension {
             this._restoreTimer = 0;
             this._restoring = false;
             this._pending.clear();
+            this._restored.clear();
             this._queueSave();
             return GLib.SOURCE_REMOVE;
         });
@@ -270,7 +272,7 @@ export default class SessionResume extends Extension {
         window.connectObject(
             'notify::wm-class', () => this._place(window),
             'shown', () => {
-                this._place(window);
+                this._place(window, true);
                 // A window that is not mapped yet does not move, so one pinned before that goes now.
                 if (pinned.tags.has(window) && window.get_monitor() !== this._output)
                     window.move_to_monitor(this._output);
@@ -278,30 +280,31 @@ export default class SessionResume extends Extension {
         this._place(window);
     }
 
-    _place(window) {
+    _place(window, shown = false) {
         if (this._placed.has(window) || !isAppWindow(window))
             return;
         const wmClass = window.get_wm_class() ?? '';
+        // The class of a Wayland window arrives after the window, and decides which rule matches.
+        if (!wmClass && !shown) {
+            this._adopt(window);
+            return;
+        }
         const title = window.get_title() ?? '';
         const app = Shell.WindowTracker.get_default().get_window_app(window)?.get_id();
-        // The app id of a rule is the window's class or the name of its desktop file.
-        const ids = [wmClass, app?.replace(/\.desktop$/, '') ?? ''];
-        const rule = this._rules.find(r =>
-            (r.appId || r.title) && (!r.appId || ids.some(id => r.appId.test(id))) && (!r.title || r.title.test(title)));
-        // The class of a Wayland window arrives after the window, and a rule may only match then.
-        const workspace = rule?.workspace ?? (wmClass ? this._pending.get(app) : undefined);
+        const matching = id => this._rules.find(r =>
+            (r.appId || r.title) && (!r.appId || r.appId.test(id)) && (!r.title || r.title.test(title)));
+        // The app id of a rule is the window's class, or else the name of its desktop file.
+        const rule = matching(wmClass) ?? matching(app?.replace(/\.desktop$/, '') ?? '');
+        const workspace = rule?.workspace ?? this._pending.get(app);
         if (workspace === undefined) {
             this._adopt(window);
             return;
         }
-        if (this._pending.delete(app))
-            this._restored.add(window);
-        // Only a rule is final: a saved workspace gives way to a rule that matches later.
-        if (rule)
-            this._placed.add(window);
+        this._pending.delete(app);
+        this._placed.add(window);
         this._queueSave();
-        // An app's window takes the view to its workspace, except one the login brought back.
-        const follow = rule && !this._restored.has(window);
+        // An app's window takes the view to its workspace, except those of an app the login brought back.
+        const follow = rule && !this._restored.has(app);
         if (this._set.includes(workspace + 1)) {
             this._pin(window, workspace + 1, follow);
             if (follow)
