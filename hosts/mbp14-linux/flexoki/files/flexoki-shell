@@ -38,5 +38,7 @@ css = Gio.Resource.load(RESOURCE).lookup_data(STYLE + "gnome-shell-dark.css", 0)
 css = re.sub(r"#([0-9a-fA-F]{6})\b", tone, css)
 css = re.sub("|".join(sorted(ACCENT, key=len, reverse=True)), lambda m: ACCENT[m[0]], css)
 css = re.sub(r"""url\((["']?)(?!resource:|file:|/)([^"')]+)\1\)""", r'url("resource://%s\2")' % STYLE, css)
+# The top bar is black in every state, so the display's notch disappears into it.
+css += "\n#panel, #panel:overview, #panel.unlock-screen, #panel.login-screen { background-color: #000000; }\n"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(css)
