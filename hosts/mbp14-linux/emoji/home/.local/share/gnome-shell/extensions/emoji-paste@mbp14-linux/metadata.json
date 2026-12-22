@@ -1,0 +1,6 @@
+{
+  "uuid": "emoji-paste@mbp14-linux",
+  "name": "Emoji Paste",
+  "description": "Pastes the emoji picked in Smile into the window that had the focus.",
+  "shell-version": ["51"]
+}

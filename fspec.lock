@@ -1445,6 +1445,14 @@ url = "https://github.com/rootless-containers/slirp4netns/releases/download/v1.3
 hash = "sha256-zrG+Y2IjB40/e6xZrGXcMWtNiwQpG6J4FVPFK4GZMJo="
 
 [[pkg]]
+name = "smile"
+source = "flatpak:it.mijorus.smile"
+version = "2.12.2"
+
+[pkg.aarch64-linux]
+commit = "ff4f652d99bd02cb8a89ca3c5f488c70aa81e657a1b6dbf18967e59725970fb4"
+
+[[pkg]]
 name = "sober"
 source = "flatpak:org.vinegarhq.Sober"
 version = "1.8.0"
