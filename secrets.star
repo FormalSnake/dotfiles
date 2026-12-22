@@ -6,6 +6,10 @@ kyan = "age1fg5dvcv49wmf6dz4zdan6yyvqfc6wangmlc0ff3rfwwuphy2fsfsk3hufv"
 # The skaibox has no age key of Kyan's, so the secrets it needs are also encrypted to its host key.
 skaibox = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPvwMl+zLj63192BBfbUKWL/lyzFkP+RiAitt/Pf5zKl"
 
+# The laptop's Linux disk is not encrypted, so it holds no copy of the age key above: a rekey without
+# this recipient is all it takes to shut it out.
+mbp14_linux = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL2jii/dolqcQaaJuBXG4aUpBywP/dKC58zxm03Y/8ZY"
+
 # Exported by fish under these names (modules/secrets.star writes the conf.d file).
 ENV = {
     "openai": "OPENAI_API_KEY",
@@ -29,7 +33,8 @@ FILES = ["anthropic", "lastfm-api-key", "cloudflared-t3", "poke-api-key", "route
 
 # canarycode-policy is T3 Code's managed policy file, a secret for the release token in its feed
 # URL (modules/t3code).
-secrets = {"secrets/%s.age" % n: [kyan] for n in list(ENV) + FILES + ["canarycode-policy"]}
-secrets["secrets/canarycode-canaryllm.age"] = [kyan, skaibox]
-secrets["secrets/kangaplanner-api-token.age"] = [kyan, skaibox]
+secrets = {"secrets/%s.age" % n: [kyan, mbp14_linux] for n in list(ENV) + FILES + ["canarycode-policy"] if n not in ["cloudflared-t3", "poke-api-key"]}
+secrets["secrets/cloudflared-t3.age"] = [kyan]
+secrets["secrets/canarycode-canaryllm.age"] = [kyan, skaibox, mbp14_linux]
+secrets["secrets/kangaplanner-api-token.age"] = [kyan, skaibox, mbp14_linux]
 secrets["secrets/poke-api-key.age"] = [kyan, skaibox]

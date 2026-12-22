@@ -5,7 +5,7 @@ load("//modules/home/claude.star", "claude")
 load("//modules/home/discord.star", "DISCORD")
 load("//modules/home/hidden_apps.star", "HIDDEN_APPS")
 load("//modules/home/services.star", "SERVICES")
-load("//modules/home/sunbird.star", "SUNBIRD")
+load("//modules/home/sunbird.star", "sunbird")
 load("//modules/t3code/t3code.star", "t3code")
 
 # Where macOS keeps what Linux keeps in ~/.config.
@@ -34,7 +34,7 @@ def home(linked = [], desktop = True):
             gh = '\thelper = ""\n\thelper = "%s/bin/gh auth git-credential"\n' % brew_of(host)
             files.append(file("~/.config/git/gh", content = "".join(['[credential "https://%s"]\n%s' % (h, gh) for h in ["gist.github.com", "github.com"]])))
         if linux and desktop:
-            files += SERVICES + HIDDEN_APPS + FLATPAKS + DISCORD + SUNBIRD + TOOLS
+            files += SERVICES + HIDDEN_APPS + FLATPAKS + DISCORD + sunbird(host) + TOOLS
         return files
     return module
 

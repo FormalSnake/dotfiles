@@ -9,7 +9,11 @@ store=$(readlink -f /opt/fspec/current/bin/t3code-desktop)
 dir="$HOME/.local/share/canarycode"
 app="$dir/CanaryCode.AppImage"
 if [ ! -x "$app" ] || [ "$(cat "$dir/seeded-from" 2>/dev/null)" != "$store" ]; then
+    # An x86_64 build on ARM only starts through its store launcher.
+    case $store in */.fspec-fex/*) exec "$store" "$@" ;; esac
     mkdir -p "$dir"
     cp -f "$store" "$app.new" && chmod u+w "$app.new" && mv -f "$app.new" "$app" && printf '%s\n' "$store" >"$dir/seeded-from"
 fi
-exec "$app" "$@"
+# One flag a line, for what a single host needs.
+flags=$(cat "$HOME/.config/canarycode-flags.conf" 2>/dev/null)
+exec "$app" $flags "$@"

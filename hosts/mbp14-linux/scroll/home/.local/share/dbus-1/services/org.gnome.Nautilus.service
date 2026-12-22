@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.gnome.Nautilus
+# schedutil leaves the clocks low between frames, and Nautilus then drops a quarter of them while scrolling.
+Exec=/usr/bin/uclampset -R -m 512 /usr/bin/nautilus --gapplication-service

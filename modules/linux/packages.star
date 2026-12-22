@@ -75,9 +75,9 @@ CLI = [
 
 PACKAGES = DESKTOP + RUNTIME + SHOJI_RUNTIME + SYSTEM + CLI + cli("linux")
 
-# CachyOS's name for each Tumbleweed one that differs; None has no package there (the AUR-only
+# Arch's and CachyOS's name for each Tumbleweed one that differs; None has no package there (the AUR-only
 # ones come from modules/linux/store.star's AUR). A name missing here is the same on both.
-CACHYOS_NAMES = {
+ARCH_NAMES = {
     "earlyoom": None,
     "ImageMagick": "imagemagick",
     "SwayNotificationCenter": "swaync",
@@ -230,12 +230,12 @@ CACHYOS_PACKAGES = [
 
 def for_distro(distro, names):
     """`names` as `distro` calls them, each once."""
-    if distro != "cachyos":
+    if distro not in ["arch", "cachyos"]:
         return names
     out = []
     for n in names:
         bang = "!" if n.startswith("!") else ""
-        m = CACHYOS_NAMES.get(n.removeprefix("!"), n.removeprefix("!"))
+        m = ARCH_NAMES.get(n.removeprefix("!"), n.removeprefix("!"))
         if m != None and bang + m not in out:
             out.append(bang + m)
     return out

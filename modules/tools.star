@@ -79,60 +79,64 @@ WantedBy=sockets.target
 """,
 }
 
-# What Tumbleweed installs from the vendors' repos. On CachyOS only the AUR packages them, so they
-# come from the vendors' own builds, linked where the units and the callers look for them.
-CACHYOS_VENDOR = {
-    "1password": [
-        pkg(
-            "1password",
-            source = url("https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.12.48.x64.tar.gz"),
-            build = sh('cp -a "$FSPEC_SRC"/*/. "$FSPEC_OUT/"'),
-            bins = ["1password"],
-        ),
-        usr_bin("1password"),
-    ],
-    "1password-cli": [
-        pkg("1password-cli", source = url("https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_linux_amd64_v2.42.0.zip"), bins = ["op"]),
-    ],
-    # The .deb's daemon, units and data name /usr/sbin, /usr/lib/nordvpn and /var/lib/nordvpn.
-    "nordvpn": [
-        pkg(
-            "nordvpn",
-            source = url("https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_6.1.1_amd64.deb"),
-            build = sh('cd "$FSPEC_SRC" && bsdtar -xf ./*.deb "data.tar.*" && bsdtar -xf data.tar.* -C "$FSPEC_OUT" && mkdir -p "$FSPEC_OUT/bin" && ln -s ../usr/bin/nordvpn "$FSPEC_OUT/bin/nordvpn"'),
-            services = [service("nordvpnd.socket"), service("nordvpnd"), service("nordvpnd-killswitch")],
-        ),
-        usr_bin("nordvpn"),
-        file("/usr/bin/nordvpnd", mode = "link", target = NORDVPN + "/usr/sbin/nordvpnd"),
-        file("/usr/lib/nordvpn", mode = "link", target = NORDVPN + "/usr/lib/nordvpn"),
-        file("/etc/sysusers.d/nordvpn.conf", content = "g nordvpn -\n"),
-        file("/etc/tmpfiles.d/nordvpn.conf", content = "\n".join([
-            "d /run/nordvpn 0770 root nordvpn",
-            "d /var/lib/nordvpn 0750 root nordvpn",
-            "C /var/lib/nordvpn/data - - - - " + NORDVPN + "/var/lib/nordvpn/data",
-            "",
-        ])),
-    ] + [
-        file("/etc/systemd/system/" + u, content = text)
-        for u, text in NORDVPN_UNITS.items()
-    ],
-    "oras": [pkg("oras", version = "1.4.0", source = github("oras-project/oras", asset = "oras_*_linux_amd64.tar.gz"))],
-}
+# What Tumbleweed installs from the vendors' repos. On Arch and CachyOS only the AUR packages them,
+# so they come from the vendors' own builds, linked where the units and the callers look for them.
+def arch_vendor(host):
+    arm = host.platform.arch == "aarch64"
+    deb = "arm64" if arm else "amd64"
+    return {
+        "1password": [
+            pkg(
+                "1password",
+                source = url("https://downloads.1password.com/linux/tar/stable/%s/1password-8.12.48.%s.tar.gz" % (("aarch64", "arm64") if arm else ("x86_64", "x64"))),
+                build = sh('cp -a "$FSPEC_SRC"/*/. "$FSPEC_OUT/"'),
+                bins = ["1password"],
+            ),
+            usr_bin("1password"),
+        ],
+        "1password-cli": [
+            pkg("1password-cli", source = url("https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_linux_%s_v2.42.0.zip" % deb), bins = ["op"]),
+        ],
+        # The .deb's daemon, units and data name /usr/sbin, /usr/lib/nordvpn and /var/lib/nordvpn.
+        "nordvpn": [
+            pkg(
+                "nordvpn",
+                source = url("https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_6.1.1_amd64.deb"),
+                build = sh('cd "$FSPEC_SRC" && bsdtar -xf ./*.deb "data.tar.*" && bsdtar -xf data.tar.* -C "$FSPEC_OUT" && mkdir -p "$FSPEC_OUT/bin" && ln -s ../usr/bin/nordvpn "$FSPEC_OUT/bin/nordvpn"'),
+                services = [service("nordvpnd.socket"), service("nordvpnd"), service("nordvpnd-killswitch")],
+            ),
+            usr_bin("nordvpn"),
+            file("/usr/bin/nordvpnd", mode = "link", target = NORDVPN + "/usr/sbin/nordvpnd"),
+            file("/usr/lib/nordvpn", mode = "link", target = NORDVPN + "/usr/lib/nordvpn"),
+            file("/etc/sysusers.d/nordvpn.conf", content = "g nordvpn -\n"),
+            file("/etc/tmpfiles.d/nordvpn.conf", content = "\n".join([
+                "d /run/nordvpn 0770 root nordvpn",
+                "d /var/lib/nordvpn 0750 root nordvpn",
+                "C /var/lib/nordvpn/data - - - - " + NORDVPN + "/var/lib/nordvpn/data",
+                "",
+            ])),
+        ] + [
+            file("/etc/systemd/system/" + u, content = text)
+            for u, text in NORDVPN_UNITS.items()
+        ],
+        "oras": [pkg("oras", version = "1.4.0", source = github("oras-project/oras", asset = "oras_*_linux_%s.tar.gz" % deb))],
+    }
 
 def agent_clis(host):
     """The agent CLIs, the same pins on every host that runs agents."""
+    arm_linux = host.platform.is_linux and host.platform.arch == "aarch64"
+
     def on(linux, darwin):
         return darwin if host.platform.is_darwin else linux
 
-    return [
+    claude = on("linux-arm64" if arm_linux else "linux-x64", "darwin-arm64")
+
+    # Its server is not released for ARM Linux, where the desktop app is a client only.
+    server = [] if arm_linux else [
         # CanaryCode, our fork of T3 Code. The server tarball and its binary are still named t3.
         pkg("t3", version = "0.1.1542", source = github("CanaryCoders/CanaryCode-internal", asset = on("t3-*-linux-x64.tar.gz", "t3-*-darwin-arm64.tar.gz"))),
-        # The platform tarball holds the real binary; the main package's bin is a postinstall stub.
-        pkg(
-            "claude",
-            source = url("https://registry.npmjs.org/@anthropic-ai/claude-code-%s/-/claude-code-%s-2.1.337.tgz" % (on("linux-x64", "darwin-arm64"), on("linux-x64", "darwin-arm64"))),
-            mode = "pinned",
-        ),
+    ]
+    return server + [
         # A coding agent for the open-weight models behind CanaryLLM (CANARYLLM_API_KEY). Its command
         # is canarycode-cli: `canarycode` is the launcher the CanaryCode desktop app installs. Its
         # data kept the old name.
@@ -142,13 +146,19 @@ def agent_clis(host):
             source = github("CanaryCoders/CanaryCodeCli", asset = on("canarycode-cli-linux-x64.tar.gz", "canarycode-cli-darwin-arm64.tar.gz")),
             data = ["~/.config/canarycode", "~/.local/share/canarycode", "~/.local/state/canarycode", "~/.cache/canarycode"],
         ),
+        # The platform tarball holds the real binary; the main package's bin is a postinstall stub.
+        pkg(
+            "claude",
+            source = url("https://registry.npmjs.org/@anthropic-ai/claude-code-%s/-/claude-code-%s-2.1.337.tgz" % (claude, claude)),
+            mode = "pinned",
+        ),
         # CanaryCode's Codex provider refuses a codex older than 0.159.0.
         pkg("codex", version = "v0.177.4", source = aqua("openai/codex")),
     ]
 
 def tools(host):
     mac = host.platform.is_darwin
-    cachyos = host.distro == "cachyos"
+    vendor = arch_vendor(host) if host.distro in ["arch", "cachyos"] else None
 
     def on(linux, darwin):
         return darwin if mac else linux
@@ -159,9 +169,9 @@ def tools(host):
     # The Studio is reached over ssh with the agent forwarded, and its /Applications is shared.
     apps = ([] if host.name == "studio" else [
         # The CLI's %post runs groupadd, so it installs after shadow.
-        brew_or("1password", CACHYOS_VENDOR["1password"] if cachyos else pkg("1password", source = zypper(repo = "1password")), cask = True),
+        brew_or("1password", vendor["1password"] if vendor else pkg("1password", source = zypper(repo = "1password")), cask = True),
     ]) + [
-        brew_or("1password-cli", CACHYOS_VENDOR["1password-cli"] if cachyos else pkg("1password-cli", source = zypper(repo = "1password")), cask = True),
+        brew_or("1password-cli", vendor["1password-cli"] if vendor else pkg("1password-cli", source = zypper(repo = "1password")), cask = True),
         # Computer use for agents, through each OS's accessibility tree.
         pkg("agent-desktop", version = "1.1.0", source = npm("agent-desktop")),
         brew_or("uv", pkg("uv", version = "0.13.6", source = aqua("astral-sh/uv"))),
@@ -218,13 +228,15 @@ def tools(host):
     # A Mac runs the Tailscale app instead.
     linux_only = [] if mac else [
         service("tailscaled"),
-        CACHYOS_VENDOR["nordvpn"] if cachyos else pkg(
+    ] + ([] if host.platform.arch == "aarch64" else [
+        # The one ARM Linux host is the laptop, which has no NordVPN on macOS either. Parsec is x86 only.
+        vendor["nordvpn"] if vendor else pkg(
             "nordvpn",
             source = zypper(repo = "nordvpn"),
             services = [service("nordvpnd.socket"), service("nordvpnd"), service("nordvpnd-killswitch")],
         ),
         pkg("parsec", source = flatpak("com.parsecgaming.parsec")),
-    ] + (CACHYOS_VENDOR["oras"] if cachyos else [])
+    ]) + (vendor["oras"] if vendor else [])
 
     # Outside /opt/homebrew a formula whose bottle cannot be relocated compiles, and bun's build
     # is llvm and rust: its own release there.

@@ -1,0 +1,7 @@
+[Unit]
+Description=One-shot reboot into macOS
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/asahi-bless --next --set-boot-macos --yes
+ExecStart=/usr/bin/systemctl reboot

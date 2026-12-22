@@ -46,5 +46,5 @@ def fastfetch(host):
     }
     return [
         file("~/.config/fastfetch/config.jsonc", content = config, format = "json"),
-        file("~/.config/fastfetch/logo.txt", src = "modules/fastfetch/logos/%s.txt" % host.name),
+        file("~/.config/fastfetch/logo.txt", src = "modules/fastfetch/logos/%s.txt" % host.name.removesuffix("-linux")),
     ]

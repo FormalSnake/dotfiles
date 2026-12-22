@@ -101,6 +101,13 @@ def t3code(host):
         # only replaces the bundle when this version moves.
         out.append(pkg("canarycode-desktop", version = "0.1.1542", source = github("CanaryCoders/CanaryCode-internal", asset = "CanaryCode-*-arm64.dmg"), apps = ["CanaryCode (Beta).app"]))
     if not SERVERS.get(host.name, {}).get("headless") and (not mac or host.name not in SERVERS):
+        if not mac:
+            # The first copy of the desktop app. The launcher runs it from a copy in the home
+            # directory, where the app can update itself.
+            out += [
+                pkg("t3code-desktop", version = "0.1.1542", source = github("CanaryCoders/CanaryCode-internal", asset = "CanaryCode-x86_64.AppImage")),
+                file("~/.local/bin/t3code-desktop", src = "modules/t3code/t3code-desktop", perms = "0755"),
+            ]
         # CanaryCode's releases are private. The desktop app updates itself, and installs t3 on the
         # hosts it reaches over SSH, from the tokened feed in this policy, which T3 Code reads from
         # a fixed system path as whoever runs it.

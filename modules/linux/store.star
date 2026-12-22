@@ -129,7 +129,22 @@ BIBATA = pkg(
     share = {"icons/Bibata-Modern-Classic": "Bibata-Modern-Classic"},
 )
 
-STORE = [
+FONTS = [
+    pkg(
+        "geist-font",
+        version = "1.9.0",
+        source = github("vercel/geist-font", asset = "geist-font-v*.zip"),
+        share = {"fonts/" + f: "geist-font/%s/ttf" % f for f in ["Geist", "GeistMono", "GeistSerif", "GeistPixel"]},
+    ),
+    pkg(
+        "geist-mono-nerd-font",
+        version = "3.4.0",
+        source = github("ryanoasis/nerd-fonts", asset = "GeistMono.tar.xz"),
+        share = {"fonts/GeistMonoNerdFont": "."},
+    ),
+]
+
+STORE = FONTS + [
     # 0.10.0 is the first with the Stream Deck Mini Discord Edition; Tumbleweed has 0.9.8.
     pkg(
         "python-streamdeck",
@@ -156,18 +171,6 @@ STORE = [
         version = "6.5",
         source = github("lassekongo83/adw-gtk3", asset = "adw-gtk3v*.tar.xz"),
         share = {"themes/adw-gtk3": "adw-gtk3", "themes/adw-gtk3-dark": "adw-gtk3-dark"},
-    ),
-    pkg(
-        "geist-font",
-        version = "1.9.0",
-        source = github("vercel/geist-font", asset = "geist-font-v*.zip"),
-        share = {"fonts/" + f: "geist-font/%s/ttf" % f for f in ["Geist", "GeistMono", "GeistSerif", "GeistPixel"]},
-    ),
-    pkg(
-        "geist-mono-nerd-font",
-        version = "3.4.0",
-        source = github("ryanoasis/nerd-fonts", asset = "GeistMono.tar.xz"),
-        share = {"fonts/GeistMonoNerdFont": "."},
     ),
     FORMALSHELL,
     # helium-wrapper sets LD_LIBRARY_PATH to its own directory. bin/helium hands it to the guard

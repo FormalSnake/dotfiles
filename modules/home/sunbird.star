@@ -13,10 +13,13 @@ cd "$FSPEC_SRC"
 cp -a files/. "$FSPEC_OUT/"
 """
 
-SUNBIRD = [
-    pkg("discord-phoenix", source = url(PHOENIX % "linux/x64"), build = sh(PHOENIX_BUILD)),
-    oneshot("sunbird", BIN + "/sunbird-setup", "Install the Sunbird launcher for Discord Phoenix", user = True, remain = False),
-    # The other plugins and the matugen theme they apply are plain files under
-    # modules/linux/home/.local/share/discord-phoenix/sunbird/.
-    file("~/.local/share/discord-phoenix/sunbird/plugins/gif-roulette.js", src = "modules/home/sunbird/gif-roulette.js"),
-]
+def sunbird(host):
+    arch = "arm64" if host.platform.arch == "aarch64" else "x64"
+    return [
+        pkg("discord-phoenix", source = url(PHOENIX % ("linux/" + arch)), build = sh(PHOENIX_BUILD)),
+        file("~/.local/bin/sunbird-setup", src = "modules/home/sunbird/sunbird-setup", perms = "0755"),
+        oneshot("sunbird", BIN + "/sunbird-setup", "Install the Sunbird launcher for Discord Phoenix", user = True, remain = False),
+        # The other plugins and the matugen theme they apply are plain files under
+        # modules/linux/home/.local/share/discord-phoenix/sunbird/.
+        file("~/.local/share/discord-phoenix/sunbird/plugins/gif-roulette.js", src = "modules/home/sunbird/gif-roulette.js"),
+    ]

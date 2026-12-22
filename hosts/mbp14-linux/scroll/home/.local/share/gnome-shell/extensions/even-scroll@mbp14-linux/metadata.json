@@ -1,0 +1,6 @@
+{
+  "uuid": "even-scroll@mbp14-linux",
+  "name": "Even Scroll",
+  "description": "Gives Chromium apps the same trackpad scroll speed as GTK apps",
+  "shell-version": ["51"]
+}

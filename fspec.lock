@@ -5,6 +5,14 @@ version = "8.12.48"
 
 [[pkg]]
 name = "1password"
+source = "url:https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.12.48.arm64.tar.gz"
+
+[pkg.any]
+url = "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.12.48.arm64.tar.gz"
+hash = "sha256-5fY30TmQotXyq7dV2HLUJRJPJhmIQB/dUpm+OthxbZ4="
+
+[[pkg]]
+name = "1password"
 source = "url:https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.12.48.x64.tar.gz"
 
 [pkg.any]
@@ -23,6 +31,14 @@ source = "url:https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_linux_amd64
 [pkg.any]
 url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_linux_amd64_v2.42.0.zip"
 hash = "sha256-Jh/jhEpD5+g6PYXoqfNkEXKUNqHTrdHcfdRsu87r6eU="
+
+[[pkg]]
+name = "1password-cli"
+source = "url:https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_linux_arm64_v2.42.0.zip"
+
+[pkg.any]
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_linux_arm64_v2.42.0.zip"
+hash = "sha256-5Ww3n6uvs5POaZJY5IRpSr5GSHD7QfNc4bXD8XhoumE="
 
 [[pkg]]
 name = "adw-gtk3"
@@ -182,6 +198,11 @@ version = "0.8.0"
 url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.8.0/canarycode-cli-darwin-arm64.tar.gz"
 hash = "sha256-Y3w5zeLMOPTjY9LqPbECsjA2/uTTCL+Qxb2p1Jl8zps="
 
+[pkg.aarch64-linux]
+url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.8.0/canarycode-cli-linux-arm64.tar.gz"
+hash = "sha256-92i3UYasE7CUgDhYYzF28VrlAFFi0qQlbX7kEymchHk="
+elf = "aarch64"
+
 [pkg.x86_64-linux]
 url = "https://github.com/CanaryCoders/CanaryCodeCli/releases/download/v0.8.0/canarycode-cli-linux-x64.tar.gz"
 hash = "sha256-SuFRRjZQboJbeuuyRyiAFOGvLi3fvr6wB2bdAdT6b58="
@@ -207,6 +228,14 @@ source = "url:https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/
 [pkg.any]
 url = "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.337.tgz"
 hash = "sha256-1bi9Mfds1Wkbb0T6MTttzdcgMamGOL5c99j+DLbBc4g="
+
+[[pkg]]
+name = "claude"
+source = "url:https://registry.npmjs.org/@anthropic-ai/claude-code-linux-arm64/-/claude-code-linux-arm64-2.1.337.tgz"
+
+[pkg.any]
+url = "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-arm64/-/claude-code-linux-arm64-2.1.337.tgz"
+hash = "sha256-GRE4fNzV+n7kDKqXcFiE0X6C6fT53X18lNrqg+r80gw="
 
 [[pkg]]
 name = "claude"
@@ -242,6 +271,11 @@ version = "0.177.4"
 [pkg.aarch64-darwin]
 url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-apple-darwin.tar.gz"
 hash = "sha256-O96HlpJKJrp6QkrKdsc5Y0utSVUX1gW3EtvwocVlwyw="
+bins = ["bin/codex"]
+
+[pkg.aarch64-linux]
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-unknown-linux-musl.tar.gz"
+hash = "sha256-cI+lU68AuwztNpW01GFReicnSqlbsNRDEGHnH5YsD5Q="
 bins = ["bin/codex"]
 
 [pkg.x86_64-linux]
@@ -399,6 +433,15 @@ hash = "sha256-1myfrY2FXSwrJ0fvW26jf6KfRxeypEPr8Dsf8TmQOL4="
 [pkg.any]
 url = "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.168/full.distro"
 hash = "sha256-rlIVKuhx5KF81QMldCO+cxlgU95vSep3H03Bix18hHI="
+
+[[pkg]]
+name = "discord-phoenix"
+source = "url:https://development.dl2.discordapp.net/distro/phoenix/development/linux/arm64/2.0.1/full.distro"
+
+[pkg.aarch64-linux]
+url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/arm64/2.0.1/full.distro"
+hash = "sha256-Rmo3gWNOw7zlAKSMWFgyFDO1WYPAB2cFdRATxNgyzHQ="
+elf = "aarch64"
 
 [[pkg]]
 name = "discord-phoenix"
@@ -599,19 +642,7 @@ build = "f167eebb"
 [[pkg]]
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
-rev = "83aa6cea013698b05e6449d8e822aac968e3900a"
-
-[pkg.aarch64-darwin]
-oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:084cc43686e0b5873d41a316314c88c39786a301bf4e374bc108855a5c051f27"
-build = "3aee7ff4"
-
-[pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:edc0499ce51aa9875c4abfa1522f4ee293e6545c363b56ab97373eec51885042"
-build = "0727bfbe"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:e5ef705fd91e73771f6781cf562b533c35877c22f5761bffdecbda423f708028"
-build = "0727bfbe"
+rev = "bb1ffe6a417b4d5056b55b1e3f04fac9f6ccf966"
 
 [[pkg]]
 name = "fut"
@@ -621,6 +652,10 @@ version = "0.24"
 [pkg.aarch64-darwin]
 url = "https://github.com/mikker/fut/releases/download/0.24/fut-macos-arm64.tar.gz"
 hash = "sha256-Ul3iLy+7FKHxs7ro3ZSwIuiGTSc+VFmuvOIKmM+ajwM="
+
+[pkg.aarch64-linux]
+url = "https://github.com/mikker/fut/releases/download/0.24/fut-linux-arm64.tar.gz"
+hash = "sha256-u1AJS/I/pGo4UBueN4a595/8COQgDO5pnsEdZY1TJxA="
 
 [pkg.x86_64-linux]
 url = "https://github.com/mikker/fut/releases/download/0.24/fut-linux-x86_64.tar.gz"
@@ -673,6 +708,16 @@ version = "10.08.0"
 name = "ghostty"
 source = "brew:cask"
 version = "1.4.0"
+
+[[pkg]]
+name = "ghostty"
+source = "github:mkasberg/ghostty-ubuntu"
+version = "1.4.0-0-ppa2"
+
+[pkg.aarch64-linux]
+url = "https://github.com/mkasberg/ghostty-ubuntu/releases/download/1.4.0-0-ppa2/ghostty_1.4.0-0.ppa2_arm64_26.04.deb"
+hash = "sha256-F8FdSraw1GqE0zNgkDjRrKWdYKYZYCfhZfj2Z2SXmSI="
+elf = "aarch64"
 
 [[pkg]]
 name = "ghostty-mac"
@@ -821,6 +866,10 @@ name = "lazydocker"
 source = "aqua:jesseduffield/lazydocker"
 version = "0.25.2"
 
+[pkg.aarch64-linux]
+url = "https://github.com/jesseduffield/lazydocker/releases/download/v0.25.2/lazydocker_0.25.2_Linux_arm64.tar.gz"
+hash = "sha256-AFw4toWqpVfn1kbYOj2ttQJDQO7tjGouGUnu5vUw3iM="
+
 [pkg.x86_64-linux]
 url = "https://github.com/jesseduffield/lazydocker/releases/download/v0.25.2/lazydocker_0.25.2_Linux_x86_64.tar.gz"
 hash = "sha256-DZ2/wmBoshjn7YSxBHSMrcbjz3M8Cv01RlMG+zm5Ujw="
@@ -900,6 +949,11 @@ name = "lua-language-server"
 source = "aqua:LuaLS/lua-language-server"
 version = "3.19.2"
 
+[pkg.aarch64-linux]
+url = "https://github.com/LuaLS/lua-language-server/releases/download/3.19.2/lua-language-server-3.19.2-linux-arm64.tar.gz"
+hash = "sha256-F7jkAah0RAretknlAkw2Tyu50VFWx0pA5W0a6aGy5PI="
+bins = ["bin/lua-language-server"]
+
 [pkg.x86_64-linux]
 url = "https://github.com/LuaLS/lua-language-server/releases/download/3.19.2/lua-language-server-3.19.2-linux-x64.tar.gz"
 hash = "sha256-k60yaxD2wAkR3YxFD6CYMy29j59F0QUvVjai1UR5uUc="
@@ -931,6 +985,11 @@ commit = "5e930a39701a1883e46113a3089beb9c7e57636b961d97242f74b9265bb4e7a1"
 name = "marksman"
 source = "aqua:artempyanykh/marksman"
 version = "2026-02-08"
+
+[pkg.aarch64-linux]
+url = "https://github.com/artempyanykh/marksman/releases/download/2026-02-08/marksman-linux-arm64"
+hash = "sha256-244SRSf3+ASOPmyRghucUu8XPZLAHkfSIb8TN6/ZYvs="
+bins = ["marksman"]
 
 [pkg.x86_64-linux]
 url = "https://github.com/artempyanykh/marksman/releases/download/2026-02-08/marksman-linux-x64"
@@ -1038,6 +1097,12 @@ name = "nixfmt"
 source = "github:NixOS/nixfmt"
 version = "1.5.0"
 
+[pkg.aarch64-linux-fex]
+url = "https://github.com/NixOS/nixfmt/releases/download/v1.5.0/nixfmt"
+hash = "sha256-qgKSR6uJyJfi85SEY5Z1U/kC+G6G40AvooyynEpE90U="
+elf = "x86_64"
+fex = "nixfmt is x86_64, and github:NixOS/nixfmt has no ARM build of it"
+
 [pkg.x86_64-linux]
 url = "https://github.com/NixOS/nixfmt/releases/download/v1.5.0/nixfmt"
 hash = "sha256-qgKSR6uJyJfi85SEY5Z1U/kC+G6G40AvooyynEpE90U="
@@ -1135,6 +1200,10 @@ name = "oras"
 source = "github:oras-project/oras"
 version = "1.4.0"
 
+[pkg.aarch64-linux]
+url = "https://github.com/oras-project/oras/releases/download/v1.4.0/oras_1.4.0_linux_arm64.tar.gz"
+hash = "sha256-B5H8IAgxVj5JhjjTDo7oqsIK0domEHYBIP4/dw4SqKQ="
+
 [pkg.x86_64-linux]
 url = "https://github.com/oras-project/oras/releases/download/v1.4.0/oras_1.4.0_linux_amd64.tar.gz"
 hash = "sha256-2OHc4v2M6Zbx2QGEW2iOsM9QWmCCiXYG8FOCW7R5NdE="
@@ -1218,6 +1287,11 @@ version = "16.0.0"
 name = "rust-analyzer"
 source = "aqua:rust-lang/rust-analyzer"
 version = "2026-09-28"
+
+[pkg.aarch64-linux]
+url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-09-28/rust-analyzer-aarch64-unknown-linux-gnu.gz"
+hash = "sha256-A7rZw9q7DweiZ41fn48VdaN0LqFBUG4Us6JrQqH4lvM="
+bins = ["rust-analyzer"]
 
 [pkg.x86_64-linux]
 url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-09-28/rust-analyzer-x86_64-unknown-linux-gnu.gz"
@@ -1313,6 +1387,11 @@ name = "t3code-desktop"
 source = "github:CanaryCoders/CanaryCode-internal"
 version = "0.1.1542"
 
+[pkg.aarch64-linux-aurora]
+url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1542/CanaryCode-arm64.AppImage"
+hash = "sha256-pZt1+/pTkKLHaUeUPqevYdvHDKy9zKxQgv2hfq2Yehg="
+elf = "aarch64"
+
 [pkg.x86_64-linux]
 url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1542/CanaryCode-x86_64.AppImage"
 hash = "sha256-fwExVxUT9xYkT/EQ1YjyHmV8Tmn4TwCKf8v0OR8+Uq0="
@@ -1354,6 +1433,11 @@ name = "taplo"
 source = "aqua:tamasfe/taplo"
 version = "0.10.0"
 
+[pkg.aarch64-linux]
+url = "https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-linux-aarch64.gz"
+hash = "sha256-AzaB0B7sg3bD/Tj6NwPHkxb14UuwE9hZlDtgoHvM3MM="
+bins = ["taplo"]
+
 [pkg.x86_64-linux]
 url = "https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-linux-x86_64.gz"
 hash = "sha256-j+GWuJTM+QcvmNThAToYAwbhfSRIMLA5hu5ejqvrYVY="
@@ -1383,6 +1467,10 @@ name = "tmux-agent-sidebar"
 source = "github:hiroppy/tmux-agent-sidebar"
 version = "0.13.0"
 
+[pkg.aarch64-linux]
+url = "https://github.com/hiroppy/tmux-agent-sidebar/releases/download/v0.13.0/tmux-agent-sidebar-linux-aarch64"
+hash = "sha256-Pjk3Royicltff6Yyrkxxw760U8vEKXRdiHjwhVCYoJo="
+
 [pkg.x86_64-linux]
 url = "https://github.com/hiroppy/tmux-agent-sidebar/releases/download/v0.13.0/tmux-agent-sidebar-linux-x86_64"
 hash = "sha256-4GSVoyegdMbjjD12l/BhvbbRnwS2fZ/DATfTTZMY40Q="
@@ -1400,6 +1488,11 @@ hash = "sha256-YRmEwaOH0u4U7pzymGcr2wu4fPoMIiCfNbnd4Z5ImJM="
 name = "tree-sitter"
 source = "aqua:tree-sitter/tree-sitter"
 version = "0.27.1"
+
+[pkg.aarch64-linux]
+url = "https://github.com/tree-sitter/tree-sitter/releases/download/v0.27.1/tree-sitter-linux-arm64.gz"
+hash = "sha256-QEvl1UpJVVccQGfCHUaZZg6rOlNM77Blk0GyB/cTnsU="
+bins = ["tree-sitter"]
 
 [pkg.x86_64-linux]
 url = "https://github.com/tree-sitter/tree-sitter/releases/download/v0.27.1/tree-sitter-linux-x64.gz"
@@ -1445,6 +1538,11 @@ hash = "sha256-rPJEi9hUPUsfwn7/XkV3qKMiDrwZCnusfK2IiQMdKjo="
 name = "uv"
 source = "aqua:astral-sh/uv"
 version = "0.13.6"
+
+[pkg.aarch64-linux]
+url = "https://github.com/astral-sh/uv/releases/download/0.13.6/uv-aarch64-unknown-linux-musl.tar.gz"
+hash = "sha256-gZaS5ATSPlqua8RMDiYPH1SS/RkQq0aTssZQ+Sbb6AA="
+bins = ["uv-aarch64-unknown-linux-musl/uv", "uv-aarch64-unknown-linux-musl/uvx"]
 
 [pkg.x86_64-linux]
 url = "https://github.com/astral-sh/uv/releases/download/0.13.6/uv-x86_64-unknown-linux-musl.tar.gz"
@@ -1596,3 +1694,7 @@ snapshot = "20261219"
 
 [zypper.fstestvm3]
 snapshot = "20261219"
+
+[aurora.mbp14-linux]
+snapshot = "testing-20261221.8"
+sha256 = "110c927530ecf3473cfeae3bcac142a630dccaa83d1981c9a18b657bf82eafca"

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Reboot to macOS
+Exec=systemctl start reboot-to-macos.service
+Icon=system-reboot
+Categories=System;
