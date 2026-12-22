@@ -43,7 +43,7 @@ OUTPUTS = {
     "yazi-flavor.toml.tmpl": ".config/yazi/flavors/dank.yazi/flavor.toml",
     "sunbird.theme.css.tmpl": ".local/share/discord-phoenix/sunbird/themes/matugen.theme.css",
     "beeper.css.tmpl": ".config/BeeperTexts/custom.css",
-    "formalmusic.json.tmpl": ".config/formalmusic/theme.json",
+    "kopuz.json.tmpl": ".var/app/moe.kopuz.kopuz/config/kopuz/matugen.json",
     "messages.json.tmpl": ".config/messages/theme.json",
 }
 
@@ -56,6 +56,7 @@ def roles(light):
         out["on_" + role] = BASE["paper" if light else "black"]
         out[role + "_container"] = hue[4 if light else 3]
         out["on_%s_container" % role] = hue[5 if light else 2]
+        out[role + "_fixed"], out[role + "_fixed_dim"] = hue[2], hue[0]
     for name, hue in HUES.items():
         out[name], out[name + "_alt"] = hue[light], hue[not light]
     return out

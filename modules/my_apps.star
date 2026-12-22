@@ -154,30 +154,16 @@ def meshtop(mac = False, apps = None):
         **({"apps": apps} if apps else {})
     )
 
-# The daemon FormalMusic plays through, from the Kopuz revision its Cargo.toml pins. Elsewhere it
-# comes with kopuz.
-KOPUZD = pkg(
-    "kopuzd",
-    source = git(
-        "https://github.com/Kopuz-org/kopuz",
-        rev = "0a316dc257876aa4c2c4031f4a65113f20cd21ca",
-        image = IMAGES["arch"],
-        deps = [
-            "rustup", "gcc", "g++", "make", "cmake", "clang", "libclang-dev", "pkgconf", "git", "curl",
-            "ca-certificates", "perl", "libasound2-dev", "libssl-dev",
-        ],
-    ),
-    build = _sh(
-        "cargo build --release --locked --package kopuz-kopuzd --bin kopuzd",
-        'install -Dm755 target/release/kopuzd "$FSPEC_OUT/bin/kopuzd"',
-    ),
-)
-
 def my_apps(host):
     linux = host.platform.is_linux
-    # kopuz has no ARM Linux release, and the one ARM Linux host can boot macOS for a Mac app.
-    arm_linux = linux and host.platform.arch == "aarch64"
-    return [_nd_app(host, name, app) for name, app in APPS.items() if linux or not app.get("linux_only")] + ([KOPUZD] if arm_linux else [
+    if linux and host.platform.arch == "aarch64":
+        # The mbp14's other system. FormalMusic and Formal Notes are being discontinued, and kopuz's
+        # own Linux release is x86 only, unlike its Flathub build.
+        return [_nd_app(host, name, APPS[name]) for name in ["messages", "trove"]] + [
+            pkg("kopuz", source = flatpak("moe.kopuz.kopuz")),
+            meshtop(),
+        ]
+    return [_nd_app(host, name, app) for name, app in APPS.items() if linux or not app.get("linux_only")] + ([
         # A desktop music player, released as a Linux AppImage.
         # The AppImage carries its own kopuzd.
         pkg(
@@ -193,4 +179,4 @@ def my_apps(host):
     ] + ([
         # Runs Mac apps; mac(...) packages install through it.
         pkg("atoll", version = "0.1.10", source = github("FormalStudio/atoll")),
-    ] if linux and not arm_linux else [])
+    ] if linux else [])

@@ -1,0 +1,15 @@
+{
+  "bg": "#100f0f",
+  "text": "#cecdc3",
+  "text-muted": "#878580",
+  "surface": "#575653",
+  "progress": "#4385be",
+  "accent-soft": "#4385be",
+  "accent": "#4385be",
+  "accent-alt": "#da702c",
+  "accent-deep": "#12253b",
+  "highlight": "#3aa99f",
+  "highlight-dark": "#122f2c",
+  "danger": "#d14d41",
+  "raised": "#282726"
+}
