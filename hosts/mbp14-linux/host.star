@@ -1,4 +1,5 @@
 load("//lib/keys.star", "AUTHORIZED_KEYS")
+load("//hosts/mbp14-linux/aurorashell/aurorashell.star", "AURORA_SHELL")
 load("//hosts/mbp14-linux/brightness/brightness.star", "BRIGHTNESS")
 load("//hosts/mbp14-linux/flexoki/flexoki.star", "FLEXOKI")
 load("//hosts/mbp14-linux/notch/notch.star", "NOTCH")
@@ -37,6 +38,8 @@ GNOME = [
 APPS = [
     "loupe", "papers", "gnome-text-editor", "celluloid", "snapshot", "gnome-calculator", "gnome-calendar",
     "gnome-clocks", "gnome-system-monitor", "gnome-disk-utility", "file-roller", "qbittorrent",
+    # Aurora Shell's weather by the clock, and the text recognition in its screenshot tools.
+    "gnome-weather", "tesseract", "tesseract-data-eng", "tesseract-data-spa", "tesseract-data-nld",
     # What Celluloid and the store's apps load at runtime.
     "gst-plugins-good", "gst-plugins-bad", "gst-libav", "libnotify", "libsecret", "webkit2gtk-4.1",
     "noto-fonts", "noto-fonts-cjk", "noto-fonts-emoji", "ttf-liberation",
@@ -79,5 +82,5 @@ mbp14_linux = host(
     locale = "en_US.UTF-8",
     timezone = "Atlantic/Canary",
     users = [user("kyandesutter", uid = 1000, shell = "fish", groups = ["wheel", "docker"])],
-    modules = [fspec, SYSTEM, linux_secrets(), tools, my_apps, apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL, NOTCH, BRIGHTNESS, SESSION, EMOJI, NOW_PLAYING, FLEXOKI, FLATPAKS, TOOLS, ENTRIES, ONEPASSWORD_TRAY, wallpaper_sync, GNOME_WALLPAPERS],
+    modules = [fspec, SYSTEM, linux_secrets(), tools, my_apps, apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL, NOTCH, BRIGHTNESS, SESSION, EMOJI, NOW_PLAYING, AURORA_SHELL, FLEXOKI, FLATPAKS, TOOLS, ENTRIES, ONEPASSWORD_TRAY, wallpaper_sync, GNOME_WALLPAPERS],
 )
