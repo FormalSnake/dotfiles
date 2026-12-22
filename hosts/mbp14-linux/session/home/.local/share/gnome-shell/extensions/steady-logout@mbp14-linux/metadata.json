@@ -1,0 +1,6 @@
+{
+  "uuid": "steady-logout@mbp14-linux",
+  "name": "Steady Logout",
+  "description": "Keeps the log out dialog still while session inhibitors come and go",
+  "shell-version": ["51"]
+}
