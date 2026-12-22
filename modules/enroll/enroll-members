@@ -74,8 +74,10 @@ provision() {
   rm -f "$proof" "$proof.signers"
 
   cd "$spec"
-  if [ -n "$(git status --porcelain)" ] || [ "$(git branch --show-current)" != main ] || ! git pull -q --ff-only; then
-    log "$account: waiting, $spec has uncommitted work or is off main"
+  # Other work in flight in this checkout stays out: only members.star is committed here, and
+  # the applies below ship HEAD.
+  if [ -n "$(git status --porcelain members.star)" ] || [ "$(git branch --show-current)" != main ] || ! git pull -q --ff-only; then
+    log "$account: waiting, $spec has an edited members.star, is off main or cannot pull"
     return 1
   fi
 
@@ -102,7 +104,7 @@ provision() {
   fi
   if [ -e "$state/adding/$account" ]; then
     log "$account: applying the skaibox"
-    fspec apply --host skaibox >>"$state/apply.log" 2>&1 || { log "$account: the skaibox apply failed, see $state/apply.log"; return 1; }
+    fspec apply --host skaibox --rev HEAD >>"$state/apply.log" 2>&1 || { log "$account: the skaibox apply failed, see $state/apply.log"; return 1; }
     own=$(sudo /usr/local/libexec/member-add "$account" 2>>"$state/apply.log") || { log "$account: member-add failed on the skaibox, see $state/apply.log"; return 1; }
     python3 "$here/members-edit" valid "$account" "$name" "$own" || { log "$account: member-add printed no usable key"; return 1; }
     # The account's own key, so its services on the skaibox reach the studio as the same person.
@@ -111,7 +113,7 @@ provision() {
       commit "feat(members): $account's skaibox key"
     fi
     log "$account: applying the studio"
-    fspec apply --host studio >>"$state/apply.log" 2>&1 || { log "$account: the studio apply failed, see $state/apply.log"; return 1; }
+    fspec apply --host studio --rev HEAD >>"$state/apply.log" 2>&1 || { log "$account: the studio apply failed, see $state/apply.log"; return 1; }
     ssh -n -o BatchMode=yes studio sudo /usr/local/libexec/member-add "$account" >>"$state/apply.log" 2>&1 || { log "$account: member-add failed on the studio, see $state/apply.log"; return 1; }
     rm -f "$state/adding/$account"
   fi
