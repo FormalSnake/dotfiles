@@ -12,7 +12,7 @@ MEMBERS = {
         "full_name": "Alejandro",
         "hosts": ["skaibox", "studio"],
         "port": 3774,
-        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA84rbI1A77I3JAM4MWpka6CE2TexHGo7XwLEfpXn+qR ale@MacBook-Air-de-Alejandro.local"],
+        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA84rbI1A77I3JAM4MWpka6CE2TexHGo7XwLEfpXn+qR ale@MacBook-Air-de-Alejandro.local", "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKTirrJN5eC4e22LXnQE+Msu6Bru/0284r+sUHLRhL9n alejandro@skaibox"],
     },
     "nreynen": {
         "full_name": "Nico Reynen",
