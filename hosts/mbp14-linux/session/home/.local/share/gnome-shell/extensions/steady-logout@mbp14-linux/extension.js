@@ -16,7 +16,8 @@ export default class SteadyLogout extends Extension {
         // The inhibitors the dialog knows, by object path. Null when the next update has to start over.
         let listed = null;
         const rows = new WeakMap();
-        // Set from the click on a confirm button until the dialog has faded and the answer is sent.
+        // Set from the click on a confirm button until the answer is sent, which for a restart with
+        // updates is some time after the dialog has faded.
         let confirming = false;
         let latest = null;
 
@@ -54,11 +55,11 @@ export default class SteadyLogout extends Extension {
 
         this._injections.overrideMethod(EndSessionDialog.prototype, 'OpenAsync', original => async function (parameters, invocation) {
             const [type, , , paths] = parameters;
-            if (confirming && this.state === ModalDialog.State.CLOSING) {
+            const showing = this.state === ModalDialog.State.OPENING || this.state === ModalDialog.State.OPENED;
+            if (confirming && !showing) {
                 invocation.return_value(null);
                 return;
             }
-            const showing = this.state === ModalDialog.State.OPENING || this.state === ModalDialog.State.OPENED;
             if (showing && type === requested) {
                 update(this, paths);
                 invocation.return_value(null);
@@ -84,13 +85,22 @@ export default class SteadyLogout extends Extension {
             confirming = !!skipSignal;
             original.call(this, skipSignal);
         });
-        this._injections.overrideMethod(EndSessionDialog.prototype, '_confirm', original => function (...args) {
-            confirming = false;
-            return original.apply(this, args);
+        this._injections.overrideMethod(EndSessionDialog.prototype, '_confirm', original => async function (...args) {
+            try {
+                await original.apply(this, args);
+            } finally {
+                confirming = false;
+            }
         });
+        // An inhibitor that loads after this must not reach a dialog the shell has built since.
+        this._forget = () => {
+            listed = null;
+        };
     }
 
     disable() {
+        this._forget();
+        this._forget = null;
         this._injections.clear();
         this._injections = null;
     }
