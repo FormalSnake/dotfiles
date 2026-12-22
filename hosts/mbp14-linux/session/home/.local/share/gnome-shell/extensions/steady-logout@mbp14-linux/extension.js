@@ -13,53 +13,80 @@ export default class SteadyLogout extends Extension {
         this._injections = new InjectionManager();
         // The type the dialog was asked for, which it may show as another (a restart with updates).
         let requested = null;
-        // The inhibitors listed since the dialog opened, by object path. Null while the list is the shell's own.
+        // The inhibitors the dialog knows, by object path. Null when the next update has to start over.
         let listed = null;
+        const rows = new WeakMap();
+        // Set from the click on a confirm button until the dialog has faded and the answer is sent.
+        let confirming = false;
+        let latest = null;
 
         const update = (dialog, paths) => {
+            const list = dialog._applicationSection.list;
             if (!listed) {
                 dialog._applications = [];
-                dialog._applicationSection.list.destroy_all_children();
+                list.destroy_all_children();
                 listed = new Map();
             }
-            for (const [path, entry] of listed) {
+            for (const [path, inhibitor] of listed) {
                 if (paths.includes(path))
                     continue;
                 listed.delete(path);
-                entry.item?.destroy();
-                const index = dialog._applications.indexOf(entry.inhibitor);
+                rows.get(inhibitor)?.destroy();
+                const index = dialog._applications.indexOf(inhibitor);
                 if (index >= 0)
                     dialog._applications.splice(index, 1);
             }
             for (const path of paths) {
                 if (listed.has(path))
                     continue;
-                const entry = {item: null};
-                const list = dialog._applicationSection.list;
-                entry.inhibitor = new GnomeSession.Inhibitor(path, proxy => {
-                    // The dialog adds a row only for an app that blocks the logout.
-                    const rows = list.get_n_children();
+                const inhibitor = new GnomeSession.Inhibitor(path, proxy => {
+                    if (listed?.get(path) !== proxy)
+                        return;
+                    // The dialog shows the section for its apps while it holds any, so one joins
+                    // only now, when the dialog can tell at once whether it blocks the logout.
+                    dialog._applications.push(proxy);
                     dialog._onInhibitorLoaded(proxy);
-                    if (list.get_n_children() > rows)
-                        entry.item = list.get_last_child();
                 });
-                dialog._applications.push(entry.inhibitor);
-                listed.set(path, entry);
+                listed.set(path, inhibitor);
             }
             dialog._sync();
         };
 
-        this._injections.overrideMethod(EndSessionDialog.prototype, 'OpenAsync', original => function (parameters, invocation) {
+        this._injections.overrideMethod(EndSessionDialog.prototype, 'OpenAsync', original => async function (parameters, invocation) {
             const [type, , , paths] = parameters;
+            if (confirming && this.state === ModalDialog.State.CLOSING) {
+                invocation.return_value(null);
+                return;
+            }
             const showing = this.state === ModalDialog.State.OPENING || this.state === ModalDialog.State.OPENED;
             if (showing && type === requested) {
                 update(this, paths);
                 invocation.return_value(null);
-                return Promise.resolve();
+                return;
             }
             requested = type;
             listed = null;
-            return original.call(this, parameters, invocation);
+            const mine = latest = {};
+            await original.call(this, parameters, invocation);
+            // The dialog has one inhibitor for each path, in order, until the first of them loads.
+            if (latest === mine && this._applications.length === paths.length)
+                listed = new Map(paths.map((path, i) => [path, this._applications[i]]));
+        });
+        this._injections.overrideMethod(EndSessionDialog.prototype, '_onInhibitorLoaded', original => function (inhibitor) {
+            const list = this._applicationSection.list;
+            const count = list.get_n_children();
+            original.call(this, inhibitor);
+            if (list.get_n_children() > count)
+                rows.set(inhibitor, list.get_last_child());
+        });
+        this._injections.overrideMethod(EndSessionDialog.prototype, 'close', original => function (skipSignal) {
+            // Only a confirm button closes the dialog without telling gnome-session.
+            confirming = !!skipSignal;
+            original.call(this, skipSignal);
+        });
+        this._injections.overrideMethod(EndSessionDialog.prototype, '_confirm', original => function (...args) {
+            confirming = false;
+            return original.apply(this, args);
         });
     }
 

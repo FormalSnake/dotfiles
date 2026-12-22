@@ -222,12 +222,12 @@ export default class SessionResume extends Extension {
         const autostarted = autostartCommands();
         for (const {id, workspace} of state.apps ?? []) {
             const app = Shell.AppSystem.get_default().lookup_app(id);
-            if (app?.state !== Shell.AppState.STOPPED)
+            if (!app)
                 continue;
             this._pending.set(id, workspace);
             this._restored.add(id);
-            // The session starts this one itself; a second launch would be a second instance.
-            if (autostarted.has(command(app.get_app_info())))
+            // The session starts an autostart entry itself; a second launch would be a second instance.
+            if (app.state !== Shell.AppState.STOPPED || autostarted.has(command(app.get_app_info())))
                 continue;
             try {
                 app.launch(0, workspace, Shell.AppLaunchGpu.APP_PREF);
@@ -311,6 +311,8 @@ export default class SessionResume extends Extension {
                 window.activate(global.get_current_time());
             return;
         }
+        // Before its class arrived it may have been taken for a window of the pinned output.
+        this._untag(window);
         if (window.get_monitor() === this._output)
             window.move_to_monitor(global.display.get_primary_monitor());
         window.change_workspace_by_index(workspace, true);
