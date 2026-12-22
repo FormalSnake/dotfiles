@@ -32,7 +32,7 @@ FLEXOKI = tree(["hosts/mbp14-linux/flexoki/home/"], dest = "~/") + [
         "Enable the User Themes shell extension",
         user = True,
         remain = False,
-        unit = {"After": "graphical-session.target", "PartOf": "graphical-session.target"},
+        unit = {"After": "graphical-session.target", "PartOf": "graphical-session.target", "RefuseManualStart": True},
         install = {"WantedBy": "graphical-session.target"},
     ),
 ]

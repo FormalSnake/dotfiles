@@ -907,6 +907,11 @@ url = "https://github.com/Kopuz-org/kopuz/releases/download/v1.2.0/Kopuz_1.2.0_x
 hash = "sha256-B6RlFr2mDIJ29DJsQ2wMUOBPaLdQKfFP4DwcqJ8kmcY="
 
 [[pkg]]
+name = "kopuzd"
+source = "git:https://github.com/Kopuz-org/kopuz@0a316dc257876aa4c2c4031f4a65113f20cd21ca"
+rev = "0a316dc257876aa4c2c4031f4a65113f20cd21ca"
+
+[[pkg]]
 name = "ladybird"
 source = "flatpak:org.ladybird.Ladybird"
 
