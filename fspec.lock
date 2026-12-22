@@ -1595,6 +1595,10 @@ rev = "f4b2889e9d81dda0b2c253545b8def33314f27dd"
 oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:5f72c033bf6e4dfb0a888b50386bcc56878267eed4e5f9d4d93f056bb7cbd4ad"
 build = "64eb52e3"
 
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:ac1065823cc1db51eed311879956d867be2a13f3446328455a91bfdcfd4f13a5"
+build = "18d0484b"
+
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:5bada65ca8ebe8fc13ca210354fb0ba66ba615c26f1e76f9f08d6eba42c1814e"
 build = "168f9b09"
