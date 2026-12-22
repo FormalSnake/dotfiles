@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=CanaryCode
+# The entry the app writes for itself is hidden. This one takes over its icon and its windows.
+Exec=/home/kyandesutter/.local/bin/t3code-desktop %U
+Icon=/home/kyandesutter/.local/share/icons/com.t3tools.T3Code.desktop.png
+StartupWMClass=com.t3tools.T3Code
+Categories=Development;
