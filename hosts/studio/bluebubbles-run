@@ -1,0 +1,47 @@
+#!/bin/sh
+# Starts BlueBubbles with the settings and the password from the spec. They go into its database
+# before it reads it: given as flags or in ~/bluebubbles.yml, it writes each one to its log, the
+# password included.
+set -eu
+umask 077
+app=$(readlink -f /opt/fspec/current/bin/bluebubbles)
+secret=/var/run/fspec/secrets/bluebubbles
+data="$HOME/Library/Application Support/bluebubbles-server"
+db="$data/config.db"
+
+# /var/run is empty at boot until fspec has decrypted into it.
+until [ -s "$secret" ]; do sleep 2; done
+
+ready() {
+  [ "$(sqlite3 "$db" "select count(*) from config where name = 'proxy_service'" 2>/dev/null)" = 1 ]
+}
+
+# Only BlueBubbles can make its database. It gets that far without Full Disk Access.
+if ! ready; then
+  "$app" --proxy-service lan-url &
+  first=$!
+  tries=0
+  until ready; do
+    tries=$((tries + 1))
+    [ "$tries" -lt 60 ] || break
+    sleep 1
+  done
+  kill "$first" 2>/dev/null || true
+  wait "$first" 2>/dev/null || true
+  ready
+fi
+
+# lan-url opens no tunnel; the default is a public Cloudflare one. The server still listens on every
+# interface, behind the password.
+sqlite3 "$db" <<SQL
+insert or replace into config (name, value) values
+  ('password', trim(cast(readfile('$secret') as text), char(10))),
+  ('proxy_service', 'lan-url'),
+  ('socket_port', '1234'),
+  ('encrypt_coms', '0'),
+  ('tutorial_is_done', '1'),
+  ('start_minimized', '1'),
+  ('check_for_updates', '0'),
+  ('open_findmy_on_startup', '0');
+SQL
+exec "$app"
