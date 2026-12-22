@@ -93,10 +93,6 @@ SYSTEM = [
     file("/etc/profile.d/fspec-store.sh", content = STORE_PATH),
     file("/etc/fish/conf.d/fspec-store.fish", content = STORE_PATH_FISH),
     file("/etc/sudoers.d/10-fspec", content = SUDOERS, perms = "0440"),
-    # CanaryCode's invite installer enrolls a coworker; this makes them a member (modules/enroll).
-    file("~/.local/bin/enroll-members", src = "modules/enroll/enroll-members", perms = "0755"),
-    file("~/.local/bin/members-edit", src = "modules/enroll/members-edit", perms = "0755"),
-    timer("enroll-members", exec = "/home/kyandesutter/.local/bin/enroll-members", schedule = "* * * * *", user = True, env = {"PATH": "/opt/fspec/current/bin:/usr/local/bin:/usr/bin:/bin"}),
     file("~/.ssh/authorized_keys", content = AUTHORIZED_KEYS, perms = "0600"),
     # kyandesutter's user services run with nobody logged in; members' in modules/member.star.
     file("/var/lib/systemd/linger/kyandesutter", content = ""),
@@ -112,6 +108,13 @@ ADOPTED = tree(["hosts/skaibox/rootfs/"])
 # below the package root and only `node26` is linked.
 NODE_DIST = "node-v26.14.0-linux-x64"
 NODE_BIN = "/opt/fspec/current/pkgs/node/%s/bin" % NODE_DIST
+
+# CanaryCode's invite installer enrolls a coworker; this makes them a member (modules/enroll).
+ENROLL = [
+    file("~/.local/bin/enroll-members", src = "modules/enroll/enroll-members", perms = "0755"),
+    file("~/.local/bin/members-edit", src = "modules/enroll/members-edit", perms = "0755"),
+    timer("enroll-members", exec = "/home/kyandesutter/.local/bin/enroll-members", schedule = "* * * * *", user = True, env = {"PATH": "%s:/opt/fspec/current/bin:/usr/local/bin:/usr/bin:/bin" % NODE_BIN}),
+]
 NODE = pkg(
     "node",
     source = url("https://nodejs.org/dist/v26.14.0/%s.tar.xz" % NODE_DIST),
@@ -189,5 +192,5 @@ skaibox = host(
         user("kyandesutter", uid = 1001, shell = "fish", groups = ["sudo"]),
         user("kdesutter", uid = 1000, shell = "fish", groups = ["sudo", "docker"]),
     ] + member_users("skaibox", "x86_64-linux"),
-    modules = [fspec, SYSTEM, ADOPTED, PACKAGES, docker, browser_sandbox, claude_login_files, SECRETS, members, agent_config, agent_clis, apps, home(desktop = False)],
+    modules = [fspec, SYSTEM, ENROLL, ADOPTED, PACKAGES, docker, browser_sandbox, claude_login_files, SECRETS, members, agent_config, agent_clis, apps, home(desktop = False)],
 )

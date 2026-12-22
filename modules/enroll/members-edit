@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reads and edits members.star in the current directory, for enroll-members.
+  valid <account> <full name> <ssh key> exit 0 when all three can go in the file as they are
   owner <ssh key>                       print the member whose keys hold it, if any
   add <account> <full name> <ssh key>   append an entry on the next free port
   key <account> <ssh key>               add a key to an entry
@@ -12,15 +13,31 @@ ENTRY = re.compile(r'^    "([a-z_][a-z0-9_-]*)": \{$')
 END = "\n}\n\n# People who had an entry above"
 
 
+ACCOUNT = re.compile(r"[a-z][a-z0-9_-]{0,30}")
+NAME = re.compile(r"[^\W_]([^\W_]|[ .'-]){0,63}")
+KEY = re.compile(r"ssh-ed25519 [A-Za-z0-9+/]{60,100}={0,2}( [A-Za-z0-9@._-]{1,64})?")
+
+
+# Whole strings only: these land inside Starlark string literals an owner's apply evaluates.
+def checked(pattern, value):
+    if not pattern.fullmatch(value):
+        sys.exit("members-edit: refusing %r" % value)
+    return value
+
+
 def blob(key):
-    return key.split()[1]
+    return checked(KEY, key).split()[1]
 
 
 def main():
     command, *args = sys.argv[1:]
     text = open(PATH).read()
     body = text.partition(END)[0]
-    if command == "owner":
+    if command == "valid":
+        checked(ACCOUNT, args[0])
+        checked(NAME, args[1])
+        checked(KEY, args[2])
+    elif command == "owner":
         entry = None
         for line in body.splitlines():
             match = ENTRY.match(line)
@@ -30,7 +47,7 @@ def main():
                 print(entry)
                 return
     elif command == "add":
-        account, name, key = args
+        account, name, key = checked(ACCOUNT, args[0]), checked(NAME, args[1]), checked(KEY, args[2])
         # 3775 is the last port taken outside MEMBERS (modules/member.star, RESERVED).
         port = max([int(p) for p in re.findall(r'"port": (\d+)', body)] + [3775]) + 1
         entry = '    "%s": {\n        "full_name": "%s",\n        "hosts": ["skaibox", "studio"],\n        "port": %d,\n        "keys": ["%s"],\n    },' % (account, name, port, key)
@@ -39,9 +56,9 @@ def main():
             sys.exit("members.star: MEMBERS no longer ends where members-edit expects")
         open(PATH, "w").write(head + "\n" + entry + sep + tail)
     elif command == "key":
-        account, key = args
+        account, key = checked(ACCOUNT, args[0]), checked(KEY, args[1])
         pattern = re.compile(r'(    "%s": \{\n(?:(?!    \},).*\n)*?        "keys": \[.*)\],\n' % re.escape(account))
-        new, count = pattern.subn(lambda m: '%s, "%s"],\n' % (m.group(1), key.strip()), text, count=1)
+        new, count = pattern.subn(lambda m: '%s, "%s"],\n' % (m.group(1), key), text, count=1)
         if count != 1:
             sys.exit("members.star: no keys line for %s" % account)
         open(PATH, "w").write(new)

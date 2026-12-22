@@ -41,9 +41,7 @@ provision() {
   key=$(printf '%s' "$request" | jq -r .key)
   name=$(printf '%s' "$request" | jq -r .fullName)
   # The Worker checks these too; this runs as an owner, so it does not take the Worker's word.
-  if ! printf '%s' "$account" | grep -Eqx '[a-z_][a-z0-9_-]{0,30}' ||
-    ! printf '%s' "$key" | grep -Eqx 'ssh-ed25519 [A-Za-z0-9+/=]{60,100}( [A-Za-z0-9@._-]{1,64})?' ||
-    ! printf '%s' "$request" | jq -e '.fullName | test("^[\\p{L}\\p{N} .\u0027-]{1,64}$")' >/dev/null; then
+  if ! python3 "$here/members-edit" valid "$account" "$name" "$key" 2>/dev/null; then
     mark "$account" refused "The request is not well formed." "$request"
     return 0
   fi
@@ -60,7 +58,9 @@ provision() {
     return 0
   fi
   if [ -z "$owner" ]; then
-    if id "$account" >/dev/null 2>&1 || grep -q "^    \"$account\": " members.star; then
+    # An account either host already has is someone's, in the spec or not.
+    on_studio=$(ssh -n -o BatchMode=yes -o ConnectTimeout=10 studio "id -u $account >/dev/null 2>&1 && echo taken || echo free") || { log "$account: waiting, the studio does not answer"; return 1; }
+    if [ "$on_studio" != free ] || id "$account" >/dev/null 2>&1 || grep -q "^    \"$account\": " members.star; then
       mark "$account" refused "The account name $account is taken. Run the installer again with CANARYCODE_ACCOUNT=<another name>." "$request"
       return 0
     fi
@@ -83,6 +83,7 @@ provision() {
   log "$account: applying the skaibox"
   fspec apply --host skaibox >>"$state/apply.log" 2>&1 || { log "$account: the skaibox apply failed, see $state/apply.log"; return 1; }
   own=$(sudo /usr/local/libexec/member-add "$account" 2>>"$state/apply.log") || { log "$account: member-add failed on the skaibox, see $state/apply.log"; return 1; }
+  python3 "$here/members-edit" valid "$account" "$name" "$own" || { log "$account: member-add printed no usable key"; return 1; }
   # The account's own key, so its services on the skaibox reach the studio as the same person.
   if [ -z "$(python3 "$here/members-edit" owner "$own")" ]; then
     python3 "$here/members-edit" key "$account" "$own"
@@ -90,7 +91,7 @@ provision() {
   fi
   log "$account: applying the studio"
   fspec apply --host studio >>"$state/apply.log" 2>&1 || { log "$account: the studio apply failed, see $state/apply.log"; return 1; }
-  ssh -o BatchMode=yes studio sudo /usr/local/libexec/member-add "$account" >>"$state/apply.log" 2>&1 || { log "$account: member-add failed on the studio, see $state/apply.log"; return 1; }
+  ssh -n -o BatchMode=yes studio sudo /usr/local/libexec/member-add "$account" >>"$state/apply.log" 2>&1 || { log "$account: member-add failed on the studio, see $state/apply.log"; return 1; }
   rm -f "$state/adding/$account"
   mark "$account" ready "$port" "$request"
 }

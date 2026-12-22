@@ -17,9 +17,11 @@ mac=
 done_dir=/var/lib/fspec-member-password
 secrets=/run/fspec/secrets
 [ -n "$mac" ] && done_dir=/var/db/fspec-member-password secrets=/var/run/fspec/secrets
-if [ ! -e "$done_dir/$u" ]; then
+# Never over a password the account already has: Linux shows L or NP for an account without one.
+if [ ! -e "$done_dir/$u" ] && { [ -n "$mac" ] || passwd -S "$u" | grep -Eq "^$u (L|NP) "; }; then
   password=$(cat "$secrets/member-password")
   if [ -n "$mac" ]; then
+    # dscl takes it only as an argument or from a terminal.
     dscl . -passwd "/Users/$u" "$password"
   else
     printf '%s:%s\n' "$u" "$password" | chpasswd
@@ -47,7 +49,7 @@ as_member() {
   sudo -u "$u" -H env PATH=/usr/local/bin:/usr/bin:/bin XDG_RUNTIME_DIR="/run/user/$(id -u "$u")" "$@"
 }
 as_member /usr/local/bin/fspec --spec "$d/spec.star" apply --scope user --local --host skaibox >&2
-home=$(getent passwd "$u" | cut -d: -f6)
-# No passphrase: the device host and the tunnel to the studio are services with no agent.
-[ -e "$home/.ssh/id_ed25519" ] || as_member ssh-keygen -q -t ed25519 -N "" -C "$u@skaibox" -f "$home/.ssh/id_ed25519" >&2
-cat "$home/.ssh/id_ed25519.pub"
+# No passphrase: the device host and the tunnel to the studio are services with no agent. Read as
+# the member, so nothing their home links to is opened as root.
+as_member sh -c 'test -f ~/.ssh/id_ed25519 || ssh-keygen -q -t ed25519 -N "" -C "$(id -un)@skaibox" -f ~/.ssh/id_ed25519' >&2
+as_member sh -c 'ssh-keygen -y -f ~/.ssh/id_ed25519' | head -n 1 | cut -d' ' -f1,2 | grep -Ex 'ssh-ed25519 [A-Za-z0-9+/]{60,100}={0,2}' | sed "s/\$/ $u@skaibox/"
