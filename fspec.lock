@@ -695,6 +695,11 @@ name = "geist-font"
 source = "github:vercel/geist-font"
 version = "1.9.0"
 
+[pkg.aarch64-linux]
+url = "https://github.com/vercel/geist-font/releases/download/v1.9.0/geist-font-v1.9.0.zip"
+hash = "sha256-Hy3Z6pDmjQNYodI0pfFWgHssPg4pXXjYeYCm260fpYw="
+elf = "none"
+
 [pkg.x86_64-linux]
 url = "https://github.com/vercel/geist-font/releases/download/v1.9.0/geist-font-v1.9.0.zip"
 hash = "sha256-Hy3Z6pDmjQNYodI0pfFWgHssPg4pXXjYeYCm260fpYw="
@@ -703,6 +708,11 @@ hash = "sha256-Hy3Z6pDmjQNYodI0pfFWgHssPg4pXXjYeYCm260fpYw="
 name = "geist-mono-nerd-font"
 source = "github:ryanoasis/nerd-fonts"
 version = "3.4.0"
+
+[pkg.aarch64-linux]
+url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/GeistMono.tar.xz"
+hash = "sha256-Q+89c8rd3qW+dG4gyfJ/uqWc6xBriyb3JFui3i5GsfY="
+elf = "none"
 
 [pkg.x86_64-linux]
 url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/GeistMono.tar.xz"
