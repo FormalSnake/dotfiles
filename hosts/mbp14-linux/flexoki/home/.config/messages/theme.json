@@ -1,0 +1,22 @@
+{
+  "canvas": "#100f0f",
+  "sidebar": "#1c1b1a",
+  "sidebarBorder": "#282726",
+  "raised": "#282726",
+  "raisedHover": "#343331",
+  "overlay": "#343331",
+  "overlayBorder": "#403e3c",
+  "separator": "#403e3c",
+  "text": "#cecdc3",
+  "secondary": "#878580",
+  "tertiary": "#575653",
+  "ghost": "#403e3c",
+  "accent": "#4385be",
+  "onAccent": "#100f0f",
+  "received": "#343331",
+  "tapback": "#403e3c",
+  "sms": "#879a39",
+  "online": "#879a39",
+  "warning": "#d0a215",
+  "danger": "#d14d41"
+}

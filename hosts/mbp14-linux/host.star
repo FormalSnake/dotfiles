@@ -1,16 +1,18 @@
 load("//lib/keys.star", "AUTHORIZED_KEYS")
+load("//hosts/mbp14-linux/flexoki/flexoki.star", "FLEXOKI")
 load("//hosts/mbp14-linux/scroll/scroll.star", "SCROLL")
 load("//lib/tree.star", "tree")
 load("//modules/apps.star", "apps")
 load("//modules/fastfetch/fastfetch.star", "fastfetch")
 load("//modules/fspec.star", "fspec")
+load("//modules/home/apps.star", "FLATPAKS", "TOOLS")
 load("//modules/home/home.star", "home")
 load("//modules/home/sunbird.star", "sunbird")
 load("//modules/linux/ghostty.star", "GHOSTTY")
 load("//modules/linux/packages.star", "for_distro")
 load("//modules/linux/secrets.star", "linux_secrets")
 load("//modules/linux/store.star", "FONTS")
-load("//modules/my_apps.star", "meshtop")
+load("//modules/my_apps.star", "my_apps")
 load("//modules/tools.star", "cli", "tools")
 
 # The mbp14 booted into Aurora Silicon on Arch Linux ARM: a dev client with GNOME, like its macOS
@@ -21,11 +23,26 @@ load("//modules/tools.star", "cli", "tools")
 GNOME = [
     "gdm", "gnome-shell-aurora", "mutter-aurora", "gnome-control-center-aurora", "gnome-settings-daemon-aurora",
     "aurora-gnome-topbar", "gnome-keyring", "gnome-tweaks", "gnome-extensions-app", "nautilus", "gvfs",
-    "xdg-desktop-portal-gnome", "xorg-xwayland-aurora",
+    "xdg-desktop-portal-gnome", "xorg-xwayland-aurora", "gnome-shell-extensions", "adw-gtk-theme",
+]
+
+APPS = [
+    "loupe", "papers", "gnome-text-editor", "celluloid", "snapshot", "gnome-calculator", "gnome-calendar",
+    "gnome-clocks", "gnome-system-monitor", "gnome-disk-utility", "file-roller", "qbittorrent",
+    # What Celluloid and the store's apps load at runtime.
+    "gst-plugins-good", "gst-plugins-bad", "gst-libav", "libnotify", "libsecret", "webkit2gtk-4.1",
+    "noto-fonts", "noto-fonts-cjk", "noto-fonts-emoji", "ttf-liberation",
+]
+
+# The entries and icons of store apps that bring none of their own.
+ENTRIES = [
+    file("~/.local/share/" + p, src = "modules/linux/home/.local/share/" + p)
+    for p in ["applications/%s.desktop" % n for n in ["Beeper", "dev.formalsnake.formalmusic", "dev.formalsnake.messages"]] +
+             ["icons/hicolor/512x512/apps/%s.png" % n for n in ["beepertexts", "dev.formalsnake.formalmusic", "dev.formalsnake.messages"]]
 ]
 
 # corepack: Arch ships it apart from nodejs, and the pnpm shim in modules/tools.star runs it.
-PACKAGES = GNOME + for_distro("arch", cli("linux") + [
+PACKAGES = GNOME + APPS + for_distro("arch", cli("linux") + [
     "gcc", "make", "pkgconf", "rustup", "tree-sitter", "tar", "openssh", "docker", "corepack", "flatpak",
     "wl-clipboard", "socat", "usbutils",
 ])
@@ -49,5 +66,5 @@ mbp14_linux = host(
     locale = "en_US.UTF-8",
     timezone = "Atlantic/Canary",
     users = [user("kyandesutter", uid = 1000, shell = "fish", groups = ["wheel", "docker"])],
-    modules = [fspec, SYSTEM, linux_secrets(), tools, meshtop(), apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL],
+    modules = [fspec, SYSTEM, linux_secrets(), tools, my_apps, apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL, FLEXOKI, FLATPAKS, TOOLS, ENTRIES],
 )

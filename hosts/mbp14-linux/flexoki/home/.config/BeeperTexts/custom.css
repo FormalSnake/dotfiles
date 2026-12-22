@@ -1,0 +1,190 @@
+/*
+ * matugen -> Beeper (Beeper Desktop v4), rendered into
+ * ~/.config/BeeperTexts/custom.css, the file Beeper's
+ * Settings > Appearance > Custom CSS opens. Beeper does not watch it: it reads
+ * the file at launch and on its "Reload CSS" button, so a wallpaper change
+ * reaches Beeper at its next start. That is why this template has no post_hook
+ * (bouncing a chat client on every palette change costs more than it gives).
+ *
+ * Beeper's stylesheet is two layers: a base ladder (--color-base-gray-NN,
+ * --color-base-system-blue-NN, --color-bg/fg/primary) and semantic tokens built
+ * out of it (--color-background-app, --color-background-message-bubble-*,
+ * --color-text-primary, and about a hundred more). Setting the base layer
+ * carries almost all of them. Reference copy of both layers, and the source for
+ * the mappings here: github.com/beeper/themes, current-v4/variables.css.
+ *
+ * One :root block, no @media (prefers-color-scheme). Beeper drives that query
+ * from its own Appearance setting rather than from the desktop, so a template
+ * split across it follows Beeper's idea of light and dark and can land inverted
+ * against the shell (found 2026-09-07: e1504g in light, portal reporting light,
+ * Beeper rendering the dark half). matugen has already resolved the shell's
+ * mode by the time this file is written, so `.default` is the mode, and one
+ * block that overrides both of Beeper's is immune to what Beeper thinks. Beeper
+ * still styles its own non-token surfaces (images, embedded web views) off that
+ * setting, so leaving its Appearance on "match system" is still worth doing.
+ *
+ * Two consequences of dropping the query, both handled below rather than left
+ * to Beeper:
+ *
+ * - Text and icons on an accent background are hardcoded white in Beeper's
+ *   sheet, which fails on M3's dark `primary` (a tone-80 pastel). They are
+ *   repointed at on_primary, the role that pairs with whatever `primary` is in
+ *   the resolved mode.
+ * - Every translucent surface is rgba(black) in Beeper's light half and
+ *   rgba(white) in its dark half, so under a wrong-mode Beeper the hovers and
+ *   borders wash out. They are rebuilt at the same alphas off --color-fg, which
+ *   is dark on a light palette and light on a dark one by construction.
+ *
+ * Nothing here sets Beeper's parallel `--*-rgb` triplets, and none may be added
+ * back from the red/green/blue channel fields: under a pinned palette
+ * (FormalShell's Zenbones and Flexoki wallpapers, shell/Theme/palette.js) the
+ * hex fields carry the pinned colour while the channel fields still carry the
+ * wallpaper-derived one, so a token and its triplet come out as two different
+ * colours. Everything that consumed a triplet is redefined here off hex.
+ *
+ * The token names come from the community themes in that repo, which reach
+ * further into the v4 UI (the preferences and command bar surfaces) than its
+ * variables.css excerpt does.
+ */
+:root {
+  --color-bg: #100f0f;
+  --color-fg: #cecdc3;
+  --color-primary: #4385be;
+
+  /* The raw poles. Beeper's light half paints real surfaces with base-white
+     (the settings cards, the elevated menus, secondary buttons), so leaving it
+     literal is what put white cards under light-on-dark text when its settings
+     window resolved light while its main window resolved dark. Every other
+     consumer of these two (text on accent, the rgba() overlays) is redefined
+     below, so repointing them at the palette is safe. */
+  --color-base-white: #100f0f;
+  --color-base-black: #cecdc3;
+
+  /* The same trap one layer down: this trio is a fixed dark grey, and Beeper's
+     light half writes secondary text with it. On a themed surface that is dark
+     ink on a dark card, which is what was still washing out the settings
+     window after the poles were fixed. They are ink, so they take ink roles. */
+  --color-base-gray-dark-50: #cecdc3;
+  --color-base-gray-dark-70: #cecdc3;
+  --color-base-gray-dark-80: #878580;
+
+  /* 10-60 are the surface ladder (app background, panels, elevated menus,
+     received message bubbles at 40), 70-90 borders and disabled fills, 100-120
+     text and icons. The ladder runs background to foreground in both of
+     Beeper's modes, so the roles below suit either one. */
+  --color-base-gray-10: #100f0f;
+  --color-base-gray-20: #1c1b1a;
+  --color-base-gray-30: #282726;
+  --color-base-gray-40: #343331;
+  --color-base-gray-50: #343331;
+  --color-base-gray-60: #403e3c;
+  --color-base-gray-70: #403e3c;
+  --color-base-gray-80: #403e3c;
+  --color-base-gray-85: #575653;
+  --color-base-gray-90: #575653;
+  --color-base-gray-100: #878580;
+  --color-base-gray-110: #878580;
+  --color-base-gray-120: #cecdc3;
+
+  /* Accent. 90 is the resting accent surface (sent bubbles, selected thread,
+     primary button), 100 and 110 its pressed steps, 80 the disabled fill.
+     Material hands over one role per slot rather than a tone ramp, so the steps
+     are mixed: pressed moves toward --color-fg and disabled toward --color-bg,
+     which darkens on a light palette and lightens on a dark one, the direction
+     Beeper's own two palettes move. */
+  --color-base-system-blue-90: #4385be;
+  --color-base-system-blue-100: color-mix(in oklab, #4385be, #cecdc3 12%);
+  --color-base-system-blue-110: color-mix(in oklab, #4385be, #cecdc3 20%);
+  --color-base-system-blue-80: color-mix(in oklab, #4385be, #100f0f 30%);
+
+  /* On the accent: on_primary rather than Beeper's hardcoded white. */
+  --color-text-on-accent: #100f0f;
+  --color-text-on-accent-weak: color-mix(in srgb, #100f0f 70%, transparent);
+  --color-icon-on-accent: color-mix(in srgb, #100f0f 75%, transparent);
+  --color-icon-on-accent-strong: color-mix(in srgb, #100f0f 90%, transparent);
+  --color-icon-on-accent-weak: color-mix(in srgb, #100f0f 40%, transparent);
+
+  /* The translucent layer, at Beeper's own alphas. */
+  --color-background-button-translucent: color-mix(in srgb, var(--color-fg) 10%, transparent);
+  --color-background-button-translucent-active: color-mix(in srgb, var(--color-fg) 15%, transparent);
+  --color-background-button-translucent-disabled: color-mix(in srgb, var(--color-fg) 5%, transparent);
+  --color-background-sidebar-thread-focus: color-mix(in srgb, var(--color-fg) 10%, transparent);
+  --color-background-sidebar-thread-selected-unfocused: color-mix(in srgb, var(--color-fg) 15%, transparent);
+  --color-background-selected-secondary: color-mix(in srgb, var(--color-fg) 10%, transparent);
+  --color-background-kbd: color-mix(in srgb, var(--color-fg) 15%, transparent);
+  --color-background-scrollbar: color-mix(in srgb, var(--color-fg) 30%, transparent);
+  --color-background-scrollbar-hover: color-mix(in srgb, var(--color-fg) 50%, transparent);
+  --color-background-tag: color-mix(in srgb, var(--color-fg) 10%, transparent);
+  --color-border-translucent: color-mix(in srgb, var(--color-fg) 10%, transparent);
+  --color-border-translucent-strong: color-mix(in srgb, var(--color-fg) 15%, transparent);
+  --color-border-translucent-strongest: color-mix(in srgb, var(--color-fg) 50%, transparent);
+  --color-border-translucent-weak: color-mix(in srgb, var(--color-fg) 5%, transparent);
+  --color-text-translucent: color-mix(in srgb, var(--color-fg) 90%, transparent);
+  --color-text-translucent-subtle: color-mix(in srgb, var(--color-fg) 50%, transparent);
+  --color-text-translucent-weak: color-mix(in srgb, var(--color-fg) 70%, transparent);
+  --color-icon-translucent: color-mix(in srgb, var(--color-fg) 60%, transparent);
+  --color-icon-translucent-strong: color-mix(in srgb, var(--color-fg) 90%, transparent);
+  --color-icon-translucent-subtle: color-mix(in srgb, var(--color-fg) 30%, transparent);
+  --color-icon-translucent-weak: color-mix(in srgb, var(--color-fg) 40%, transparent);
+
+  /* The semantic layer, stated outright rather than derived. Beeper picks its
+     light or dark derivation per window (its settings window and its main
+     window disagreed on 2026-09-07), and only these names reach the pixels, so
+     pinning them here is what makes the result independent of that. */
+  --color-background-app: #100f0f;
+  --color-background-app-weak: #1c1b1a;
+  --color-background-elevated: #282726;
+  --color-background-elevated-hover: #343331;
+  --color-background-grouped: #282726;
+  --color-background-grouped-weak: #1c1b1a;
+  --color-background-object: #343331;
+  --color-background-input: #343331;
+  --color-background-message-active: #343331;
+  --color-background-message-bubble-received: #343331;
+  --color-background-message-bubble-linked: #100f0f;
+  --color-background-button-secondary: #343331;
+  --color-background-button-secondary-active: #403e3c;
+  --color-background-button-secondary-disabled: #282726;
+  --color-background-menu-opaque: #343331;
+  --color-background-header-right-opaque: #282726;
+  --color-background-sidebar-opaque: #1c1b1a;
+  --color-background-commandbar-opaque: #343331;
+  --color-background-preferences-option-selected: #403e3c;
+  --color-surface: #100f0f;
+  /* Reaction chips and their kin. Neutral containers on purpose: Material's
+     secondary and tertiary are contrasting hues by design, which showed up as
+     pink chips against a palette whose accent is nowhere near it. */
+  --color-secondary-container: #403e3c;
+  --color-tertiary-container: #343331;
+
+  --color-background-button-primary: var(--color-base-system-blue-90);
+  --color-background-button-primary-active: var(--color-base-system-blue-100);
+  --color-background-button-primary-disabled: var(--color-base-system-blue-80);
+  --color-background-message-bubble-sent: var(--color-base-system-blue-90);
+  --color-background-selected-primary: var(--color-base-system-blue-90);
+  --color-background-menu-option-hover: var(--color-base-system-blue-90);
+  --color-background-selected: var(--color-base-system-blue-90);
+  --color-background-sidebar-thread-selected: var(--color-base-system-blue-90);
+  --color-background-commandbar-command-highlighted: var(--color-base-system-blue-90);
+
+  --color-border-neutrals: #403e3c;
+  --color-border-neutrals-strong: #575653;
+  --color-border-neutrals-weak: #403e3c;
+  --color-border-input: #403e3c;
+  --color-border-input-active: #575653;
+
+  --color-text-neutrals: #cecdc3;
+  --color-text-neutrals-subtle: #878580;
+  --color-text-neutrals-weak: #878580;
+  --color-icon-neutrals: #878580;
+  --color-icon-neutrals-strong: #cecdc3;
+  --color-icon-neutrals-subtle: #575653;
+  --color-icon-neutrals-weak: #878580;
+  --color-key-bottom-bg: #403e3c;
+
+  /* The three surfaces Beeper builds from a ladder entry plus alpha. */
+  --color-background-sidebar: color-mix(in srgb, #1c1b1a 80%, transparent);
+  --color-background-header-right: color-mix(in srgb, #282726 90%, transparent);
+  --color-background-menu: color-mix(in srgb, #343331 90%, transparent);
+  --right-pane-bg: var(--color-bg);
+}

@@ -83,7 +83,7 @@ mkdir -p "$FSPEC_OUT/vulkan/implicit_layer.d"
 install -Dm644 packaging/linux/dev.formalsnake.formalpacer.desktop "$FSPEC_OUT/applications/dev.formalsnake.formalpacer.desktop"
 install -Dm644 packaging/linux/dev.formalsnake.formalpacer.png "$FSPEC_OUT/icons/hicolor/512x512/apps/dev.formalsnake.formalpacer.png"
 """ % (
-    ZIG,
+    ZIG % "x86_64",
     _formalpacer_manifest("VK_LAYER_FORMALSTUDIO_formalpacer", "libformalpacer_layer.so", 64),
     _formalpacer_manifest("VK_LAYER_FORMALSTUDIO_formalpacer_32", "i686/libformalpacer_layer.so", 32),
 )

@@ -1,0 +1,23 @@
+{
+  "canvas": "#100f0f",
+  "sidebar": "#1c1b1a",
+  "sidebarBorder": "#282726",
+  "raised": "#282726",
+  "raisedHover": "#343331",
+  "overlay": "#343331",
+  "overlayBorder": "#403e3c",
+  "separator": "#403e3c",
+  "text": "#cecdc3",
+  "secondary": "#878580",
+  "tertiary": "#575653",
+  "ghost": "#403e3c",
+  "accent": "#4385be",
+  "onAccent": "#100f0f",
+  "danger": "#d14d41",
+  "warning": "#d0a215",
+  "online": "#879a39",
+  "progress": "#4385be",
+  "progressTrack": "#403e3c",
+  "nowPlaying": "#4385be",
+  "scrim": "#100f0f"
+}

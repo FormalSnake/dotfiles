@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Recolours the installed GNOME Shell's own dark style into Flexoki, as a user theme.
+
+It runs before each session starts, so the theme always matches the shell that is installed.
+"""
+import pathlib
+import re
+
+from gi.repository import Gio
+
+RESOURCE = "/usr/share/gnome-shell/gnome-shell-theme.gresource"
+STYLE = "/org/gnome/shell/theme/"
+OUT = pathlib.Path.home() / ".local/share/themes/Flexoki/gnome-shell/gnome-shell.css"
+
+# The shell's greys, by brightness, and the Flexoki tone each stands for.
+RAMP = [(0x00, "100f0f"), (0x24, "100f0f"), (0x30, "1c1b1a"), (0x38, "282726"), (0x49, "343331"),
+        (0x58, "403e3c"), (0x9b, "878580"), (0xb3, "9f9d96"), (0xde, "cecdc3"), (0xff, "cecdc3")]
+ACCENT = {"-st-accent-color": "#4385be", "-st-accent-fg-color": "#fffcf0"}
+
+
+def rgb(text):
+    return [int(text[i:i + 2], 16) for i in (0, 2, 4)]
+
+
+def tone(match):
+    color = rgb(match[1])
+    if max(color) - min(color) > 12:
+        return match[0]
+    level = sum(color) / 3
+    for (low, start), (high, end) in zip(RAMP, RAMP[1:]):
+        if level <= high:
+            part = (level - low) / (high - low)
+            return "#" + "".join("%02x" % round(a + (b - a) * part) for a, b in zip(rgb(start), rgb(end)))
+    return match[0]
+
+
+css = Gio.Resource.load(RESOURCE).lookup_data(STYLE + "gnome-shell-dark.css", 0).get_data().decode()
+css = re.sub(r"#([0-9a-fA-F]{6})\b", tone, css)
+css = re.sub("|".join(sorted(ACCENT, key=len, reverse=True)), lambda m: ACCENT[m[0]], css)
+css = re.sub(r"""url\((["']?)(?!resource:|file:|/)([^"')]+)\1\)""", r'url("resource://%s\2")' % STYLE, css)
+OUT.parent.mkdir(parents=True, exist_ok=True)
+OUT.write_text(css)

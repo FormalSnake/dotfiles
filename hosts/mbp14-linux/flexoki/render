@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Writes home/ from the matugen templates the FormalShell hosts use, in Flexoki.
+
+FormalShell renders these on every wallpaper change. GNOME has nothing that does, so this host
+gets them once, in the palette. The roles are FormalShell's crates/fs-theme/src/flexoki.rs,
+material_roles(). Run it again after a template changes.
+"""
+import pathlib
+import re
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+TEMPLATES = ROOT / "modules/linux/home/.config/matugen/templates"
+
+BASE = dict(paper="#fffcf0", black="#100f0f", b50="#f2f0e5", b100="#e6e4d9", b150="#dad8ce", b200="#cecdc3",
+            b300="#b7b5ac", b500="#878580", b600="#6f6e69", b700="#575653", b800="#403e3c", b850="#343331",
+            b900="#282726", b950="#1c1b1a")
+# 400, 600, 150, 900, 100, 800
+HUES = dict(
+    red=("#d14d41", "#af3029", "#fdb2a2", "#3e1715", "#ffcabb", "#6c201c"),
+    orange=("#da702c", "#bc5215", "#fcc192", "#40200d", "#fed3af", "#71320d"),
+    yellow=("#d0a215", "#ad8301", "#f1d67e", "#3a2d04", "#f6e2a0", "#664d01"),
+    green=("#879a39", "#66800b", "#cdd597", "#252d09", "#dde2b2", "#3d4c07"),
+    cyan=("#3aa99f", "#24837b", "#a2dece", "#122f2c", "#bfe8d9", "#164f4a"),
+    blue=("#4385be", "#205ea6", "#abcfe2", "#12253b", "#c6dde8", "#163b66"),
+    purple=("#8b7ec8", "#5e409d", "#d3cae6", "#261c39", "#e2d9e9", "#3c2a62"),
+    magenta=("#ce5d97", "#a02f6f", "#f9b9cf", "#39172b", "#fccfda", "#641f46"),
+)
+SURFACES = dict(
+    background=("black", "paper"), on_background=("b200", "black"), surface=("black", "paper"),
+    on_surface=("b200", "black"), surface_dim=("black", "b100"), surface_bright=("b800", "paper"),
+    surface_container_lowest=("black", "paper"), surface_container_low=("b950", "b50"),
+    surface_container=("b900", "b100"), surface_container_high=("b850", "b150"),
+    surface_container_highest=("b800", "b200"), surface_variant=("b900", "b100"),
+    on_surface_variant=("b500", "b600"), inverse_surface=("b200", "black"),
+    inverse_on_surface=("black", "paper"), outline=("b700", "b300"), outline_variant=("b800", "b150"),
+    scrim=("black", "black"), shadow=("black", "black"),
+)
+ACCENTS = dict(primary="blue", secondary="cyan", tertiary="orange", error="red")
+
+OUTPUTS = {
+    "btop.theme.tmpl": ".config/btop/themes/dank.theme",
+    "yazi-flavor.toml.tmpl": ".config/yazi/flavors/dank.yazi/flavor.toml",
+    "sunbird.theme.css.tmpl": ".local/share/discord-phoenix/sunbird/themes/matugen.theme.css",
+    "beeper.css.tmpl": ".config/BeeperTexts/custom.css",
+    "formalmusic.json.tmpl": ".config/formalmusic/theme.json",
+    "messages.json.tmpl": ".config/messages/theme.json",
+}
+
+
+def roles(light):
+    out = {role: BASE[pair[light]] for role, pair in SURFACES.items()}
+    for role, name in ACCENTS.items():
+        hue = HUES[name]
+        out[role] = hue[light]
+        out["on_" + role] = BASE["paper" if light else "black"]
+        out[role + "_container"] = hue[4 if light else 3]
+        out["on_%s_container" % role] = hue[5 if light else 2]
+    for name, hue in HUES.items():
+        out[name], out[name + "_alt"] = hue[light], hue[not light]
+    return out
+
+
+MODES = {"dark": roles(0), "light": roles(1)}
+MODES["default"] = MODES["dark"]
+
+
+def value(match):
+    expression = match[1].strip()
+    if expression == "mode":
+        return "dark"
+    _, role, mode, form = expression.split(".")
+    color = MODES[mode][role]
+    if form == "hex":
+        return color
+    if form == "hex_stripped":
+        return color[1:]
+    at = {"red": 1, "green": 3, "blue": 5}[form]
+    return str(int(color[at:at + 2], 16))
+
+
+def render(source, dest):
+    path = HERE / "home" / dest
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(re.sub(r"\{\{(.*?)\}\}", value, source.read_text()))
+
+
+for name, dest in OUTPUTS.items():
+    render(TEMPLATES / name, dest)
+for toolkit in ("gtk-3.0", "gtk-4.0"):
+    render(HERE / "gtk.css.tmpl", ".config/%s/gtk.css" % toolkit)

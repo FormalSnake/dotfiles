@@ -1,6 +1,6 @@
 load("//lib/paths.star", "brew_of")
 load("//lib/tree.star", "tree")
-load("//modules/home/apps.star", "FLATPAKS", "TOOLS")
+load("//modules/home/apps.star", "FLATPAKS", "LADYBIRD", "TOOLS")
 load("//modules/home/claude.star", "claude")
 load("//modules/home/discord.star", "DISCORD")
 load("//modules/home/hidden_apps.star", "HIDDEN_APPS")
@@ -34,7 +34,7 @@ def home(linked = [], desktop = True):
             gh = '\thelper = ""\n\thelper = "%s/bin/gh auth git-credential"\n' % brew_of(host)
             files.append(file("~/.config/git/gh", content = "".join(['[credential "https://%s"]\n%s' % (h, gh) for h in ["gist.github.com", "github.com"]])))
         if linux and desktop:
-            files += SERVICES + HIDDEN_APPS + FLATPAKS + DISCORD + sunbird(host) + TOOLS
+            files += SERVICES + HIDDEN_APPS + FLATPAKS + LADYBIRD + DISCORD + sunbird(host) + TOOLS
         return files
     return module
 

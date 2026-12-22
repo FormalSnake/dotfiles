@@ -7,7 +7,8 @@ LIBEXEC = "/usr/local/libexec"
 # git() builds that link system libraries run in the target's distro, so the sonames match.
 TUMBLEWEED = "registry.opensuse.org/opensuse/tumbleweed"
 CACHYOS = "docker.io/cachyos/cachyos-v3"
-IMAGES = {"opensuse-tumbleweed": TUMBLEWEED, "cachyos": CACHYOS}
+# Arch Linux ARM has no image of its own. Debian's libraries carry the same sonames and an older glibc.
+IMAGES = {"opensuse-tumbleweed": TUMBLEWEED, "cachyos": CACHYOS, "arch": "docker.io/library/debian:trixie"}
 
 def built_in(host, deps):
     """A git() build's image and deps for `host`: its distro's image, and `deps[host.distro]`,

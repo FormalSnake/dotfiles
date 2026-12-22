@@ -23,10 +23,15 @@ ND_DEPS = {
         "libxkbcommon-x11", "wayland", "vulkan-icd-loader", "vulkan-headers", "libx11", "alsa-lib", "dbus",
         "openssl",
     ],
+    "arch": [
+        "gcc", "g++", "make", "pkgconf", "git", "curl", "ca-certificates", "tar", "xz-utils", "libfontconfig-dev",
+        "libfreetype-dev", "libxkbcommon-dev", "libxkbcommon-x11-dev", "libwayland-dev", "libvulkan-dev",
+        "libx11-dev", "libasound2-dev", "libdbus-1-dev", "libssl-dev",
+    ],
 }
 
 # libghostty-vt builds with zig 0.16.0.
-ZIG = "https://ziglang.org/download/0.16.0/zig-x86_64-linux-0.16.0.tar.xz"
+ZIG = "https://ziglang.org/download/0.16.0/zig-%s-linux-0.16.0.tar.xz"
 
 # The AppImage's bundled libs are older copies of the distro's, so only the binaries are kept.
 KOPUZ_LINUX = """set -e
@@ -68,9 +73,11 @@ def _nd_app(host, name, app):
     the bare binary on Linux."""
     url = "https://github.com/" + app.get("repo", "FormalStudio/" + name)
     if host.platform.is_linux:
-        steps = [
+        # Debian's cargo is older than some of these ask for.
+        debian = host.distro == "arch"
+        steps = (["rustup -q default stable"] if debian else []) + [
             'mkdir -p "$FSPEC_SRC.zig"',
-            'curl -fsSL %s | tar -xJ -C "$FSPEC_SRC.zig" --strip-components 1' % ZIG,
+            'curl -fsSL %s | tar -xJ -C "$FSPEC_SRC.zig" --strip-components 1' % (ZIG % host.platform.arch),
             'PATH="$FSPEC_SRC.zig:$PATH" cargo build --release --locked --package ' + name,
             'install -Dm755 target/release/%s "$FSPEC_OUT/bin/%s"' % (name, name),
         ]
@@ -100,7 +107,7 @@ def _nd_app(host, name, app):
             share[dest] = dest
         return pkg(
             name,
-            source = git(url, rev = app["rev"], image = IMAGES[host.distro], deps = [app["rust"]] + ND_DEPS[host.distro]),
+            source = git(url, rev = app["rev"], image = IMAGES[host.distro], deps = ["rustup" if debian else app["rust"]] + ND_DEPS[host.distro]),
             build = _sh(*steps),
             share = share,
         )
@@ -149,7 +156,9 @@ def meshtop(mac = False, apps = None):
 
 def my_apps(host):
     linux = host.platform.is_linux
-    return [_nd_app(host, name, app) for name, app in APPS.items() if linux or not app.get("linux_only")] + ([
+    # kopuz has no ARM Linux release, and the one ARM Linux host can boot macOS for a Mac app.
+    arm_linux = linux and host.platform.arch == "aarch64"
+    return [_nd_app(host, name, app) for name, app in APPS.items() if linux or not app.get("linux_only")] + ([] if arm_linux else [
         # A desktop music player, released as a Linux AppImage.
         # The AppImage carries its own kopuzd.
         pkg(
@@ -165,4 +174,4 @@ def my_apps(host):
     ] + ([
         # Runs Mac apps; mac(...) packages install through it.
         pkg("atoll", version = "0.1.10", source = github("FormalStudio/atoll")),
-    ] if linux else [])
+    ] if linux and not arm_linux else [])

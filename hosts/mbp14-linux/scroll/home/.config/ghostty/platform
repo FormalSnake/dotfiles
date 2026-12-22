@@ -1,1 +1,3 @@
+font-family = GeistMono Nerd Font
 mouse-scroll-multiplier = precision:0.25,discrete:3
+theme = light:Flexoki Light,dark:Flexoki Dark

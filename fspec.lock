@@ -73,6 +73,9 @@ name = "apostrophe"
 source = "flatpak:org.gnome.gitlab.somas.Apostrophe"
 version = "3.5"
 
+[pkg.aarch64-linux]
+commit = "f173378d3ef83717921286571406b2e4bae16421c25346ce18e9d3b2bf801d22"
+
 [pkg.any]
 commit = "eebf714c88801c14b0c5bd343088f8a6cbadad29de22c61d345a7a47c795917a"
 
@@ -121,7 +124,17 @@ version = "0.27.0"
 [[pkg]]
 name = "beeper"
 source = "brew:cask"
-version = "4.3.386"
+version = "4.3.448"
+
+[[pkg]]
+name = "beeper"
+source = "url:https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.73-arm64.AppImage"
+
+[pkg.aarch64-linux]
+url = "https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.73-arm64.AppImage"
+hash = "sha256-kWlKMZdicJ+DhGgYXCTqvSCYinI9QD0pJD4nb4yYdpI="
+elf = "aarch64"
+elf_of = "71532f84"
 
 [[pkg]]
 name = "beeper"
@@ -135,6 +148,11 @@ hash = "sha256-j6HTTqU7+z8AJ20hYgia6wOH0/n3gxrUocCpMPmgQvQ="
 name = "bibata"
 source = "github:ful1e5/Bibata_Cursor"
 version = "2.0.7"
+
+[pkg.aarch64-linux]
+url = "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Classic.tar.xz"
+hash = "sha256-fTSVhk5bvvAvXnfedgspBZA7Y8cUlaeO9jBtGaO1Vtg="
+elf = "none"
 
 [pkg.x86_64-linux]
 url = "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Classic.tar.xz"
@@ -1094,8 +1112,11 @@ name = "moonlight"
 source = "flatpak:com.moonlight_stream.Moonlight"
 version = "6.2.0"
 
+[pkg.aarch64-linux]
+commit = "66ff110dd36310c1a98cb56d200623cf1c32183b13f9be11949039b635d97b88"
+
 [pkg.any]
-commit = "3cb5303c4fd94ca0df3678c032dbc2c0d52f3a29970213ff6c52798d4456f402"
+commit = "8b35aa70501f6a368e9c7f897e7a88f84074d107959840aafdac203924d7feb0"
 
 [[pkg]]
 name = "mosh"
@@ -1371,15 +1392,18 @@ hash = "sha512-Q2SC29YDY30+qrfNA7Auv4etGqe++FYT3bionmpnKi3kd1xgisI/ohSyrrLqD9N5U
 [[pkg]]
 name = "signal"
 source = "brew:cask"
-version = "8.37.0"
+version = "8.39.3"
 
 [[pkg]]
 name = "signal"
 source = "flatpak:org.signal.Signal"
-version = "8.37.0"
+version = "8.39.3"
+
+[pkg.aarch64-linux]
+commit = "832a4d5d2d50dc6b7ee615b98175099a4db2e1673a9aca21442f4ebc81941ec2"
 
 [pkg.any]
-commit = "d469e1ccbfbb932bd86557de80273d08fb9ff1211ba164d2f1564779bfddaec9"
+commit = "d1fbddffdc366f3392fc8c334526dc2f92cad72f22fa7f07ea48936d15ebad7e"
 
 [[pkg]]
 name = "slirp4netns"

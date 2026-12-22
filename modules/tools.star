@@ -89,8 +89,12 @@ def arch_vendor(host):
             pkg(
                 "1password",
                 source = url("https://downloads.1password.com/linux/tar/stable/%s/1password-8.12.48.%s.tar.gz" % (("aarch64", "arm64") if arm else ("x86_64", "x64"))),
-                build = sh('cp -a "$FSPEC_SRC"/*/. "$FSPEC_OUT/"'),
+                build = sh('cp -a "$FSPEC_SRC"/*/. "$FSPEC_OUT/" && sed -i "s|^Exec=/opt/1Password/1password|Exec=/usr/bin/1password|" "$FSPEC_OUT/resources/com.onepassword.OnePassword.desktop"'),
                 bins = ["1password"],
+                share = dict([("applications/com.onepassword.OnePassword.desktop", "resources/com.onepassword.OnePassword.desktop")] + [
+                    ("icons/hicolor/%s/apps/1password.png" % s, "resources/icons/hicolor/%s/apps/1password.png" % s)
+                    for s in ["32x32", "64x64", "256x256", "512x512"]
+                ]),
             ),
             usr_bin("1password"),
         ],

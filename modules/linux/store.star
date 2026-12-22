@@ -129,6 +129,21 @@ BIBATA = pkg(
     share = {"icons/Bibata-Modern-Classic": "Bibata-Modern-Classic"},
 )
 
+COLLOID = lambda host: pkg(
+    "colloid-icon-theme",
+    source = git(
+        "https://github.com/vinceliuice/Colloid-icon-theme",
+        rev = "e3a8f89fac888af715233f8f8ef0a5b1e350f0dd",
+        **built_in(host, {
+            "opensuse-tumbleweed": ["bash", "sed", "findutils", "gtk3-tools"],
+            "cachyos": ["bash", "sed", "findutils", "gtk-update-icon-cache"],
+            "arch": ["bash", "sed", "findutils", "gtk-update-icon-cache"],
+        })
+    ),
+    build = sh('cd "$FSPEC_SRC" && mkdir -p "$FSPEC_OUT/icons" && bash ./install.sh -d "$FSPEC_OUT/icons" -s default -t default'),
+    share = {"icons/" + t: "icons/" + t for t in ["Colloid", "Colloid-Light", "Colloid-Dark"]},
+)
+
 FONTS = [
     pkg(
         "geist-font",
@@ -152,19 +167,7 @@ STORE = FONTS + [
         share = {"python/streamdeck": "streamdeck-0.10.0/src"},
     ),
     BIBATA,
-    lambda host: pkg(
-        "colloid-icon-theme",
-        source = git(
-            "https://github.com/vinceliuice/Colloid-icon-theme",
-            rev = "e3a8f89fac888af715233f8f8ef0a5b1e350f0dd",
-            **built_in(host, {
-                "opensuse-tumbleweed": ["bash", "sed", "findutils", "gtk3-tools"],
-                "cachyos": ["bash", "sed", "findutils", "gtk-update-icon-cache"],
-            })
-        ),
-        build = sh('cd "$FSPEC_SRC" && mkdir -p "$FSPEC_OUT/icons" && bash ./install.sh -d "$FSPEC_OUT/icons" -s default -t default'),
-        share = {"icons/" + t: "icons/" + t for t in ["Colloid", "Colloid-Light", "Colloid-Dark"]},
-    ),
+    COLLOID,
     # Without it FormalShell's gtk-theme setting leaves GTK3 apps light.
     pkg(
         "adw-gtk3",

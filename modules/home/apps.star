@@ -36,6 +36,10 @@ FLATPAKS = [
     pkg("apostrophe", source = flatpak("org.gnome.gitlab.somas.Apostrophe")),
     # Remote desktop into a Sunshine host.
     pkg("moonlight", source = flatpak("com.moonlight_stream.Moonlight")),
+]
+
+# x86 only.
+LADYBIRD = [
     pkg("ladybird", source = flatpak(
         "org.ladybird.Ladybird",
         remote = "ladybird",
@@ -45,12 +49,12 @@ FLATPAKS = [
 
 TOOLS = [
     # The distro's rustup starts with no default toolchain.
-    file("~/.rustup/settings.toml", mode = "patch", owns = {"default_toolchain": "stable-x86_64-unknown-linux-gnu"}),
+    lambda host: file("~/.rustup/settings.toml", mode = "patch", owns = {"default_toolchain": "stable-%s-unknown-linux-gnu" % host.platform.arch}),
     # Its releases carry only darwin assets.
     pkg("lumen", source = git("https://github.com/jnsahaj/lumen", rev = "4ad27231c3614e3f2acbc07bc794a4e8fde06fbf")),
-    pkg(
+    lambda host: pkg(
         "beeper",
-        source = url("https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.73-x86_64.AppImage"),
+        source = url("https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.73-%s.AppImage" % ("arm64" if host.platform.arch == "aarch64" else "x86_64")),
         build = sh(BEEPER_BUILD),
     ),
 ]
