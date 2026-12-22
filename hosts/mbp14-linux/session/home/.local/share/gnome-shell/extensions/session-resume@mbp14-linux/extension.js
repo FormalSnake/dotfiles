@@ -30,6 +30,7 @@ export default class SessionResume extends Extension {
         this._outputs = readJson(this.dir.get_child('outputs.json'));
         this._output = -1;
         this._set = [];
+        this._last = new WeakMap();
         this._rules = readJson(this.dir.get_child('rules.json'))
             .map(rule => ({appId: pattern(rule.appId), title: pattern(rule.title), workspace: rule.workspace - 1}));
         this._pending = new Map();
@@ -46,17 +47,17 @@ export default class SessionResume extends Extension {
         global.workspace_manager.connectObject('active-workspace-changed', () => this._queueSave(), this);
         for (let n = 1; n <= WORKSPACES; n++) {
             Main.wm.setCustomKeybindingHandler(`switch-to-workspace-${n}`, KEY_MODES, (...args) => this._onSwitch(n, args));
-            Main.wm.setCustomKeybindingHandler(`move-to-workspace-${n}`, KEY_MODES, (...args) => this._onMove(n, args));
+            Main.wm.setCustomKeybindingHandler(`move-to-workspace-${n}`, Shell.ActionMode.NORMAL, (...args) => this._onMove(n, args));
         }
         const windows = new Set(global.get_window_actors().map(actor => actor.meta_window));
         for (const window of [...pinned.tags.keys()]) {
             if (!windows.has(window))
                 this._untag(window);
         }
-        this._syncOutputs();
         Shell.AppSystem.get_default().connectObject('app-state-changed', () => this._queueSave(), this);
         for (const actor of global.get_window_actors())
             this._watch(actor.meta_window);
+        this._syncOutputs();
         this._register();
         if (this._restoring) {
             this._restoreTimer = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
@@ -81,14 +82,21 @@ export default class SessionResume extends Extension {
         global.backend.get_monitor_manager().disconnectObject(this);
         global.workspace_manager.disconnectObject(this);
         for (let n = 1; n <= WORKSPACES; n++) {
-            for (const name of [`switch-to-workspace-${n}`, `move-to-workspace-${n}`])
-                Main.wm.setCustomKeybindingHandler(name, KEY_MODES, Main.wm._showWorkspaceSwitcher.bind(Main.wm));
+            const handler = Main.wm._showWorkspaceSwitcher.bind(Main.wm);
+            Main.wm.setCustomKeybindingHandler(`switch-to-workspace-${n}`, KEY_MODES, handler);
+            Main.wm.setCustomKeybindingHandler(`move-to-workspace-${n}`, Shell.ActionMode.NORMAL, handler);
         }
         Shell.AppSystem.get_default().disconnectObject(this);
         for (const actor of global.get_window_actors())
             actor.meta_window.disconnectObject(this);
+        // A lock turns the extension off for a moment; anything else gives the windows back.
+        if (!Main.sessionMode.isLocked) {
+            for (const window of [...pinned.tags.keys()])
+                this._untag(window);
+        }
         this._rules = null;
         this._outputs = null;
+        this._last = null;
         this._pending = null;
         this._placed = null;
     }
@@ -203,8 +211,17 @@ export default class SessionResume extends Extension {
     }
 
     _watch(window) {
+        // The workspace a window had before the pinned output made it show on all of them.
+        const remember = () => {
+            if (!window.is_on_all_workspaces() && window.get_workspace())
+                this._last.set(window, window.get_workspace().index());
+        };
+        remember();
         window.connectObject(
-            'workspace-changed', () => this._queueSave(),
+            'workspace-changed', () => {
+                remember();
+                this._queueSave();
+            },
             'notify::minimized', () => this._onMinimized(window),
             'unmanaged', () => {
                 window.disconnectObject(this);
@@ -286,10 +303,16 @@ export default class SessionResume extends Extension {
             const window = actor.meta_window;
             if (!isAppWindow(window) || pinned.tags.has(window))
                 continue;
-            if (window.get_monitor() === output)
+            const last = this._last.get(window);
+            if (last === undefined) {
                 this._adopt(window);
-            else if (!window.is_on_all_workspaces() && set.includes(window.get_workspace().index() + 1))
-                this._pin(window, window.get_workspace().index() + 1, false);
+            } else if (set.includes(last + 1)) {
+                this._pin(window, last + 1, false);
+            } else if (window.get_monitor() === output) {
+                // It sat on one of the primary's workspaces while this output was the only one.
+                window.move_to_monitor(primary);
+                window.change_workspace_by_index(last, true);
+            }
         }
     }
 
@@ -342,11 +365,14 @@ export default class SessionResume extends Extension {
         this._queueSave();
     }
 
-    // A hidden window that is brought back by hand, from the dock or the switcher, brings its workspace.
+    // A window of the other workspace that is brought back by hand, from the dock or the switcher, brings its workspace.
     _onMinimized(window) {
-        if (this._switching || window.minimized || !pinned.hidden.delete(window))
+        if (this._switching || window.minimized)
             return;
-        this._show(pinned.tags.get(window));
+        pinned.hidden.delete(window);
+        const tag = pinned.tags.get(window);
+        if (tag !== undefined && tag !== pinned.current)
+            this._show(tag);
     }
 
     _onEntered(monitor, window) {
@@ -354,9 +380,16 @@ export default class SessionResume extends Extension {
             this._adopt(window);
     }
 
+    // Unplugging a monitor renumbers the rest and reports every window as having left, before
+    // monitors-changed. The tags have to last until _syncOutputs has read them, so this waits.
     _onLeft(monitor, window) {
-        if (monitor === this._output && window.get_monitor() !== this._output)
-            this._untag(window);
+        if (monitor !== this._output || !pinned.tags.has(window))
+            return;
+        GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+            if (this._rules && this._output >= 0 && window.get_monitor() !== this._output)
+                this._untag(window);
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     // Focus goes to the monitor a workspace is on: to its top window, or the pointer when it is empty.
