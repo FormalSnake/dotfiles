@@ -1,0 +1,6 @@
+{
+  "uuid": "session-resume@mbp14-linux",
+  "name": "Session Resume",
+  "description": "Reopens the apps that were open at logout and keeps each app on its workspace",
+  "shell-version": ["51"]
+}
