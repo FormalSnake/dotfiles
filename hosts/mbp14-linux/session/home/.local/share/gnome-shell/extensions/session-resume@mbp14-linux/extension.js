@@ -1,4 +1,5 @@
 import Gio from 'gi://Gio';
+import GioUnix from 'gi://GioUnix';
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
@@ -24,6 +25,34 @@ const pattern = text => text === undefined ? null : new RegExp(`^(?:${text})$`);
 const isAppWindow = window => window.get_window_type() === Meta.WindowType.NORMAL && !window.get_transient_for();
 const readJson = file => JSON.parse(new TextDecoder().decode(file.load_contents(null)[1]));
 
+// What a desktop file runs, without the placeholders for files and URLs.
+const command = info => info.get_commandline()?.replace(/%[a-zA-Z]/g, '').trim();
+
+function autostartCommands() {
+    const commands = new Set();
+    // An entry in the user's directory replaces the system's of the same name, hidden or not.
+    const seen = new Set();
+    for (const base of [GLib.get_user_config_dir(), ...GLib.get_system_config_dirs()]) {
+        const dir = Gio.File.new_for_path(GLib.build_filenamev([base, 'autostart']));
+        let entries;
+        try {
+            entries = dir.enumerate_children('standard::name', Gio.FileQueryInfoFlags.NONE, null);
+        } catch {
+            continue;
+        }
+        for (const entry of entries) {
+            if (!entry.get_name().endsWith('.desktop') || seen.has(entry.get_name()))
+                continue;
+            seen.add(entry.get_name());
+            // A hidden entry does not load, and one for another desktop does not start here.
+            const info = GioUnix.DesktopAppInfo.new_from_filename(dir.get_child(entry.get_name()).get_path());
+            if (info?.get_show_in(null) && command(info))
+                commands.add(command(info));
+        }
+    }
+    return commands;
+}
+
 export default class SessionResume extends Extension {
     enable() {
         this._statePath = GLib.build_filenamev([GLib.get_user_state_dir(), 'session-resume.json']);
@@ -34,6 +63,7 @@ export default class SessionResume extends Extension {
             .map(rule => ({appId: pattern(rule.appId), title: pattern(rule.title), workspace: rule.workspace - 1}));
         this._pending = new Map();
         this._placed = new WeakSet();
+        this._restored = new WeakSet();
         this._frozen = false;
         // The shell enables extensions again at every unlock; only its own start is a login.
         this._restoring = Main.layoutManager._startingUp;
@@ -98,6 +128,7 @@ export default class SessionResume extends Extension {
         this._outputs = null;
         this._pending = null;
         this._placed = null;
+        this._restored = null;
     }
 
     // Apps exit one by one at logout. The session manager asks first, so the list is taken then.
@@ -188,11 +219,15 @@ export default class SessionResume extends Extension {
         }
         if (this._set.includes(state.pinned))
             pinned.current = state.pinned;
+        const autostarted = autostartCommands();
         for (const {id, workspace} of state.apps ?? []) {
             const app = Shell.AppSystem.get_default().lookup_app(id);
             if (app?.state !== Shell.AppState.STOPPED)
                 continue;
             this._pending.set(id, workspace);
+            // The session starts this one itself; a second launch would be a second instance.
+            if (autostarted.has(command(app.get_app_info())))
+                continue;
             try {
                 app.launch(0, workspace, Shell.AppLaunchGpu.APP_PREF);
             } catch (e) {
@@ -246,21 +281,27 @@ export default class SessionResume extends Extension {
     _place(window) {
         if (this._placed.has(window) || !isAppWindow(window))
             return;
-        const appId = window.get_wm_class() ?? '';
+        const wmClass = window.get_wm_class() ?? '';
         const title = window.get_title() ?? '';
-        const rule = this._rules.find(r =>
-            (r.appId || r.title) && (!r.appId || r.appId.test(appId)) && (!r.title || r.title.test(title)));
         const app = Shell.WindowTracker.get_default().get_window_app(window)?.get_id();
-        const workspace = rule?.workspace ?? this._pending.get(app);
+        // The app id of a rule is the window's class or the name of its desktop file.
+        const ids = [wmClass, app?.replace(/\.desktop$/, '') ?? ''];
+        const rule = this._rules.find(r =>
+            (r.appId || r.title) && (!r.appId || ids.some(id => r.appId.test(id))) && (!r.title || r.title.test(title)));
+        // The class of a Wayland window arrives after the window, and a rule may only match then.
+        const workspace = rule?.workspace ?? (wmClass ? this._pending.get(app) : undefined);
         if (workspace === undefined) {
             this._adopt(window);
             return;
         }
-        const restored = this._pending.delete(app);
-        this._placed.add(window);
+        if (this._pending.delete(app))
+            this._restored.add(window);
+        // Only a rule is final: a saved workspace gives way to a rule that matches later.
+        if (rule)
+            this._placed.add(window);
         this._queueSave();
         // An app's window takes the view to its workspace, except one the login brought back.
-        const follow = rule && !restored;
+        const follow = rule && !this._restored.has(window);
         if (this._set.includes(workspace + 1)) {
             this._pin(window, workspace + 1, follow);
             if (follow)

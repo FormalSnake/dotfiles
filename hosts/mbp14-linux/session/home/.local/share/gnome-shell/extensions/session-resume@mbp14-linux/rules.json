@@ -1,6 +1,6 @@
 [
   {"appId": "[Hh]elium", "workspace": 1},
-  {"appId": "[Cc]ode|[Zz]ed|dev.zed.Zed", "workspace": 3},
+  {"appId": "[Cc]ode|[Zz]ed|dev.zed.Zed|canarycode|com.t3tools.T3Code", "workspace": 3},
   {"appId": "[Ss]lack|WhatsApp|discord|com.discord.libdiscord|[Bb]eeper|org.signal.Signal|dev.formalsnake.messages", "workspace": 4},
   {"title": "Messages", "workspace": 4},
   {"appId": "[Oo]bsidian", "workspace": 5},
