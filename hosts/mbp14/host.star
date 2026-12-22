@@ -7,6 +7,7 @@ load("//modules/darwin/remote_management.star", "remote_management")
 load("//modules/fastfetch/fastfetch.star", "fastfetch")
 load("//modules/fspec.star", "fspec")
 load("//modules/home/home.star", "home")
+load("//modules/agent_config.star", "agent_config")
 load("//modules/my_apps.star", "my_apps")
 load("//modules/spaceman/spaceman.star", "spaceman")
 load("//modules/storage-gc/storage-gc.star", "storage_gc")
@@ -96,5 +97,5 @@ mbp14 = host(
     platform = "aarch64-darwin",
     # The first account macOS setup creates.
     users = [user("kyandesutter", uid = 501, shell = "/opt/homebrew/bin/fish")],
-    modules = [fspec, tools, my_apps, apps, BREW, home(), fastfetch, darwin, remote_management, SYSTEM, HELIUM_1PASSWORD, LINEARMOUSE, storage_gc(), wallpaper_sync, claude_login_peer, spaceman, REBOOT_TO_LINUX],
+    modules = [fspec, agent_config, tools, my_apps, apps, BREW, home(), fastfetch, darwin, remote_management, SYSTEM, HELIUM_1PASSWORD, LINEARMOUSE, storage_gc(), wallpaper_sync, claude_login_peer, spaceman, REBOOT_TO_LINUX],
 )

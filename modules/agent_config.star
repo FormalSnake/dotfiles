@@ -2,8 +2,8 @@ load("//lib/launchd.star", "path_of", "poll")
 load("//lib/paths.star", "STORE", "brew_of", "home_of")
 
 # Skills, host roles and the shared memory view, from the agent-config registry, pulled every
-# hour on the hosts agents run on unattended. A checkout that has fallen behind leaves a host
-# with an old list of hosts and roles.
+# hour. A checkout that has fallen behind leaves a host with an old list of hosts and roles, and
+# without one meshtop does not know which ssh alias reaches a dual-boot host in each OS.
 DIR = "$HOME/Developer/ecosystem/agent-config"
 RUN = "test -d %s/.git || git clone -q https://github.com/FormalSnake/agent-config %s; exec %s/meshtop skills update" % (DIR, DIR, STORE)
 
