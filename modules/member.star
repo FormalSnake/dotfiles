@@ -243,6 +243,7 @@ def members(host):
     mac = host.platform.is_darwin
     out = [
         file("/etc/fspec-members", content = "".join([n + "\n" for n in _on(host.name)])),
+        file("/etc/fspec-member-ports", content = "".join(["%s %d\n" % (n, MEMBERS[n]["port"]) for n in _on(host.name)])),
         file(LIBEXEC + "/member-add", src = "modules/enroll/member-add", perms = "0755"),
         secret(
             ("/var/run/fspec/secrets" if mac else LINUX_SECRETS) + "/member-password",

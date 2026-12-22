@@ -18,7 +18,12 @@ as_member() {
 }
 if [ "${2:-}" = pair ]; then
   cd /tmp
-  as_member /opt/fspec/current/bin/t3 pair --ttl 1h --label laptop | sed -n 's/^Token: \([A-Z0-9]\{8,32\}\)$/\1/p'
+  out=$(as_member /opt/fspec/current/bin/t3 pair --ttl 1h --label laptop)
+  # The public hostname forwards to this port: no link unless the account's own server holds it.
+  port=$(printf '%s\n' "$out" | sed -n 's|^Pairing with .*(http://127\.0\.0\.1:\([0-9]*\))\.$|\1|p')
+  grep -qx "$u $port" /etc/fspec-member-ports || { echo "member-add: $u's server is not on its port" >&2; exit 1; }
+  ss -H -tlne "sport = :$port" | grep -q "uid:$(id -u "$u") " || { echo "member-add: port $port is not $u's" >&2; exit 1; }
+  printf '%s\n' "$out" | sed -n 's/^Token: \([A-Z0-9]\{8,32\}\)$/\1/p'
   exit 0
 fi
 

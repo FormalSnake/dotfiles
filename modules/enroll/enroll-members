@@ -16,7 +16,9 @@ tunnel=c84f9680-9dd6-4236-bfac-4c069c3932db
 kv() { (cd "$state" && npx --yes wrangler@4.172.1 kv "$@" --namespace-id "$namespace" --remote); }
 log() { echo "$(date -u +%FT%TZ) $*"; }
 
+umask 077
 mkdir -p "$state/adding"
+chmod 700 "$state"
 exec 9>"$state/lock"
 flock -n 9 || exit 0
 
@@ -26,9 +28,13 @@ printf '%s' "$rev" | grep -Eqx '[0-9TZ:.-]+' || exit 0
 [ "$rev" != "$(cat "$state/rev" 2>/dev/null || true)" ] || exit 0
 
 mark() { # <account> <state> <note> <request json>
-  kv key put "member:$1" "$4" --metadata "$(jq -cn --arg s "$2" --arg n "$3" '{state:$s,note:$n}')" >/dev/null
-  # The note of a ready account is its pairing link.
-  log "$1: $2 $([ "$2" = ready ] || echo "$3")"
+  # Through a file only this account reads: a ready note is a pairing link, and other accounts
+  # on this machine can read a command line.
+  entry=$(mktemp "$state/put.XXXXXX")
+  printf '%s' "$4" | jq -c --arg k "member:$1" --arg s "$2" --arg n "$3" '[{key: $k, value: tojson, metadata: {state: $s, note: $n}}]' > "$entry"
+  kv bulk put "$entry" >/dev/null
+  rm -f "$entry"
+  log "$1: $2 $([ "$2" = ready ] || printf '%s' "$3")"
 }
 
 evaluated() { fspec --spec "$spec/spec.star" eval --host skaibox; }
@@ -50,6 +56,22 @@ provision() {
     mark "$account" refused "The request is not well formed." "$request"
     return 0
   fi
+
+  # Whoever asks holds the private key: a public key is not a secret, and a ready enrollment
+  # hands out a pairing link to that account's server.
+  at=$(printf '%s' "$request" | jq -r '.at // 0')
+  claim=$(printf '%s' "$request" | jq -r '.claim // ""')
+  proof=$(mktemp "$state/proof.XXXXXX")
+  printf '%s' "$request" | jq -r '.proof // ""' > "$proof"
+  printf '%s %s\n' "$account" "$key" > "$proof.signers"
+  now=$(date +%s)
+  if ! printf '%s' "$at" | grep -Eqx '[0-9]{10}' || [ "$at" -gt $((now + 300)) ] || [ "$at" -lt $((now - 3600)) ] ||
+    ! printf '%s\n%s\n%s\n' "$account" "$at" "$claim" | ssh-keygen -Y verify -f "$proof.signers" -I "$account" -n canarycode-enroll -s "$proof" >/dev/null 2>&1; then
+    rm -f "$proof" "$proof.signers"
+    mark "$account" refused "The request is not signed with the ssh key it names. Run the installer again." "$request"
+    return 0
+  fi
+  rm -f "$proof" "$proof.signers"
 
   cd "$spec"
   if [ -n "$(git status --porcelain)" ] || [ "$(git branch --show-current)" != main ] || ! git pull -q --ff-only; then
