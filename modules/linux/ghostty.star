@@ -6,7 +6,7 @@ load("//modules/linux/store.star", "sh")
 # and D-Bus would look for it in /usr/bin.
 BUILD = """set -e
 cd "$FSPEC_SRC"
-bsdtar -xf ./*.deb "data.tar.*"
+bsdtar -xf ghostty "data.tar.*"
 bsdtar -xf data.tar.* -C "$FSPEC_OUT" --strip-components 2 ./usr
 sed -i 's|^\\(Try\\)\\{0,1\\}Exec=ghostty|\\1Exec=%s/ghostty|; s|^DBusActivatable=true|DBusActivatable=false|' "$FSPEC_OUT/share/applications/com.mitchellh.ghostty.desktop"
 """ % STORE
