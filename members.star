@@ -14,30 +14,6 @@ MEMBERS = {
         "port": 3774,
         "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA84rbI1A77I3JAM4MWpka6CE2TexHGo7XwLEfpXn+qR ale@MacBook-Air-de-Alejandro.local"],
     },
-    "canarytest": {
-        "full_name": "Canary Tést",
-        "hosts": ["skaibox", "studio"],
-        "port": 3776,
-        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJBXLxOzsT5Lj5Mga5/cNjdDxqiX3jklROODa3jFp/RC test@laptop", "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINyjZFyxpl4dpNyJoICWOktQEUGiupJ0ileJvN/IZksS canarytest@skaibox"],
-    },
-    "canarytest2": {
-        "full_name": "Canary Twee",
-        "hosts": ["skaibox", "studio"],
-        "port": 3777,
-        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG/Sj8JaT6PJk7dfTsXQ4exSXxN4dD1nGTQRxwLK/F+J t2@laptop", "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMAl/JodOUsQr0w8Qqxdv0f2HmaKYcm421tLOmtecapP canarytest2@skaibox"],
-    },
-    "canarytest3": {
-        "full_name": "Canary Drie",
-        "hosts": ["skaibox", "studio"],
-        "port": 3778,
-        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGiIDAtxlOQIMzehvLEeKxtq/KSvpmBb2G79yVmjZaya t3@laptop", "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICXUwwyCMmewXsJBujVjRYd183O2KAzfsBCcFuFBRux0 canarytest3@skaibox"],
-    },
-    "canarytest4": {
-        "full_name": "Canary Test Four",
-        "hosts": ["skaibox", "studio"],
-        "port": 3779,
-        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG+LTJKh92TZvgYRsotyUN8oZmDadoi6xgrdoWcc62Mk kyandesutter@skaibox", "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6V5NXd4qC7bAcw/N0BQwQdnYpfc/skLzCMSLxm/80d canarytest4@skaibox"],
-    },
 }
 
 # People who had an entry above, with the hosts they were on. Moving an entry here has sshd deny
