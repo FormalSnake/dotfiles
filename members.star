@@ -30,7 +30,7 @@ MEMBERS = {
         "full_name": "Canary Drie",
         "hosts": ["skaibox", "studio"],
         "port": 3778,
-        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGiIDAtxlOQIMzehvLEeKxtq/KSvpmBb2G79yVmjZaya t3@laptop"],
+        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGiIDAtxlOQIMzehvLEeKxtq/KSvpmBb2G79yVmjZaya t3@laptop", "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICXUwwyCMmewXsJBujVjRYd183O2KAzfsBCcFuFBRux0 canarytest3@skaibox"],
     },
 }
 
