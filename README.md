@@ -5,8 +5,8 @@ The [FormalSpec](https://github.com/FormalStudio/formalspec) spec for my machine
 | Host | What it is | OS |
 | --- | --- | --- |
 | `g815` | Compiler, tester and GPU host, with a T3 Code server of its own | CachyOS |
-| `mbp14` | The laptop I sit at (the macbook), my own Mac and Xcode host | macOS |
-| `mbp14-linux` | The same laptop booted into Linux, with GNOME | Aurora Silicon on Arch Linux ARM |
+| `mbp14` | The laptop I sit at (the macbook), my own Mac and Xcode host. Dual boot with `mbp14-linux` | macOS |
+| `mbp14-linux` | The same laptop booted into Linux, with GNOME. meshtop shows both as the one host `mbp14`, in the OS it is booted in | Aurora Silicon on Arch Linux ARM |
 | `skaibox` | The Ubuntu server in the office, the dev server agents run on. Shared: Kai's server first, with an account each for me and Alejandro (`docs/shared-server.md`) | Ubuntu |
 | `studio` | The Mac Studio in the office, for macOS desktop apps and iOS simulators. Shared: Kai's machine, with an account each for me and Alejandro | macOS |
 | `fstestvm0`..`3`, `fstestmac` | FormalShell's test rigs: VMs on the g815 and a lima guest on a Mac | openSUSE Tumbleweed |

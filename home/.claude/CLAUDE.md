@@ -406,9 +406,12 @@ each person in an account of their own (it was Kai's server first: his agents,
 containers and Caddy run on it and nothing of his may break). studio is the
 shared Mac Studio, for macOS desktop apps and iOS simulators only (Kai's
 machine too). mbp14 (I call it the macbook) is the laptop I sit at, a dev
-client: nothing heavy runs on it. g815 is a dev client too and, while it is up
-in Linux, the fast builder, Linux tester and GPU host; when it is not, build on
-the skaibox, or on the studio for Apple builds.
+client: nothing heavy runs on it. It dual boots macOS and Linux (Aurora
+Silicon on Arch Linux ARM, `ssh mbp14-linux`). g815 is a dev client too and,
+while it is up in Linux, the fast builder, Linux tester and GPU host; when it
+is not, build on the skaibox, or on the studio for Apple builds. It dual boots
+too (Windows, `ssh windows`). `meshtop hosts status` names the OS each of the
+two is booted in.
 `fspec apply` is allowed. Run `fspec plan` and `fspec apply` as yourself, never
 under `sudo`: root is not a user of any host, so fspec gives it nothing in the
 user scope and plans every user file and service for removal (323 on the
