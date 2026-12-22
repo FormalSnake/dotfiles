@@ -105,7 +105,7 @@ def t3code(host):
             # The first copy of the desktop app. The launcher runs it from a copy in the home
             # directory, where the app can update itself.
             out += [
-                pkg("t3code-desktop", version = "0.1.1542", source = github("CanaryCoders/CanaryCode-internal", asset = "CanaryCode-x86_64.AppImage")),
+                pkg("t3code-desktop", version = "0.1.1543", source = github("CanaryCoders/CanaryCode-internal", asset = "CanaryCode-x86_64.AppImage")),
                 file("~/.local/bin/t3code-desktop", src = "modules/t3code/t3code-desktop", perms = "0755"),
             ]
         # CanaryCode's releases are private. The desktop app updates itself, and installs t3 on the
