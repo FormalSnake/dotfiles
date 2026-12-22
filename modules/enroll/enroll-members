@@ -19,7 +19,8 @@ tunnel=c84f9680-9dd6-4236-bfac-4c069c3932db
 kv() { (cd "$state" && npx --yes wrangler@4.172.1 kv "$@" --namespace-id "$namespace" --remote); }
 log() { echo "$(date -u +%FT%TZ) $*"; }
 
-umask 077
+# The directory keeps the pairing links and claims in it private. No umask here: fspec apply
+# would create the next generation under it, unreadable to every other account.
 mkdir -p "$state/adding"
 chmod 700 "$state"
 exec 9>"$state/lock"
