@@ -9,7 +9,8 @@ set -eu
 spec=${FSPEC_SPEC_DIR:-$HOME/.config/formalspec}
 state=$HOME/.local/state/enroll-members
 namespace=e235546e4e104b3f971a11c7cf2dd2be
-kv() { npx --yes wrangler@4.172.1 kv "$@" --namespace-id "$namespace" --remote; }
+# From the state directory: wrangler leaves a .wrangler folder where it runs.
+kv() { (cd "$state" && npx --yes wrangler@4.172.1 kv "$@" --namespace-id "$namespace" --remote); }
 log() { echo "$(date -u +%FT%TZ) $*"; }
 
 mkdir -p "$state/adding"
