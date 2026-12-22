@@ -40,8 +40,8 @@ mark() { # <account> <state> <note> <request json>
 evaluated() { fspec --spec "$spec/spec.star" eval --host skaibox; }
 
 commit() { # <message>
-  git add members.star
-  git commit -q -m "$1"
+  # Only this file, whatever else is staged in the checkout.
+  git commit -q --only -m "$1" -- members.star
   git push -q
 }
 
@@ -74,6 +74,11 @@ provision() {
   rm -f "$proof" "$proof.signers"
 
   cd "$spec"
+  # A run that stopped between its edit and its push left one of the two behind.
+  if [ -e "$state/adding/$account" ]; then
+    [ -z "$(git status --porcelain members.star)" ] || git commit -q --only -m "feat(members): add $account" -- members.star
+    git push -q
+  fi
   # Other work in flight in this checkout stays out: only members.star is committed here, and
   # the applies below ship HEAD.
   if [ -n "$(git status --porcelain members.star)" ] || [ "$(git branch --show-current)" != main ] || ! git pull -q --ff-only; then
@@ -128,8 +133,16 @@ provision() {
 }
 
 here=$(dirname "$(readlink -f "$0")")
+# The list is checked before the revision is taken as handled: a failed read is not "none".
+pending=$(kv key list --prefix member:)
+names=$(printf '%s' "$pending" | jq -r '.[] | select(.metadata.state == "pending") | .name | sub("^member:"; "")')
 left=0
-for pending in $(kv key list --prefix member: | jq -r '.[] | select(.metadata.state == "pending") | .name | sub("^member:"; "")'); do
-  provision "$pending" || left=$((left + 1))
+for name in $names; do
+  # In a subshell of its own: called as a condition, a failed commit, push or KV write inside
+  # provision would not stop it.
+  set +e
+  (set -e; provision "$name")
+  [ $? -eq 0 ] || left=$((left + 1))
+  set -e
 done
 [ "$left" -gt 0 ] || printf '%s' "$rev" > "$state/rev"

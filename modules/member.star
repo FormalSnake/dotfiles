@@ -6,7 +6,7 @@ load("//modules/home/claude_settings.star", "SETTINGS")
 load("//modules/linux/docker.star", "docker_env", "rootless_docker")
 load("//modules/linux/secrets.star", "LINUX_IDENTITIES", "LINUX_SECRETS")
 load("//modules/secrets.star", "canarycode_key")
-load("//modules/t3code/t3code.star", "DEVICES", "mac_server")
+load("//modules/t3code/t3code.star", "DEVICES", "STUDIO_DEVICES", "mac_server")
 
 # What every coworker in members.star gets on the shared hosts. Only the team's part: the
 # owner's instructions, memory, skills registry, secrets, ssh and git identity stay in the
@@ -17,10 +17,6 @@ load("//modules/t3code/t3code.star", "DEVICES", "mac_server")
 RESERVED = [3773, 3775]
 
 HOSTS_OF_MEMBERS = ["skaibox", "studio"]
-
-# The studio as each member's device host on the skaibox: its simulators and its browser, over
-# ssh as themselves, with the key member-add makes for the account.
-STUDIO_DEVICES = {"deviceHosts": [{"kind": "ssh", "id": "6fe696fa-4eba-43e1-bda5-8c54bfa5166c", "label": "skaistudio", "target": "studio"}]}
 
 # What a new thread starts on: CanaryCode's own CLI, which is off unless enabled, then Claude.
 PROVIDERS = {
