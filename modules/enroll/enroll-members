@@ -7,8 +7,11 @@
 # reason. The installer shows either. One that fails half way stays pending and is tried again.
 set -eu
 
-spec=${FSPEC_SPEC_DIR:-$HOME/.config/formalspec}
 state=$HOME/.local/state/enroll-members
+# A clone of its own: work in flight in the owner's checkout can neither stall an enrollment nor
+# be pushed or applied by one. member-add reads the same clone.
+spec=$state/spec
+origin=https://github.com/FormalSnake/dotfiles
 namespace=e235546e4e104b3f971a11c7cf2dd2be
 # skai-members, the tunnel hosts/skaibox/host.star runs.
 tunnel=c84f9680-9dd6-4236-bfac-4c069c3932db
@@ -41,8 +44,7 @@ evaluated() { fspec --spec "$spec/spec.star" eval --host skaibox; }
 # Back to the committed members.star, renamed into place like every other write of it.
 restore() { git show HEAD:members.star > members.star.enroll && mv members.star.enroll members.star; }
 
-# Pulls by merge: other work in this checkout may be uncommitted, which a rebase refuses, and a
-# push lost to someone else's commit must not stall every later run.
+# Pulls by merge: a push lost to someone else's commit must not stall every later run.
 sync() { git pull -q --no-rebase --no-edit; }
 
 # An edit of members.star, made on a copy so the marker can hold the hash of the result before
@@ -95,6 +97,7 @@ provision() {
   fi
   rm -f "$proof" "$proof.signers"
 
+  [ -d "$spec/.git" ] || git clone -q "$origin" "$spec"
   cd "$spec"
   if [ "$(git branch --show-current)" != main ] || ! sync; then
     log "$account: waiting, $spec is off main or cannot pull"
@@ -115,7 +118,7 @@ provision() {
     fi
     commit "$account"
   fi
-  # A push this enrollment lost. Other unpublished work in the checkout is its owner's to push.
+  # A push this enrollment lost.
   [ ! -e "$state/adding/$account" ] || [ -z "$(git log --oneline origin/main..HEAD -- members.star)" ] || git push -q
 
   owner=$(python3 "$here/members-edit" owner "$key")
