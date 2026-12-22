@@ -54,6 +54,8 @@ PACKAGES = GNOME + APPS + for_distro("arch", cli("linux") + [
     "wl-clipboard", "socat", "usbutils", "ddcutil",
     # Opt-in on Aurora: ramps the fans gradually and caps CPU frequency when hot.
     "aurora-j604-fan-profile",
+    # Without swap a full memory stalls the whole desktop before anything is killed.
+    "zram-generator",
 ])
 
 SYSTEM = [
