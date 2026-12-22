@@ -54,7 +54,9 @@ edit() { # <account> <message> <members-edit arguments...>
   (cd "$work" && python3 "$here/members-edit" "$@")
   sha256sum < "$work/members.star" | cut -d' ' -f1 > "$state/adding/$account_"
   printf '%s\n' "$message" >> "$state/adding/$account_"
-  cp "$work/members.star" members.star
+  # Renamed into place, so an interrupted copy never leaves half a file.
+  cp "$work/members.star" members.star.enroll
+  mv members.star.enroll members.star
   rm -rf "$work"
 }
 
@@ -97,15 +99,22 @@ provision() {
     return 1
   fi
   if [ -n "$(git status --porcelain members.star)" ]; then
-    # Only an edit of this script's own, interrupted before its commit, is finished here.
-    if [ -e "$state/adding/$account" ] && [ "$(sha256sum < members.star | cut -d' ' -f1)" = "$(sed -n 1p "$state/adding/$account")" ]; then
-      commit "$account"
-    else
+    # Only an edit of this script's own, interrupted before its commit, is finished here, and
+    # only if the spec still takes it.
+    if [ ! -e "$state/adding/$account" ] || [ "$(sha256sum < members.star | cut -d' ' -f1)" != "$(sed -n 1p "$state/adding/$account")" ]; then
       log "$account: waiting, members.star in $spec has an edit that is not this enrollment's"
       return 1
     fi
+    if ! evaluated | jq -e --arg a "$account" 'any(.users[]; .name == $a)' >/dev/null; then
+      git show HEAD:members.star > members.star
+      rm -f "$state/adding/$account"
+      mark "$account" refused "The spec does not take the account name $account. Run the installer again and pick another." "$request"
+      return 0
+    fi
+    commit "$account"
   fi
-  [ -z "$(git log --oneline origin/main..HEAD -- members.star)" ] || git push -q
+  # A push this enrollment lost. Other unpublished work in the checkout is its owner's to push.
+  [ ! -e "$state/adding/$account" ] || [ -z "$(git log --oneline origin/main..HEAD -- members.star)" ] || git push -q
 
   owner=$(python3 "$here/members-edit" owner "$key")
   if [ -n "$owner" ] && [ "$owner" != "$account" ]; then
@@ -150,6 +159,8 @@ provision() {
   ssh -n -o BatchMode=yes studio /opt/fspec-brew/bin/cloudflared tunnel route dns --overwrite-dns "$tunnel" "$host" >>"$state/apply.log" 2>&1 || { log "$account: no DNS route for $host, see $state/apply.log"; return 1; }
   token=$(sudo /usr/local/libexec/member-add "$account" pair 2>>"$state/apply.log")
   [ -n "$token" ] || { log "$account: its server gave no pairing token"; return 1; }
+  # The outcome goes to the request that was verified. A newer one is checked on the next run.
+  [ "$(kv key get "member:$account" --text | jq -r '.claim // ""')" = "$claim" ] || { log "$account: a newer request came in"; return 1; }
   mark "$account" ready "https://$host/pair#token=$token" "$request"
 }
 
