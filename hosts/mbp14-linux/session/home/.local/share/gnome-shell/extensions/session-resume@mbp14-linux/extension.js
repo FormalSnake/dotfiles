@@ -17,7 +17,7 @@ const KEY_MODES = Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW;
 // The workspaces of the pinned output are not GNOME's: its windows show on every workspace, and
 // the ones that belong to another of its workspaces are kept minimized. This outlives a lock,
 // when the shell turns the extension off and on.
-const pinned = {tags: new Map(), hidden: new Set(), current: null};
+const pinned = {tags: new Map(), hidden: new Set(), last: new WeakMap(), current: null};
 
 // A pattern has to match the whole string, as formalwm's do.
 const pattern = text => text === undefined ? null : new RegExp(`^(?:${text})$`);
@@ -30,7 +30,6 @@ export default class SessionResume extends Extension {
         this._outputs = readJson(this.dir.get_child('outputs.json'));
         this._output = -1;
         this._set = [];
-        this._last = new WeakMap();
         this._rules = readJson(this.dir.get_child('rules.json'))
             .map(rule => ({appId: pattern(rule.appId), title: pattern(rule.title), workspace: rule.workspace - 1}));
         this._pending = new Map();
@@ -93,10 +92,10 @@ export default class SessionResume extends Extension {
         if (!Main.sessionMode.isLocked) {
             for (const window of [...pinned.tags.keys()])
                 this._untag(window);
+            pinned.last = new WeakMap();
         }
         this._rules = null;
         this._outputs = null;
-        this._last = null;
         this._pending = null;
         this._placed = null;
     }
@@ -214,7 +213,7 @@ export default class SessionResume extends Extension {
         // The workspace a window had before the pinned output made it show on all of them.
         const remember = () => {
             if (!window.is_on_all_workspaces() && window.get_workspace())
-                this._last.set(window, window.get_workspace().index());
+                pinned.last.set(window, window.get_workspace().index());
         };
         remember();
         window.connectObject(
@@ -303,7 +302,7 @@ export default class SessionResume extends Extension {
             const window = actor.meta_window;
             if (!isAppWindow(window) || pinned.tags.has(window))
                 continue;
-            const last = this._last.get(window);
+            const last = pinned.last.get(window);
             if (last === undefined) {
                 this._adopt(window);
             } else if (set.includes(last + 1)) {
