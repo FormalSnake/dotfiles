@@ -1722,17 +1722,17 @@ source = "brew"
 version = "0.11.0"
 
 [zypper.fstestvm0]
-snapshot = "20261219"
+snapshot = "20261220"
 
 [zypper.fstestvm1]
-snapshot = "20261219"
+snapshot = "20261220"
 
 [zypper.fstestvm2]
-snapshot = "20261219"
+snapshot = "20261220"
 
 [zypper.fstestvm3]
-snapshot = "20261219"
+snapshot = "20261220"
 
 [aurora.mbp14-linux]
-snapshot = "testing-20261221.8"
-sha256 = "110c927530ecf3473cfeae3bcac142a630dccaa83d1981c9a18b657bf82eafca"
+snapshot = "testing-20261222.5"
+sha256 = "7e94ac7d39473ff596e85ca534d630ad5d1e90522f632651886451b8af293c8f"
