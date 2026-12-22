@@ -41,6 +41,11 @@ TAKEN_NAMES = ["kdesutter", "kyandesutter", "brew", "root"]
 # CanaryCode links to plain http only on loopback or a tailnet, and members have no tailnet.
 TUNNEL_OFFSET = 10000
 
+# canarycode-cli's background service listens on 127.0.0.1:55641 for every account unless told
+# otherwise, so on a shared host only the first account to start it gets one. Each account's is
+# at its server port plus this.
+CLI_OFFSET = 20000
+
 # What every agent on these machines follows, whoever runs it.
 RULES = """## Shared machines
 
@@ -155,9 +160,9 @@ def _check():
         if n in TAKEN_NAMES or n in FORMER:
             fail("members.star: the name %s is taken" % n)
         _hosts(n, m["hosts"])
-        for p in [m["port"], m["port"] + TUNNEL_OFFSET]:
+        for p in [m["port"], m["port"] + TUNNEL_OFFSET, m["port"] + CLI_OFFSET]:
             if p < 1025 or p > 65535 or p in taken:
-                fail("members.star: %s's port %d (or its tunnel's, %d higher) is taken or out of range" % (n, m["port"], TUNNEL_OFFSET))
+                fail("members.star: %s's port %d (or its tunnel's, %d higher, or its CLI service's, %d higher) is taken or out of range" % (n, m["port"], TUNNEL_OFFSET, CLI_OFFSET))
             taken[p] = n
     for n, hosts in FORMER.items():
         _name(n)
@@ -283,6 +288,9 @@ def _tunnel(host, port):
         systemd = {"RestartSec": 30},
     )]
 
+def cli_service_port(port):
+    return file("~/.config/canarycode/service-canarycode.json", mode = "patch", owns = {"port": port + CLI_OFFSET})
+
 def _server(host, port, shell):
     home = host.user.home
     if host.platform.is_darwin:
@@ -292,6 +300,7 @@ def _server(host, port, shell):
     return [
         file("~/Developer/.keep", mode = "seed", content = ""),
         file("~/.canarycode-app/userdata/settings.json", mode = "patch", on_conflict = "theirs", owns = DEVICES | STUDIO_DEVICES | PROVIDERS),
+        cli_service_port(port),
         service(
             "t3code",
             exec = "%s/t3 serve --lan --port %d %s/Developer" % (STORE, port, home),

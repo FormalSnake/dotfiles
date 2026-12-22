@@ -10,7 +10,7 @@ load("//modules/linux/browser.star", "browser_sandbox")
 load("//modules/linux/docker.star", "docker")
 load("//modules/linux/store.star", "sh")
 load("//modules/linux/secrets.star", "linux_secrets")
-load("//modules/member.star", "member_users", "members", "public_servers")
+load("//modules/member.star", "cli_service_port", "member_users", "members", "public_servers")
 load("//modules/my_apps.star", "meshtop")
 load("//modules/tools.star", "agent_clis")
 
@@ -189,6 +189,8 @@ PACKAGES = [
     file("~/.local/bin/yarn", content = '#!/bin/sh\nexec %s/node %s/dist/corepack.js yarn "$@"\n' % (NODE_BIN, COREPACK_DIR), perms = "0755"),
     # Sourced by vite-plus's git hook runner (.vite-hooks/_/h), which reads no shell profile.
     file("~/.config/vite-plus/hooks-init.sh", content = 'export PATH="%s:$PATH"\n' % NODE_BIN),
+    # kyandesutter's own, beside the members' (modules/member.star, CLI_OFFSET).
+    cli_service_port(3775),
 ]
 
 # CanaryCode's CanaryLLM key, for kyandesutter's server through the fish export. Members' are in
