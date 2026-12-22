@@ -1,5 +1,6 @@
 load("//lib/keys.star", "AUTHORIZED_KEYS")
 load("//hosts/mbp14-linux/flexoki/flexoki.star", "FLEXOKI")
+load("//hosts/mbp14-linux/notch/notch.star", "NOTCH")
 load("//hosts/mbp14-linux/scroll/scroll.star", "SCROLL")
 load("//hosts/mbp14-linux/wallpapers/wallpapers.star", "GNOME_WALLPAPERS")
 load("//lib/tree.star", "tree")
@@ -72,5 +73,5 @@ mbp14_linux = host(
     locale = "en_US.UTF-8",
     timezone = "Atlantic/Canary",
     users = [user("kyandesutter", uid = 1000, shell = "fish", groups = ["wheel", "docker"])],
-    modules = [fspec, SYSTEM, linux_secrets(), tools, my_apps, apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL, FLEXOKI, FLATPAKS, TOOLS, ENTRIES, ONEPASSWORD_TRAY, wallpaper_sync, GNOME_WALLPAPERS],
+    modules = [fspec, SYSTEM, linux_secrets(), tools, my_apps, apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL, NOTCH, FLEXOKI, FLATPAKS, TOOLS, ENTRIES, ONEPASSWORD_TRAY, wallpaper_sync, GNOME_WALLPAPERS],
 )
