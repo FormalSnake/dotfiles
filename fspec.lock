@@ -654,19 +654,7 @@ build = "f167eebb"
 [[pkg]]
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
-rev = "bb1ffe6a417b4d5056b55b1e3f04fac9f6ccf966"
-
-[pkg.aarch64-darwin]
-oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:2d13e052ef6e741d0999a1a1f5089bc7c42f1ccc7730a6864608066ff90f9a7a"
-build = "0b747b05"
-
-[pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:33745969ff97a382807c0689e1993457be76024165209a9ceb841406e4565aac"
-build = "62998190"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:6ee13dadef78e4a105f1bb5eb22be10e996391f7d63ace521b991336aa7c9a81"
-build = "62998190"
+rev = "8fb22c989627275876b20b1ead8dec89026c2069"
 
 [[pkg]]
 name = "fut"
