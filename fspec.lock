@@ -237,11 +237,11 @@ hash = "sha256-SuFRRjZQboJbeuuyRyiAFOGvLi3fvr6wB2bdAdT6b58="
 [[pkg]]
 name = "canarycode-desktop"
 source = "github:CanaryCoders/CanaryCode-internal"
-version = "0.1.1542"
+version = "0.1.1543"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1542/CanaryCode-0.1.1542-arm64.dmg"
-hash = "sha256-4KBIfJokITAve7K+JZOE81YGsVCnh0yIMCOr/wFg3cc="
+url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1543/CanaryCode-0.1.1543-arm64.dmg"
+hash = "sha256-nSz6/4sg/wVmcPpjHnW2gkqZN/3tJ2aVisQ2rA+jEik="
 
 [[pkg]]
 name = "chafa"
@@ -1472,15 +1472,15 @@ hash = "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY="
 [[pkg]]
 name = "t3"
 source = "github:CanaryCoders/CanaryCode-internal"
-version = "0.1.1542"
+version = "0.1.1543"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1542/t3-0.1.1542-darwin-arm64.tar.gz"
-hash = "sha256-PLH89PqRT6Hw1pkgZZAeU7gbu0szw+CD/6GYtxnPs1s="
+url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1543/t3-0.1.1543-darwin-arm64.tar.gz"
+hash = "sha256-mUBjyyh1xTX0bNAHfm0fGTN50SuAyOGdUBwf+n5fWYk="
 
 [pkg.x86_64-linux]
-url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1542/t3-0.1.1542-linux-x64.tar.gz"
-hash = "sha256-PYQL25uJUVej1kkB9K2RwZKtACAHJoCpnglW/FTQTYY="
+url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1543/t3-0.1.1543-linux-x64.tar.gz"
+hash = "sha256-+/zfhUtMNM+Yi/uNLVRkZWvQYvVpo+ttFZaFzXUv2rU="
 
 [[pkg]]
 name = "t3code-desktop"
