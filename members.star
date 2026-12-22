@@ -24,7 +24,7 @@ MEMBERS = {
         "full_name": "Canary Twee",
         "hosts": ["skaibox", "studio"],
         "port": 3777,
-        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG/Sj8JaT6PJk7dfTsXQ4exSXxN4dD1nGTQRxwLK/F+J t2@laptop"],
+        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG/Sj8JaT6PJk7dfTsXQ4exSXxN4dD1nGTQRxwLK/F+J t2@laptop", "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMAl/JodOUsQr0w8Qqxdv0f2HmaKYcm421tLOmtecapP canarytest2@skaibox"],
     },
 }
 
