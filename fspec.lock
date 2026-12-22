@@ -310,6 +310,10 @@ name = "colloid-icon-theme"
 source = "git:https://github.com/vinceliuice/Colloid-icon-theme@e3a8f89fac888af715233f8f8ef0a5b1e350f0dd"
 rev = "e3a8f89fac888af715233f8f8ef0a5b1e350f0dd"
 
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/colloid-icon-theme@sha256:ce04f2ceef9759c36d6ebc13839a3891be1b827b70c49d2016b8344b4494daa5"
+build = "09aa9702"
+
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/colloid-icon-theme@sha256:17b75e62598854ece5e0f582902c684d80d4bb656de9c224bcb8e0dd21637d07"
 build = "e4b3b184"
@@ -1029,6 +1033,10 @@ name = "lumen"
 source = "git:https://github.com/jnsahaj/lumen@4ad27231c3614e3f2acbc07bc794a4e8fde06fbf"
 rev = "4ad27231c3614e3f2acbc07bc794a4e8fde06fbf"
 
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/lumen@sha256:d55bbaf601fbb988bbc40ddaf87016dda1bf9a5476b2b2031711aa39d986ac3f"
+build = "b399cbba"
+
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/lumen@sha256:88c4c3cc2e0ad3d78f0ed79b00706d4fba270641bcd937ca5cf78f4b51cb41ec"
 build = "b399cbba"
@@ -1096,6 +1104,10 @@ rev = "c51a96332f874a9665a8b81be81763ea70ff12b5"
 [pkg.aarch64-darwin]
 oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:be4ceecf8189b574d7fde42cc9a51629e7c968e314db211ad346a8ea4bf2e2ad"
 build = "09d74102"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:beface596084633d70f19d500f822323dc7802effed08c7c97c4e3be175dc65e"
+build = "90d7ecab"
 
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:43227de0b6093cc75e5778ad77643ffb8d03607bc9736aac59ef5dbee8124623"
