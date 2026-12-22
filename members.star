@@ -14,12 +14,6 @@ MEMBERS = {
         "port": 3774,
         "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA84rbI1A77I3JAM4MWpka6CE2TexHGo7XwLEfpXn+qR ale@MacBook-Air-de-Alejandro.local"],
     },
-    "canarytest4": {
-        "full_name": "Canary Test Four",
-        "hosts": ["skaibox", "studio"],
-        "port": 3776,
-        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINFi7QJOuQebLohiE+8RlbP/F256olPVCKKHWsX7M1Qx kyandesutter@skaibox", "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII5xDBKslH/2rEFHrI8beC0q3h2t6TW66BvexuFlpXyP canarytest4@skaibox"],
-    },
 }
 
 # People who had an entry above, with the hosts they were on. Moving an entry here has sshd deny
