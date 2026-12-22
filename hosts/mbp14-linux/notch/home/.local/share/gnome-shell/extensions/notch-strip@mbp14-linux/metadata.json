@@ -2,5 +2,6 @@
   "uuid": "notch-strip@mbp14-linux",
   "name": "Notch Strip",
   "description": "Keeps windows clear of the notch while the built-in display is not the primary one",
-  "shell-version": ["51"]
+  "shell-version": ["51"],
+  "session-modes": ["user", "unlock-dialog"]
 }

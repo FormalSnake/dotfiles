@@ -27,10 +27,12 @@ export default class NotchStrip extends Extension {
     enable() {
         this._strips = [];
         Main.layoutManager.connectObject('monitors-changed', () => this._sync(), this);
+        global.display.connectObject('in-fullscreen-changed', () => this._sync(), this);
         this._sync();
     }
 
     disable() {
+        global.display.disconnectObject(this);
         Main.layoutManager.disconnectObject(this);
         this._clear();
         this._strips = null;
@@ -50,7 +52,7 @@ export default class NotchStrip extends Extension {
             const outputs = logical.get_monitors();
             if (index === primaryIndex || outputs.length !== 1 || !outputs[0].is_builtin())
                 continue;
-            const {x, y, width, height} = monitors[index];
+            const {x, y, width, height, inFullscreen} = monitors[index];
             // Turned on its side, the notch is not at the top.
             if (height > width)
                 continue;
@@ -62,7 +64,9 @@ export default class NotchStrip extends Extension {
                 x, y, width,
                 height: Math.ceil(notch.rows * width / notch.width),
             });
-            Main.layoutManager.addChrome(strip, {affectsStruts: true, trackFullscreen: true});
+            Main.layoutManager.addChrome(strip, {affectsStruts: true});
+            // trackFullscreen misses a window that is fullscreen before the strip is allocated.
+            strip.visible = !inFullscreen;
             this._strips.push(strip);
         }
     }
