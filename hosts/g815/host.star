@@ -4,7 +4,6 @@ load("//modules/fastfetch/fastfetch.star", "fastfetch")
 load("//modules/fspec.star", "fspec")
 load("//modules/apps.star", "apps")
 load("//modules/artcraft.star", "artcraft")
-load("//modules/agent_config.star", "agent_config")
 load("//modules/my_apps.star", "my_apps")
 load("//modules/home/home.star", "home")
 load("//modules/linux/base.star", "GROUPS", "firewall", "swapfile")
@@ -117,7 +116,6 @@ g815 = host(
     locale = "en_US.UTF-8",
     users = [user(USER, uid = 1000, shell = "fish", groups = GROUPS + ["gamemode", "libvirt"])] + rig_users(),
     modules = [
-        agent_config,
         # The 256 GB root counts as low under 45 GB.
         linux("g815", ports = PORTS, low_free_gb = 45, session = "formalwm-uwsm"),
         HARDWARE,
