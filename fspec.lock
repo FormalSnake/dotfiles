@@ -1093,8 +1093,8 @@ hash = "sha256-ouO1DkntZDmZm6PCUu0E+r2Y7k6dEuXl3/LmY3BWl1E="
 
 [[pkg]]
 name = "meshtop"
-source = "git:https://github.com/FormalSnake/meshtop@b648b100751bf0cb9b6d88dd9b75d58c79f2fd20"
-rev = "b648b100751bf0cb9b6d88dd9b75d58c79f2fd20"
+source = "git:https://github.com/FormalSnake/meshtop@e982e19db4d4079185d539c707e856e2b977a3fc"
+rev = "e982e19db4d4079185d539c707e856e2b977a3fc"
 
 [[pkg]]
 name = "messages"
