@@ -31,13 +31,14 @@ def blob(key):
 
 def main():
     command, *args = sys.argv[1:]
-    text = open(PATH).read()
-    body = text.partition(END)[0]
     if command == "valid":
         checked(ACCOUNT, args[0])
         checked(NAME, args[1])
         checked(KEY, args[2])
-    elif command == "owner":
+        return
+    text = open(PATH).read()
+    body = text.partition(END)[0]
+    if command == "owner":
         entry = None
         for line in body.splitlines():
             match = ENTRY.match(line)
