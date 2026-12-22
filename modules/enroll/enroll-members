@@ -38,12 +38,8 @@ mark() { # <account> <state> <note> <request json>
 }
 
 evaluated() { fspec --spec "$spec/spec.star" eval --host skaibox; }
-# Whether the evaluated spec has the account. An evaluation that fails says nothing about the
-# name, so the run stops there and the next one asks again.
-takes() { # <account>
-  users=$(evaluated) || { log "$1: waiting, the spec does not evaluate"; exit 1; }
-  printf '%s' "$users" | jq -e --arg a "$1" 'any(.users[]; .name == $a)' >/dev/null
-}
+# Back to the committed members.star, renamed into place like every other write of it.
+restore() { git show HEAD:members.star > members.star.enroll && mv members.star.enroll members.star; }
 
 # Pulls by merge: other work in this checkout may be uncommitted, which a rebase refuses, and a
 # push lost to someone else's commit must not stall every later run.
@@ -105,17 +101,17 @@ provision() {
     return 1
   fi
   if [ -n "$(git status --porcelain members.star)" ]; then
-    # Only an edit of this script's own, interrupted before its commit, is finished here, and
-    # only if the spec still takes it.
+    # Only an edit of this script's own, interrupted before its commit, is finished here.
     if [ ! -e "$state/adding/$account" ] || [ "$(sha256sum < members.star | cut -d' ' -f1)" != "$(sed -n 1p "$state/adding/$account")" ]; then
       log "$account: waiting, members.star in $spec has an edit that is not this enrollment's"
       return 1
     fi
-    if ! takes "$account"; then
-      git show HEAD:members.star > members.star
-      rm -f "$state/adding/$account"
-      mark "$account" refused "The spec does not take the account name $account. Run the installer again and pick another." "$request"
-      return 0
+    if ! evaluated >/dev/null; then
+      # Whether the edit or something else breaks the spec is for a run from a clean file to
+      # tell. The marker stays: the account may be committed already and only half set up.
+      restore
+      log "$account: waiting, the spec did not evaluate with its interrupted edit"
+      return 1
     fi
     commit "$account"
   fi
@@ -134,9 +130,11 @@ provision() {
       mark "$account" refused "The account name $account is taken. Run the installer again and pick another." "$request"
       return 0
     fi
+    # The spec has to evaluate without the entry, so a failure with it is the entry's.
+    evaluated >/dev/null || { log "$account: waiting, the spec does not evaluate"; return 1; }
     edit "$account" "feat(members): add $account" add "$account" "$name" "$key"
-    if ! takes "$account"; then
-      git show HEAD:members.star > members.star
+    if ! evaluated | jq -e --arg a "$account" 'any(.users[]; .name == $a)' >/dev/null; then
+      restore
       rm -f "$state/adding/$account"
       mark "$account" refused "The spec does not take the account name $account. Run the installer again and pick another." "$request"
       return 0
