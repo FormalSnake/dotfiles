@@ -5,6 +5,7 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 // Smile closes after it has copied the emoji; the focus needs this long to be back, in ms.
 const FOCUS_TIME = 250;
+const SMILE = 'it.mijorus.smile';
 // These paste with Ctrl+Shift+V, Ctrl+V being a key for the program inside.
 const TERMINALS = /ghostty|kitty|alacritty|foot|ptyxis|console|terminal/i;
 
@@ -14,8 +15,9 @@ export default class EmojiPaste extends Extension {
     enable() {
         this._keyboard = global.stage.get_context().get_backend().get_default_seat()
             .create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE);
+        // The member is CopiedEmoji for Smile's own extension and CopiedEmojiBroadcast without it.
         this._signal = Gio.DBus.session.signal_subscribe(
-            null, 'it.mijorus.smile', 'CopiedEmoji', '/it/mijorus/smile/actions', null,
+            SMILE, SMILE, null, '/it/mijorus/smile/actions', null,
             Gio.DBusSignalFlags.NONE, () => this._queue());
     }
 
@@ -28,6 +30,10 @@ export default class EmojiPaste extends Extension {
     }
 
     _queue() {
+        // Only the owner of Smile's bus name is heard, and only while it has a window: a paste is
+        // not something for any program on the bus to ask for.
+        if (!global.get_window_actors().some(actor => actor.meta_window.get_gtk_application_id() === SMILE))
+            return;
         if (this._timer)
             GLib.source_remove(this._timer);
         this._timer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, FOCUS_TIME, () => {
@@ -39,7 +45,7 @@ export default class EmojiPaste extends Extension {
 
     _paste() {
         const focus = global.display.focus_window;
-        if (!focus)
+        if (!focus || focus.get_gtk_application_id() === SMILE)
             return;
         const keys = [Clutter.KEY_Control_L];
         if (TERMINALS.test(focus.get_wm_class() ?? ''))
