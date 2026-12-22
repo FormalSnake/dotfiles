@@ -18,7 +18,7 @@ MEMBERS = {
         "full_name": "Canary Test Four",
         "hosts": ["skaibox", "studio"],
         "port": 3776,
-        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINFi7QJOuQebLohiE+8RlbP/F256olPVCKKHWsX7M1Qx kyandesutter@skaibox"],
+        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINFi7QJOuQebLohiE+8RlbP/F256olPVCKKHWsX7M1Qx kyandesutter@skaibox", "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII5xDBKslH/2rEFHrI8beC0q3h2t6TW66BvexuFlpXyP canarytest4@skaibox"],
     },
 }
 
