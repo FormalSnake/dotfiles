@@ -1,14 +1,17 @@
 #!/bin/sh
 # Turns the enrollments CanaryCode's invite installer leaves in the release Worker's KV
 # (CanaryCode-internal, infra/releases) into members: an entry in members.star, committed and
-# pushed, both hosts applied, and member-add on each. Run every minute by kyandesutter's timer on
-# the skaibox. An enrollment it cannot take is marked refused with the reason, which the
-# installer prints; one that fails half way stays pending and is tried again.
+# pushed, both hosts applied, member-add on each, and a public hostname for their skaibox server.
+# Run every minute by kyandesutter's timer on the skaibox. An enrollment it can take is marked
+# ready with a pairing link for that server; one it cannot take is marked refused with the
+# reason. The installer shows either. One that fails half way stays pending and is tried again.
 set -eu
 
 spec=${FSPEC_SPEC_DIR:-$HOME/.config/formalspec}
 state=$HOME/.local/state/enroll-members
 namespace=e235546e4e104b3f971a11c7cf2dd2be
+# skai-members, the tunnel hosts/skaibox/host.star runs.
+tunnel=c84f9680-9dd6-4236-bfac-4c069c3932db
 # From the state directory: wrangler leaves a .wrangler folder where it runs.
 kv() { (cd "$state" && npx --yes wrangler@4.172.1 kv "$@" --namespace-id "$namespace" --remote); }
 log() { echo "$(date -u +%FT%TZ) $*"; }
@@ -24,7 +27,8 @@ printf '%s' "$rev" | grep -Eqx '[0-9TZ:.-]+' || exit 0
 
 mark() { # <account> <state> <note> <request json>
   kv key put "member:$1" "$4" --metadata "$(jq -cn --arg s "$2" --arg n "$3" '{state:$s,note:$n}')" >/dev/null
-  log "$1: $2 $3"
+  # The note of a ready account is its pairing link.
+  log "$1: $2 $([ "$2" = ready ] || echo "$3")"
 }
 
 evaluated() { fspec --spec "$spec/spec.star" eval --host skaibox; }
@@ -74,27 +78,29 @@ provision() {
     : > "$state/adding/$account"
     commit "feat(members): add $account"
   fi
-  port=$(evaluated | jq -r --arg a "$account" '[.. | strings | select(test("t3 serve --lan --port [0-9]+ /home/" + $a + "/"))][0] | capture("--port (?<p>[0-9]+)").p')
-  # Someone who was a member before they ran the installer: nothing to create.
-  if [ ! -e "$state/adding/$account" ]; then
-    mark "$account" ready "$port" "$request"
-    return 0
+  if [ -e "$state/adding/$account" ]; then
+    log "$account: applying the skaibox"
+    fspec apply --host skaibox >>"$state/apply.log" 2>&1 || { log "$account: the skaibox apply failed, see $state/apply.log"; return 1; }
+    own=$(sudo /usr/local/libexec/member-add "$account" 2>>"$state/apply.log") || { log "$account: member-add failed on the skaibox, see $state/apply.log"; return 1; }
+    python3 "$here/members-edit" valid "$account" "$name" "$own" || { log "$account: member-add printed no usable key"; return 1; }
+    # The account's own key, so its services on the skaibox reach the studio as the same person.
+    if [ -z "$(python3 "$here/members-edit" owner "$own")" ]; then
+      python3 "$here/members-edit" key "$account" "$own"
+      commit "feat(members): $account's skaibox key"
+    fi
+    log "$account: applying the studio"
+    fspec apply --host studio >>"$state/apply.log" 2>&1 || { log "$account: the studio apply failed, see $state/apply.log"; return 1; }
+    ssh -n -o BatchMode=yes studio sudo /usr/local/libexec/member-add "$account" >>"$state/apply.log" 2>&1 || { log "$account: member-add failed on the studio, see $state/apply.log"; return 1; }
+    rm -f "$state/adding/$account"
   fi
 
-  log "$account: applying the skaibox"
-  fspec apply --host skaibox >>"$state/apply.log" 2>&1 || { log "$account: the skaibox apply failed, see $state/apply.log"; return 1; }
-  own=$(sudo /usr/local/libexec/member-add "$account" 2>>"$state/apply.log") || { log "$account: member-add failed on the skaibox, see $state/apply.log"; return 1; }
-  python3 "$here/members-edit" valid "$account" "$name" "$own" || { log "$account: member-add printed no usable key"; return 1; }
-  # The account's own key, so its services on the skaibox reach the studio as the same person.
-  if [ -z "$(python3 "$here/members-edit" owner "$own")" ]; then
-    python3 "$here/members-edit" key "$account" "$own"
-    commit "feat(members): $account's skaibox key"
-  fi
-  log "$account: applying the studio"
-  fspec apply --host studio >>"$state/apply.log" 2>&1 || { log "$account: the studio apply failed, see $state/apply.log"; return 1; }
-  ssh -n -o BatchMode=yes studio sudo /usr/local/libexec/member-add "$account" >>"$state/apply.log" 2>&1 || { log "$account: member-add failed on the studio, see $state/apply.log"; return 1; }
-  rm -f "$state/adding/$account"
-  mark "$account" ready "$port" "$request"
+  # Someone who was a member before they ran the installer gets the hostname and the link too.
+  # PUBLIC_HOST in modules/member.star.
+  host="t3-$account.formalsnake.dev"
+  ssh -n -o BatchMode=yes studio /opt/fspec-brew/bin/cloudflared tunnel route dns --overwrite-dns "$tunnel" "$host" >>"$state/apply.log" 2>&1 || { log "$account: no DNS route for $host, see $state/apply.log"; return 1; }
+  token=$(sudo /usr/local/libexec/member-add "$account" pair 2>>"$state/apply.log")
+  [ -n "$token" ] || { log "$account: its server gave no pairing token"; return 1; }
+  mark "$account" ready "https://$host/pair#token=$token" "$request"
 }
 
 here=$(dirname "$(readlink -f "$0")")

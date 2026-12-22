@@ -6,11 +6,21 @@
 #   macOS  a home only its owner reads: macOS makes it group-readable for staff, which every
 #          account is in, and fspec states no directory's mode
 # Both give the account the team's starting password, once.
+#   member-add <name> pair   (Linux) print a one-hour pairing token for the account's server
 set -eu
-u=${1:?usage: member-add <name>}
+u=${1:?usage: member-add <name> [pair]}
 # Only the members the spec lists, so this never reaches an owner's account or root.
 grep -qxF "$u" /etc/fspec-members || { echo "member-add: $u is not in members.star" >&2; exit 1; }
 id "$u" >/dev/null
+
+as_member() {
+  sudo -u "$u" -H env PATH=/usr/local/bin:/usr/bin:/bin XDG_RUNTIME_DIR="/run/user/$(id -u "$u")" "$@"
+}
+if [ "${2:-}" = pair ]; then
+  cd /tmp
+  as_member /opt/fspec/current/bin/t3 pair --ttl 1h --label laptop | sed -n 's/^Token: \([A-Z0-9]\{8,32\}\)$/\1/p'
+  exit 0
+fi
 
 mac=
 [ "$(uname -s)" = Darwin ] && mac=1
@@ -43,9 +53,6 @@ chmod -R a+rX "$d"
 # Its user services run with nobody logged in, from now and not only from the next boot.
 loginctl enable-linger "$u"
 cd /tmp
-as_member() {
-  sudo -u "$u" -H env PATH=/usr/local/bin:/usr/bin:/bin XDG_RUNTIME_DIR="/run/user/$(id -u "$u")" "$@"
-}
 as_member /usr/local/bin/fspec --spec "$d/spec.star" apply --scope user --local --host skaibox >&2
 # No passphrase: the device host and the tunnel to the studio are services with no agent. Read as
 # the member, so nothing their home links to is opened as root.

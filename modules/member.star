@@ -29,6 +29,15 @@ PROVIDERS = {
     "fallbackModelSelection": {"instanceId": "claudeAgent", "model": "claude-opus-5-6"},
 }
 
+# Where a member's skaibox server answers from outside the office: a Cloudflare tunnel on the
+# skaibox (hosts/skaibox) with no Access app in front, so CanaryCode's own pairing is the login
+# and nobody signs in again every few days.
+PUBLIC_HOST = "t3-%s.formalsnake.dev"
+
+def public_servers():
+    """Each skaibox member's public hostname and server port."""
+    return [(PUBLIC_HOST % n, m["port"]) for n, m in MEMBERS.items() if "skaibox" in m["hosts"]]
+
 # Names a member cannot take: the owners and the studio's Homebrew account.
 TAKEN_NAMES = ["kdesutter", "kyandesutter", "brew", "root"]
 

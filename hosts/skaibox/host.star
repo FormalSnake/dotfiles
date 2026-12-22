@@ -10,7 +10,7 @@ load("//modules/linux/browser.star", "browser_sandbox")
 load("//modules/linux/docker.star", "docker")
 load("//modules/linux/store.star", "sh")
 load("//modules/linux/secrets.star", "linux_secrets")
-load("//modules/member.star", "member_users", "members")
+load("//modules/member.star", "member_users", "members", "public_servers")
 load("//modules/my_apps.star", "meshtop")
 load("//modules/tools.star", "agent_clis")
 
@@ -109,8 +109,22 @@ ADOPTED = tree(["hosts/skaibox/rootfs/"])
 NODE_DIST = "node-v26.14.0-linux-x64"
 NODE_BIN = "/opt/fspec/current/pkgs/node/%s/bin" % NODE_DIST
 
+# The tunnel `skai-members` (CanaryCoders account). enroll-members adds each hostname's DNS route
+# from the studio, where the cloudflared login for formalsnake.dev is.
+MEMBERS_TUNNEL = "tunnel: c84f9680-9dd6-4236-bfac-4c069c3932db\ncredentials-file: /run/fspec/secrets/cloudflared-members\ningress:\n" + "".join([
+    "  - hostname: %s\n    service: http://127.0.0.1:%d\n" % server
+    for server in public_servers()
+]) + "  - service: http_status:404\n"
+
+# cloudflared reads its config once, so the file is named after its content: a new member is a
+# new path in the unit, which restarts it.
+MEMBERS_TUNNEL_CONFIG = "/home/kyandesutter/.cloudflared/members-%d.yml" % abs(hash(MEMBERS_TUNNEL))
+
 # CanaryCode's invite installer enrolls a coworker; this makes them a member (modules/enroll).
 ENROLL = [
+    pkg("cloudflared", source = aqua("cloudflare/cloudflared")),
+    file(MEMBERS_TUNNEL_CONFIG, content = MEMBERS_TUNNEL),
+    service("cloudflared-members", exec = "%s/cloudflared tunnel --no-autoupdate --config %s run" % (STORE, MEMBERS_TUNNEL_CONFIG), user = True, restart = "always", after = ["network"], description = "Cloudflare tunnel to the members' CanaryCode servers"),
     file("~/.local/bin/enroll-members", src = "modules/enroll/enroll-members", perms = "0755"),
     file("~/.local/bin/members-edit", src = "modules/enroll/members-edit", perms = "0755"),
     timer("enroll-members", exec = "/home/kyandesutter/.local/bin/enroll-members", schedule = "* * * * *", user = True, env = {"PATH": "%s:/opt/fspec/current/bin:/usr/local/bin:/usr/bin:/bin" % NODE_BIN}),
@@ -180,7 +194,7 @@ PACKAGES = [
 # CanaryCode's CanaryLLM key, for kyandesutter's server through the fish export. Members' are in
 # modules/member.star. The KangaPlanner token is read from its file by the kangaplanner-api skill,
 # Poke's key by poke-me (modules/t3code).
-SECRETS = linux_secrets(only = ["canarycode-canaryllm", "kangaplanner-api-token", "poke-api-key"])
+SECRETS = linux_secrets(only = ["canarycode-canaryllm", "kangaplanner-api-token", "poke-api-key", "cloudflared-members"])
 
 skaibox = host(
     name = "skaibox",

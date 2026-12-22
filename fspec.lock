@@ -291,8 +291,18 @@ build = "ffe3f20b"
 
 [[pkg]]
 name = "cloudflared"
+source = "aqua:cloudflare/cloudflared"
+version = "2026.12.2"
+
+[pkg.x86_64-linux]
+url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-linux-amd64"
+hash = "sha256-dYeW2P3qPAlaaJmGXlCnqAuZ0S1jpuDogawU3LHaUcI="
+bins = ["cloudflared"]
+
+[[pkg]]
+name = "cloudflared"
 source = "brew"
-version = "2026.12.0"
+version = "2026.12.2"
 
 [[pkg]]
 name = "codex"

@@ -13,7 +13,8 @@ ENTRY = re.compile(r'^    "([a-z_][a-z0-9_-]*)": \{$')
 END = "\n}\n\n# People who had an entry above"
 
 
-ACCOUNT = re.compile(r"[a-z][a-z0-9_-]{0,30}")
+# No underscore: the name is also a label of the account's public hostname.
+ACCOUNT = re.compile(r"[a-z][a-z0-9-]{0,30}")
 NAME = re.compile(r"[^\W_]([^\W_]|[ .'-]){0,63}")
 KEY = re.compile(r"ssh-ed25519 [A-Za-z0-9+/]{60,100}={0,2}( [A-Za-z0-9@._-]{1,64})?")
 
