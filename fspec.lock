@@ -254,6 +254,10 @@ rev = "c7f4e8ddcf102302c6375ba51534c7505ddc2616"
 oci = "ghcr.io/formalsnake/fspec-cache/clipssh@sha256:b3fc89fc6451bef39a0945b34345dcc08625534a25397141c55ce9a5685978d0"
 build = "a253d047"
 
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/clipssh@sha256:bd514844ab0f68fd35ed998f3ee5f4d16f63197dd0249a9831bac2a431fe63eb"
+build = "ffe3f20b"
+
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/clipssh@sha256:1c6abc7c9b383e8fae2466c842dae6a4132a12f50d90408759e37a1a4af393d4"
 build = "ffe3f20b"
@@ -512,6 +516,10 @@ rev = "26d8fc9c189ba748c68f8930af11dee5c2467f7e"
 oci = "ghcr.io/formalsnake/fspec-cache/fast@sha256:e67e03adaa8eeede503b39890e0a9f9a8eaa44de078fca85baf99c2e4dbe0d35"
 build = "36e56211"
 
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fast@sha256:d2475b6cc5c70cfd3fae044fe0d11c6bb75f0f141a7e41a23f70bc058b3e51b6"
+build = "6f8d953f"
+
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/fast@sha256:973f61f083976c8a8ae65a864ee8fa7b597faa3f76300da5bcac8adcb93719d8"
 build = "6f8d953f"
@@ -533,6 +541,10 @@ rev = "7b19d22c2d8e4b7b2295cc625c9fdf87adcabbcd"
 
 [pkg.aarch64-darwin]
 oci = "ghcr.io/formalsnake/fspec-cache/fetch@sha256:40d3b5fc93abed35f8f9079e229c3321b8b402b46654acfe0797ebe17c77d02f"
+build = "b3e44545"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fetch@sha256:6e9261c731c33e5891cad94fde0abd67f86242bd2bc78144ef08b1cfb72ce9dc"
 build = "b3e44545"
 
 [pkg.x86_64-linux]
@@ -643,6 +655,18 @@ build = "f167eebb"
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
 rev = "bb1ffe6a417b4d5056b55b1e3f04fac9f6ccf966"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:2d13e052ef6e741d0999a1a1f5089bc7c42f1ccc7730a6864608066ff90f9a7a"
+build = "0b747b05"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:33745969ff97a382807c0689e1993457be76024165209a9ceb841406e4565aac"
+build = "62998190"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:6ee13dadef78e4a105f1bb5eb22be10e996391f7d63ace521b991336aa7c9a81"
+build = "62998190"
 
 [[pkg]]
 name = "fut"
@@ -1019,6 +1043,10 @@ hash = "sha256-ouO1DkntZDmZm6PCUu0E+r2Y7k6dEuXl3/LmY3BWl1E="
 name = "meshtop"
 source = "git:https://github.com/FormalSnake/meshtop@5a94c33d2122058d02c425a0e3f4f8ed279c25c8"
 rev = "5a94c33d2122058d02c425a0e3f4f8ed279c25c8"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:7104cbd448d4465476536c33a1cb87a3e0ff60f537b40616696076eb20ea85d2"
+build = "3feca44c"
 
 [pkg.x86_64-linux]
 oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:8f5e2576b133d74c4a645f76ec1ad6e9d92b4a49dded010b33f386af12493858"
