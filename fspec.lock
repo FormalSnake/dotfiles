@@ -1605,7 +1605,7 @@ oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:5f72c033bf6e4dfb0a888b50386b
 build = "64eb52e3"
 
 [pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:ac1065823cc1db51eed311879956d867be2a13f3446328455a91bfdcfd4f13a5"
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:1adc3fa8e257461c241973f8b396a8bf5b0a7fe2c122dddc8470a7ce0e0551ba"
 build = "18d0484b"
 
 [pkg.x86_64-linux]
