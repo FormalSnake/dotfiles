@@ -49,6 +49,9 @@ status is-interactive; and begin
     alias vim nvim
     alias y yazi
 
+    # Before fzf, which binds its keys in the insert mode map too.
+    fish_vi_key_bindings
+
     fzf --fish | source
 
     # Disable greeting
