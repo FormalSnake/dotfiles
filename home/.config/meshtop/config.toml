@@ -1,15 +1,34 @@
 history = 120
 interval = 1
 
+# g815 and mbp14 dual boot: meshtop dials the alias of the OS that answers.
 [[hosts]]
 command = "/opt/fspec/current/bin/meshtop"
 name = "g815"
 role = "builder"
 
+[[hosts.modes]]
+os = "linux"
+ssh = "g815"
+
+[[hosts.modes]]
+os = "windows"
+ssh = "windows"
+hostname = "DESKTOP-VJMK52D"
+
 [[hosts]]
 command = "/opt/fspec/current/bin/meshtop"
 name = "mbp14"
 role = "client"
+
+[[hosts.modes]]
+os = "macos"
+ssh = "mbp14"
+
+[[hosts.modes]]
+os = "linux"
+ssh = "mbp14-linux"
+hostname = "mbp14-linux"
 
 [[hosts]]
 command = "/opt/fspec/current/bin/meshtop"

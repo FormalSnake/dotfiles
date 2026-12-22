@@ -1093,16 +1093,8 @@ hash = "sha256-ouO1DkntZDmZm6PCUu0E+r2Y7k6dEuXl3/LmY3BWl1E="
 
 [[pkg]]
 name = "meshtop"
-source = "git:https://github.com/FormalSnake/meshtop@9980d95f75a007864965a0159a15242f8686f012"
-rev = "9980d95f75a007864965a0159a15242f8686f012"
-
-[pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:1441ca8164d60c773050c0add75869589e0163575ee560e0b4d54050b5857fbe"
-build = "b6b40a01"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:263e00470337ee0c647b8b1868749beacf3d8a7a09a1f1a166b5daa33834f950"
-build = "b6b40a01"
+source = "git:https://github.com/FormalSnake/meshtop@b648b100751bf0cb9b6d88dd9b75d58c79f2fd20"
+rev = "b648b100751bf0cb9b6d88dd9b75d58c79f2fd20"
 
 [[pkg]]
 name = "messages"

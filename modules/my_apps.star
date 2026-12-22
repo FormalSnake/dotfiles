@@ -164,7 +164,7 @@ def meshtop(mac = False, apps = None):
 
     `apps` copies the helper into /Applications; without it meshtop finds it next to its own bin.
     """
-    source = git("https://github.com/FormalSnake/meshtop", rev = "9980d95f75a007864965a0159a15242f8686f012")
+    source = git("https://github.com/FormalSnake/meshtop", rev = "b648b100751bf0cb9b6d88dd9b75d58c79f2fd20")
     if not mac:
         return pkg("meshtop", source = source)
     return pkg(
