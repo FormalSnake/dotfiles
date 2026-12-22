@@ -1126,20 +1126,13 @@ build = "4fbe3f2d"
 
 [[pkg]]
 name = "messages"
-source = "git:https://github.com/FormalStudio/messages@c51a96332f874a9665a8b81be81763ea70ff12b5"
-rev = "c51a96332f874a9665a8b81be81763ea70ff12b5"
+source = "git:https://github.com/FormalStudio/messages@b26af59327a7dbf5b46660474ac2616beee92681"
+rev = "b26af59327a7dbf5b46660474ac2616beee92681"
 
-[pkg.aarch64-darwin]
-oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:be4ceecf8189b574d7fde42cc9a51629e7c968e314db211ad346a8ea4bf2e2ad"
-build = "09d74102"
-
-[pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:beface596084633d70f19d500f822323dc7802effed08c7c97c4e3be175dc65e"
-build = "90d7ecab"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:43227de0b6093cc75e5778ad77643ffb8d03607bc9736aac59ef5dbee8124623"
-build = "607f0060"
+[[pkg]]
+name = "messages-mcp"
+source = "git:https://github.com/FormalStudio/messages@b26af59327a7dbf5b46660474ac2616beee92681"
+rev = "b26af59327a7dbf5b46660474ac2616beee92681"
 
 [[pkg]]
 name = "modrinth-app"
@@ -1624,20 +1617,8 @@ version = "0.27.2"
 
 [[pkg]]
 name = "trove"
-source = "git:https://github.com/FormalStudio/trove@f4b2889e9d81dda0b2c253545b8def33314f27dd"
-rev = "f4b2889e9d81dda0b2c253545b8def33314f27dd"
-
-[pkg.aarch64-darwin]
-oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:5f72c033bf6e4dfb0a888b50386bcc56878267eed4e5f9d4d93f056bb7cbd4ad"
-build = "64eb52e3"
-
-[pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:1adc3fa8e257461c241973f8b396a8bf5b0a7fe2c122dddc8470a7ce0e0551ba"
-build = "18d0484b"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:5bada65ca8ebe8fc13ca210354fb0ba66ba615c26f1e76f9f08d6eba42c1814e"
-build = "168f9b09"
+source = "git:https://github.com/FormalStudio/trove@058a2bcb4381fb37fab4fdb869800d9e28206490"
+rev = "058a2bcb4381fb37fab4fdb869800d9e28206490"
 
 [[pkg]]
 name = "typescript"

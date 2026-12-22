@@ -35,7 +35,8 @@ FILES = ["anthropic", "lastfm-api-key", "cloudflared-t3", "poke-api-key", "route
 # URL (modules/t3code).
 secrets = {"secrets/%s.age" % n: [kyan, mbp14_linux] for n in list(ENV) + FILES + ["canarycode-policy"] if n not in ["cloudflared-t3", "poke-api-key", "bluebubbles", "cloudflared-members"]}
 secrets["secrets/cloudflared-t3.age"] = [kyan]
-secrets["secrets/bluebubbles.age"] = [kyan]
+# The skaibox reads it for its agents' Messages MCP server.
+secrets["secrets/bluebubbles.age"] = [kyan, skaibox]
 secrets["secrets/canarycode-canaryllm.age"] = [kyan, skaibox, mbp14_linux]
 secrets["secrets/kangaplanner-api-token.age"] = [kyan, skaibox, mbp14_linux]
 secrets["secrets/poke-api-key.age"] = [kyan, skaibox]

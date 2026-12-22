@@ -4,11 +4,11 @@ load("//lib/paths.star", "IMAGES", "STORE")
 
 # `rust` is what builds it on Linux: rustup follows a rust-toolchain.toml, else the distro's cargo.
 APPS = {
-    "messages": {"title": "Messages", "rev": "c51a96332f874a9665a8b81be81763ea70ff12b5", "icon": "packaging/linux/dev.formalsnake.messages.png", "rust": "rustup"},
+    "messages": {"title": "Messages", "rev": "b26af59327a7dbf5b46660474ac2616beee92681", "icon": "packaging/linux/dev.formalsnake.messages.png", "rust": "rustup"},
     "formalmusic": {"title": "FormalMusic", "rev": "4aeef799e584f6a69a40eef9fb69d92f73b1611d", "icon": "packaging/icon.png", "rust": "cargo"},
     "formalnotes": {"title": "Formal Notes", "rev": "3b664864da8c08cdfdd54fbd98f70bda6679a7c1", "icon": "packaging/icon.png", "rust": "rustup", "desktop": "dev.formalsnake.formalnotes"},
     # `dbus` names D-Bus services the app ships in packaging/linux, `portal` its xdg-desktop-portal backend.
-    "trove": {"title": "Trove", "rev": "f4b2889e9d81dda0b2c253545b8def33314f27dd", "icon": "packaging/icon.png", "rust": "rustup", "desktop": "dev.formalsnake.trove",
+    "trove": {"title": "Trove", "rev": "058a2bcb4381fb37fab4fdb869800d9e28206490", "icon": "packaging/icon.png", "rust": "rustup", "desktop": "dev.formalsnake.trove",
               "dbus": ["org.freedesktop.impl.portal.desktop.trove", "org.freedesktop.FileManager1"], "portal": "trove"},
 }
 
@@ -181,6 +181,24 @@ def meshtop(mac = False, apps = None):
         ),
         **({"apps": apps} if apps else {})
     )
+
+def messages_mcp(host):
+    """Messages' read-only MCP server, for the agents on a host with no Messages app: the binary, the
+    server's address and messages-mcp-run, which hands it the BlueBubbles password."""
+    return [
+        pkg(
+            "messages-mcp",
+            source = git("https://github.com/FormalStudio/messages", rev = APPS["messages"]["rev"], image = "docker.io/library/debian:trixie",
+                         deps = ["rustup", "gcc", "pkgconf", "git", "curl", "ca-certificates", "libasound2-dev"]),
+            build = _sh(
+                "rustup -q default stable",
+                "cargo build --release --locked --package messages-mcp",
+                'install -Dm755 target/release/messages-mcp "$FSPEC_OUT/bin/messages-mcp"',
+            ),
+        ),
+        file("~/.local/bin/messages-mcp-run", src = "modules/t3code/messages-mcp-run", perms = "0755"),
+        messages_server(host),
+    ]
 
 def messages_server(host):
     """Points Messages at the BlueBubbles server (hosts/studio/bluebubbles.star). The app keeps the

@@ -11,7 +11,7 @@ load("//modules/linux/docker.star", "docker")
 load("//modules/linux/store.star", "sh")
 load("//modules/linux/secrets.star", "linux_secrets")
 load("//modules/member.star", "cli_service_port", "member_users", "members", "public_servers")
-load("//modules/my_apps.star", "meshtop")
+load("//modules/my_apps.star", "meshtop", "messages_mcp")
 load("//modules/tools.star", "agent_clis")
 
 # The shared Ubuntu server in the office, where everyone develops and runs their agents, each in
@@ -196,7 +196,7 @@ PACKAGES = [
 # CanaryCode's CanaryLLM key, for kyandesutter's server through the fish export. Members' are in
 # modules/member.star. The KangaPlanner token is read from its file by the kangaplanner-api skill,
 # Poke's key by poke-me (modules/t3code).
-SECRETS = linux_secrets(only = ["canarycode-canaryllm", "kangaplanner-api-token", "poke-api-key", "cloudflared-members"])
+SECRETS = linux_secrets(only = ["canarycode-canaryllm", "kangaplanner-api-token", "poke-api-key", "cloudflared-members", "bluebubbles"])
 
 skaibox = host(
     name = "skaibox",
@@ -208,5 +208,5 @@ skaibox = host(
         user("kyandesutter", uid = 1001, shell = "fish", groups = ["sudo"]),
         user("kdesutter", uid = 1000, shell = "fish", groups = ["sudo", "docker"]),
     ] + member_users("skaibox", "x86_64-linux"),
-    modules = [fspec, SYSTEM, ENROLL, ADOPTED, PACKAGES, docker, browser_sandbox, claude_login_files, SECRETS, members, agent_config, agent_clis, apps, home(desktop = False)],
+    modules = [fspec, SYSTEM, ENROLL, ADOPTED, PACKAGES, messages_mcp, docker, browser_sandbox, claude_login_files, SECRETS, members, agent_config, agent_clis, apps, home(desktop = False)],
 )

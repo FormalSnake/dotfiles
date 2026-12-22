@@ -52,6 +52,9 @@ ENTRIES = [
              ["icons/hicolor/512x512/apps/%s.png" % n for n in ["beepertexts", "dev.formalsnake.messages"]]
 ]
 
+# Trove opens folders, not GNOME Files. GNOME reads this list before mimeapps.list, which apps write.
+FILE_MANAGER = file("~/.config/gnome-mimeapps.list", content = "[Default Applications]\ninode/directory=dev.formalsnake.trove.desktop\n")
+
 # corepack: Arch ships it apart from nodejs, and the pnpm shim in modules/tools.star runs it.
 PACKAGES = GNOME + APPS + for_distro("arch", cli("linux") + [
     "gcc", "make", "pkgconf", "rustup", "tree-sitter", "tar", "openssh", "docker", "corepack", "flatpak",
@@ -82,5 +85,5 @@ mbp14_linux = host(
     locale = "en_US.UTF-8",
     timezone = "Atlantic/Canary",
     users = [user("kyandesutter", uid = 1000, shell = "fish", groups = ["wheel", "docker"])],
-    modules = [fspec, SYSTEM, linux_secrets(), tools, my_apps, apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL, NOTCH, BRIGHTNESS, SESSION, EMOJI, NOW_PLAYING, AURORA_SHELL, FLEXOKI, FLATPAKS, TOOLS, ENTRIES, ONEPASSWORD_TRAY, wallpaper_sync, GNOME_WALLPAPERS],
+    modules = [fspec, SYSTEM, linux_secrets(), tools, my_apps, apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL, NOTCH, BRIGHTNESS, SESSION, EMOJI, NOW_PLAYING, AURORA_SHELL, FLEXOKI, FLATPAKS, TOOLS, ENTRIES, FILE_MANAGER, ONEPASSWORD_TRAY, wallpaper_sync, GNOME_WALLPAPERS],
 )

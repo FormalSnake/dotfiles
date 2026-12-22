@@ -1,0 +1,7 @@
+#!/bin/sh
+# Starts Messages' MCP server for an agent. The password comes from the spec's secret, and the Mac
+# is reached over the tailnet, which here is tailscaled's SOCKS proxy.
+set -eu
+MESSAGES_SERVER_PASSWORD=$(cat /run/fspec/secrets/bluebubbles)
+export MESSAGES_SERVER_PASSWORD ALL_PROXY=socks5h://127.0.0.1:1055
+exec /opt/fspec/current/bin/messages-mcp "$@"

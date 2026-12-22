@@ -47,6 +47,9 @@ POKE_ME = file("~/.local/bin/poke-me", src = "modules/t3code/poke-me", perms = "
 # The studio as the skaibox server's device host: its simulators and its browser, over ssh.
 STUDIO_DEVICES = {"deviceHosts": [{"kind": "ssh", "id": "6fe696fa-4eba-43e1-bda5-8c54bfa5166c", "label": "skaistudio", "target": "studio"}]}
 
+# Messages' MCP server for the skaibox's agents (modules/my_apps.star's messages_mcp).
+MESSAGES_MCP = {"mcpServers.messages": {"enabled": True, "transport": {"type": "stdio", "command": BIN + "/messages-mcp-run", "args": [], "env": []}}}
+
 def mac_server(host, home, port, shell, lan = False):
     """A T3 Code server in one account's session. Each account on a shared Mac has its own port."""
     return [
@@ -138,7 +141,7 @@ def t3code(host):
         server = SERVERS[host.name]
         exec = "%s/t3 serve %s --port %d %s/Developer" % (STORE, "--lan" if server.get("lan") else "--host 127.0.0.1", _port(server), home)
         out += [
-            file("~/.t3/userdata/settings.json", mode = "patch", owns = dict(pulse, **DEVICES) if mac else dict(pulse, **(dict(DEVICES, **STUDIO_DEVICES) if host.name == DEFAULT else {}))),
+            file("~/.t3/userdata/settings.json", mode = "patch", owns = dict(pulse, **DEVICES) if mac else dict(pulse, **(dict(DEVICES, **dict(STUDIO_DEVICES, **MESSAGES_MCP)) if host.name == DEFAULT else {}))),
             file("~/.t3/userdata/environment-id", mode = "seed", content = server["id"]),
         ] + (mac_server(host, home, _port(server), brew_of(host) + "/bin/fish") if mac else [
             file("~/Developer/.keep", mode = "seed", content = ""),
