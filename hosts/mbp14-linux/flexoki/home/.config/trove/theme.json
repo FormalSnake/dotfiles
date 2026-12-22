@@ -1,0 +1,20 @@
+{
+  "colors": {
+    "surface": { "light": "#fffcf0", "dark": "#100f0f" },
+    "surface_container_low": { "light": "#f2f0e5", "dark": "#1c1b1a" },
+    "surface_container": { "light": "#e6e4d9", "dark": "#282726" },
+    "surface_container_high": { "light": "#dad8ce", "dark": "#343331" },
+    "outline_variant": { "light": "#dad8ce", "dark": "#403e3c" },
+    "on_surface": { "light": "#100f0f", "dark": "#cecdc3" },
+    "on_surface_variant": { "light": "#6f6e69", "dark": "#878580" },
+    "outline": { "light": "#b7b5ac", "dark": "#575653" },
+    "primary": { "light": "#205ea6", "dark": "#4385be" },
+    "on_primary": { "light": "#fffcf0", "dark": "#100f0f" },
+    "primary_container": { "light": "#c6dde8", "dark": "#12253b" },
+    "on_primary_container": { "light": "#163b66", "dark": "#abcfe2" },
+    "error": { "light": "#af3029", "dark": "#d14d41" },
+    "secondary_container": { "light": "#bfe8d9", "dark": "#122f2c" },
+    "green": { "light": "#66800b", "dark": "#879a39" },
+    "yellow": { "light": "#ad8301", "dark": "#d0a215" }
+  }
+}

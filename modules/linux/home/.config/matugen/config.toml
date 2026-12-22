@@ -89,13 +89,16 @@ output_path = "~/.config/yazi/flavors/dank.yazi/flavor.toml"
 input_path = "~/.config/matugen/templates/kopuz.json.tmpl"
 output_path = "~/.config/kopuz/matugen.json"
 
-# Messages (~/Developer/ecosystem/messages, the iMessage client). Keys are the
-# palette tokens in apps/desktop/src/ui/theme.ts; unknown keys are
-# ignored and missing ones keep the Apple default. The app polls the
-# output once a second, so no post_hook.
+# The NativeDesktop apps (Messages, Trove). The template is nd's own
+# (crates/nd-theme/templates/matugen/theme.json); each app polls its file,
+# so no post_hook.
 [templates.messages]
-input_path = "~/.config/matugen/templates/messages.json.tmpl"
+input_path = "~/.config/matugen/templates/nd-theme.json.tmpl"
 output_path = "~/.config/messages/theme.json"
+
+[templates.trove]
+input_path = "~/.config/matugen/templates/nd-theme.json.tmpl"
+output_path = "~/.config/trove/theme.json"
 
 # Stream Deck key colours, read by streamdeck-keys
 # (mixins/devices/streamdeck.nix), which polls the file and repaints, so

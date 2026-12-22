@@ -44,7 +44,7 @@ OUTPUTS = {
     "sunbird.theme.css.tmpl": ".local/share/discord-phoenix/sunbird/themes/matugen.theme.css",
     "beeper.css.tmpl": ".config/BeeperTexts/custom.css",
     "kopuz.json.tmpl": ".var/app/moe.kopuz.kopuz/config/kopuz/matugen.json",
-    "messages.json.tmpl": ".config/messages/theme.json",
+    "nd-theme.json.tmpl": [".config/messages/theme.json", ".config/trove/theme.json"],
 }
 
 
@@ -86,7 +86,8 @@ def render(source, dest):
     path.write_text(re.sub(r"\{\{(.*?)\}\}", value, source.read_text()))
 
 
-for name, dest in OUTPUTS.items():
-    render(TEMPLATES / name, dest)
+for name, dests in OUTPUTS.items():
+    for dest in [dests] if isinstance(dests, str) else dests:
+        render(TEMPLATES / name, dest)
 for toolkit in ("gtk-3.0", "gtk-4.0"):
     render(HERE / "gtk.css.tmpl", ".config/%s/gtk.css" % toolkit)
