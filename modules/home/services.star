@@ -1,5 +1,6 @@
 load("//lib/paths.star", "BIN", "HOME", "STORE")
 load("//lib/units.star", "autostart", "gui", "oneshot")
+load("//modules/linux/onepassword.star", "ONEPASSWORD_TRAY")
 
 SERVICES = [
     # `formalshell install` names these units, and its watchdog restarts them by name.
@@ -53,7 +54,7 @@ WantedBy=paths.target
     # Mounts any drive plugged in under /run/media. A host's ~/.config/udiskie/config.yml skips the
     # volumes it mounts with units of its own.
     gui("udiskie", "/usr/bin/udiskie --automount --no-tray", "udiskie (automount removable drives)", restart = "on_failure", needs = "/usr/bin/udiskie"),
-    gui("1password", "/usr/bin/1password --silent", "1Password (tray)", restart = "on_failure", needs = "/usr/bin/1password", RestartSec = 2),
+    ONEPASSWORD_TRAY,
     gui(
         "wl-clip-persist",
         STORE + "/wl-clip-persist --clipboard regular",

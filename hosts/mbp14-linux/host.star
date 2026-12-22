@@ -9,6 +9,7 @@ load("//modules/home/apps.star", "FLATPAKS", "TOOLS")
 load("//modules/home/home.star", "home")
 load("//modules/home/sunbird.star", "sunbird")
 load("//modules/linux/ghostty.star", "GHOSTTY")
+load("//modules/linux/onepassword.star", "ONEPASSWORD_TRAY")
 load("//modules/linux/packages.star", "for_distro")
 load("//modules/linux/secrets.star", "linux_secrets")
 load("//modules/linux/store.star", "FONTS")
@@ -67,5 +68,5 @@ mbp14_linux = host(
     locale = "en_US.UTF-8",
     timezone = "Atlantic/Canary",
     users = [user("kyandesutter", uid = 1000, shell = "fish", groups = ["wheel", "docker"])],
-    modules = [fspec, SYSTEM, linux_secrets(), tools, my_apps, apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL, FLEXOKI, FLATPAKS, TOOLS, ENTRIES, wallpaper_sync],
+    modules = [fspec, SYSTEM, linux_secrets(), tools, my_apps, apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL, FLEXOKI, FLATPAKS, TOOLS, ENTRIES, ONEPASSWORD_TRAY, wallpaper_sync],
 )

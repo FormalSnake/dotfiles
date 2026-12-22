@@ -154,6 +154,12 @@ def meshtop(mac = False, apps = None):
         **({"apps": apps} if apps else {})
     )
 
+def messages_server(host):
+    """Points Messages at the BlueBubbles server (hosts/studio/bluebubbles.star). The app keeps the
+    password itself."""
+    config = "~/Library/Application Support" if host.platform.is_darwin else "~/.config"
+    return file(config + "/messages/config.toml", mode = "patch", owns = {"server_url": "http://studio.tailb24294.ts.net:1234"})
+
 def my_apps(host):
     linux = host.platform.is_linux
     if linux and host.platform.arch == "aarch64":
@@ -162,6 +168,7 @@ def my_apps(host):
         return [_nd_app(host, name, APPS[name]) for name in ["messages", "trove"]] + [
             pkg("kopuz", source = flatpak("moe.kopuz.kopuz")),
             meshtop(),
+            messages_server(host),
         ]
     return [_nd_app(host, name, app) for name, app in APPS.items() if linux or not app.get("linux_only")] + ([
         # A desktop music player, released as a Linux AppImage.
@@ -176,6 +183,7 @@ def my_apps(host):
         pkg("kopuz", source = github("Kopuz-org/kopuz", asset = "Kopuz_*_aarch64.dmg"), apps = ["Kopuz.app"]),
     ]) + [
         meshtop(mac = not linux, apps = ["Meshtop Desktop.app"]),
+        messages_server(host),
     ] + ([
         # Runs Mac apps; mac(...) packages install through it.
         pkg("atoll", version = "0.1.10", source = github("FormalStudio/atoll")),

@@ -1,4 +1,5 @@
 load("//lib/paths.star", "BREW_PREFIX", "STORE", "brew_of")
+load("//modules/linux/onepassword.star", "onepassword", "onepassword_cli")
 load("//modules/linux/store.star", "sh", "usr_bin")
 
 # The tools every host has, each declared once. Where the platforms get one differently, on(linux,
@@ -82,25 +83,10 @@ WantedBy=sockets.target
 # What Tumbleweed installs from the vendors' repos. On Arch and CachyOS only the AUR packages them,
 # so they come from the vendors' own builds, linked where the units and the callers look for them.
 def arch_vendor(host):
-    arm = host.platform.arch == "aarch64"
-    deb = "arm64" if arm else "amd64"
+    deb = "arm64" if host.platform.arch == "aarch64" else "amd64"
     return {
-        "1password": [
-            pkg(
-                "1password",
-                source = url("https://downloads.1password.com/linux/tar/stable/%s/1password-8.12.48.%s.tar.gz" % (("aarch64", "arm64") if arm else ("x86_64", "x64"))),
-                build = sh('cp -a "$FSPEC_SRC"/*/. "$FSPEC_OUT/" && sed -i "s|^Exec=/opt/1Password/1password|Exec=/usr/bin/1password|" "$FSPEC_OUT/resources/com.onepassword.OnePassword.desktop"'),
-                bins = ["1password"],
-                share = dict([("applications/com.onepassword.OnePassword.desktop", "resources/com.onepassword.OnePassword.desktop")] + [
-                    ("icons/hicolor/%s/apps/1password.png" % s, "resources/icons/hicolor/%s/apps/1password.png" % s)
-                    for s in ["32x32", "64x64", "256x256", "512x512"]
-                ]),
-            ),
-            usr_bin("1password"),
-        ],
-        "1password-cli": [
-            pkg("1password-cli", source = url("https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_linux_%s_v2.42.0.zip" % deb), bins = ["op"]),
-        ],
+        "1password": onepassword(host),
+        "1password-cli": onepassword_cli(host),
         # The .deb's daemon, units and data name /usr/sbin, /usr/lib/nordvpn and /var/lib/nordvpn.
         "nordvpn": [
             pkg(
