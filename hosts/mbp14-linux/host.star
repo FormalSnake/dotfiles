@@ -48,6 +48,8 @@ ENTRIES = [
 PACKAGES = GNOME + APPS + for_distro("arch", cli("linux") + [
     "gcc", "make", "pkgconf", "rustup", "tree-sitter", "tar", "openssh", "docker", "corepack", "flatpak",
     "wl-clipboard", "socat", "usbutils",
+    # Opt-in on Aurora: ramps the fans gradually and caps CPU frequency when hot.
+    "aurora-j604-fan-profile",
 ])
 
 SYSTEM = [
@@ -60,6 +62,7 @@ SYSTEM = [
     service("gdm"),
     # The CanaryCode release scripts build Linux arm64 here. The socket starts the daemon on first use.
     service("docker.socket"),
+    service("j604-fan-profile"),
 ] + tree(["hosts/mbp14-linux/rootfs/"])
 
 mbp14_linux = host(
