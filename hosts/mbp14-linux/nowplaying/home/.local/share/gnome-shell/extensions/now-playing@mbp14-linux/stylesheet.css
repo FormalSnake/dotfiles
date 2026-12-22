@@ -1,0 +1,110 @@
+.np-bar {
+    spacing: 8px;
+}
+
+.np-thumb, .np-cover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.np-track {
+    max-width: 168px;
+}
+
+.np-wave {
+    width: 22px;
+    height: 18px;
+}
+
+/* The size and corners of Quick Settings; the surface itself is the theme's. */
+.popup-menu-content.np-panel {
+    width: 328px;
+    padding: 18px;
+    border-radius: 36px;
+}
+
+.np-header {
+    spacing: 16px;
+    margin-bottom: 12px;
+}
+
+.np-open {
+    border-radius: 12px;
+}
+
+.np-open:hover {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.np-open:active {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.np-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    max-height: 2.7em;
+}
+
+.np-artist {
+    margin-top: 3px;
+}
+
+.np-album {
+    margin-top: 2px;
+    font-size: 0.93em;
+    color: rgba(206, 205, 195, 0.65);
+}
+
+.np-seek-row {
+    border-radius: 12px;
+}
+
+.slider.np-seek {
+    min-height: 24px;
+}
+
+.slider.np-seek.np-readonly {
+    -slider-handle-radius: 0;
+}
+
+.np-times {
+    font-size: 0.84em;
+    color: rgba(206, 205, 195, 0.65);
+    font-feature-settings: "tnum";
+}
+
+.np-controls {
+    spacing: 12px;
+    margin-top: 6px;
+}
+
+.icon-button.np-control {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+}
+
+.icon-button.np-toggle {
+    width: 52px;
+    height: 52px;
+}
+
+.np-control StIcon {
+    icon-size: 16px;
+}
+
+.np-toggle StIcon {
+    icon-size: 24px;
+}
+
+.np-open:focus, .np-seek-row:focus {
+    box-shadow: 0 0 0 2px -st-accent-color;
+}
+
+.np-thumb StIcon {
+    icon-size: 13px;
+}
+
+.np-cover StIcon {
+    icon-size: 40px;
+}

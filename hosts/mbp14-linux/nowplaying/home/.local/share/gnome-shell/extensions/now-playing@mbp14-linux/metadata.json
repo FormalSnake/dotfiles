@@ -1,0 +1,6 @@
+{
+  "uuid": "now-playing@mbp14-linux",
+  "name": "Now Playing",
+  "description": "The current track in the top bar: its cover, animated when Apple Music has one, a live spectrum and a panel with the controls",
+  "shell-version": ["51"]
+}
