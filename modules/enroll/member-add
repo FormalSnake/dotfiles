@@ -17,8 +17,7 @@ mac=
 done_dir=/var/lib/fspec-member-password
 secrets=/run/fspec/secrets
 [ -n "$mac" ] && done_dir=/var/db/fspec-member-password secrets=/var/run/fspec/secrets
-# Never over a password the account already has: Linux shows L or NP for an account without one.
-if [ ! -e "$done_dir/$u" ] && { [ -n "$mac" ] || passwd -S "$u" | grep -Eq "^$u (L|NP) "; }; then
+if [ ! -e "$done_dir/$u" ]; then
   password=$(cat "$secrets/member-password")
   if [ -n "$mac" ]; then
     # dscl takes it only as an argument or from a terminal.
@@ -36,11 +35,10 @@ if [ -n "$mac" ]; then
 fi
 
 owner=${SUDO_USER:?run with sudo}
-# The spec the owner's last apply shipped; the account cannot read the owner's home.
-src=$(ls -dt "/home/$owner/.cache/fspec/spec"/*/ | head -1)
+# The owner's checkout as committed; the account cannot read the owner's home.
 d=$(mktemp -d /tmp/fspec-member.XXXXXX)
 trap 'rm -rf "$d"' EXIT
-cp -a "$src". "$d"/
+sudo -u "$owner" git -C "/home/$owner/.config/formalspec" archive HEAD | tar -x -C "$d"
 chmod -R a+rX "$d"
 # Its user services run with nobody logged in, from now and not only from the next boot.
 loginctl enable-linger "$u"

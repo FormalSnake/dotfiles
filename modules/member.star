@@ -243,6 +243,8 @@ def members(host):
             identities = ["~/.config/age/keys.txt"] if mac else LINUX_IDENTITIES,
         ),
     ]
+    # Alejandro chose his password before member-add gave one out.
+    out.append(file(("/var/db" if mac else "/var/lib") + "/fspec-member-password/alejandro", mode = "seed", content = ""))
     for n in _on(host.name):
         out.append(_key(host, n).secret)
         if host.platform.is_linux:
