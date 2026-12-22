@@ -38,6 +38,12 @@ mark() { # <account> <state> <note> <request json>
 }
 
 evaluated() { fspec --spec "$spec/spec.star" eval --host skaibox; }
+# Whether the evaluated spec has the account. An evaluation that fails says nothing about the
+# name, so the run stops there and the next one asks again.
+takes() { # <account>
+  users=$(evaluated) || { log "$1: waiting, the spec does not evaluate"; exit 1; }
+  printf '%s' "$users" | jq -e --arg a "$1" 'any(.users[]; .name == $a)' >/dev/null
+}
 
 # Pulls by merge: other work in this checkout may be uncommitted, which a rebase refuses, and a
 # push lost to someone else's commit must not stall every later run.
@@ -105,7 +111,7 @@ provision() {
       log "$account: waiting, members.star in $spec has an edit that is not this enrollment's"
       return 1
     fi
-    if ! evaluated | jq -e --arg a "$account" 'any(.users[]; .name == $a)' >/dev/null; then
+    if ! takes "$account"; then
       git show HEAD:members.star > members.star
       rm -f "$state/adding/$account"
       mark "$account" refused "The spec does not take the account name $account. Run the installer again and pick another." "$request"
@@ -129,7 +135,7 @@ provision() {
       return 0
     fi
     edit "$account" "feat(members): add $account" add "$account" "$name" "$key"
-    if ! evaluated | jq -e --arg a "$account" 'any(.users[]; .name == $a)' >/dev/null; then
+    if ! takes "$account"; then
       git show HEAD:members.star > members.star
       rm -f "$state/adding/$account"
       mark "$account" refused "The spec does not take the account name $account. Run the installer again and pick another." "$request"
