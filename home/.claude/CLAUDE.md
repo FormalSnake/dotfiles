@@ -119,6 +119,36 @@ byte. Fan the mechanical bulk out across parallel subagents, pasting the ban
 list into each worker verbatim, and keep the judgement calls yourself.
 Land it as one comment-only commit and report the counts.
 
+### READMEs
+
+For any project, whenever you write or rewrite one. The reader just landed on
+the page and decides in ten seconds whether to try it. Model:
+`FormalSnake/gnome-now-playing`.
+
+* Say what it is and what it is like to use. It must not read like a report:
+  no test results, status, design reasons or history of how it got built.
+* Nothing from our conversation. What I asked for, corrected or complained
+  about shapes the product and never shows up as README text.
+* No line about what it isn't, and no limitations section. A requirement (OS
+  version, dependency) is one plain sentence under Install.
+* Sell it a bit. Lead with the thing that makes someone want it, in concrete
+  words, with a little personality. The marketing-word ban still holds, and
+  every claim is checked against the code.
+* Give it a designed page: centred name, one-line tagline, two to four badges
+  that say something, a hero picture, two sentences, then sections named after
+  what you get, then Install with commands to paste, then the licence. Rare
+  cases (from source, packaging, old versions) go in `<details>`.
+* Pictures are required. An app shows real captures of the current build at 2x,
+  with believable content and no private data or test leftovers. If the product
+  moves, so does the hero (animated WebP, about 500 KB at most). Where it has a
+  light and a dark look, swap them with `<picture>`. A CLI or library shows a
+  real terminal capture or a short example with its output. Retake them when
+  the UI changes.
+* Check who wrote something before crediting it (`gh pr view`, `git log`). My
+  own earlier work, in any repo, is credited as mine.
+* Before pushing, render it with `gh api markdown`, look at it in light and
+  dark, and run every link and install command.
+
 ## Git identity is already configured. Never touch it.
 
 Authorship is not yours to set, correct, or improve. Hard bans, no exceptions:
