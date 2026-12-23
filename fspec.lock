@@ -123,6 +123,11 @@ url = "https://github.com/FormalStudio/atoll/releases/download/v0.1.10/atoll-v0.
 hash = "sha256-+SIas/IyVLpZmwvSCxBIsmvjFiPrNrumr+uEV3d07vc="
 
 [[pkg]]
+name = "aurora-focus"
+source = "git:https://github.com/AxxzyWasTaken/aurora-focus@bd21aa4e5923f03b774c571e0cb3f7a09494ab6f"
+rev = "bd21aa4e5923f03b774c571e0cb3f7a09494ab6f"
+
+[[pkg]]
 name = "aurora-shell"
 source = "url:https://github.com/luminusOS/aurora-shell/releases/download/v51.1/aurora-shell%40luminusos.github.io.shell-extension.zip"
 
