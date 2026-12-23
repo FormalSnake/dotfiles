@@ -1,0 +1,7 @@
+{
+  "uuid": "extra-brightness@mbp14-linux",
+  "name": "Extra Brightness",
+  "description": "Adds a Quick Settings switch that takes the built-in display past its normal maximum, up to its HDR peak",
+  "shell-version": ["51"],
+  "session-modes": ["user", "unlock-dialog"]
+}
