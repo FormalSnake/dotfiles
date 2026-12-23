@@ -384,8 +384,9 @@ splits into independent pieces.
 
 ### Pushing, building and deploying
 
-Repos owned by CanaryCoders, FormalStudio, KangaCoders or me (`FormalSnake`)
-are yours to push once the commit is verified; don't wait for me. The same
+Repos owned by CanaryCoders, FormalStudio, KangaCoders, GemZero0 (Gem0, I am
+one of its owners) or me (`FormalSnake`) are yours to push once the commit is
+verified; don't wait for me. The same
 goes for the builds, rebuilds, CI runs, releases and deploys that ship that
 work to my own machines and services: carry a fix all the way to the place I
 hit the bug, then tell me it is live. Check the remote owner with
