@@ -1,9 +1,9 @@
 load("//lib/launchd.star", "BIN", "logs")
 
-# The iMessage server the Messages app talks to (FormalStudio/petrel), next to BlueBubbles until every
-# client has moved. It reads this account's ~/Library/Messages, so Messages has to be signed in here, and
-# Petrel needs Full Disk Access, Automation of Messages and Accessibility. macOS keeps those by the app's
-# signature, so an update keeps them. The ping that keeps Apple's connection alive is SYSTEM's in host.star.
+# The iMessage server the Messages app talks to on every other host (FormalStudio/petrel). It reads this
+# account's ~/Library/Messages, so Messages has to be signed in here, and Petrel needs Full Disk Access,
+# Automation of Messages and Accessibility. macOS keeps those by the app's signature, so an update keeps
+# them. The ping that keeps Apple's connection alive is SYSTEM's in host.star.
 
 # /Applications is shared, so the app stays in the store. macOS finds an app's bundle by the path it was
 # started by, so petrel-run resolves the link first.

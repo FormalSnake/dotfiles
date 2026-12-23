@@ -196,15 +196,6 @@ url = "https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.t
 hash = "sha256-2suCZBl6P3/aYAEoWlpQb8l+6UOIEmHCw71jyILyLgU="
 
 [[pkg]]
-name = "bluebubbles"
-source = "github:BlueBubblesApp/bluebubbles-server"
-version = "1.9.12"
-
-[pkg.aarch64-darwin]
-url = "https://github.com/BlueBubblesApp/bluebubbles-server/releases/download/v1.9.12/BlueBubbles-1.9.12-arm64.dmg"
-hash = "sha256-kjtWLSyUXnu1h1dpAvOa8UVux0awQQkKOXKW4HhtXUM="
-
-[[pkg]]
 name = "btop"
 source = "brew"
 version = "1.4.8"

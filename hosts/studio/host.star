@@ -1,6 +1,5 @@
 load("//lib/keys.star", "AUTHORIZED_KEYS")
 load("//lib/paths.star", "BREW_PREFIX")
-load("//hosts/studio/bluebubbles.star", "BLUEBUBBLES", "BLUEBUBBLES_HTTPS")
 load("//hosts/studio/petrel.star", "PETREL")
 load("//hosts/studio/services.star", "SERVICES")
 load("//modules/agent_config.star", "agent_config")
@@ -75,5 +74,5 @@ studio = host(
         user("kyandesutter", uid = 502, shell = BREW + "/bin/fish"),
         user("brew", full_name = "Homebrew", admin = True),
     ] + member_users("studio", "aarch64-darwin"),
-    modules = [fspec, SYSTEM, mac_secrets, members, remote_management, spotlight, tools, apps, PACKAGES, home(), fastfetch, SERVICES, BLUEBUBBLES, BLUEBUBBLES_HTTPS, PETREL, claude_login_mirror, agent_config],
+    modules = [fspec, SYSTEM, mac_secrets, members, remote_management, spotlight, tools, apps, PACKAGES, home(), fastfetch, SERVICES, PETREL, claude_login_mirror, agent_config],
 )
