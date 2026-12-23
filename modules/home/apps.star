@@ -28,10 +28,13 @@ chmod +x "$FSPEC_OUT/bin/beeper"
 
 FLATPAKS = [
     pkg("signal", source = flatpak("org.signal.Signal")),
-    # Keeps Signal's database key in gnome-keyring, which the login unlocks, instead of plaintext.
+    # Its title bar is GTK3's: the theme, its colours and the fonts, which are links into the store.
+    lambda host: pkg("adw-gtk3-dark-flatpak", source = flatpak("org.gtk.Gtk3theme.adw-gtk3-dark/%s/3.22" % host.platform.arch)),
+    # The password store keeps Signal's database key in gnome-keyring, which the login unlocks,
+    # instead of plaintext.
     file(
         "~/.local/share/flatpak/overrides/org.signal.Signal",
-        content = "[Environment]\nSIGNAL_PASSWORD_STORE=gnome-libsecret\n",
+        content = "[Context]\nfilesystems=xdg-config/gtk-3.0:ro;/opt/fspec/store:ro;\n\n[Environment]\nSIGNAL_PASSWORD_STORE=gnome-libsecret\n",
     ),
     pkg("apostrophe", source = flatpak("org.gnome.gitlab.somas.Apostrophe")),
     # Remote desktop into a Sunshine host.

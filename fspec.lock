@@ -50,6 +50,22 @@ url = "https://github.com/lassekongo83/adw-gtk3/releases/download/v6.5/adw-gtk3v
 hash = "sha256-qBeA+t/EMr4Pw9icTrtBqijk8DLULDb5eJxX3RDPpBw="
 
 [[pkg]]
+name = "adw-gtk3-dark-flatpak"
+source = "flatpak:org.gtk.Gtk3theme.adw-gtk3-dark/aarch64/3.22"
+version = "6.5"
+
+[pkg.aarch64-linux]
+commit = "52be4aff0b273462c5ff0f0a96ce80301d1dddd247e0a31968a3b9b8d56649d5"
+
+[[pkg]]
+name = "adw-gtk3-dark-flatpak"
+source = "flatpak:org.gtk.Gtk3theme.adw-gtk3-dark/x86_64/3.22"
+version = "6.5"
+
+[pkg.any]
+commit = "b699873c454b53e192ff3d0840d54849caf1a4957658cd287277d7c9bc166d54"
+
+[[pkg]]
 name = "agent-desktop"
 source = "npm:agent-desktop"
 version = "1.1.0"
