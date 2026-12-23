@@ -1,0 +1,39 @@
+#!/bin/sh
+# Two more changes to the login screen's copy of the shell file that aurora-sep-greeter-fingerprint
+# made, so that Touch ID only acts on a user who was picked:
+# - The reader is found when the login screen is already up, and the shell then starts a login over
+#   even if there is none, which shows a prompt without a user. Without a user it waits for one.
+# - Touch ID starts only once the main way in is picked, which starts the login over. The
+#   touchid-ready extension does the same on the lock screen.
+set -eu
+
+file=${1:-/run/aurora-sep/greeter/authServicesLegacy.js}
+[ -f "$file" ] || exit 0
+
+sed '
+/^    _handleCanStartService(serviceName) {$/a\
+        if (serviceName === FINGERPRINT_SERVICE_NAME \&\& !this._selectedMechanism)\
+            return false;\
+
+/^    _handleBeginVerification() {$/a\
+        if (this._readerChanged) {\
+            this._readerChanged = false;\
+            this._updateEnabledMechanisms();\
+        }\
+
+/^    _onFingerprintChanged() {$/a\
+        if (!this._userName) {\
+            this._readerChanged = true;\
+            return;\
+        }\
+
+' "$file" > "$file.new"
+
+# Half of the changes is worse than none: the login screen then goes without Touch ID.
+if [ "$(grep -cE '^        if \((serviceName === FINGERPRINT_SERVICE_NAME && !this\._selectedMechanism|this\._readerChanged|!this\._userName)\)' "$file.new")" != 3 ]; then
+    rm "$file.new"
+    /usr/libexec/aurora-sep-greeter-fingerprint stop
+    echo "touchid-greeter: the shell's file is not as expected; the login screen asks for the password" >&2
+    exit 0
+fi
+mv "$file.new" "$file"
