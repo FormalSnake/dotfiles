@@ -1237,6 +1237,14 @@ url = "https://desktop-release.notion-static.com/Notion-7.43.0-universal.dmg"
 hash = "sha256-789pUEFi8zSaw3ktEAmxkGyYOBZnRj/UJkf4iG/UOM4="
 
 [[pkg]]
+name = "now-playing"
+source = "url:https://github.com/FormalSnake/gnome-now-playing/releases/download/v1.0.1/now-playing%40formalsnake.dev.shell-extension.zip"
+
+[pkg.any]
+url = "https://github.com/FormalSnake/gnome-now-playing/releases/download/v1.0.1/now-playing%40formalsnake.dev.shell-extension.zip"
+hash = "sha256-tK/zC/eEgkxxIzGY+pJ+oaO4SsK8ikZ88Nap/3CFYGI="
+
+[[pkg]]
 name = "nvidia-settings"
 source = "pacman:"
 version = "620.85.02-1"
