@@ -8,7 +8,7 @@ APPS = {
     "formalmusic": {"title": "FormalMusic", "rev": "4aeef799e584f6a69a40eef9fb69d92f73b1611d", "icon": "packaging/icon.png", "rust": "cargo"},
     "formalnotes": {"title": "Formal Notes", "rev": "3b664864da8c08cdfdd54fbd98f70bda6679a7c1", "icon": "packaging/icon.png", "rust": "rustup", "desktop": "dev.formalsnake.formalnotes"},
     # `dbus` names D-Bus services the app ships in packaging/linux, `portal` its xdg-desktop-portal backend.
-    "trove": {"title": "Trove", "rev": "a0971018320228e0e08a4b290af78204fdfc8a11", "icon": "packaging/icon.png", "rust": "rustup", "desktop": "dev.formalsnake.trove",
+    "trove": {"title": "Trove", "rev": "6183c845596d9feee4de69d3b39ed998e21e4b1f", "icon": "packaging/icon.png", "rust": "rustup", "desktop": "dev.formalsnake.trove",
               "dbus": ["org.freedesktop.impl.portal.desktop.trove", "org.freedesktop.FileManager1"], "portal": "trove"},
 }
 
