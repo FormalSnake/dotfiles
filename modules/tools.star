@@ -124,7 +124,7 @@ def agent_clis(host):
     # Its server is not released for ARM Linux, where the desktop app is a client only.
     server = [] if arm_linux else [
         # CanaryCode, our fork of T3 Code. The server tarball and its binary are still named t3.
-        pkg("t3", version = "0.1.1543", source = github("CanaryCoders/CanaryCode-internal", asset = on("t3-*-linux-x64.tar.gz", "t3-*-darwin-arm64.tar.gz"))),
+        pkg("t3", version = "0.1.1546", source = github("CanaryCoders/CanaryCode-internal", asset = on("t3-*-linux-x64.tar.gz", "t3-*-darwin-arm64.tar.gz"))),
     ]
     return server + [
         # A coding agent for the open-weight models behind CanaryLLM (CANARYLLM_API_KEY). Its command
