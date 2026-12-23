@@ -1129,6 +1129,18 @@ name = "messages"
 source = "git:https://github.com/FormalStudio/messages@b26af59327a7dbf5b46660474ac2616beee92681"
 rev = "b26af59327a7dbf5b46660474ac2616beee92681"
 
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:f997b4c8cd5aa9c88ffdd68c2b2c9af64e72f03a6eb50054c1a698ff093767c7"
+build = "0432da2b"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:8c92b288131a0cc504701db28bc60a70d2897bab452f6a6424ca2883a827b357"
+build = "8c5b6149"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:1dc3f8892ddbaef3c63ec173c15b2e70a1c4054c8e7d9b53eabfb62ba4632088"
+build = "76482cf7"
+
 [[pkg]]
 name = "messages-mcp"
 source = "git:https://github.com/FormalStudio/messages@b26af59327a7dbf5b46660474ac2616beee92681"
@@ -1627,6 +1639,18 @@ version = "0.27.2"
 name = "trove"
 source = "git:https://github.com/FormalStudio/trove@058a2bcb4381fb37fab4fdb869800d9e28206490"
 rev = "058a2bcb4381fb37fab4fdb869800d9e28206490"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:df501454875d4dcd30321f08d489542a17b5e3ab54d820b14c377926e918978b"
+build = "ab49bfb2"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:3c32db288158aea2aef1cedf306a9c9a23b84ab0c6980a4af0f08c4ba30bd27c"
+build = "dd129d40"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:1cac92bd0611751ba2b144025879bedec5ab373e311992ab06c82bebdbb128c3"
+build = "ab35d953"
 
 [[pkg]]
 name = "typescript"
