@@ -59,7 +59,7 @@ ENTRIES = [
 # Its portal backend answers Open and Save dialogs too. A user portals file replaces the system
 # one whole, so the other two lines repeat /usr/share/xdg-desktop-portal/gnome-portals.conf.
 FILE_MANAGER = [
-    file("~/.config/gnome-mimeapps.list", content = "[Default Applications]\ninode/directory=dev.formalsnake.trove.desktop\n"),
+    file("~/.config/gnome-mimeapps.list", content = "[Default Applications]\ninode/directory=dev.formalsnake.trove.desktop\nx-scheme-handler/kangasuite=kangasuite.desktop\n"),
     file("~/.config/xdg-desktop-portal/gnome-portals.conf", content = "[preferred]\ndefault=gnome;gtk;\norg.freedesktop.impl.portal.FileChooser=trove\norg.freedesktop.impl.portal.Secret=oo7-portal;gnome-keyring;\n"),
 ]
 
