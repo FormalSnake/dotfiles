@@ -1831,5 +1831,5 @@ snapshot = "20261220"
 snapshot = "20261220"
 
 [aurora.mbp14-linux]
-snapshot = "testing-20261222.5"
-sha256 = "7e94ac7d39473ff596e85ca534d630ad5d1e90522f632651886451b8af293c8f"
+snapshot = "testing-20261223.8"
+sha256 = "634d65df754d7fc40c57d223facf640a9f42dafddcc1599c4f51fcb7020d9b8f"
