@@ -1,0 +1,33 @@
+#!/bin/bash
+# j604-fan-profile.service needs the manual fan control and its 100 C guard in the device tree.
+# Aurora's 7.3 kernels do not carry them for the j604 yet; the values are those of
+# t8132-fan-control.dtsi on their main branch. A tree that has them is left alone.
+set -euo pipefail
+shopt -s nullglob
+
+node=/soc/smc@38c600000/hwmon
+new=
+trap 'rm -f "$new"' EXIT
+
+trees=("$@")
+[ $# -gt 0 ] || trees=(/usr/lib/modules/*/dtbs/t8132-j604.dtb)
+for dtb in "${trees[@]}"; do
+    if fdtget -p "$dtb" "$node/fan-f0ac" | grep -x apple,fan-manual-control >/dev/null; then
+        continue
+    fi
+    read -ra keys <<<"$(fdtget -t s "$dtb" "$node" apple,soc-die-keys)"
+    if [ "${#keys[@]}" -ne 15 ]; then
+        echo "$dtb: ${#keys[@]} die sensors instead of 15, left as it is" >&2
+        exit 1
+    fi
+    new=$(mktemp "$dtb.XXXXXX")
+    cp "$dtb" "$new"
+    fdtput -t s "$new" "$node" apple,fan-guard-keys "${keys[@]}"
+    fdtput -t u "$new" "$node" apple,fan-guard-millicelsius 100000
+    fdtput -t u "$new" "$node" apple,fan-guard-hysteresis-millicelsius 10000
+    fdtput "$new" "$node/fan-f0ac" apple,fan-manual-control
+    chmod 0644 "$new"
+    sync "$new"
+    mv "$new" "$dtb"
+    echo "$dtb: manual fan control added"
+done

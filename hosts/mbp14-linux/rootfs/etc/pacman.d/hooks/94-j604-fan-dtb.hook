@@ -1,0 +1,11 @@
+# Sorts before 95-update-aura-install.hook, which builds the boot image from these trees.
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Target = usr/lib/modules/*/dtbs/t8132-j604.dtb
+
+[Action]
+Description = Adding manual fan control to the j604 device tree...
+When = PostTransaction
+Exec = /usr/local/libexec/j604-fan-dtb
