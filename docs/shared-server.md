@@ -2,8 +2,9 @@
 
 Two machines are shared. The skaibox (Ubuntu, `hosts/skaibox`) is the dev server: everyone
 develops and runs their agents there, each in an account of their own. The studio
-(`hosts/studio`) is for macOS desktop apps and iOS simulators only. The notes on macOS further
-down were written for the old macbook and hold for the studio.
+(`hosts/studio`) is for macOS desktop apps, iOS simulators and the owner's builds that do not
+need Linux. The notes on macOS further down were written for the old macbook and hold for the
+studio.
 
 ## The skaibox
 
