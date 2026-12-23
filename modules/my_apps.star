@@ -4,7 +4,7 @@ load("//lib/paths.star", "IMAGES", "STORE")
 
 # `rust` is what builds it on Linux: rustup follows a rust-toolchain.toml, else the distro's cargo.
 APPS = {
-    "messages": {"title": "Messages", "rev": "b26af59327a7dbf5b46660474ac2616beee92681", "icon": "packaging/linux/dev.formalsnake.messages.png", "rust": "rustup"},
+    "messages": {"title": "Messages", "rev": "356dd2f8269ed12b87ab2f5ebf959643bf1010c2", "icon": "packaging/linux/dev.formalsnake.messages.png", "rust": "rustup"},
     "formalmusic": {"title": "FormalMusic", "rev": "4aeef799e584f6a69a40eef9fb69d92f73b1611d", "icon": "packaging/icon.png", "rust": "cargo"},
     "formalnotes": {"title": "Formal Notes", "rev": "3b664864da8c08cdfdd54fbd98f70bda6679a7c1", "icon": "packaging/icon.png", "rust": "rustup", "desktop": "dev.formalsnake.formalnotes"},
     # `dbus` names D-Bus services the app ships in packaging/linux, `portal` its xdg-desktop-portal backend.
@@ -184,7 +184,7 @@ def meshtop(mac = False, apps = None):
 
 def messages_mcp():
     """Messages' read-only MCP server, for the agents on a host with no Messages app: the binary
-    and messages-mcp-run, which hands it the server's address and the BlueBubbles password."""
+    and messages-mcp-run, which hands it Petrel's pairing link."""
     return [
         pkg(
             "messages-mcp",
@@ -200,10 +200,10 @@ def messages_mcp():
     ]
 
 def messages_server(host):
-    """Points Messages at the BlueBubbles server (hosts/studio/bluebubbles.star). The app keeps the
-    password itself."""
+    """Points Messages at Petrel (hosts/studio/petrel.star). The app keeps the token and the
+    fingerprint of its certificate itself: they are in the link `petrel pair` prints on the studio."""
     config = "~/Library/Application Support" if host.platform.is_darwin else "~/.config"
-    return file(config + "/messages/config.toml", mode = "patch", owns = {"server_url": "http://studio.tailb24294.ts.net:1234"})
+    return file(config + "/messages/config.toml", mode = "patch", owns = {"server_url": "petrel://studio.tailb24294.ts.net:7337"})
 
 def my_apps(host):
     linux = host.platform.is_linux

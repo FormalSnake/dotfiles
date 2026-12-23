@@ -194,7 +194,7 @@ PACKAGES = [
 # CanaryCode's CanaryLLM key, for kyandesutter's server through the fish export. Members' are in
 # modules/member.star. The KangaPlanner token is read from its file by the kangaplanner-api skill,
 # Poke's key by poke-me (modules/t3code).
-SECRETS = linux_secrets(only = ["canarycode-canaryllm", "kangaplanner-api-token", "poke-api-key", "cloudflared-members", "bluebubbles"])
+SECRETS = linux_secrets(only = ["canarycode-canaryllm", "kangaplanner-api-token", "poke-api-key", "cloudflared-members", "petrel"])
 
 skaibox = host(
     name = "skaibox",
