@@ -1537,16 +1537,16 @@ hash = "sha256-DAS6e42Rtrwifmkf4ox5vwDbOgcDhv5ZyRb/SYU0Az4="
 [[pkg]]
 name = "t3code-desktop"
 source = "github:CanaryCoders/CanaryCode-internal"
-version = "0.1.1549"
+version = "0.1.1550"
 
 [pkg.aarch64-linux-aurora]
-url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1549/CanaryCode-arm64.AppImage"
-hash = "sha256-w95/iVIIuVMV0ICS85jPHIsUr781nWpUEb6zbFRpvYg="
+url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1550/CanaryCode-arm64.AppImage"
+hash = "sha256-7agRmGLFSGJOlEHN8m1AXeWHf7JR17hERX4+zqZTpdE="
 elf = "aarch64"
 
 [pkg.x86_64-linux]
-url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1549/CanaryCode-x86_64.AppImage"
-hash = "sha256-9hRBCFUAJ6tNdHIB6HPX08gptjPgMMKGIjTx4v8lTIw="
+url = "https://github.com/CanaryCoders/CanaryCode-internal/releases/download/v0.1.1550/CanaryCode-x86_64.AppImage"
+hash = "sha256-8o8suVQibya7nit7aqUBI8tYQligFsfEUGouONzE9sg="
 
 [[pkg]]
 name = "tailscale"
