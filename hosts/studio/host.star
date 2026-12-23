@@ -39,6 +39,10 @@ SYSTEM = [
     # awake too.
     defaults("com.apple.screensaver", "idleTime", 0, current_host = True),
     setting("pmset", "displaysleep", 0),
+    # Messages came in minutes late: apsd stretches the pause between its pings to Apple until the
+    # office router has dropped the idle connection. This caps the pause in seconds, for every account.
+    # apsd reads it when it starts, and can only read the global domain and its own.
+    defaults("NSGlobalDomain", "PCForceDemoMaxHBI", 240, system = True),
 ]
 
 # The apps already in /Applications came from the other Homebrew, and a cask of the same app
