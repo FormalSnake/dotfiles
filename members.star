@@ -24,7 +24,7 @@ MEMBERS = {
         "full_name": "Shafiga Mamishova",
         "hosts": ["skaibox", "studio"],
         "port": 3777,
-        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK6D4IQAX0GxI0lENrtexd8+GGpj5tJTrf+11jmxcj0X shafiga@Shafigas-Air"],
+        "keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK6D4IQAX0GxI0lENrtexd8+GGpj5tJTrf+11jmxcj0X shafiga@Shafigas-Air", "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBY5T6Rz11so2+pKPh0N64Hzs8OYJT9tXrZDtDjBEWNH shafiga@skaibox"],
     },
 }
 
