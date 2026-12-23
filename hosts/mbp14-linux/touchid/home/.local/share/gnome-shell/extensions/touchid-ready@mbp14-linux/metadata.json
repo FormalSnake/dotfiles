@@ -1,0 +1,7 @@
+{
+  "uuid": "touchid-ready@mbp14-linux",
+  "name": "Touch ID Ready",
+  "description": "Starts Touch ID once for each unlock, so that a finger is never lost",
+  "session-modes": ["user", "unlock-dialog"],
+  "shell-version": ["51"]
+}

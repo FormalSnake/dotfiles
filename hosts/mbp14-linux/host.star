@@ -6,6 +6,7 @@ load("//hosts/mbp14-linux/notch/notch.star", "NOTCH")
 load("//hosts/mbp14-linux/nowplaying/nowplaying.star", "NOW_PLAYING")
 load("//hosts/mbp14-linux/scroll/scroll.star", "SCROLL")
 load("//hosts/mbp14-linux/session/session.star", "SESSION")
+load("//hosts/mbp14-linux/touchid/touchid.star", "TOUCHID")
 load("//hosts/mbp14-linux/emoji/emoji.star", "EMOJI")
 load("//hosts/mbp14-linux/wallpapers/wallpapers.star", "GNOME_WALLPAPERS")
 load("//lib/tree.star", "tree")
@@ -68,6 +69,8 @@ PACKAGES = GNOME + APPS + for_distro("arch", cli("linux") + [
     "aurora-j604-fan-profile",
     # Without swap a full memory stalls the whole desktop before anything is killed.
     "zram-generator",
+    # gresource, for aurora-sep-greeter-fingerprint.
+    "glib2-devel",
 ])
 
 SYSTEM = [
@@ -90,5 +93,5 @@ mbp14_linux = host(
     locale = "en_US.UTF-8",
     timezone = "Atlantic/Canary",
     users = [user("kyandesutter", uid = 1000, shell = "fish", groups = ["wheel", "docker"])],
-    modules = [fspec, SYSTEM, linux_secrets(), tools, my_apps, apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL, NOTCH, BRIGHTNESS, SESSION, EMOJI, NOW_PLAYING, AURORA_SHELL, FLEXOKI, FLATPAKS, TOOLS, ENTRIES, FILE_MANAGER, ONEPASSWORD_TRAY, wallpaper_sync, GNOME_WALLPAPERS],
+    modules = [fspec, SYSTEM, linux_secrets(), tools, my_apps, apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL, NOTCH, BRIGHTNESS, SESSION, TOUCHID, EMOJI, NOW_PLAYING, AURORA_SHELL, FLEXOKI, FLATPAKS, TOOLS, ENTRIES, FILE_MANAGER, ONEPASSWORD_TRAY, wallpaper_sync, GNOME_WALLPAPERS],
 )

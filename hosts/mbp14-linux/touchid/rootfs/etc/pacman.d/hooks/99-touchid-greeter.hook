@@ -1,0 +1,11 @@
+# The login screen runs a patched copy of one of the shell's files, which has to be of its version.
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Target = usr/lib/gnome-shell/libshell-*.so
+
+[Action]
+Description = Patching the login screen for Touch ID...
+When = PostTransaction
+Exec = /usr/bin/systemctl try-restart aurora-sep-greeter-fingerprint.service
