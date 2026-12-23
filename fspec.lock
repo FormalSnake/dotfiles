@@ -1378,11 +1378,11 @@ hash = "sha256-gihdRb2cpFCsRTEyjUW7JfGmBjzpqO8+gMp2V46khX4="
 [[pkg]]
 name = "petrel"
 source = "github:FormalStudio/petrel"
-version = "0.1.1"
+version = "0.1.2"
 
 [pkg.aarch64-darwin]
-url = "https://github.com/FormalStudio/petrel/releases/download/v0.1.1/Petrel-arm64.zip"
-hash = "sha256-tI/fhWAhv/p0qjj/2oIJBhFpzS19XabZYAnHXRDZSBY="
+url = "https://github.com/FormalStudio/petrel/releases/download/v0.1.2/Petrel-arm64.zip"
+hash = "sha256-psbv9T50BjB4Di/WBKJcMV/0UDOX/5d56X4kAuphDdo="
 
 [[pkg]]
 name = "pnpm"
