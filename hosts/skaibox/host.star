@@ -54,16 +54,14 @@ Restart=on-failure
 RestartSec=10
 """
 
-# The machine's hardware threads, which the CPU rules below follow.
-THREADS = 16
-
-# All accounts together leave two threads for sshd, Caddy and the containers, which run outside
-# user.slice. There is no cap per account: user slices carry equal weights, so the kernel splits
-# the rest among the accounts that are busy, and one working alone gets them all.
-ALL_USERS_CPU = "[Slice]\nCPUQuota=%d%%\n" % ((THREADS - 2) * 100)
+# Accounts share the CPU by weight: the busy ones split it evenly, and what one leaves idle goes to
+# the rest. No CPUQuota here or on user.slice: a quota leaves cores idle while someone waits, and
+# once it is spent the kernel stops every account until the next 100 ms period. sshd, Caddy and
+# the containers in system.slice carry the same weight as user.slice, so they get up to half.
+ACCOUNT_CPU = "[Slice]\nCPUWeight=100\n"
 
 # cron's PAM session has no pam_systemd, so its jobs run in cron.service, not in an account's
-# slice. Placed in user.slice it shares the accounts' 14 threads and memory budget, weighted as one
+# slice. Placed in user.slice it shares the accounts' CPU and memory budget, weighted as one
 # more account. `at` is not installed, `systemd-run --user` lands in the account's own slice, and
 # a system `systemd-run` asks polkit for an admin. systemd moves a unit to another slice only when
 # it starts again.
@@ -84,7 +82,7 @@ KAI_MEMORY = "[Slice]\nMemoryHigh=75%\nMemoryLow=16G\n"
 
 SYSTEM = [
     file("/etc/systemd/system/chrony.service.d/oom.conf", content = CHRONY),
-    file("/etc/systemd/system/user.slice.d/50-cpu.conf", content = ALL_USERS_CPU),
+    file("/etc/systemd/system/user-.slice.d/50-cpu.conf", content = ACCOUNT_CPU),
     file("/etc/systemd/system/user.slice.d/50-memory.conf", content = ALL_USERS_MEMORY),
     file("/etc/systemd/system/cron.service.d/50-user-slice.conf", content = CRON_SLICE),
     file("/etc/systemd/system/user-.slice.d/50-memory.conf", content = PER_USER_MEMORY),

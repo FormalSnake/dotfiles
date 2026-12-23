@@ -59,12 +59,13 @@ spec only adds to it:
   share wrangler's logins the same way, one file per auth profile: `default` is the CanaryCoders
   account and `kangacoders` the KangaCoders one (`wrangler auth activate kangacoders <dir>` binds
   a KangaCoders repo). The mbp14 is left out of that part.
-- Load: all accounts together get 14 of the 16 threads (`user.slice`), split evenly among the
-  busy ones; the last two stay for sshd, Caddy and Kai's containers. cron's jobs run in
-  `cron.service`, which the spec places in `user.slice`, so they count against the same 14 as one
-  more account. Memory has soft thresholds: 75% of the 61 GB (about 46 GB) for all accounts and
-  cron together, and 50% (about 31 GB) for each account, so one busy account slows itself before
-  the whole slice. Reclaim for the slice's threshold leaves Kai's first 16 GB and cron's first
+- Load: accounts share all 16 threads by weight. The busy ones split them evenly, and what one
+  leaves idle goes to the rest. There is no CPU quota, because a spent quota stops every account
+  at once. sshd, Caddy and Kai's containers run in `system.slice`, which weighs as much as all
+  accounts together. cron's jobs run in `cron.service`, which the spec places in `user.slice`, so
+  they count as one more account. Memory has soft thresholds: 75% of the 61 GB (about 46 GB) for
+  all accounts and cron together, and 50% (about 31 GB) for each account, so one busy account
+  slows itself before the whole slice. Reclaim for the slice's threshold leaves Kai's first 16 GB and cron's first
   512 MB alone. Past a threshold the kernel reclaims that memory first and slows the work; it
   kills nothing, so the 15 GB for the system is a target the kernel works toward, not a
   guarantee.
