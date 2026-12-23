@@ -48,10 +48,11 @@ APPS = [
 ]
 
 # The entries and icons of store apps that bring none of their own.
+# KangaSuite is no store app: it updates itself by replacing ~/Applications/KangaSuite.AppImage.
 ENTRIES = [
     file("~/.local/share/" + p, src = "modules/linux/home/.local/share/" + p)
-    for p in ["applications/%s.desktop" % n for n in ["Beeper", "dev.formalsnake.messages"]] +
-             ["icons/hicolor/512x512/apps/%s.png" % n for n in ["beepertexts", "dev.formalsnake.messages"]]
+    for p in ["applications/%s.desktop" % n for n in ["Beeper", "dev.formalsnake.messages", "kangasuite"]] +
+             ["icons/hicolor/512x512/apps/%s.png" % n for n in ["beepertexts", "dev.formalsnake.messages", "kangasuite"]]
 ]
 
 # Trove opens folders, not GNOME Files. GNOME reads this list before mimeapps.list, which apps write.
