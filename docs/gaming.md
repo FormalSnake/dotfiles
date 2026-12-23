@@ -122,10 +122,13 @@ rules by process name). Games are not capped: they get the whole GPU.
 
 The boot chain has no shim. The firmware's db holds sbctl's own key, Microsoft's (for Windows)
 and the CachyOS EAC CA. The CA signs `systemd-boot-cachyos-signed`, which `formalos-boot` copies
-to `/boot/efi/EFI/cachyos-eac/` unchanged, and `linux-cachyos-eac`, the default entry
-(`preferred cachyos-*-eac*`). That kernel forces lockdown and signed modules, so NVIDIA comes
-from `linux-cachyos-eac-nvidia-open` with the `nvidia-utils` it was built against; DKMS modules
-do not load. The kernel arguments are `eac-setup`'s EAC set plus the g815's own.
+to `/boot/efi/EFI/cachyos-eac/` unchanged, and `linux-cachyos-eac`, the Linux entry to pick.
+That kernel forces lockdown and signed modules, so NVIDIA comes from
+`linux-cachyos-eac-nvidia-open` with the `nvidia-utils` it was built against; DKMS modules do not
+load. The kernel arguments are `eac-setup`'s EAC set plus the g815's own.
+
+The menu boots Windows after four seconds (`preferred auto-windows`). A reboot from Linux back
+into Linux needs `systemctl reboot --boot-loader-entry=<id>`, with an id from `bootctl list`.
 
 `linux-cachyos` with `linux-cachyos-nvidia-open` is the fallback in the boot menu should an EAC
 kernel update not boot. `90-fspec-sign-kernels.hook` signs it with sbctl's db key in

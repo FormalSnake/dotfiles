@@ -43,8 +43,8 @@ HOST_PACKAGES = [
     "xvfb-run",
 ]
 
-# The CachyOS-signed EAC kernel boots by default. linux-cachyos, signed with sbctl's key, is the
-# fallback in the menu should an EAC kernel update not boot.
+# Windows is the boot default. For Linux the menu has the CachyOS-signed EAC kernel, and
+# linux-cachyos, signed with sbctl's key, as the fallback should an EAC kernel update not boot.
 KERNEL = ["linux-cachyos-eac", "linux-cachyos"]
 
 VM_PACKAGES = [
@@ -141,6 +141,6 @@ g815 = host(
         apps,
         fspec,
         fastfetch,
-        boot(secure = True, windows = WINDOWS_ESP),
+        boot(secure = True, windows = WINDOWS_ESP, preferred = "auto-windows"),
     ],
 )

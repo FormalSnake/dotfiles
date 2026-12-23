@@ -231,6 +231,13 @@ def _secure(host):
         file("/etc/pacman.d/hooks/90-fspec-sign-kernels.hook", content = SIGN_HOOK),
     ]
 
+def _loader_conf(t, distro, secure, menu):
+    kernel = EAC_PREFERRED if secure and distro == "cachyos" else PREFERRED[distro]
+    lines = ["timeout %d" % (t["menu_timeout"] if secure and menu else 0), "console-mode keep"]
+    # systemd-boot falls back to `default` when nothing matches `preferred`.
+    lines += ["preferred " + t["preferred"], "default " + kernel] if t["preferred"] else ["preferred " + kernel]
+    return "\n".join(lines) + "\n"
+
 def formalos_boot(t, entries = [], secure = False, windows = None):
     """`secure` boots through shim and systemd-boot instead of Limine. systemd-boot only sees its own
     ESP, so `windows`, the GPT partition GUID of Windows' ESP, has its Microsoft folder mirrored
@@ -334,10 +341,7 @@ ExecStart=%s quit --patience 30
 """ % FORMALBOOT),
         file("/etc/systemd/system/multi-user.target.wants/formalos-splash-end.service", mode = "link", target = "/etc/systemd/system/formalos-splash-end.service"),
         lambda host: pkg("efibootmgr", source = pacman() if host.distro == "cachyos" else zypper()),
-        lambda host: file(ESP + "/loader/loader.conf", content = "timeout %d\nconsole-mode keep\npreferred %s\n" % (
-            t["menu_timeout"] if secure and menu else 0,
-            t["preferred"] or (EAC_PREFERRED if secure and host.distro == "cachyos" else PREFERRED[host.distro]),
-        )),
+        lambda host: file(ESP + "/loader/loader.conf", content = _loader_conf(t, host.distro, secure, menu)),
         file(SRC + "/logo.png", src = t["logo"]),
         file(SRC + "/wordmark.png", src = t["wordmark"]),
         lambda host: file(SRC + "/theme.env", content = _theme_env(t, secure, windows, host.distro)),
@@ -371,5 +375,5 @@ WantedBy=paths.target
         service("formalos-boot.path"),
     ]
 
-def boot(entries = [], secure = False, windows = None):
-    return formalos_boot(FORMALOS, entries, secure, windows)
+def boot(entries = [], secure = False, windows = None, preferred = None):
+    return formalos_boot(dict(FORMALOS, preferred = preferred), entries, secure, windows)
