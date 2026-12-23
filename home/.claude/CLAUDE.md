@@ -402,15 +402,17 @@ history uses one. No body unless it closes an issue. Never claim co-authorship.
 
 Roles, fspec plan and apply and disk cleanup are in
 the `host-ops` skill. Short form: skaibox is the shared Ubuntu server, the dev
-server: agents, builds and all dev work that needs no Mac run there by default,
-each person in an account of their own (it was Kai's server first: his agents,
-containers and Caddy run on it and nothing of his may break). studio is the
-shared Mac Studio, for macOS desktop apps and iOS simulators only (Kai's
-machine too). mbp14 (I call it the macbook) is the laptop I sit at, a dev
+server: agents, their edits and Linux-only builds run there, each person in an
+account of their own (it was Kai's server first: his agents, containers and
+Caddy run on it and nothing of his may break). studio is the shared Mac Studio
+(Kai's machine too), for macOS desktop apps, iOS simulators and every build,
+typecheck and test suite that does not need Linux: `meshtop hosts pick
+portable-build` names the host, `host-ops` has the steps. The skaibox takes one
+only when that names no host or the studio has no idle CPU. mbp14 (I call it the macbook) is the laptop I sit at, a dev
 client: nothing heavy runs on it. It dual boots macOS and Linux (Aurora
 Silicon on Arch Linux ARM, `ssh mbp14-linux`). g815 is a dev client too and,
 while it is up in Linux, the fast builder, Linux tester and GPU host; when it
-is not, build on the skaibox, or on the studio for Apple builds. It dual boots
+is not, Linux-only builds go to the skaibox and the rest to the studio. It dual boots
 too (Windows, `ssh windows`). `meshtop hosts status` names the OS each of the
 two is booted in.
 `fspec apply` is allowed. Run `fspec plan` and `fspec apply` as yourself, never

@@ -34,6 +34,9 @@ kyandesutter ALL=(root) NOPASSWD: /usr/local/libexec/member-add
 SYSTEM = [
     file("/etc/sudoers.d/10-fspec", content = SUDOERS, perms = "0440"),
     file("~/.ssh/authorized_keys", content = AUTHORIZED_KEYS, perms = "0600"),
+    # Where builds sent over from the skaibox go: the external SSD, since the internal disk is
+    # nearly full. The link keeps the space in the volume's name out of build paths.
+    file("~/build-ext", mode = "link", target = "/Volumes/Kyan Drive/build"),
     # The idle screen saver starts after 20 minutes unless its per-host idleTime says otherwise,
     # and its lock shield covers the console session, hiding the permission prompts and System
     # Settings panes that agents and Screen Sharing visitors need to reach. The display stays
