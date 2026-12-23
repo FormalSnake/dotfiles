@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "$(readlink -f /opt/fspec/current/bin/petrel)" serve
