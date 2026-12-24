@@ -155,7 +155,9 @@ CachyOS's defaults apply, with these exceptions:
   is masked: the `cfg80211` kernel argument does its job.
 - Out of memory, `systemd-oomd` (with `cachyos-settings`' per-slice limits) kills the app whose
   memory pressure stays high, not earlyoom's single largest process.
-- sched_ext runs through `scx_loader` with `scx_bpfland` (`/etc/scx_loader/config.toml`);
+- The CPU idle governor is `teo` (`/etc/tmpfiles.d/90-idle-governor.conf`). To undo it until the next boot:
+  `echo menu | sudo tee /sys/devices/system/cpu/cpuidle/current_governor`; for good, remove the file.
+- sched_ext runs through `scx_loader` with `scx_lavd` (`/etc/scx_loader/config.toml`);
   `scxctl get` shows it.
 - ananicy-cpp and its rules come from CachyOS's packages. The Steam client keeps its default
   priority through `/etc/ananicy.d/zz-kyan/steam.rules`.
