@@ -1669,6 +1669,18 @@ name = "trove"
 source = "git:https://github.com/FormalStudio/trove@6183c845596d9feee4de69d3b39ed998e21e4b1f"
 rev = "6183c845596d9feee4de69d3b39ed998e21e4b1f"
 
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:9aa753ac8094b6e0253765c70104ab7ed2e7826aaf87f16ffbd9050539e6596c"
+build = "d445a57c"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:39afe7287e963e3e05a1569dfc092c6c7972ad2b0abca0ea7630fde751d027c7"
+build = "295844ca"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:3f2bf2b0d00843d5d187c410f05b9b7c0d06721d845ffedbe521e0da2445477b"
+build = "bab456cb"
+
 [[pkg]]
 name = "typescript"
 source = "npm:typescript"
