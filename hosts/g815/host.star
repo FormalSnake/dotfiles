@@ -56,6 +56,8 @@ VM_PACKAGES = [
     # fspec try's virtio-gpu with GL. Arch's -pci and -vga modules build on the base module without
     # depending on it, and QEMU crashes when libvirt probes them without it.
     "qemu-ui-opengl", "qemu-hw-display-virtio-gpu", "qemu-hw-display-virtio-vga", "qemu-hw-display-virtio-gpu-pci",
+    # GL in a guest that has no window: Dwerg's comparison VMs (dwerg/dev/lab).
+    "qemu-ui-egl-headless", "qemu-hw-display-virtio-gpu-gl", "qemu-hw-display-virtio-gpu-pci-gl",
 ]
 
 # What FormalShell's smoke rig and its dev.star ask the system for.
