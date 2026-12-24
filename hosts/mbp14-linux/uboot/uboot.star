@@ -29,7 +29,7 @@ UBOOT = [
         ),
         patches = ["patches/uboot-j604-keyboard.patch"],
         build = ["sh", "-c", BUILD],
-        share = {"uboot-j604": "."},
+        share = {"aurora-boot/uboot-j604": "."},
     ),
-    file("/etc/default/update-aura", content = "[ ! -s /usr/local/share/uboot-j604/u-boot-nodtb.bin ] || U_BOOT=/usr/local/share/uboot-j604/u-boot-nodtb.bin\n"),
+    file("/etc/default/update-aura", content = "[ ! -s /usr/local/share/aurora-boot/uboot-j604/u-boot-nodtb.bin ] || U_BOOT=/usr/local/share/aurora-boot/uboot-j604/u-boot-nodtb.bin\n"),
 ]
