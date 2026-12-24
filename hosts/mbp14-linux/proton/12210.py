@@ -47,3 +47,6 @@ def main() -> None:
         util.append_argument(str(width))
         util.append_argument('-height')
         util.append_argument(str(height))
+
+    # With more than one screen, Wine leaves the pointer free to move off a full-screen game.
+    util.regedit_add('HKCU\\Software\\Wine\\X11 Driver', 'GrabFullscreen', 'REG_SZ', 'Y')
