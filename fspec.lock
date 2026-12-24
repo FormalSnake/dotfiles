@@ -1270,11 +1270,11 @@ hash = "sha256-789pUEFi8zSaw3ktEAmxkGyYOBZnRj/UJkf4iG/UOM4="
 
 [[pkg]]
 name = "now-playing"
-source = "url:https://github.com/FormalSnake/gnome-now-playing/releases/download/v1.2.1/now-playing%40formalsnake.dev.shell-extension.zip"
+source = "url:https://github.com/FormalSnake/gnome-now-playing/releases/download/v1.2.2/now-playing%40formalsnake.dev.shell-extension.zip"
 
 [pkg.any]
-url = "https://github.com/FormalSnake/gnome-now-playing/releases/download/v1.2.1/now-playing%40formalsnake.dev.shell-extension.zip"
-hash = "sha256-ch+bMc+OhwdtZrkUA7IqjCYPDWO+oh9hJ+tqpfxUr0Q="
+url = "https://github.com/FormalSnake/gnome-now-playing/releases/download/v1.2.2/now-playing%40formalsnake.dev.shell-extension.zip"
+hash = "sha256-pdX7I9owjpzEmzM5CFxGlQacZYX9TqsxNEyjLXwbMDM="
 
 [[pkg]]
 name = "nvidia-settings"

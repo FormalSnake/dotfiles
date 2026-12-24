@@ -1,7 +1,7 @@
 load("//lib/units.star", "oneshot")
 
 UUID = "now-playing@formalsnake.dev"
-VERSION = "1.2.1"
+VERSION = "1.2.2"
 
 # Kopuz and Cider get likes, shuffle and repeat through their own APIs.
 NOW_PLAYING = [
