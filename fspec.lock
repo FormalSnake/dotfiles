@@ -1163,6 +1163,18 @@ name = "messages"
 source = "git:https://github.com/FormalStudio/messages@b7a7dbf35cdc06a6109a45941a13019ae77cd8e2"
 rev = "b7a7dbf35cdc06a6109a45941a13019ae77cd8e2"
 
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:1e38361da00b60126e5026a9d45bd4be878f1012c50896494275a7c43cf86bee"
+build = "5e034f0a"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:5da425c031a8dbc38936aa92c9661badc4475872f8acbd371882a19b985b0d36"
+build = "d9eeaf7a"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:e89c0fe7fa9f311c9b034a4c50204c34ed89801a8f4152643ab84bdb606adc25"
+build = "bee10980"
+
 [[pkg]]
 name = "modrinth-app"
 source = "github:modrinth/code"
@@ -1665,6 +1677,18 @@ version = "0.27.2"
 name = "trove"
 source = "git:https://github.com/FormalStudio/trove@ebc30cec0d92cbdf6322cd8c07d3272483a40aff"
 rev = "ebc30cec0d92cbdf6322cd8c07d3272483a40aff"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:1856a7f5876bf721cf4ad388d3ba0e6799637dd3be048ab0948a3ed422883301"
+build = "d8e865f4"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:edd38c8b15b5fd9334c77af35e271cbec3d7a2b0756c2b8c25493ddc5421b769"
+build = "634bd4e3"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:527000881bf84ffcd8b2c85242b983705bf6ab8471a7d9a25c5f14c2124667d5"
+build = "5b6c418c"
 
 [[pkg]]
 name = "typescript"
