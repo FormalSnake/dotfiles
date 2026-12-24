@@ -73,6 +73,9 @@ PACKAGES = GNOME + APPS + for_distro("arch", cli("linux") + [
     "zram-generator",
     # gresource, for aurora-sep-greeter-fingerprint.
     "glib2-devel",
+    # Valve's native ARM64 client in 4K pages; steam brings GameMode. aurora-proton runs Windows
+    # games with FEX inside, fex-emu-steam runs x86 Linux ones.
+    "steam", "aurora-proton", "fex-emu-steam",
 ])
 
 SYSTEM = [
