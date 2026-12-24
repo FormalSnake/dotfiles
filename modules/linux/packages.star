@@ -157,7 +157,6 @@ ARCH_NAMES = {
     "mozilla-nss": "nss",
     "nodejs24": "nodejs-lts-krypton",
     "npm24": "npm",
-    "ntfsprogs": "ntfs-3g",
     "oras": None,
     "pipewire-tools": "pipewire",
     "pkgconfig(alsa)": "alsa-lib",
