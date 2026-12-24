@@ -127,6 +127,10 @@ name = "aurora-focus"
 source = "git:https://github.com/AxxzyWasTaken/aurora-focus@bd21aa4e5923f03b774c571e0cb3f7a09494ab6f"
 rev = "bd21aa4e5923f03b774c571e0cb3f7a09494ab6f"
 
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/aurora-focus@sha256:f60d235a12bef23030df60fdfe0f4640d9827be17269f442e248aaa23c692fa4"
+build = "ac9fb7f7"
+
 [[pkg]]
 name = "aurora-shell"
 source = "url:https://github.com/luminusOS/aurora-shell/releases/download/v51.1/aurora-shell%40luminusos.github.io.shell-extension.zip"
@@ -1158,6 +1162,10 @@ name = "messages-mcp"
 source = "git:https://github.com/FormalStudio/messages@356dd2f8269ed12b87ab2f5ebf959643bf1010c2"
 rev = "356dd2f8269ed12b87ab2f5ebf959643bf1010c2"
 
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/messages-mcp@sha256:9e98ec6a40e58e37d63f2ca7692ce0cab95363346e8b60e7096c5ba188726c7d"
+build = "5bfde99a"
+
 [[pkg]]
 name = "modrinth-app"
 source = "github:modrinth/code"
@@ -1675,6 +1683,10 @@ name = "uboot-j604"
 source = "git:https://github.com/aurora-silicon/u-boot@e4210140203277a7bed9546da5e958fd53d15e81"
 rev = "e4210140203277a7bed9546da5e958fd53d15e81"
 patches = "sha256-a9LKzcQmf+fLk4AohFLBpXHmRHxlY9Yg4IChhzdDC4Q="
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/uboot-j604@sha256:5a6e41031e00adb6a211ec4c5695de5f5e2e238a0b3fb0d0f21887dc9e45e074"
+build = "ef940f56"
 
 [[pkg]]
 name = "uidmap"
