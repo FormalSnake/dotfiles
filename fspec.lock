@@ -1160,29 +1160,8 @@ build = "4fbe3f2d"
 
 [[pkg]]
 name = "messages"
-source = "git:https://github.com/FormalStudio/messages@a7f9ff673bb6e7cb37c08a5e2d07a6e33cadeea2"
-rev = "a7f9ff673bb6e7cb37c08a5e2d07a6e33cadeea2"
-
-[pkg.aarch64-darwin]
-oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:1779e55da43d30b8e81bfb7c83031ae2fdf02d448abf344583bf64f847cc3f57"
-build = "141516ea"
-
-[pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:346748bbd0e05f4d3021562b2d42dbca54e6e0fe77d3c45c3ffb6d999267a6be"
-build = "335ee51e"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:0d2836265fbff5266b1e9bf7783dca1cb6d2a2d02ad0ee82e2dcf7dde4fd144a"
-build = "bd8889bd"
-
-[[pkg]]
-name = "messages-mcp"
-source = "git:https://github.com/FormalStudio/messages@a7f9ff673bb6e7cb37c08a5e2d07a6e33cadeea2"
-rev = "a7f9ff673bb6e7cb37c08a5e2d07a6e33cadeea2"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/messages-mcp@sha256:31f903cde0228971c2bd30999e72de038bc06ab2bd405501a8edb7601ae473e8"
-build = "9c35052b"
+source = "git:https://github.com/FormalStudio/messages@b7a7dbf35cdc06a6109a45941a13019ae77cd8e2"
+rev = "b7a7dbf35cdc06a6109a45941a13019ae77cd8e2"
 
 [[pkg]]
 name = "modrinth-app"
@@ -1684,20 +1663,8 @@ version = "0.27.2"
 
 [[pkg]]
 name = "trove"
-source = "git:https://github.com/FormalStudio/trove@6183c845596d9feee4de69d3b39ed998e21e4b1f"
-rev = "6183c845596d9feee4de69d3b39ed998e21e4b1f"
-
-[pkg.aarch64-darwin]
-oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:9aa753ac8094b6e0253765c70104ab7ed2e7826aaf87f16ffbd9050539e6596c"
-build = "d445a57c"
-
-[pkg.aarch64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:39afe7287e963e3e05a1569dfc092c6c7972ad2b0abca0ea7630fde751d027c7"
-build = "295844ca"
-
-[pkg.x86_64-linux]
-oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:fede5b2cafd7496960efcba631e30b2301761a06481893c1123b5941c9ac4b32"
-build = "bab456cb"
+source = "git:https://github.com/FormalStudio/trove@ebc30cec0d92cbdf6322cd8c07d3272483a40aff"
+rev = "ebc30cec0d92cbdf6322cd8c07d3272483a40aff"
 
 [[pkg]]
 name = "typescript"
