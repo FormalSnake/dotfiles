@@ -36,6 +36,9 @@ SYSTEM = [
     # Where builds sent over from the skaibox go: the external SSD, since the internal disk is
     # nearly full. The link keeps the space in the volume's name out of build paths.
     file("~/build-ext", mode = "link", target = "/Volumes/Kyan Drive/build"),
+    # CanaryCode's device service has /opt/homebrew/bin before the spec's Homebrew, and the ffmpeg
+    # there lost its x265 library. ~/.local/bin comes before both.
+    file("~/.local/bin/ffmpeg", mode = "link", target = BREW + "/bin/ffmpeg"),
     # The idle screen saver starts after 20 minutes unless its per-host idleTime says otherwise,
     # and its lock shield covers the console session, hiding the permission prompts and System
     # Settings panes that agents and Screen Sharing visitors need to reach. The display stays
