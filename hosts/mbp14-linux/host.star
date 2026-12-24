@@ -9,6 +9,7 @@ load("//hosts/mbp14-linux/scroll/scroll.star", "SCROLL")
 load("//hosts/mbp14-linux/session/session.star", "SESSION")
 load("//hosts/mbp14-linux/touchid/touchid.star", "TOUCHID")
 load("//hosts/mbp14-linux/emoji/emoji.star", "EMOJI")
+load("//hosts/mbp14-linux/uboot/uboot.star", "UBOOT")
 load("//hosts/mbp14-linux/wallpapers/wallpapers.star", "GNOME_WALLPAPERS")
 load("//lib/tree.star", "tree")
 load("//modules/apps.star", "apps")
@@ -98,5 +99,5 @@ mbp14_linux = host(
     locale = "en_US.UTF-8",
     timezone = "Atlantic/Canary",
     users = [user("kyandesutter", uid = 1000, shell = "fish", groups = ["wheel", "docker"])],
-    modules = [fspec, SYSTEM, linux_secrets(), tools, my_apps, apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL, NOTCH, BRIGHTNESS, SESSION, TOUCHID, EMOJI, NOW_PLAYING, AURORA_SHELL, FLEXOKI, FOCUS, FLATPAKS, TOOLS, ENTRIES, FILE_MANAGER, ONEPASSWORD_TRAY, wallpaper_sync, GNOME_WALLPAPERS],
+    modules = [fspec, SYSTEM, linux_secrets(), tools, my_apps, apps, home(desktop = False), fastfetch, FONTS, GHOSTTY, sunbird, SCROLL, NOTCH, BRIGHTNESS, SESSION, TOUCHID, UBOOT, EMOJI, NOW_PLAYING, AURORA_SHELL, FLEXOKI, FOCUS, FLATPAKS, TOOLS, ENTRIES, FILE_MANAGER, ONEPASSWORD_TRAY, wallpaper_sync, GNOME_WALLPAPERS],
 )

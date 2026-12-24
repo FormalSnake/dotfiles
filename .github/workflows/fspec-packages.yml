@@ -24,6 +24,7 @@ jobs:
       matrix:
         include:
           - { pkg: ancs4linux, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: aurora-focus, platform: aarch64-linux, runner: ubuntu-24.04-arm }
           - { pkg: clipssh, platform: aarch64-darwin, runner: macos-26 }
           - { pkg: clipssh, platform: aarch64-linux, runner: ubuntu-24.04-arm }
           - { pkg: clipssh, platform: x86_64-linux, runner: ubuntu-24.04 }
@@ -52,18 +53,20 @@ jobs:
           - { pkg: librepods, platform: x86_64-linux, runner: ubuntu-24.04 }
           - { pkg: lumen, platform: aarch64-linux, runner: ubuntu-24.04-arm }
           - { pkg: lumen, platform: x86_64-linux, runner: ubuntu-24.04 }
-          # Meshtop Desktop needs the stable signing identity on the Mac builder to retain privacy grants.
+          - { pkg: meshtop, platform: aarch64-darwin, runner: macos-26 }
           - { pkg: meshtop, platform: aarch64-linux, runner: ubuntu-24.04-arm }
           - { pkg: meshtop, platform: x86_64-linux, runner: ubuntu-24.04 }
           - { pkg: messages, platform: aarch64-darwin, runner: macos-26 }
           - { pkg: messages, platform: aarch64-linux, runner: ubuntu-24.04-arm }
           - { pkg: messages, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: messages-mcp, platform: x86_64-linux, runner: ubuntu-24.04 }
           - { pkg: nil, platform: x86_64-linux, runner: ubuntu-24.04 }
           - { pkg: padbridge, platform: x86_64-linux, runner: ubuntu-24.04 }
           - { pkg: tmux-agent-sidebar, platform: aarch64-darwin, runner: macos-26 }
           - { pkg: trove, platform: aarch64-darwin, runner: macos-26 }
           - { pkg: trove, platform: aarch64-linux, runner: ubuntu-24.04-arm }
           - { pkg: trove, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: uboot-j604, platform: aarch64-linux, runner: ubuntu-24.04-arm }
           - { pkg: uxplay, platform: x86_64-linux, runner: ubuntu-24.04 }
           - { pkg: wl-clip-persist, platform: x86_64-linux, runner: ubuntu-24.04 }
           - { pkg: wl-gammarelay-rs, platform: x86_64-linux, runner: ubuntu-24.04 }
@@ -121,8 +124,6 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "$TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
-          # Installing fspec takes minutes; a push in that time would get the commit below rejected.
-          git pull --ff-only origin main
           # A failed build leaves its tag missing and the command failing; the digests that did
           # resolve are still saved.
           fspec --spec spec.star update --cache || true

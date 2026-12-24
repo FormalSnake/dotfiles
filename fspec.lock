@@ -1671,6 +1671,12 @@ url = "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz"
 hash = "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="
 
 [[pkg]]
+name = "uboot-j604"
+source = "git:https://github.com/aurora-silicon/u-boot@e4210140203277a7bed9546da5e958fd53d15e81"
+rev = "e4210140203277a7bed9546da5e958fd53d15e81"
+patches = "sha256-a9LKzcQmf+fLk4AohFLBpXHmRHxlY9Yg4IChhzdDC4Q="
+
+[[pkg]]
 name = "uidmap"
 source = "url:https://launchpad.net/ubuntu/+archive/primary/+files/uidmap_4.17.4-2ubuntu3.1_amd64.deb"
 

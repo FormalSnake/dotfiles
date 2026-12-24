@@ -1,0 +1,36 @@
+diff --git a/arch/arm/mach-apple/rtkit_helper.c b/arch/arm/mach-apple/rtkit_helper.c
+index 510d21104eb..7581bb081cc 100644
+--- a/arch/arm/mach-apple/rtkit_helper.c
++++ b/arch/arm/mach-apple/rtkit_helper.c
+@@ -315,8 +315,9 @@ static void shmem_destroy(void *cookie, struct apple_rtkit_buffer *buf) {
+ /*
+  * The earlier stage hands an MTP to the OS halted when the device tree names
+  * it, by its ADT path, in /chosen/linux-enablement-mac,dapf-halted-handoff.
+- * The OS then cold-starts it, and MTP firmware that has run once does not
+- * survive a second start, so U-Boot must not start it either.
++ * MTP firmware that has run once cannot survive a second start by the OS, so
++ * U-Boot must leave it halted unless it can hand the first epoch over live in
++ * the retained form (keeping the coprocessor running and its DART intact).
+  */
+ static bool apple_mtp_halted_for_os(void)
+ {
+@@ -342,9 +343,6 @@ bool apple_rtkit_helper_allowed(ofnode node)
+ 	if (!ofnode_device_is_compatible(node, "apple,mtp"))
+ 		return !apple_rtkit_helper_keeps_running(node);
+ 
+-	/* Starting a second epoch can lose Linux input until the next boot. */
+-	if (apple_mtp_halted_for_os())
+-		return false;
+ 	count = ofnode_count_phandle_with_args(node, "iommus", "#iommu-cells", 0);
+ 	if (count < 1)
+ 		return false;
+@@ -354,6 +352,9 @@ bool apple_rtkit_helper_allowed(ofnode node)
+ 		return false;
+ 
+ 	mode = rtkit_helper_mode(node);
++	/* Starting a second epoch loses Linux input unless the first stays live. */
++	if (apple_mtp_halted_for_os() && mode != RTKIT_RETAINED)
++		return false;
+ 	if (apple_rtkit_helper_live(node) && !IS_ENABLED(CONFIG_APPLE_MTP_KEYB))
+ 		return false;
+ 	if (apple_rtkit_helper_keeps_running(node) &&
