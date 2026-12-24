@@ -62,6 +62,8 @@ PACKAGES = [pkg(n, source = brew(cask = True)) for n in CASKS] + [
     pkg("cocoapods", source = brew()),
     # FormalShell's rig scripts time their ssh waits with `timeout`.
     pkg("coreutils", source = brew()),
+    # CanaryCode streams Android emulators with it (libx264).
+    pkg("ffmpeg", source = brew()),
 ]
 
 studio = host(
