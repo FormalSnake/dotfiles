@@ -18,6 +18,8 @@ install -Dm644 build-aurora/u-boot-nodtb.bin "$FSPEC_OUT/u-boot-nodtb.bin"
 # https://github.com/aurora-silicon/u-boot/pull/143 starts it; drop this directory when
 # uboot-aurora ships that. update-aura boots a changed image once as a trial and keeps the old one
 # unless Linux comes up. Its pacman hook runs it on kernel updates; after a new REV, run it by hand.
+# The trial does not test the keyboard. Going back to an older uboot-aurora needs
+# `update-aura --allow-downgrade`.
 UBOOT = [
     pkg(
         "uboot-j604",
