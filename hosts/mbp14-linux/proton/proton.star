@@ -3,6 +3,10 @@ load("//lib/units.star", "oneshot")
 NAME = "Aurora-Proton11-9-19.shared-images"
 SOURCE = "/usr/local/share/aurora-proton/" + NAME
 DRIVER = "driver-2ab6c2b1292.lazy-twins"
+STEAM = """#!/bin/sh
+export VK_DRIVER_FILES="$HOME/.local/share/aurora-proton/driver/aurora_icd.json"
+exec /usr/bin/steam "$@"
+"""
 
 # aurora-proton 11.9-19 with three patches that are open upstream: aurora-silicon/fex#364 and
 # aurora-silicon/aurora-steam-native#81 and #82. GTA IV loads in 27 seconds instead of 71 and
@@ -16,8 +20,8 @@ PROTON = [
     ),
     # vulkan-aurora 27.0.0_devel.202612221818.2ab6c2b1292-1 with aurora-silicon/mesa#3866. Without it the
     # driver compiles a second copy of every shader while a frame waits for the screen, and a game
-    # without Steam's precompiled shaders freezes as it loads. default.py gives it to every game Proton
-    # runs. Drop both when the installed vulkan-aurora is built from cecd56c6c1c or later.
+    # without Steam's precompiled shaders freezes as it loads. ~/.local/bin/steam gives it to Steam. Drop
+    # both when the installed vulkan-aurora is built from cecd56c6c1c or later.
     pkg(
         "aurora-proton-driver",
         source = url("https://github.com/FormalSnake/mesa/releases/download/2ab6c2b1292.lazy-twins/aurora-proton-driver.tar.xz"),
@@ -35,6 +39,8 @@ PROTON = [
     ),
     # Steam's launcher prepares the packaged tool only when this is unset.
     file("~/.config/environment.d/50-proton.conf", content = "STEAM_EXTRA_COMPAT_TOOLS_PATHS=${HOME}/.local/share/aurora-proton/%s\n" % NAME),
-    file("~/.config/protonfixes/localfixes/default.py", src = "hosts/mbp14-linux/proton/default.py"),
+    # Steam and its games need the same driver: compiled shaders are kept per driver, so Steam's shader
+    # step would otherwise fill a cache no game reads. Steam's container passes the driver on.
+    file("~/.local/bin/steam", content = STEAM, perms = "0755"),
     file("~/.config/protonfixes/localfixes/12210.py", src = "hosts/mbp14-linux/proton/12210.py"),
 ]
