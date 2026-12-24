@@ -1145,10 +1145,26 @@ name = "messages"
 source = "git:https://github.com/FormalStudio/messages@a7f9ff673bb6e7cb37c08a5e2d07a6e33cadeea2"
 rev = "a7f9ff673bb6e7cb37c08a5e2d07a6e33cadeea2"
 
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:1779e55da43d30b8e81bfb7c83031ae2fdf02d448abf344583bf64f847cc3f57"
+build = "141516ea"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:346748bbd0e05f4d3021562b2d42dbca54e6e0fe77d3c45c3ffb6d999267a6be"
+build = "335ee51e"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:0d2836265fbff5266b1e9bf7783dca1cb6d2a2d02ad0ee82e2dcf7dde4fd144a"
+build = "bd8889bd"
+
 [[pkg]]
 name = "messages-mcp"
 source = "git:https://github.com/FormalStudio/messages@a7f9ff673bb6e7cb37c08a5e2d07a6e33cadeea2"
 rev = "a7f9ff673bb6e7cb37c08a5e2d07a6e33cadeea2"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/messages-mcp@sha256:31f903cde0228971c2bd30999e72de038bc06ab2bd405501a8edb7601ae473e8"
+build = "9c35052b"
 
 [[pkg]]
 name = "modrinth-app"
