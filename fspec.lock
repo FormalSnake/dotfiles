@@ -132,6 +132,15 @@ oci = "ghcr.io/formalsnake/fspec-cache/aurora-focus@sha256:f60d235a12bef23030df6
 build = "ac9fb7f7"
 
 [[pkg]]
+name = "aurora-proton-driver"
+source = "url:https://github.com/FormalSnake/mesa/releases/download/2ab6c2b1292.lazy-twins/aurora-proton-driver.tar.xz"
+
+[pkg.aarch64-linux]
+url = "https://github.com/FormalSnake/mesa/releases/download/2ab6c2b1292.lazy-twins/aurora-proton-driver.tar.xz"
+hash = "sha256-UGROjfgcosu1E0pqY7dVv5qNKhZKFOHkC4LNFE4JAj0="
+elf = "aarch64"
+
+[[pkg]]
 name = "aurora-proton-patched"
 source = "url:https://github.com/FormalSnake/aurora-steam-native/releases/download/11.9-19.shared-images/Aurora-Proton11-9-19.shared-images.tar.xz"
 
