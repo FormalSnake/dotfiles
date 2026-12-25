@@ -1160,8 +1160,8 @@ build = "4fbe3f2d"
 
 [[pkg]]
 name = "messages"
-source = "git:https://github.com/FormalStudio/messages@33f67a60c70339ac74fe210443ffd4f79575a78c"
-rev = "33f67a60c70339ac74fe210443ffd4f79575a78c"
+source = "git:https://github.com/FormalStudio/messages@bb21e4943b9c1ef168ecc687bf5ef816a31bb4cc"
+rev = "bb21e4943b9c1ef168ecc687bf5ef816a31bb4cc"
 
 [[pkg]]
 name = "modrinth-app"
