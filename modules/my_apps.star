@@ -4,11 +4,11 @@ load("//lib/paths.star", "IMAGES", "STORE")
 
 # `rust` is what builds it on Linux: rustup follows a rust-toolchain.toml, else the distro's cargo.
 APPS = {
-    "messages": {"title": "Messages", "rev": "b7a7dbf35cdc06a6109a45941a13019ae77cd8e2", "icon": "packaging/linux/dev.formalsnake.messages.png", "rust": "rustup"},
+    "messages": {"title": "Messages", "rev": "1a2bb350164971c3896ebcb7d431431022f4f8f0", "icon": "packaging/linux/dev.formalsnake.messages.png", "rust": "rustup"},
     "formalmusic": {"title": "FormalMusic", "rev": "4aeef799e584f6a69a40eef9fb69d92f73b1611d", "icon": "packaging/icon.png", "rust": "cargo"},
     "formalnotes": {"title": "Formal Notes", "rev": "3b664864da8c08cdfdd54fbd98f70bda6679a7c1", "icon": "packaging/icon.png", "rust": "rustup", "desktop": "dev.formalsnake.formalnotes"},
     # `dbus` names D-Bus services the app ships in packaging/linux, `portal` its xdg-desktop-portal backend.
-    "trove": {"title": "Trove", "rev": "ebc30cec0d92cbdf6322cd8c07d3272483a40aff", "icon": "packaging/icon.png", "rust": "rustup", "desktop": "dev.formalsnake.trove",
+    "trove": {"title": "Trove", "rev": "d056ac89164842acf27243060c1bd3196281f616", "icon": "packaging/icon.png", "rust": "rustup", "desktop": "dev.formalsnake.trove",
               "dbus": ["org.freedesktop.impl.portal.desktop.trove", "org.freedesktop.FileManager1"], "portal": "trove"},
 }
 
