@@ -91,13 +91,13 @@ rev = "e42ab30002e53a87d042a62fc1f4684b8fd863c0"
 
 [[pkg]]
 name = "messages"
-source = "git:https://github.com/FormalStudio/messages@fff5bfcb7e18a1cc7e513c34dda223a8357f6541"
-rev = "fff5bfcb7e18a1cc7e513c34dda223a8357f6541"
+source = "git:https://github.com/FormalStudio/messages@5fd76613ce7c265aa5651e87065f1121caa512d6"
+rev = "5fd76613ce7c265aa5651e87065f1121caa512d6"
 
 [[pkg]]
 name = "messages-mcp"
-source = "git:https://github.com/FormalStudio/messages@fff5bfcb7e18a1cc7e513c34dda223a8357f6541"
-rev = "fff5bfcb7e18a1cc7e513c34dda223a8357f6541"
+source = "git:https://github.com/FormalStudio/messages@5fd76613ce7c265aa5651e87065f1121caa512d6"
+rev = "5fd76613ce7c265aa5651e87065f1121caa512d6"
 
 [[pkg]]
 name = "nil"

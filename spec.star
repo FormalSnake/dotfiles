@@ -40,7 +40,7 @@ AARCH64_DARWIN = [
     ]),
     pkg("messages", source = git(**{
         "url": "https://github.com/FormalStudio/messages",
-        "rev": "fff5bfcb7e18a1cc7e513c34dda223a8357f6541"
+        "rev": "5fd76613ce7c265aa5651e87065f1121caa512d6"
     }), build = [
         "sh",
         "-c",
@@ -171,7 +171,7 @@ AARCH64_LINUX = [
     })),
     pkg("messages", source = git(**{
         "url": "https://github.com/FormalStudio/messages",
-        "rev": "fff5bfcb7e18a1cc7e513c34dda223a8357f6541",
+        "rev": "5fd76613ce7c265aa5651e87065f1121caa512d6",
         "deps": [
             "rustup",
             "gcc",
@@ -528,7 +528,7 @@ X86_64_LINUX = [
     })),
     pkg("messages", source = git(**{
         "url": "https://github.com/FormalStudio/messages",
-        "rev": "fff5bfcb7e18a1cc7e513c34dda223a8357f6541",
+        "rev": "5fd76613ce7c265aa5651e87065f1121caa512d6",
         "deps": [
             "rustup",
             "gcc",
@@ -558,7 +558,7 @@ X86_64_LINUX = [
     ]),
     pkg("messages-mcp", source = git(**{
         "url": "https://github.com/FormalStudio/messages",
-        "rev": "fff5bfcb7e18a1cc7e513c34dda223a8357f6541",
+        "rev": "5fd76613ce7c265aa5651e87065f1121caa512d6",
         "deps": [
             "rustup",
             "gcc",
