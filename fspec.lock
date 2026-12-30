@@ -46,8 +46,8 @@ rev = "3b664864da8c08cdfdd54fbd98f70bda6679a7c1"
 
 [[pkg]]
 name = "formalos-chime"
-source = "git:https://github.com/FormalSnake/dotfiles@98ca1b6c069b2eb1029cc9b816b735bcc3251202"
-rev = "98ca1b6c069b2eb1029cc9b816b735bcc3251202"
+source = "git:https://github.com/FormalSnake/dotfiles@2f623161fced3f32fe4cdd938d7ecb92f340e9df"
+rev = "2f623161fced3f32fe4cdd938d7ecb92f340e9df"
 
 [[pkg]]
 name = "formalpacer"

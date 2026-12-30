@@ -398,11 +398,11 @@ X86_64_LINUX = [
     ]),
     pkg("formalos-chime", source = git(**{
         "url": "https://github.com/FormalSnake/dotfiles",
-        "rev": "98ca1b6c069b2eb1029cc9b816b735bcc3251202"
+        "rev": "2f623161fced3f32fe4cdd938d7ecb92f340e9df"
     }), build = [
         "sh",
         "-c",
-        "mkdir -p \"$FSPEC_OUT\" && python3 \"$FSPEC_SRC/modules/nixos/mixins/core/chime/chime.py\" \"$FSPEC_OUT/formalos-chime.wav\""
+        "mkdir -p \"$FSPEC_OUT\" && python3 \"$FSPEC_SRC/modules/boot/chime.py\" \"$FSPEC_OUT/formalos-chime.wav\""
     ]),
     pkg("formalpacer", source = git(**{
         "url": "https://github.com/FormalStudio/FormalPacer",
