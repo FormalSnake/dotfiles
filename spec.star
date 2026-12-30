@@ -167,7 +167,7 @@ AARCH64_LINUX = [
     })),
     pkg("meshtop", source = git(**{
         "url": "https://github.com/FormalSnake/meshtop",
-        "rev": "3d4504fbacb532921870d2caa2d6e5d3e6e3ed77"
+        "rev": "9bcdf40a4d4633daca764d68e27d09995e3d0a58"
     })),
     pkg("messages", source = git(**{
         "url": "https://github.com/FormalStudio/messages",
@@ -524,7 +524,7 @@ X86_64_LINUX = [
     })),
     pkg("meshtop", source = git(**{
         "url": "https://github.com/FormalSnake/meshtop",
-        "rev": "3d4504fbacb532921870d2caa2d6e5d3e6e3ed77"
+        "rev": "9bcdf40a4d4633daca764d68e27d09995e3d0a58"
     })),
     pkg("messages", source = git(**{
         "url": "https://github.com/FormalStudio/messages",
