@@ -86,8 +86,8 @@ rev = "4ad27231c3614e3f2acbc07bc794a4e8fde06fbf"
 
 [[pkg]]
 name = "meshtop"
-source = "git:https://github.com/FormalSnake/meshtop@9bcdf40a4d4633daca764d68e27d09995e3d0a58"
-rev = "9bcdf40a4d4633daca764d68e27d09995e3d0a58"
+source = "git:https://github.com/FormalSnake/meshtop@dd793f65ead7119fde1d79a52d229bc7390933c4"
+rev = "dd793f65ead7119fde1d79a52d229bc7390933c4"
 
 [[pkg]]
 name = "messages"
