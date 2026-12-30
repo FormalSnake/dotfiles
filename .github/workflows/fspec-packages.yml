@@ -1,7 +1,8 @@
 name: fspec packages
 
-# Generated with this repo by the private spec's modules/publish. The branches are the spec's
-# main and its lock update, built before it merges so the cache holds its artifacts.
+# Written with the rest of this repo by the export of a private spec. The branches are that
+# spec's main and its lock update, which is built before it merges so the cache holds its
+# artifacts by then.
 on:
   push:
     branches: [main, fspec/update-lock]
@@ -10,9 +11,12 @@ on:
 
 permissions:
   contents: read
-  packages: write
+
+env:
+  REGISTRY: ghcr.io/formalsnake/fspec-packages
 
 jobs:
+  # Runs the packages' own build scripts, so it holds no token that can write anywhere.
   build:
     name: ${{ matrix.pkg }} (${{ matrix.platform }})
     runs-on: ${{ matrix.runner }}
@@ -71,24 +75,54 @@ jobs:
           - { pkg: wvkbd, platform: x86_64-linux, runner: ubuntu-24.04 }
           - { pkg: xdg-desktop-portal-shojiwm, platform: x86_64-linux, runner: ubuntu-24.04 }
     steps:
-      - uses: actions/checkout@v4
-      - uses: oras-project/setup-oras@v1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6 # v1
       - name: Install fspec
-        run: cargo install --locked --git https://github.com/FormalStudio/formalspec fspec
-      - name: Build and push
-        env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: cargo install --locked --git https://github.com/FormalStudio/formalspec --rev ddbf11823324cb08ef93345e045aff3cae6876d0 fspec
+      - name: Build
+        id: build
         run: |
-          owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-          echo "$TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
           # The tag names the commit, patches and recipe, so a build already pushed is skipped.
-          repo="ghcr.io/$owner/fspec-packages/${{ matrix.pkg }}"
           tag=$(fspec --spec spec.star build --pkg ${{ matrix.pkg }} --platform ${{ matrix.platform }} --out out --tag)
-          if oras manifest fetch --descriptor "$repo:$tag" >/dev/null 2>&1; then
-            echo "$repo:$tag is already built"
+          if oras manifest fetch --descriptor "$REGISTRY/${{ matrix.pkg }}:$tag" >/dev/null 2>&1; then
+            echo "${{ matrix.pkg }}:$tag is already built"
             exit 0
           fi
           fspec --spec spec.star build --pkg ${{ matrix.pkg }} --platform ${{ matrix.platform }} --out out
-          cd out
-          oras push "$repo:$(cat tag)" \
-            "${{ matrix.pkg }}-${{ matrix.platform }}.tar.zst:application/vnd.fspec.package.v1.tar+zstd"
+          echo built=true >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.build.outputs.built == 'true'
+        with:
+          name: ${{ matrix.pkg }}--${{ matrix.platform }}
+          path: |
+            out/tag
+            out/${{ matrix.pkg }}-${{ matrix.platform }}.tar.zst
+          retention-days: 1
+
+  # Pushes what was built and runs none of it. A build that failed leaves its package out.
+  push:
+    needs: build
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      packages: write
+    steps:
+      - uses: oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6 # v1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: built
+      - name: Push
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -d built ] || exit 0
+          echo "$TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
+          for dir in built/*/; do
+            name=$(basename "$dir")
+            pkg=${name%--*}
+            platform=${name##*--}
+            (cd "$dir" && oras push "$REGISTRY/$pkg:$(cat tag)" \
+              "$pkg-$platform.tar.zst:application/vnd.fspec.package.v1.tar+zstd")
+          done
