@@ -81,24 +81,32 @@ jobs:
       - uses: oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6 # v1
       - name: Install fspec
         run: cargo install --locked --git https://github.com/FormalStudio/formalspec --rev ddbf11823324cb08ef93345e045aff3cae6876d0 fspec
-      - name: Build
-        id: build
+      - name: Tag
+        id: tag
         run: |
           # The tag names the commit, patches and recipe, so a build already pushed is skipped.
-          tag=$(fspec --spec spec.star build --pkg ${{ matrix.pkg }} --platform ${{ matrix.platform }} --out out --tag)
-          if oras manifest fetch --descriptor "$REGISTRY/${{ matrix.pkg }}:$tag" >/dev/null 2>&1; then
-            echo "${{ matrix.pkg }}:$tag is already built"
-            exit 0
+          mkdir tag
+          fspec --spec spec.star build --pkg ${{ matrix.pkg }} --platform ${{ matrix.platform }} --out out --tag > tag/tag
+          if oras manifest fetch --descriptor "$REGISTRY/${{ matrix.pkg }}:$(cat tag/tag)" >/dev/null 2>&1; then
+            echo "${{ matrix.pkg }}:$(cat tag/tag) is already built"
+          else
+            echo build=true >> "$GITHUB_OUTPUT"
           fi
-          fspec --spec spec.star build --pkg ${{ matrix.pkg }} --platform ${{ matrix.platform }} --out out
-          echo built=true >> "$GITHUB_OUTPUT"
+      # Uploaded before any of the package's code runs, so the build cannot choose its own tag.
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: steps.build.outputs.built == 'true'
+        if: steps.tag.outputs.build == 'true'
+        with:
+          name: tag--${{ matrix.pkg }}--${{ matrix.platform }}
+          path: tag/tag
+          retention-days: 1
+      - name: Build
+        if: steps.tag.outputs.build == 'true'
+        run: fspec --spec spec.star build --pkg ${{ matrix.pkg }} --platform ${{ matrix.platform }} --out out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.tag.outputs.build == 'true'
         with:
           name: ${{ matrix.pkg }}--${{ matrix.platform }}
-          path: |
-            out/tag
-            out/${{ matrix.pkg }}-${{ matrix.platform }}.tar.zst
+          path: out/${{ matrix.pkg }}-${{ matrix.platform }}.tar.zst
           retention-days: 1
 
   # Pushes what was built and runs none of it. A build that failed leaves its package out.
@@ -119,10 +127,20 @@ jobs:
         run: |
           [ -d built ] || exit 0
           echo "$TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
-          for dir in built/*/; do
+          for dir in built/tag--*/; do
+            [ -d "$dir" ] || continue
             name=$(basename "$dir")
+            name=${name#tag--}
             pkg=${name%--*}
             platform=${name##*--}
-            (cd "$dir" && oras push "$REGISTRY/$pkg:$(cat tag)" \
-              "$pkg-$platform.tar.zst:application/vnd.fspec.package.v1.tar+zstd")
+            tag=$(cat "$dir/tag")
+            file=$pkg-$platform.tar.zst
+            # The package and platform come from the matrix, the tag from before the build ran.
+            echo "$tag" | grep -Eqx "[0-9a-f]{40}-[0-9a-f]{8}-$platform" || { echo "$name: unexpected tag"; exit 1; }
+            [ -f "built/$name/$file" ] || { echo "$name: not built"; continue; }
+            if oras manifest fetch --descriptor "$REGISTRY/$pkg:$tag" >/dev/null 2>&1; then
+              echo "$pkg:$tag is already pushed"
+              continue
+            fi
+            (cd "built/$name" && oras push "$REGISTRY/$pkg:$tag" "$file:application/vnd.fspec.package.v1.tar+zstd")
           done
