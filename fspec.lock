@@ -1,0 +1,361 @@
+[[pkg]]
+name = "ancs4linux"
+source = "git:https://github.com/pzmarzly/ancs4linux@138451721ff10d3c8634b32656ae3d38a99b9163"
+rev = "138451721ff10d3c8634b32656ae3d38a99b9163"
+patches = "sha256-fMZ2hbqA0i+EUk2vaRppPoxZT3pSeOu/5hqhmPRpOnQ="
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/ancs4linux@sha256:7711c56f13b75280b6c51e43fb1c5820cfc05b97bc7f37ccc0bcb7d193b2e0a5"
+build = "7fe41380"
+
+[[pkg]]
+name = "aurora-focus"
+source = "git:https://github.com/AxxzyWasTaken/aurora-focus@bd21aa4e5923f03b774c571e0cb3f7a09494ab6f"
+rev = "bd21aa4e5923f03b774c571e0cb3f7a09494ab6f"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/aurora-focus@sha256:f60d235a12bef23030df60fdfe0f4640d9827be17269f442e248aaa23c692fa4"
+build = "ac9fb7f7"
+
+[[pkg]]
+name = "clipssh"
+source = "git:https://github.com/samuellawrentz/clipssh@c7f4e8ddcf102302c6375ba51534c7505ddc2616"
+rev = "c7f4e8ddcf102302c6375ba51534c7505ddc2616"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/clipssh@sha256:b3fc89fc6451bef39a0945b34345dcc08625534a25397141c55ce9a5685978d0"
+build = "a253d047"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/clipssh@sha256:bd514844ab0f68fd35ed998f3ee5f4d16f63197dd0249a9831bac2a431fe63eb"
+build = "ffe3f20b"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/clipssh@sha256:1c6abc7c9b383e8fae2466c842dae6a4132a12f50d90408759e37a1a4af393d4"
+build = "ffe3f20b"
+
+[[pkg]]
+name = "colloid-icon-theme"
+source = "git:https://github.com/vinceliuice/Colloid-icon-theme@e3a8f89fac888af715233f8f8ef0a5b1e350f0dd"
+rev = "e3a8f89fac888af715233f8f8ef0a5b1e350f0dd"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/colloid-icon-theme@sha256:ce04f2ceef9759c36d6ebc13839a3891be1b827b70c49d2016b8344b4494daa5"
+build = "09aa9702"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/colloid-icon-theme@sha256:17b75e62598854ece5e0f582902c684d80d4bb656de9c224bcb8e0dd21637d07"
+build = "e4b3b184"
+
+[[pkg]]
+name = "fast"
+source = "git:https://github.com/maaslalani/fast@26d8fc9c189ba748c68f8930af11dee5c2467f7e"
+rev = "26d8fc9c189ba748c68f8930af11dee5c2467f7e"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/fast@sha256:e67e03adaa8eeede503b39890e0a9f9a8eaa44de078fca85baf99c2e4dbe0d35"
+build = "36e56211"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fast@sha256:d2475b6cc5c70cfd3fae044fe0d11c6bb75f0f141a7e41a23f70bc058b3e51b6"
+build = "6f8d953f"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fast@sha256:973f61f083976c8a8ae65a864ee8fa7b597faa3f76300da5bcac8adcb93719d8"
+build = "6f8d953f"
+
+[[pkg]]
+name = "fetch"
+source = "git:https://github.com/areofyl/fetch@7b19d22c2d8e4b7b2295cc625c9fdf87adcabbcd"
+rev = "7b19d22c2d8e4b7b2295cc625c9fdf87adcabbcd"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/fetch@sha256:40d3b5fc93abed35f8f9079e229c3321b8b402b46654acfe0797ebe17c77d02f"
+build = "b3e44545"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fetch@sha256:6e9261c731c33e5891cad94fde0abd67f86242bd2bc78144ef08b1cfb72ce9dc"
+build = "b3e44545"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fetch@sha256:69e700ea12485671a06849b1933b06591ade3e750859cb06fea0f8ddc7ae0dd2"
+build = "b3e44545"
+
+[[pkg]]
+name = "formalboot"
+source = "git:https://github.com/FormalStudio/formalboot@e8b4b1a349e5993adac7a64a2d4fea00ebd44287"
+rev = "e8b4b1a349e5993adac7a64a2d4fea00ebd44287"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalboot@sha256:48c4a03301fe4f1152d1e0efcfe83d8b1142896c83f5e4ec5c7bc5249c29b23b"
+build = "8e44d0e8"
+
+[[pkg]]
+name = "formalmusic"
+source = "git:https://github.com/FormalStudio/formalmusic@4aeef799e584f6a69a40eef9fb69d92f73b1611d"
+rev = "4aeef799e584f6a69a40eef9fb69d92f73b1611d"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/formalmusic@sha256:e78bccc98fd72b3e9913849e166402fd4de1f2379a6a438d6167894e3dfcaf8f"
+build = "f57a8fb2"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalmusic@sha256:cbc55ee70eec36413960f5e7c1cedd414e2fb5786257e821c8c2307de2c20eff"
+build = "7f98f44b"
+
+[[pkg]]
+name = "formalnotes"
+source = "git:https://github.com/FormalStudio/formalnotes@3b664864da8c08cdfdd54fbd98f70bda6679a7c1"
+rev = "3b664864da8c08cdfdd54fbd98f70bda6679a7c1"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/formalnotes@sha256:e503b854c1d9c4e7c5298583d860720bf2b4170d374112171d08eb01d4191257"
+build = "4a452527"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalnotes@sha256:b66e3067d8aee29128ffee695a2c0a69638b0915fc40d8354aa739a212b4a0f8"
+build = "6e806ee6"
+
+[[pkg]]
+name = "formalos-chime"
+source = "git:https://github.com/FormalSnake/dotfiles@98ca1b6c069b2eb1029cc9b816b735bcc3251202"
+rev = "98ca1b6c069b2eb1029cc9b816b735bcc3251202"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalos-chime@sha256:cfa68c35f3169304a1d75b4a0bd75997ff70a11b00c38ab7aefd661614e77fc6"
+build = "67889dec"
+
+[[pkg]]
+name = "formalpacer"
+source = "git:https://github.com/FormalStudio/FormalPacer@65deb288b2a0b9a5c2e0ab7fab0c9699f1022886"
+rev = "65deb288b2a0b9a5c2e0ab7fab0c9699f1022886"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalpacer@sha256:00ff6abc54bb6acc3cc5f48cca7ce0d08187361dbacf44c8cf7e08992e53c5ef"
+build = "3fba6f75"
+
+[[pkg]]
+name = "formalshell"
+source = "git:https://github.com/FormalStudio/FormalShell@41f67e46d66df1ac3e046dd1be32becb6ebd4694"
+rev = "41f67e46d66df1ac3e046dd1be32becb6ebd4694"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:15aba3ec73072c967651a42595d10471aa0c19eed56153d37b1401af1416821f"
+build = "f7b44d53"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalshell@sha256:4439cfd190763b1510ab57dcf4e42610f1e93a8178be149d6519098f566db542"
+build = "f7b44d53"
+
+[[pkg]]
+name = "formalwm"
+source = "git:https://github.com/FormalStudio/FormalShell@41f67e46d66df1ac3e046dd1be32becb6ebd4694"
+rev = "41f67e46d66df1ac3e046dd1be32becb6ebd4694"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/formalwm@sha256:b0611a1650ba4dea1c13f8fddb037224985e0dffd267d0253de7aefa0cfcb955"
+build = "3eea4ab6"
+
+[[pkg]]
+name = "fspec"
+source = "git:https://github.com/FormalStudio/formalspec@main"
+rev = "ddbf11823324cb08ef93345e045aff3cae6876d0"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:1e85e9456f8209b39840ed6ca60675dcfb6ea60ff55a180c2fee25074fe93a6c"
+build = "2e01251b"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:352c542aa9e81753897ebec1091e5cb5cdea1406b1197d38d99c79ec2741f3aa"
+build = "07a90832"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/fspec@sha256:a9b087cf2875a1ecd9507c520412207eac1bd605e14c9bf2bf7ba718018088b9"
+build = "07a90832"
+
+[[pkg]]
+name = "kopuz"
+source = "git:https://github.com/Kopuz-org/kopuz@6c2ddb77e4970fceceb00b74a85b8badad8cedec"
+rev = "6c2ddb77e4970fceceb00b74a85b8badad8cedec"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/kopuz@sha256:4b6f2e053d09b2fdf93421284229df4aa5a29ad66eeab00bf086643302774a23"
+build = "d8b4bd32"
+
+[[pkg]]
+name = "librepods"
+source = "git:https://github.com/FormalSnake/omarchy-pods@bed4b892f6af2d7d9a206eec14351dad81671f45"
+rev = "bed4b892f6af2d7d9a206eec14351dad81671f45"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/librepods@sha256:f96ed0e0af8308c5f8ab5bbfd7df32798308523951a5e0f7dca6b88fc4a9a4f5"
+build = "ad52ec06"
+
+[[pkg]]
+name = "lumen"
+source = "git:https://github.com/jnsahaj/lumen@4ad27231c3614e3f2acbc07bc794a4e8fde06fbf"
+rev = "4ad27231c3614e3f2acbc07bc794a4e8fde06fbf"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/lumen@sha256:d55bbaf601fbb988bbc40ddaf87016dda1bf9a5476b2b2031711aa39d986ac3f"
+build = "b399cbba"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/lumen@sha256:88c4c3cc2e0ad3d78f0ed79b00706d4fba270641bcd937ca5cf78f4b51cb41ec"
+build = "b399cbba"
+
+[[pkg]]
+name = "meshtop"
+source = "git:https://github.com/FormalSnake/meshtop@3e8c87c72c3e3740aefdc353107e468756254a96"
+rev = "3e8c87c72c3e3740aefdc353107e468756254a96"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:1de6abde696a104fcd96e58ffd7da333635521534086a3dbc850639e1bd19683"
+build = "f51b4e96"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/meshtop@sha256:b2a16ed654c9f20dbc1a2ed1f7eb5eddbff366e4515683abf967ec0533c54a28"
+build = "f51b4e96"
+
+[[pkg]]
+name = "messages"
+source = "git:https://github.com/FormalStudio/messages@fff5bfcb7e18a1cc7e513c34dda223a8357f6541"
+rev = "fff5bfcb7e18a1cc7e513c34dda223a8357f6541"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:b837be660b2d0ecf6da2d368504b000df477861704125d6402205b6ee81ee438"
+build = "1d3d0b14"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:bc5e45fc7b6a88e2b0e98dd7c7b05a41e52ae3086eead2a73be426ab84842d83"
+build = "6c5c6b5a"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/messages@sha256:fbe445ce4c7476765ec3e7f24d6f2caf29931bd4987f468bfe2105aa3a410c4d"
+build = "55041c0d"
+
+[[pkg]]
+name = "messages-mcp"
+source = "git:https://github.com/FormalStudio/messages@fff5bfcb7e18a1cc7e513c34dda223a8357f6541"
+rev = "fff5bfcb7e18a1cc7e513c34dda223a8357f6541"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/messages-mcp@sha256:65319d474792d3a3fc33d90af08b11ce438fe1493d1e3b23086b73161e213752"
+build = "deb11e4d"
+
+[[pkg]]
+name = "nil"
+source = "git:https://github.com/oxalica/nil@dbbb5c24f9215476992aa1bd305f8e5398e89654"
+rev = "dbbb5c24f9215476992aa1bd305f8e5398e89654"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/nil@sha256:3fb2d5272e3e9733f3f8ab4d2c9546f6ee18bfc2270f9db0abf571e26df24f13"
+build = "7d8cd1ae"
+
+[[pkg]]
+name = "padbridge"
+source = "git:https://github.com/FormalStudio/padbridge@a03d36b3f308777730d7513bf41501432002d475"
+rev = "a03d36b3f308777730d7513bf41501432002d475"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/padbridge@sha256:2b9f85e214cdb29eee8db84ea78480306c50d25df64fc658ac97e1c6f7543cc2"
+build = "00f40f6a"
+
+[[pkg]]
+name = "tmux-agent-sidebar"
+source = "git:https://github.com/hiroppy/tmux-agent-sidebar@2cff1cb955363394f8dd9c52d040d027536cfbd8"
+rev = "2cff1cb955363394f8dd9c52d040d027536cfbd8"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/tmux-agent-sidebar@sha256:adaefe3d34819ea0425b597a96dcd1124810936d53622b3fbdf3c6f2687f4116"
+build = "5926442c"
+
+[[pkg]]
+name = "trove"
+source = "git:https://github.com/FormalStudio/trove@26d0afa4496f9af836b0d4609cd23bbbdfe9b96f"
+rev = "26d0afa4496f9af836b0d4609cd23bbbdfe9b96f"
+
+[pkg.aarch64-darwin]
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:e7ea62e7ed6970f4518ab0e2b4a758a45396c9e3c05106741cfd7f6006fdbe59"
+build = "8be2766a"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:fd3696069a6eb079ddb20c263b212c06296429c921931e02eacaf2a52d194172"
+build = "19a8c4d3"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/trove@sha256:e74465715f0ad69b927606affddbd70ee29d0d6cfa72dbb8fbafc8e87d9953d8"
+build = "655d886b"
+
+[[pkg]]
+name = "uboot-j604"
+source = "git:https://github.com/aurora-silicon/u-boot@e4210140203277a7bed9546da5e958fd53d15e81"
+rev = "e4210140203277a7bed9546da5e958fd53d15e81"
+patches = "sha256-a9LKzcQmf+fLk4AohFLBpXHmRHxlY9Yg4IChhzdDC4Q="
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/uboot-j604@sha256:5a6e41031e00adb6a211ec4c5695de5f5e2e238a0b3fb0d0f21887dc9e45e074"
+build = "ef940f56"
+
+[[pkg]]
+name = "uxplay"
+source = "git:https://github.com/FDH2/UxPlay@fbd040e70e754e01fa7e6df810fecd08b6484ada"
+rev = "fbd040e70e754e01fa7e6df810fecd08b6484ada"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/uxplay@sha256:f7c669eaf95a4dd2435783e45687e488ef1a0f2790606980d05837d389e6247e"
+build = "247d1e4e"
+
+[[pkg]]
+name = "wl-clip-persist"
+source = "git:https://github.com/Linus789/wl-clip-persist@v0.5.0"
+rev = "e26fde01c13922e3a65049dafb7d5adfbc52626e"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/wl-clip-persist@sha256:9b14a0f3c2e4c0cb3955308db5737a8faf7ed41070cc95dea9b45f42e7796e99"
+build = "c91ec78c"
+
+[[pkg]]
+name = "wl-gammarelay-rs"
+source = "git:https://github.com/MaxVerevkin/wl-gammarelay-rs@v1.0.1"
+rev = "1dde760b03a5afd4761af17d8c49b7058cbd800d"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/wl-gammarelay-rs@sha256:30a99e40efd73e47dbe1c0a37e34aea64b1c2447e63fda7b7eefeda59b7d9e09"
+build = "4e782afc"
+
+[[pkg]]
+name = "wlrctl"
+source = "git:https://git.sr.ht/~brocellous/wlrctl@afe60da062ea315b92f2a9857e50b77e0b3a4b7e"
+rev = "afe60da062ea315b92f2a9857e50b77e0b3a4b7e"
+
+[pkg.aarch64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/wlrctl@sha256:9b5220de580e1dc4dd9cb5d406a6a40dd0fb5f93f13e60de35fd7bca1b7149b9"
+build = "83dbb0e3"
+
+[[pkg]]
+name = "wlrctl"
+source = "git:https://git.sr.ht/~brocellous/wlrctl@v0.2.2"
+rev = "afe60da062ea315b92f2a9857e50b77e0b3a4b7e"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/wlrctl@sha256:a3dc3578f4b91556b7a86805301ee3884c45c7bb7ae0c1cbbcca31fb4222d1dc"
+build = "ba4d18b2"
+
+[[pkg]]
+name = "wvkbd"
+source = "git:https://github.com/jjsullivan5196/wvkbd@v0.21"
+rev = "f7e9ea3a7565decd0d120861c1cb36a7b6836244"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/wvkbd@sha256:4f10742129ed1dcb0e2bf243cb1f8c17f7408cd6211295da2880edf92e6cd766"
+build = "1cccb180"
+
+[[pkg]]
+name = "xdg-desktop-portal-shojiwm"
+source = "git:https://github.com/FormalSnake/ShojiWM@82c3c49aa2f6deb7883bad032ebfddab4984e3c6"
+rev = "82c3c49aa2f6deb7883bad032ebfddab4984e3c6"
+
+[pkg.x86_64-linux]
+oci = "ghcr.io/formalsnake/fspec-cache/xdg-desktop-portal-shojiwm@sha256:b33f042d732e3ecd6e89d8292d3912fde627d0149fae9455f6bd719373d0cdd4"
+build = "ef6a640d"

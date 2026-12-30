@@ -1,0 +1,4 @@
+--map-syntax='**/ghostty/config:Ghostty Config'
+--theme=auto:system
+--theme-dark=flexoki-dark
+--theme-light=flexoki-light

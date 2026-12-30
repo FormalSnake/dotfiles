@@ -1,0 +1,94 @@
+name: fspec packages
+
+# Generated with this repo by the private spec's modules/publish. The branches are the spec's
+# main and its lock update, built before it merges so the cache holds its artifacts.
+on:
+  push:
+    branches: [main, fspec/update-lock]
+    paths: ["fspec.lock", "patches/**", "spec.star", ".github/workflows/fspec-packages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    name: ${{ matrix.pkg }} (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { pkg: ancs4linux, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: aurora-focus, platform: aarch64-linux, runner: ubuntu-24.04-arm }
+          - { pkg: clipssh, platform: aarch64-darwin, runner: macos-26 }
+          - { pkg: clipssh, platform: aarch64-linux, runner: ubuntu-24.04-arm }
+          - { pkg: clipssh, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: colloid-icon-theme, platform: aarch64-linux, runner: ubuntu-24.04-arm }
+          - { pkg: colloid-icon-theme, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: fast, platform: aarch64-darwin, runner: macos-26 }
+          - { pkg: fast, platform: aarch64-linux, runner: ubuntu-24.04-arm }
+          - { pkg: fast, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: fetch, platform: aarch64-darwin, runner: macos-26 }
+          - { pkg: fetch, platform: aarch64-linux, runner: ubuntu-24.04-arm }
+          - { pkg: fetch, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: formalboot, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: formalmusic, platform: aarch64-darwin, runner: macos-26 }
+          - { pkg: formalmusic, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: formalnotes, platform: aarch64-darwin, runner: macos-26 }
+          - { pkg: formalnotes, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: formalos-chime, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: formalpacer, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: formalshell, platform: aarch64-linux, runner: ubuntu-24.04-arm }
+          - { pkg: formalshell, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: formalwm, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: fspec, platform: aarch64-darwin, runner: macos-26 }
+          - { pkg: fspec, platform: aarch64-linux, runner: ubuntu-24.04-arm }
+          - { pkg: fspec, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: kopuz, platform: aarch64-linux, runner: ubuntu-24.04-arm }
+          - { pkg: librepods, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: lumen, platform: aarch64-linux, runner: ubuntu-24.04-arm }
+          - { pkg: lumen, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: meshtop, platform: aarch64-linux, runner: ubuntu-24.04-arm }
+          - { pkg: meshtop, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: messages, platform: aarch64-darwin, runner: macos-26 }
+          - { pkg: messages, platform: aarch64-linux, runner: ubuntu-24.04-arm }
+          - { pkg: messages, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: messages-mcp, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: nil, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: padbridge, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: tmux-agent-sidebar, platform: aarch64-darwin, runner: macos-26 }
+          - { pkg: trove, platform: aarch64-darwin, runner: macos-26 }
+          - { pkg: trove, platform: aarch64-linux, runner: ubuntu-24.04-arm }
+          - { pkg: trove, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: uboot-j604, platform: aarch64-linux, runner: ubuntu-24.04-arm }
+          - { pkg: uxplay, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: wl-clip-persist, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: wl-gammarelay-rs, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: wlrctl, platform: aarch64-linux, runner: ubuntu-24.04-arm }
+          - { pkg: wlrctl, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: wvkbd, platform: x86_64-linux, runner: ubuntu-24.04 }
+          - { pkg: xdg-desktop-portal-shojiwm, platform: x86_64-linux, runner: ubuntu-24.04 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oras-project/setup-oras@v1
+      - name: Install fspec
+        run: cargo install --locked --git https://github.com/FormalStudio/formalspec fspec
+      - name: Build and push
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          echo "$TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
+          # The tag names the commit, patches and recipe, so a build already pushed is skipped.
+          repo="ghcr.io/$owner/fspec-packages/${{ matrix.pkg }}"
+          tag=$(fspec --spec spec.star build --pkg ${{ matrix.pkg }} --platform ${{ matrix.platform }} --out out --tag)
+          if oras manifest fetch --descriptor "$repo:$tag" >/dev/null 2>&1; then
+            echo "$repo:$tag is already built"
+            exit 0
+          fi
+          fspec --spec spec.star build --pkg ${{ matrix.pkg }} --platform ${{ matrix.platform }} --out out
+          cd out
+          oras push "$repo:$(cat tag)" \
+            "${{ matrix.pkg }}-${{ matrix.platform }}.tar.zst:application/vnd.fspec.package.v1.tar+zstd"
