@@ -70,11 +70,6 @@ source = "git:https://github.com/FormalStudio/formalspec@main"
 rev = "ddbf11823324cb08ef93345e045aff3cae6876d0"
 
 [[pkg]]
-name = "kopuz"
-source = "git:https://github.com/Kopuz-org/kopuz@6c2ddb77e4970fceceb00b74a85b8badad8cedec"
-rev = "6c2ddb77e4970fceceb00b74a85b8badad8cedec"
-
-[[pkg]]
 name = "librepods"
 source = "git:https://github.com/FormalSnake/omarchy-pods@bed4b892f6af2d7d9a206eec14351dad81671f45"
 rev = "bed4b892f6af2d7d9a206eec14351dad81671f45"
@@ -116,8 +111,8 @@ rev = "2cff1cb955363394f8dd9c52d040d027536cfbd8"
 
 [[pkg]]
 name = "trove"
-source = "git:https://github.com/FormalStudio/trove@26d0afa4496f9af836b0d4609cd23bbbdfe9b96f"
-rev = "26d0afa4496f9af836b0d4609cd23bbbdfe9b96f"
+source = "git:https://github.com/FormalStudio/trove@426a0d850aa3c211fa32efd376ae002bd9d737fd"
+rev = "426a0d850aa3c211fa32efd376ae002bd9d737fd"
 
 [[pkg]]
 name = "uboot-j604"

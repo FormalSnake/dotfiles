@@ -52,7 +52,7 @@ AARCH64_DARWIN = [
     })),
     pkg("trove", source = git(**{
         "url": "https://github.com/FormalStudio/trove",
-        "rev": "26d0afa4496f9af836b0d4609cd23bbbdfe9b96f"
+        "rev": "426a0d850aa3c211fa32efd376ae002bd9d737fd"
     }), build = [
         "sh",
         "-c",
@@ -126,41 +126,6 @@ AARCH64_LINUX = [
         "-c",
         "cd \"$FSPEC_SRC\" && t=\"$(uname -m)-unknown-linux-musl\" && cargo build --release --locked --target \"$t\" -p fspec && install -Dm755 \"target/$t/release/fspec\" \"$FSPEC_OUT/bin/fspec\""
     ]),
-    pkg("kopuz", source = git(**{
-        "url": "https://github.com/Kopuz-org/kopuz",
-        "rev": "6c2ddb77e4970fceceb00b74a85b8badad8cedec",
-        "deps": [
-            "rustup",
-            "cmake",
-            "clang",
-            "libopus-dev",
-            "libxcb1-dev",
-            "gcc",
-            "g++",
-            "make",
-            "pkgconf",
-            "git",
-            "curl",
-            "ca-certificates",
-            "tar",
-            "xz-utils",
-            "libfontconfig-dev",
-            "libfreetype-dev",
-            "libxkbcommon-dev",
-            "libxkbcommon-x11-dev",
-            "libwayland-dev",
-            "libvulkan-dev",
-            "libx11-dev",
-            "libasound2-dev",
-            "libdbus-1-dev",
-            "libssl-dev"
-        ],
-        "image": "docker.io/library/debian:trixie"
-    }), build = [
-        "sh",
-        "-c",
-        "set -e && cd \"$FSPEC_SRC\" && bash scripts/pin-frontend.sh apps/kopuz && export SQLX_OFFLINE=true KOPUZ_FLAVOR=stable CARGO_TARGET_DIR=\"$FSPEC_SRC/target\" && cargo build --locked --release -p kopuz-kopuzd -p kopuz-ctl && cargo build --locked --release --manifest-path apps/kopuz/Cargo.toml -p kopuz && install -Dm755 -t \"$FSPEC_OUT/bin\" target/release/kopuz target/release/kopuzd target/release/kopuzctl && install -Dm644 data/moe.kopuz.kopuz.desktop \"$FSPEC_OUT/applications/moe.kopuz.kopuz.desktop\" && install -Dm644 apps/kopuz/assets/logo.svg \"$FSPEC_OUT/icons/hicolor/scalable/apps/moe.kopuz.kopuz.svg\""
-    ]),
     pkg("lumen", source = git(**{
         "url": "https://github.com/jnsahaj/lumen",
         "rev": "4ad27231c3614e3f2acbc07bc794a4e8fde06fbf"
@@ -202,7 +167,7 @@ AARCH64_LINUX = [
     ]),
     pkg("trove", source = git(**{
         "url": "https://github.com/FormalStudio/trove",
-        "rev": "26d0afa4496f9af836b0d4609cd23bbbdfe9b96f",
+        "rev": "426a0d850aa3c211fa32efd376ae002bd9d737fd",
         "deps": [
             "rustup",
             "gcc",
@@ -606,7 +571,7 @@ X86_64_LINUX = [
     ]),
     pkg("trove", source = git(**{
         "url": "https://github.com/FormalStudio/trove",
-        "rev": "26d0afa4496f9af836b0d4609cd23bbbdfe9b96f",
+        "rev": "426a0d850aa3c211fa32efd376ae002bd9d737fd",
         "deps": [
             "rustup",
             "gcc",
