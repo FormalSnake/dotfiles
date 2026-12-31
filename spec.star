@@ -52,7 +52,7 @@ AARCH64_DARWIN = [
     })),
     pkg("trove", source = git(**{
         "url": "https://github.com/FormalStudio/trove",
-        "rev": "1597c87a9ffdfaef1c261dab3206679ba0ca5c32"
+        "rev": "f7be8b02375e8efc2b2d9c16d06634e83b4aca3e"
     }), build = [
         "sh",
         "-c",
@@ -167,7 +167,7 @@ AARCH64_LINUX = [
     ]),
     pkg("trove", source = git(**{
         "url": "https://github.com/FormalStudio/trove",
-        "rev": "1597c87a9ffdfaef1c261dab3206679ba0ca5c32",
+        "rev": "f7be8b02375e8efc2b2d9c16d06634e83b4aca3e",
         "deps": [
             "rustup",
             "gcc",
@@ -571,7 +571,7 @@ X86_64_LINUX = [
     ]),
     pkg("trove", source = git(**{
         "url": "https://github.com/FormalStudio/trove",
-        "rev": "1597c87a9ffdfaef1c261dab3206679ba0ca5c32",
+        "rev": "f7be8b02375e8efc2b2d9c16d06634e83b4aca3e",
         "deps": [
             "rustup",
             "gcc",
