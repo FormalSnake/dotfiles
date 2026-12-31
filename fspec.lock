@@ -86,13 +86,13 @@ rev = "b6e194a98b7515d1c086a9a0242197b2828e1992"
 
 [[pkg]]
 name = "messages"
-source = "git:https://github.com/FormalStudio/messages@5fd76613ce7c265aa5651e87065f1121caa512d6"
-rev = "5fd76613ce7c265aa5651e87065f1121caa512d6"
+source = "git:https://github.com/FormalStudio/messages@5c261fcae1a8ad0e8b3ef19004e3f3b571dc4472"
+rev = "5c261fcae1a8ad0e8b3ef19004e3f3b571dc4472"
 
 [[pkg]]
 name = "messages-mcp"
-source = "git:https://github.com/FormalStudio/messages@5fd76613ce7c265aa5651e87065f1121caa512d6"
-rev = "5fd76613ce7c265aa5651e87065f1121caa512d6"
+source = "git:https://github.com/FormalStudio/messages@5c261fcae1a8ad0e8b3ef19004e3f3b571dc4472"
+rev = "5c261fcae1a8ad0e8b3ef19004e3f3b571dc4472"
 
 [[pkg]]
 name = "nil"
@@ -111,8 +111,8 @@ rev = "2cff1cb955363394f8dd9c52d040d027536cfbd8"
 
 [[pkg]]
 name = "trove"
-source = "git:https://github.com/FormalStudio/trove@426a0d850aa3c211fa32efd376ae002bd9d737fd"
-rev = "426a0d850aa3c211fa32efd376ae002bd9d737fd"
+source = "git:https://github.com/FormalStudio/trove@25b19430df81959390e522a3ad71ca8a7af9b615"
+rev = "25b19430df81959390e522a3ad71ca8a7af9b615"
 
 [[pkg]]
 name = "uboot-j604"

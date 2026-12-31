@@ -40,7 +40,7 @@ AARCH64_DARWIN = [
     ]),
     pkg("messages", source = git(**{
         "url": "https://github.com/FormalStudio/messages",
-        "rev": "5fd76613ce7c265aa5651e87065f1121caa512d6"
+        "rev": "5c261fcae1a8ad0e8b3ef19004e3f3b571dc4472"
     }), build = [
         "sh",
         "-c",
@@ -52,11 +52,11 @@ AARCH64_DARWIN = [
     })),
     pkg("trove", source = git(**{
         "url": "https://github.com/FormalStudio/trove",
-        "rev": "426a0d850aa3c211fa32efd376ae002bd9d737fd"
+        "rev": "25b19430df81959390e522a3ad71ca8a7af9b615"
     }), build = [
         "sh",
         "-c",
-        "set -e && cd \"$FSPEC_SRC\" && cargo build --release --locked --package trove && mkdir -p \"$FSPEC_OUT/Trove.app/Contents/MacOS\" \"$FSPEC_OUT/Trove.app/Contents/Resources\" \"$FSPEC_OUT/bin\" && printf '%s' '<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict><key>CFBundleDevelopmentRegion</key><string>en</string><key>CFBundleExecutable</key><string>trove</string><key>CFBundleIdentifier</key><string>dev.formalsnake.trove</string><key>CFBundleInfoDictionaryVersion</key><string>6.0</string><key>CFBundleName</key><string>Trove</string><key>CFBundleDisplayName</key><string>Trove</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>0.1.0</string><key>CFBundleVersion</key><string>0.1.0</string><key>CFBundleIconFile</key><string>AppIcon</string><key>LSMinimumSystemVersion</key><string>14.0</string><key>NSPrincipalClass</key><string>NSApplication</string><key>NSHighResolutionCapable</key><true/><key>LSEnvironment</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict></dict></plist>' > \"$FSPEC_OUT/Trove.app/Contents/Info.plist\" && printf 'APPL????' > \"$FSPEC_OUT/Trove.app/Contents/PkgInfo\" && mkdir -p \"$FSPEC_SRC.iconset\" && for s in 16 32 128 256 512; do sips -z $s $s packaging/icon.png --out \"$FSPEC_SRC.iconset/icon_${s}x${s}.png\" > /dev/null; sips -z $((s*2)) $((s*2)) packaging/icon.png --out \"$FSPEC_SRC.iconset/icon_${s}x${s}@2x.png\" > /dev/null; done && iconutil -c icns \"$FSPEC_SRC.iconset\" -o \"$FSPEC_OUT/Trove.app/Contents/Resources/AppIcon.icns\" && cp target/release/trove \"$FSPEC_OUT/Trove.app/Contents/MacOS/trove\" && ln -s \"../Trove.app/Contents/MacOS/trove\" \"$FSPEC_OUT/bin/trove\""
+        "set -e && cd \"$FSPEC_SRC\" && mkdir -p \"$FSPEC_SRC.zig\" && curl -fsSL https://ziglang.org/download/0.16.0/zig-aarch64-macos-0.16.0.tar.xz | tar -xJ -C \"$FSPEC_SRC.zig\" --strip-components 1 && PATH=\"$FSPEC_SRC.zig:$PATH\" cargo build --release --locked --package trove && mkdir -p \"$FSPEC_OUT/Trove.app/Contents/MacOS\" \"$FSPEC_OUT/Trove.app/Contents/Resources\" \"$FSPEC_OUT/bin\" && printf '%s' '<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict><key>CFBundleDevelopmentRegion</key><string>en</string><key>CFBundleExecutable</key><string>trove</string><key>CFBundleIdentifier</key><string>dev.formalsnake.trove</string><key>CFBundleInfoDictionaryVersion</key><string>6.0</string><key>CFBundleName</key><string>Trove</string><key>CFBundleDisplayName</key><string>Trove</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>0.1.0</string><key>CFBundleVersion</key><string>0.1.0</string><key>CFBundleIconFile</key><string>AppIcon</string><key>LSMinimumSystemVersion</key><string>14.0</string><key>NSPrincipalClass</key><string>NSApplication</string><key>NSHighResolutionCapable</key><true/><key>LSEnvironment</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict></dict></plist>' > \"$FSPEC_OUT/Trove.app/Contents/Info.plist\" && printf 'APPL????' > \"$FSPEC_OUT/Trove.app/Contents/PkgInfo\" && mkdir -p \"$FSPEC_SRC.iconset\" && for s in 16 32 128 256 512; do sips -z $s $s packaging/icon.png --out \"$FSPEC_SRC.iconset/icon_${s}x${s}.png\" > /dev/null; sips -z $((s*2)) $((s*2)) packaging/icon.png --out \"$FSPEC_SRC.iconset/icon_${s}x${s}@2x.png\" > /dev/null; done && iconutil -c icns \"$FSPEC_SRC.iconset\" -o \"$FSPEC_OUT/Trove.app/Contents/Resources/AppIcon.icns\" && cp target/release/trove \"$FSPEC_OUT/Trove.app/Contents/MacOS/trove\" && ln -s \"../Trove.app/Contents/MacOS/trove\" \"$FSPEC_OUT/bin/trove\""
     ]),
 ]
 
@@ -136,7 +136,7 @@ AARCH64_LINUX = [
     })),
     pkg("messages", source = git(**{
         "url": "https://github.com/FormalStudio/messages",
-        "rev": "5fd76613ce7c265aa5651e87065f1121caa512d6",
+        "rev": "5c261fcae1a8ad0e8b3ef19004e3f3b571dc4472",
         "deps": [
             "rustup",
             "gcc",
@@ -167,7 +167,7 @@ AARCH64_LINUX = [
     ]),
     pkg("trove", source = git(**{
         "url": "https://github.com/FormalStudio/trove",
-        "rev": "426a0d850aa3c211fa32efd376ae002bd9d737fd",
+        "rev": "25b19430df81959390e522a3ad71ca8a7af9b615",
         "deps": [
             "rustup",
             "gcc",
@@ -493,7 +493,7 @@ X86_64_LINUX = [
     })),
     pkg("messages", source = git(**{
         "url": "https://github.com/FormalStudio/messages",
-        "rev": "5fd76613ce7c265aa5651e87065f1121caa512d6",
+        "rev": "5c261fcae1a8ad0e8b3ef19004e3f3b571dc4472",
         "deps": [
             "rustup",
             "gcc",
@@ -523,7 +523,7 @@ X86_64_LINUX = [
     ]),
     pkg("messages-mcp", source = git(**{
         "url": "https://github.com/FormalStudio/messages",
-        "rev": "5fd76613ce7c265aa5651e87065f1121caa512d6",
+        "rev": "5c261fcae1a8ad0e8b3ef19004e3f3b571dc4472",
         "deps": [
             "rustup",
             "gcc",
@@ -571,7 +571,7 @@ X86_64_LINUX = [
     ]),
     pkg("trove", source = git(**{
         "url": "https://github.com/FormalStudio/trove",
-        "rev": "426a0d850aa3c211fa32efd376ae002bd9d737fd",
+        "rev": "25b19430df81959390e522a3ad71ca8a7af9b615",
         "deps": [
             "rustup",
             "gcc",
