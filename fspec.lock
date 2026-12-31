@@ -111,8 +111,8 @@ rev = "2cff1cb955363394f8dd9c52d040d027536cfbd8"
 
 [[pkg]]
 name = "trove"
-source = "git:https://github.com/FormalStudio/trove@2e402798cc71c58edb25164d8ab7e07ffc50c800"
-rev = "2e402798cc71c58edb25164d8ab7e07ffc50c800"
+source = "git:https://github.com/FormalStudio/trove@647c11e398ac14c65991eab82f07cde546314de2"
+rev = "647c11e398ac14c65991eab82f07cde546314de2"
 
 [[pkg]]
 name = "uboot-j604"
