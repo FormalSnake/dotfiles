@@ -79,7 +79,7 @@ jobs:
           persist-credentials: false
       - uses: oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6 # v1
       - name: Install fspec
-        run: cargo install --locked --git https://github.com/FormalStudio/formalspec --rev ddbf11823324cb08ef93345e045aff3cae6876d0 fspec
+        run: cargo install --locked --git https://github.com/FormalStudio/formalspec --rev 1637383ba79335177a6791f1c0790fd29762a0f2 fspec
       - name: Tag
         id: tag
         run: |

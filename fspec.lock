@@ -67,7 +67,7 @@ rev = "41f67e46d66df1ac3e046dd1be32becb6ebd4694"
 [[pkg]]
 name = "fspec"
 source = "git:https://github.com/FormalStudio/formalspec@main"
-rev = "ddbf11823324cb08ef93345e045aff3cae6876d0"
+rev = "1637383ba79335177a6791f1c0790fd29762a0f2"
 
 [[pkg]]
 name = "librepods"
